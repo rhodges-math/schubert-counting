@@ -1,6 +1,6 @@
 # Lean verification of *The Weight of Three Flags*
 
-This repository, `rhodges-math/schubert-counting` (release 1.1.0), contains a
+This repository, `rhodges-math/schubert-counting` (release 1.1.1), contains a
 Lean 4 formalization of *The Weight of Three Flags* (Reuven Hodges and Hanzhang
 Yin, 2026), [arXiv:2612.45309](https://arxiv.org/abs/2612.45309).
 
@@ -1385,8 +1385,14 @@ files, then recompiles all **4193 local Lean modules** in dependency
 order, and exits with a nonzero status if a module fails. The full build took
 about 8½ hours on a laptop with 16 GB of memory; fewer jobs use less memory and
 take longer. The modules that check certificates by kernel evaluation
-(`decide +kernel`) can need about 12 GB each, so the helper compiles each of
-them alone, with no other module running.
+(`decide +kernel`) can need about 12 GB each, so by default the helper compiles
+each of them alone, with no other module running. On a machine with enough
+memory, `--parallel-kernel` compiles them like the other modules, `--jobs` at a
+time:
+
+```text
+python build.py --jobs 3 --parallel-kernel
+```
 
 To resume an interrupted build, or to check that every module was compiled
 from the current sources:

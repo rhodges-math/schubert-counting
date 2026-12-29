@@ -11,8 +11,9 @@ compiles them from the pinned and vendored sources, reusing Mathlib objects from
 Phase 2 compiles every local module with `lake env lean`.
 
 Modules whose proofs evaluate in the kernel (`decide +kernel`) can need about 12 GB of memory each,
-so each of them is compiled with no other module running; the other modules are compiled --jobs at a
-time.
+so by default each of them is compiled with no other module running; the other modules are compiled
+--jobs at a time. With --parallel-kernel they are compiled like the other modules, --jobs at a time;
+this is faster but needs about 12 GB for each such module running at once.
 
 The default recompiles all local sources. --resume reuses only successful compilations recorded
 by this standalone builder with matching source fingerprints. --check only reports whether every
@@ -36,6 +37,9 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 parser = argparse.ArgumentParser()
 parser.add_argument('--jobs', type=int, default=3)
 parser.add_argument('--resume', action='store_true')
+parser.add_argument('--parallel-kernel', action='store_true',
+                    help='compile the modules with kernel evaluation like the others, --jobs at a '
+                         'time, instead of each one alone')
 parser.add_argument('--check', action='store_true',
                     help='only check that every module was compiled from the current sources')
 args = parser.parse_args()
@@ -71,9 +75,11 @@ for name, r in modules.items():
     if missing:
         raise SystemExit('Dependency missing from bundle: ' + name + ' imports ' + ', '.join(missing))
     deps[name] = set(local)
-# Modules with kernel evaluation (see the module docstring) are compiled one at a time, alone.
-exclusive = {name for name, r in modules.items()
-             if 'decide +kernel' in (ROOT / r['path']).read_text(encoding='utf-8-sig')}
+# Modules with kernel evaluation (see the module docstring) are compiled one at a time, alone,
+# unless --parallel-kernel is given.
+exclusive = set() if args.parallel_kernel else {
+    name for name, r in modules.items()
+    if 'decide +kernel' in (ROOT / r['path']).read_text(encoding='utf-8-sig')}
 lake_targets = sorted(tauceti) + ['Complexitylib']
 
 logs = ROOT / '.lake/verification'
