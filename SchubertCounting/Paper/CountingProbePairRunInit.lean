@@ -4,7 +4,7 @@ import SchubertCounting.Paper.CountingOrderPriceCentralLaur
 /-!
 # The invertibility test at `α = 0` and the initial tables (proof of Theorem 6.12)
 
-At `α = 0` the matrix `A_0(S_X, S_Y)` of (7.79) has entries in `K`: it is the constant series of
+At `α = 0` the matrix `A_0(S_X, S_Y)` of (8.28) has entries in `K`: it is the constant series of
 the matrix `pairMat0 C S_X S_Y` over `K`. Hence `A_0(S_X, S_Y)` is invertible over `K((π))`
 exactly when `pairMat0` is invertible over `K`, and then its inverse is the constant series of
 the inverse over `K`. For each nonzero block of that inverse, the stored minimum entry order is
@@ -24,7 +24,7 @@ noncomputable section
 
 variable {K : Type} [Field K] {mF mG t p q : ℕ}
 
-/-- **`A_0(S_X, S_Y)` over `K`**: the coefficients of `π^0` of the entries of (7.79) at `α = 0`. -/
+/-- **`A_0(S_X, S_Y)` over `K`**: the coefficients of `π^0` of the entries of (8.28) at `α = 0`. -/
 def pairMat0 (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (SX : Fin mF → Matrix (Fin p) (Fin p) K) (SY : Fin mG → Matrix (Fin q) (Fin q) K) :
     Matrix ((Fin t × Fin p) × Fin q) ((Fin t × Fin p) × Fin q) K :=

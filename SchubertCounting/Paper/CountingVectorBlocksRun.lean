@@ -11,7 +11,7 @@ a pencil of size `t ≤ s`, the code `V` of `ν(q_1), …, ν(q_m) ∈ ℚ^k` an
 * computes `d_ν`, `R = 2 t h² R'`, `β = 2R + 1` and the exponents `a_i = enc(ν(q_i))`
   (`CountingVectorBlocksPack`), and writes them as words (`vbCX`, `vbCY`);
 * runs the procedure of Theorem 6.12 with these exponents (`vbOrders`), on the probe tuples
-  `S_X`, `S_Y` of the tuples `T_X`, `T_Y` of Construction 7.36 for the inputs of (7.78);
+  `S_X`, `S_Y` of the tuples `T_X`, `T_Y` of Construction 7.36 for the inputs of (8.27);
 * decodes every returned finite order `o`: the `k` base-`β` digits of `o + (β^k - 1)/2`, minus
   `R`, are the numerators over `d_ν` of the coordinates of the minimum valuation.
 

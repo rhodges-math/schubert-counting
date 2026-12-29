@@ -2,15 +2,15 @@ import SchubertCounting.Paper.CountingProbePairBlocksOrders
 import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
 import SchubertCounting.Paper.CountingGaussTransferOrdinaryFraction
 
-/-! # Lemma 7.80: splitting `E` carries `M(𝖷)` to `A_α(𝖷, 𝖸)` and `M(S_X)` to `A_α(S_X, 𝖸)`
+/-! # Lemma 8.29: splitting `E` carries `M(𝖷)` to `A_α(𝖷, 𝖸)` and `M(S_X)` to `A_α(S_X, 𝖸)`
 
 Let `R : YAlgebra K m_F m_G h` be the division algebra `E ∋ Y_j` with splitting
-`E → Mat_h(Ω)`, and let `M = firstListPencil C α Y` be the pencil (7.81) over `E(π)`.
+`E → Mat_h(Ω)`, and let `M = firstListPencil C α Y` be the pencil (8.30) over `E(π)`.
 
 * `split_generic`: splitting `E(𝖷)` over `Ω(𝖷)` carries `M(𝖷)` to the matrix
   `A_α(𝖷, 𝖸) = scalarOrdinarySquare C α h h` of Theorem 6.12, after the embedding
   `K(𝖷, 𝖸) → Ω(𝖷)` and the regrouping `((r, x), y) ↦ ((r, y), x)` of the coordinates.
-* `split_probe`: splitting `E` carries `M(S_X)` to `A_α(S_X, 𝖸)` (7.79), after the embedding
+* `split_probe`: splitting `E` carries `M(S_X)` to `A_α(S_X, 𝖸)` (8.28), after the embedding
   `secondEmbed` of `K(𝖸)` into `K(𝖷, 𝖸)` and `K(𝖷, 𝖸) → Ω(𝖷)`. In particular the `(r, c)`
   block of size `p` of the split `M(S_X)` is `Id_p ⊗ (M_0)_{r,c} + ∑_i S_{X,i} ⊗ (M_i)_{r,c}`.
 * `blockMinOrder_flat`, `blockMinOrder_flat_swap`: by Proposition 5.29(i) (Laurent form,

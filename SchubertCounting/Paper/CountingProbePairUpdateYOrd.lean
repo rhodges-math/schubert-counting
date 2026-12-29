@@ -1,11 +1,11 @@
 import SchubertCounting.Paper.CountingProbePairUpdateScale
 import SchubertCounting.Paper.CountingBitStep3BoundLemma
 
-/-! # Orders in the update of the second list (proof of Proposition 7.86)
+/-! # Orders in the update of the second list (proof of Proposition 8.35)
 
 For a pencil `B` with `B(𝖦)` invertible, the blocks of the array of `B(S)⁻¹` in rows `ρ i` and
-columns `γ j` are the outputs for `η_r = e_{ρ i}^T`, `η_c = e_{γ j}` (7.53). By Proposition 7.48
-their minimum entry orders are those of the generic outputs, and by Lemma 7.54 the bit change
+columns `γ j` are the outputs for `η_r = e_{ρ i}^T`, `η_c = e_{γ j}` (8.2). By Proposition 7.48
+their minimum entry orders are those of the generic outputs, and by Lemma 8.3 the bit change
 moves each of these by at most the size `a` and keeps the vanishing ones. Taking the minimum
 over the blocks gives `yArray_orders`.
 
@@ -14,7 +14,7 @@ over the blocks gives `yArray_orders`.
 * `yArray_orders`: the arrays of `B(S)⁻¹` and `B_ε(S)⁻¹` vanish together, and otherwise have
   minimum entry orders within `a` of each other.
 * `genEval_piScale`: `(π^j B)(𝖦) = π^j B(𝖦)`.
-* `SquareFit.bitBound`: the hypotheses of §7.2 give the conclusion of Lemma 7.54.
+* `SquareFit.bitBound`: the hypotheses of §7.3 give the conclusion of Lemma 8.3.
 -/
 
 namespace Counting.ProbePair
@@ -87,7 +87,7 @@ private theorem genOut_shift (hBit : BitBound K m H a)
 variable {T : Fin m → Matrix (Fin n) (Fin n) K} {e : Fin n}
 
 /-- **The orders of the arrays before and after the bit change** (Proposition 7.48 and
-Lemma 7.54 for each block). If `B(𝖦)` is invertible, the arrays of `B(S)⁻¹` and `B_ε(S)⁻¹` in
+Lemma 8.3 for each block). If `B(𝖦)` is invertible, the arrays of `B(S)⁻¹` and `B_ε(S)⁻¹` in
 rows `ρ i`, columns `γ j` vanish together, and otherwise their minimum entry orders differ by at
 most `a`. -/
 theorem yArray_orders (hP : OutputPreservation K T s H) (hBit : BitBound K m H a)
@@ -141,7 +141,7 @@ theorem isUnit_genEval_piScale {D : Type} [DivisionRing D] (j : ℤ)
   rw [← Matrix.mul_assoc, diagonal_mul_diagonal] at h2
   simpa only [piPow_mul, neg_add_cancel, piPow_zero, diagonal_one, Matrix.one_mul] using h2
 
-/-- **Lemma 7.54 from the hypotheses of §7.2**: `T` satisfies the conclusion of Lemma 7.54 for
+/-- **Lemma 8.3 from the hypotheses of §7.3**: `T` satisfies the conclusion of Lemma 8.3 for
 pencils of size `1 ≤ a ≤ s` over `𝔅(π)` at the generic size `H > 0`. -/
 theorem SquareFit.bitBound {D : Type} [DivisionRing D] [Algebra K D]
     (hF : SquareFit D T s H) (hH : 0 < H) (ha : 1 ≤ a) (has : a ≤ s) : BitBound D m H a := by

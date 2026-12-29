@@ -6,7 +6,7 @@ import SchubertCounting.Paper.CountingScalarBlocks
 # The computation of Theorem 6.12 on codes (proof of Theorem 6.12, TeX 5646–5675)
 
 The input is the code `A` of the pencil (its coefficient matrices of size `s`), the words `CX`,
-`CY` of the exponents (width `W`) and, through the tuples of (7.78), the field table. The
+`CY` of the exponents (width `W`) and, through the tuples of (8.27), the field table. The
 computation forms `A_0(S_X, S_Y)` over `K`, tests its invertibility by Gaussian elimination and,
 if it is invertible, computes its inverse; for every block `(r, c)` it returns `+∞` when the
 block of the inverse vanishes, and otherwise the order stored after the run of the sign

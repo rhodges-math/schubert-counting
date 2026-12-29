@@ -1,6 +1,6 @@
 import SchubertCounting.Paper.CountingPreserveDetOrders
 
-/-! # The auxiliary variable `Z` (the setting of §7.2)
+/-! # The auxiliary variable `Z` (the setting of §7.3)
 
 The tuple of Construction 7.36 carries one more matrix `T_Z` than the active list; it is
 reserved for the auxiliary variable `Z` of Proposition 7.48. A pencil `A` in the active

@@ -1,14 +1,14 @@
 import SchubertCounting.Paper.CountingProbePairSolvesBorder
 
-/-! # The specialized system (7.85) and the solutions at `S_Y`
+/-! # The specialized system (8.34) and the solutions at `S_Y`
 
-At a tuple `S` over `K` (in Lemma 7.82, `S = S_Y`) the bordered pencil of (7.83) evaluates to
+At a tuple `S` over `K` (in Lemma 8.31, `S = S_Y`) the bordered pencil of (8.32) evaluates to
 `[[N(S), Q_J ⊗ Id], [P_I ⊗ Id, 0]]` (`OrderMin.tensMat_borderPencil`), the coefficient matrix of
-(7.85). Its inverse, multiplied by constant rows and columns, gives the outputs `tupOut`.
+(8.34). Its inverse, multiplied by constant rows and columns, gives the outputs `tupOut`.
 
-* `specialized_column`: **(7.85)** and the end of the proof of Lemma 7.82 (i): if the outputs for
+* `specialized_column`: **(8.34)** and the end of the proof of Lemma 8.31 (i): if the outputs for
   the rows `(0, e_k)` are integral and those for the rows `(P_i, 0)` vanish, the block `x_J` of the
-  solution of (7.85), extended by zero blocks, is an integral solution at `S`.
+  solution of (8.34), extended by zero blocks, is an integral solution at `S`.
 * `specialized_row`: the same for item (ii).
 -/
 
@@ -69,7 +69,7 @@ private theorem isIntMat_rankKron_selectT (J : Fin r → Fin n) :
   · exact isIntL_zero
   · exact isIntL_zero
 
-/-- **The blocks of (7.85).** At a tuple `S`, the bordered pencil has `N(S)` in the upper left,
+/-- **The blocks of (8.34).** At a tuple `S`, the bordered pencil has `N(S)` in the upper left,
 `κ ⊗ Id` in the upper right and `ρ ⊗ Id` in the lower left. -/
 theorem tensMat_border_apply (S : Fin m → Matrix (Fin p) (Fin p) K)
     (N : Option (Fin m) → Matrix (Fin d) (Fin d) (Laur K)) (κ : Matrix (Fin d) (Fin r) (Laur K))
@@ -86,8 +86,8 @@ theorem tensMat_border_apply (S : Fin m → Matrix (Fin p) (Fin p) K)
   · simpa [OrderMin.borderIndex] using congrFun (congrFun h (Sum.inl (l, y))) (Sum.inr (k, z))
   · simpa [OrderMin.borderIndex] using congrFun (congrFun h (Sum.inr (k, y))) (Sum.inl (l, z))
 
-/-- **(7.85) and the end of the proof of Lemma 7.82 (i).** Let `N(S)` and the bordered matrix
-`[[N(S), Q_J ⊗ Id], [P_I ⊗ Id, 0]]` be invertible, and let `(z_N; x_J)` be the solution of (7.85)
+/-- **(8.34) and the end of the proof of Lemma 8.31 (i).** Let `N(S)` and the bordered matrix
+`[[N(S), Q_J ⊗ Id], [P_I ⊗ Id, 0]]` be invertible, and let `(z_N; x_J)` be the solution of (8.34)
 with right side `(η_c ⊗ Id; 0)`. If every output for a row `(0, e_k)` (the `k`-th block of `x_J`)
 is integral and every output for a row `(P_i, 0)` (the `i`-th block of `(P ⊗ Id) z_N`) vanishes,
 then `x_J` extended by zero blocks is an integral solution of
@@ -150,7 +150,7 @@ theorem specialized_column (S : Fin m → Matrix (Fin p) (Fin p) K)
       Matrix.mul_one]
   rw [Matrix.mul_assoc _ (rankKronR Q), hQx, Matrix.mul_sub, hc, hPz, sub_zero]
 
-/-- **The specialized row system and the end of the proof of Lemma 7.82 (ii).** Let `N(S)` and
+/-- **The specialized row system and the end of the proof of Lemma 8.31 (ii).** Let `N(S)` and
 the bordered matrix be invertible, and let `(z_N, y_I)` be the solution of
 `(z_N, y_I) [[N(S), Q_J ⊗ Id], [P_I ⊗ Id, 0]] = (η_r ⊗ Id, 0)`. If every output for a column
 `(0; e_k)` is integral and every output for a column `(Q_j; 0)` vanishes, then `y_I` extended by

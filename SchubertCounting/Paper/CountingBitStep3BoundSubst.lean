@@ -1,14 +1,14 @@
 import SchubertCounting.Paper.CountingBitStep3BoundScale
 import SchubertCounting.SkewFields.Constants
 
-/-! # The substitution `𝖦_i ↦ π^{ε_i - ε_0} 𝖦_i` (first paragraph of the proof of Lemma 7.54)
+/-! # The substitution `𝖦_i ↦ π^{ε_i - ε_0} 𝖦_i` (first paragraph of the proof of Lemma 8.3)
 
 Over `𝔅(𝖦, π) = Frac (Laur D) ι` the evaluation `A(𝖦)` is `fracEval A H`, and the first product
-of Lemma 7.54 is `fracOut A H η_r η_c`. The embedding `fracEmbed` into `𝔅(𝖦)((π))` carries them
+of Lemma 8.3 is `fracOut A H η_r η_c`. The embedding `fracEmbed` into `𝔅(𝖦)((π))` carries them
 to `genEval A H` and `genOut A H η_r η_c` (`map_fracEval`, `map_fracOut`).
 
 The substitution `fracScale (bitWeight ε)` multiplies every entry of `𝖦_i` by
-`π^{ε_i - ε_0}` and fixes `𝔅(π)`. By (7.55) it sends `A(𝖦)` to `π^{-ε_0} A_ε(𝖦)`
+`π^{ε_i - ε_0}` and fixes `𝔅(π)`. By (8.4) it sends `A(𝖦)` to `π^{-ε_0} A_ε(𝖦)`
 (`fracEval_bit`), so `A_ε(𝖦)` is invertible with `A(𝖦)`, and it sends the first product to
 `π^{ε_0}` times the second (`fracOut_bit_mul`). Hence the two products vanish together
 (`bit_subst`).
@@ -112,7 +112,7 @@ theorem isUnit_fracEval_iff (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur
     IsUnit (fracEval A H) ↔ IsUnit (genEval A H) := by
   rw [← map_fracEval, SkewFields.isUnit_map_iff]
 
-/-- The first product of Lemma 7.54 over `𝔅(𝖦, π)` embeds as `genOut A H η_r η_c`. -/
+/-- The first product of Lemma 8.3 over `𝔅(𝖦, π)` embeds as `genOut A H η_r η_c`. -/
 theorem map_fracOut (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (ηr ηc : Fin a → Laur D) :
     (fracOut A H ηr ηc).map fracEmbed = genOut A H ηr ηc := by
@@ -203,8 +203,8 @@ theorem fracOut_bit_mul (ε : Option (Fin m) → Bool)
     Matrix.map_mul, repeatRow_map_hom, repeatCol_map_hom, inverse_map_hom]
   simp only [fracScale_const, Matrix.mul_assoc]
 
-/-- **First paragraph of the proof of Lemma 7.54.** If `A(𝖦)` is invertible, so is `A_ε(𝖦)`,
-and for every row `η_r` and column `η_c` the two products of Lemma 7.54 vanish together. -/
+/-- **First paragraph of the proof of Lemma 8.3.** If `A(𝖦)` is invertible, so is `A_ε(𝖦)`,
+and for every row `η_r` and column `η_c` the two products of Lemma 8.3 vanish together. -/
 theorem bit_subst (ε : Option (Fin m) → Bool)
     {A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D)} (hA : IsUnit (genEval A H)) :
     IsUnit (genEval (bitPencil ε A) H) ∧ ∀ ηr ηc : Fin a → Laur D,

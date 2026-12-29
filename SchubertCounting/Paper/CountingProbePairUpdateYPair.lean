@@ -1,15 +1,15 @@
 import SchubertCounting.Paper.CountingProbePairUpdateYMain
 import SchubertCounting.Paper.CountingProbePairRunIter
 
-/-! # Proposition 7.86 for the exponents of `𝖸`
+/-! # Proposition 8.35 for the exponents of `𝖸`
 
 `A_α(S_X, S_Y)` is the pencil `N = A_α(S_X, ·)` of size `pt` (`fixedXPencil`) evaluated at
 `S_Y`, and the `(r, c)` block of its inverse is the array of `N(S_Y)⁻¹` in rows `(r, i)` and
-columns `(c, j)` (`pqBlock_pairPencil`). By (7.54) the bit change of `π^d N` is
+columns `(c, j)` (`pqBlock_pairPencil`). By (8.3) the bit change of `π^d N` is
 `π^{d+ε_0} A_{α'}(S_X, ·)` (`bitPencil_fixedX`), so `y_update` applies with the hypotheses of
-§7.2 for `T_Y` (Propositions 7.40, 7.48 and Lemma 7.54 for pencils of size `pt ≤ s'`).
+§7.3 for `T_Y` (Propositions 7.40, 7.48 and Lemma 8.3 for pencils of size `pt ≤ s'`).
 
-* `two_list_update_y`: Proposition 7.86 for the exponents of `𝖸`.
+* `two_list_update_y`: Proposition 8.35 for the exponents of `𝖸`.
 * `yUpdates_of`: the same in the form `YUpdates` used in the proof of Theorem 6.12.
 -/
 
@@ -21,13 +21,13 @@ noncomputable section
 
 variable {K : Type} [Field K] [DecidableEq K] {mF mG nY p t s h : ℕ}
 
-/-- **Proposition 7.86 for the exponents of `𝖸`.** Let `T_Y` satisfy the hypotheses of §7.2 for
+/-- **Proposition 8.35 for the exponents of `𝖸`.** Let `T_Y` satisfy the hypotheses of §7.3 for
 `𝔅 = K` with size bound `s ≥ pt ≥ 1` at the generic size `h > 0`, let `S_Y` be its probe tuple
 and let `b ≥ pt`, `k > 3b`. If `A_α(S_X, S_Y)` is invertible and `T` is a table with `k`
 coefficients of the block `A_α(S_X, S_Y)⁻¹_{r,c}` (in particular the block is nonzero, of
-minimum entry order `d = T.ord`, and (7.87) holds), then for the exponents
+minimum entry order `d = T.ord`, and (8.36) holds), then for the exponents
 `α'_{m_F+j} = α_{m_F+j} + ε_j - ε_0`: `A_{α'}(S_X, S_Y)` is invertible, the coefficient systems
-of (7.75) formed from `T` are consistent, and every solution gives a table with `k - 3b`
+of (8.24) formed from `T` are consistent, and every solution gives a table with `k - 3b`
 coefficients of `A_{α'}(S_X, S_Y)⁻¹_{r,c}` (so this block is nonzero) whose minimum entry order
 `d'` satisfies `|d' - d - ε_0| ≤ pt ≤ b`. -/
 theorem two_list_update_y {TY : Fin mG → Matrix (Fin nY) (Fin nY) K} (eY : Fin nY)
@@ -59,8 +59,8 @@ theorem two_list_update_y {TY : Fin mG → Matrix (Fin nY) (Fin nY) K} (eY : Fin
   · rw [pqBlock_pairPencil]
     exact hall sol hsol
 
-/-- **Proposition 7.86 for the exponents of `𝖸`, in the form used in the proof of Theorem 6.12**
-(`YUpdates`), for `T_Y` satisfying the hypotheses of §7.2 with size bound `s ≥ pt ≥ 1` at the
+/-- **Proposition 8.35 for the exponents of `𝖸`, in the form used in the proof of Theorem 6.12**
+(`YUpdates`), for `T_Y` satisfying the hypotheses of §7.3 with size bound `s ≥ pt ≥ 1` at the
 generic size `h > 0`, `S_Y` its probe tuple and `b ≥ pt`. -/
 theorem yUpdates_of {nX : ℕ} {TY : Fin mG → Matrix (Fin nY) (Fin nY) K} (eY : Fin nY)
     (hF : SquareFit K TY s h) (hh : 0 < h) (htp : 1 ≤ t * ((mF + 2) * nX))

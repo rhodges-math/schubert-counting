@@ -11,7 +11,7 @@ alone (`vbH`). For a pencil `A` of size `t ≤ s`, `k` and the code of
 valuation `min_{i,j} ν([A(qZ)⁻¹_{r,c}]_{ij})`, with `+∞` for a zero block.
 
 As in the proof, the procedure applies Theorem 6.12 (`probePairBlocksRawS_correct`, on the
-probe tuples of the tuples of Construction 7.36 for the inputs of (7.78)) with
+probe tuples of the tuples of Construction 7.36 for the inputs of (8.27)) with
 `a_i = enc(ν(q_i))`; for a nonzero block the returned order is `enc(γ₁ - γ₂)` with
 `d_ν (γ₁ - γ₂) ∈ [-R, R]^k` by (6.15) (`productBlocksRawS_order`), and its `k` base-`β`
 digits after the shift `(β^k - 1)/2`, minus `R` and divided by `d_ν`, are the coordinates of

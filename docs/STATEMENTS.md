@@ -4,9 +4,11 @@ Each statement of *The Weight of Three Flags* (Reuven Hodges and Hanzhang Yin, 2
 [arXiv:2612.45309](https://arxiv.org/abs/2612.45309), with its status and the Lean declarations
 that formalize it, in the order of the paper.
 The index covers every theorem, proposition, lemma, corollary, construction, definition, example
-and remark of the paper, and the displayed equations its proofs cite. Numbers are those printed
-in the paper, and labels are its LaTeX labels. A short note follows a statement whose Lean
-statement or proof differs from the paper. Paths are relative to the repository root.
+and remark of the paper, and the 101 displayed equations that its proofs cite as results. The
+statements are quoted from arXiv:2612.45309v2. Numbers are those printed in the paper, and
+labels are its LaTeX labels.
+A short note follows a statement whose Lean statement or proof differs from the paper. Paths
+are relative to the repository root.
 
 | Statement | Label | Status |
 | --- | --- | --- |
@@ -202,27 +204,27 @@ statement or proof differs from the paper. Paths are relative to the repository 
 | Proposition 7.48 | `prop:preservation-output-orders` | formalized |
 | Equation (7.50) | `eq:output-inverse-corner` | formalized |
 | Equation (7.51) | `eq:output-equal-dimensions` | formalized |
-| Lemma 7.54 | `lem:bit-bound` | formalized |
-| Equation (7.56) | `eq:bit-determinants` | formalized |
-| Equation (7.57) | `eq:bit-determinants-upper` | formalized |
-| Equation (7.58) | `eq:bit-complement` | formalized |
-| Construction 7.63 | `con:probe` | formalized |
-| Example 7.65 | `ex:probe-products` | formalized |
-| Lemma 7.67 | `lem:probe-recovery` | formalized |
-| Equation (7.68) | `eq:probe-output` | formalized |
-| Equation (7.69) | `eq:probe-slices` | formalized |
-| Lemma 7.70 | `lem:integral-columns` | formalized |
-| Lemma 7.72 | `lem:bit-factors` | formalized |
-| Equation (7.73) | `eq:integral-witnesses` | formalized |
-| Proposition 7.74 | `prop:bit-update` | formalized |
-| Equation (7.75) | `eq:bit-congruence` | formalized |
-| Equation (7.76) | `eq:bit-answer` | formalized |
-| Example 7.77 | `ex:bit-singular` | formalized |
-| Lemma 7.80 | `lem:scalar-blocks` | formalized |
-| Lemma 7.82 | `lem:two-solves` | formalized |
-| Equation (7.84) | `eq:residual` | formalized |
-| Proposition 7.86 | `prop:two-list-update` | formalized |
-| Equation (7.90) | `eq:two-list-row-equation` | formalized |
+| Lemma 8.3 | `lem:bit-bound` | formalized |
+| Equation (8.5) | `eq:bit-determinants` | formalized |
+| Equation (8.6) | `eq:bit-determinants-upper` | formalized |
+| Equation (8.7) | `eq:bit-complement` | formalized |
+| Construction 8.12 | `con:probe` | formalized |
+| Example 8.14 | `ex:probe-products` | formalized |
+| Lemma 8.16 | `lem:probe-recovery` | formalized |
+| Equation (8.17) | `eq:probe-output` | formalized |
+| Equation (8.18) | `eq:probe-slices` | formalized |
+| Lemma 8.19 | `lem:integral-columns` | formalized |
+| Lemma 8.21 | `lem:bit-factors` | formalized |
+| Equation (8.22) | `eq:integral-witnesses` | formalized |
+| Proposition 8.23 | `prop:bit-update` | formalized |
+| Equation (8.24) | `eq:bit-congruence` | formalized |
+| Equation (8.25) | `eq:bit-answer` | formalized |
+| Example 8.26 | `ex:bit-singular` | formalized |
+| Lemma 8.29 | `lem:scalar-blocks` | formalized |
+| Lemma 8.31 | `lem:two-solves` | formalized |
+| Equation (8.33) | `eq:residual` | formalized |
+| Proposition 8.35 | `prop:two-list-update` | formalized |
+| Equation (8.39) | `eq:two-list-row-equation` | formalized |
 
 ## Statements
 
@@ -230,7 +232,7 @@ statement or proof differs from the paper. Paths are relative to the repository 
 
 Status: **formalized**
 
-Here $c^w\_{u,v}$ is the generic number of points over $\mathbb C$ of an intersection of three translated Schubert varieties, proved equal to the coefficient of $\mathfrak S\_w$ in $\mathfrak S\_u\mathfrak S\_v$; the cohomology of $\mathrm{Fl}(n)$ is not used. The consistent labels are those passing the Cramer-ratio test of Lemma 2.42 over $\mathbb C$ for the basis (6.18), proved equal to the set of Definition 2.38.
+Here $c^w\_{u,v}$ is the generic number of points over $\mathbb C$ of an intersection of three translated Schubert varieties, proved equal to the coefficient of $\mathfrak S\_w$ in $\mathfrak S\_u\mathfrak S\_v$; the cohomology of $\mathrm{Fl}(n)$ is not used. The consistent labels are those passing the Cramer-ratio test of Lemma 2.42 over $\mathbb C$ for the basis (6.18), proved equal to the set of Definition 2.38. The bound of Section 6.4 on the code of a pair before padding, $O(n^4\log(n+1))$ bits, is proved in the form $40n^4\log\_2(n+1)$ for $n\ge1$.
 
 - `Counting.Witness.exists_verifier` ([SchubertCounting/Paper/CountingWitnessMain.lean](../SchubertCounting/Paper/CountingWitnessMain.lean))
 - `Counting.Witness.schubert_mem_sharpP` ([SchubertCounting/Paper/CountingWitnessMain.lean](../SchubertCounting/Paper/CountingWitnessMain.lean))
@@ -252,12 +254,13 @@ Here $c^w\_{u,v}$ is the generic number of points over $\mathbb C$ of an interse
 - `Counting.schubertCat_eq` ([SchubertCounting/Paper/CountingInputCode.lean](../SchubertCounting/Paper/CountingInputCode.lean))
 - `Counting.rankCode_mem_FP` ([SchubertCounting/Paper/CountingInputCode.lean](../SchubertCounting/Paper/CountingInputCode.lean))
 - `Counting.isTripleCode_fpPred` ([SchubertCounting/Paper/CountingInputCode.lean](../SchubertCounting/Paper/CountingInputCode.lean))
+- `Counting.Witness.length_labelBits_le_log` ([SchubertCounting/Paper/CountingWitnessCodeBits.lean](../SchubertCounting/Paper/CountingWitnessCodeBits.lean))
 
 ### Corollary 1.2 (`cor:complete`)
 
 Status: **formalized**
 
-The hardness, cited in the paper from [HY26], is proved here, by the reduction of that paper.
+The paper states the corollary for Turing reductions; the Lean statement is the stronger form for polynomial-time metric reductions, which the paper states right after the corollary. The hardness, cited in the paper from [HY26], is proved here, by the reduction of that paper.
 
 - `Counting.Witness.schubert_metricComplete` ([SchubertCounting/Paper/CountingWitnessMain.lean](../SchubertCounting/Paper/CountingWitnessMain.lean))
 - `Counting.schubertCat_metricHard` ([SchubertCounting/Paper/CountingInputCodeHard.lean](../SchubertCounting/Paper/CountingInputCodeHard.lean))
@@ -1740,8 +1743,6 @@ Status: **formalized**
 
 Status: **formalized**
 
-The order hypothesis is $d\le\mathrm{ord}(\gamma)$ with the convention that an element of infinite order has order $0$, so $\gamma$ must have finite order; every application has $\gamma$ in a finite field.
-
 - `Counting.rectDiv_polynomial_vanishing` ([SchubertCounting/Paper/CountingRectDivVanishing.lean](../SchubertCounting/Paper/CountingRectDivVanishing.lean))
 - `Counting.rectDiv_vanishing_trunc` ([SchubertCounting/Paper/CountingRectDivVanishing.lean](../SchubertCounting/Paper/CountingRectDivVanishing.lean))
 - `Counting.rectDiv_vanishing_int` ([SchubertCounting/Paper/CountingRectDivVanishing.lean](../SchubertCounting/Paper/CountingRectDivVanishing.lean))
@@ -2034,7 +2035,7 @@ Status: **formalized**
 
 - `Counting.Preserve.output_equal_dimensions` ([SchubertCounting/Paper/CountingPreserve2Shrink.lean](../SchubertCounting/Paper/CountingPreserve2Shrink.lean))
 
-### Lemma 7.54 (`lem:bit-bound`)
+### Lemma 8.3 (`lem:bit-bound`)
 
 Status: **formalized**
 
@@ -2060,7 +2061,7 @@ Stated over the Laurent series division ring $\mathfrak B((\pi))$ in place of $\
 - `Counting.BitStep.isOrdDet_of_init` ([SchubertCounting/Paper/CountingBitStep3BoundSchur.lean](../SchubertCounting/Paper/CountingBitStep3BoundSchur.lean))
 - `Counting.BitStep.BitBound` ([SchubertCounting/Paper/CountingBitStepSetup.lean](../SchubertCounting/Paper/CountingBitStepSetup.lean))
 
-### Equation (7.56) (`eq:bit-determinants`)
+### Equation (8.5) (`eq:bit-determinants`)
 
 Status: **formalized**
 
@@ -2068,7 +2069,7 @@ Status: **formalized**
 - `Counting.BitStep.bit_det_le_at` ([SchubertCounting/Paper/CountingBitStep3BoundDet.lean](../SchubertCounting/Paper/CountingBitStep3BoundDet.lean))
 - `Counting.BitStep.bitPencil_change` ([SchubertCounting/Paper/CountingBitStep3BoundDet.lean](../SchubertCounting/Paper/CountingBitStep3BoundDet.lean))
 
-### Equation (7.57) (`eq:bit-determinants-upper`)
+### Equation (8.6) (`eq:bit-determinants-upper`)
 
 Status: **formalized**
 
@@ -2077,7 +2078,7 @@ Status: **formalized**
 - `Counting.BitStep.bitPencil_compl` ([SchubertCounting/Paper/CountingBitStep3BoundDet.lean](../SchubertCounting/Paper/CountingBitStep3BoundDet.lean))
 - `Counting.BitStep.tensMat_piScale` ([SchubertCounting/Paper/CountingBitStep3BoundDet.lean](../SchubertCounting/Paper/CountingBitStep3BoundDet.lean))
 
-### Equation (7.58) (`eq:bit-complement`)
+### Equation (8.7) (`eq:bit-complement`)
 
 Status: **formalized**
 
@@ -2088,7 +2089,7 @@ Status: **formalized**
 - `Counting.BitStep.delLast` ([SchubertCounting/Paper/CountingBitStep3BoundSchur.lean](../SchubertCounting/Paper/CountingBitStep3BoundSchur.lean))
 - `Counting.BitStep.lastBlock` ([SchubertCounting/Paper/CountingBitStep3BoundSchur.lean](../SchubertCounting/Paper/CountingBitStep3BoundSchur.lean))
 
-### Construction 7.63 (`con:probe`)
+### Construction 8.12 (`con:probe`)
 
 Status: **formalized**
 
@@ -2099,7 +2100,7 @@ The matrix unit $E\_{11}$ is replaced by $E\_{ee}$ for an arbitrary basis index 
 - `Counting.BitStep.probeBlk_probeTuple` ([SchubertCounting/Paper/CountingBitStep3Probe.lean](../SchubertCounting/Paper/CountingBitStep3Probe.lean))
 - `Counting.BitStep.probeCol` ([SchubertCounting/Paper/CountingBitStep3Probe.lean](../SchubertCounting/Paper/CountingBitStep3Probe.lean))
 
-### Example 7.65 (`ex:probe-products`)
+### Example 8.14 (`ex:probe-products`)
 
 Status: **formalized**
 
@@ -2114,7 +2115,7 @@ Status: **formalized**
 - `Counting.BitStep.probeEx_rowColumn` ([SchubertCounting/Paper/CountingBitStep3ExampleRead.lean](../SchubertCounting/Paper/CountingBitStep3ExampleRead.lean))
 - `Counting.BitStep.probeEx_products` ([SchubertCounting/Paper/CountingBitStep3ExampleRead.lean](../SchubertCounting/Paper/CountingBitStep3ExampleRead.lean))
 
-### Lemma 7.67 (`lem:probe-recovery`)
+### Lemma 8.16 (`lem:probe-recovery`)
 
 Status: **formalized**
 
@@ -2126,7 +2127,7 @@ Stated for every tuple $T$, over the Laurent series division ring $\mathfrak B((
 - `Counting.BitStep.probe_orders` ([SchubertCounting/Paper/CountingBitStep3Recover.lean](../SchubertCounting/Paper/CountingBitStep3Recover.lean))
 - `Counting.BitStep.probe_products_uni` ([SchubertCounting/Paper/CountingBitStep3Uni.lean](../SchubertCounting/Paper/CountingBitStep3Uni.lean))
 
-### Equation (7.68) (`eq:probe-output`)
+### Equation (8.17) (`eq:probe-output`)
 
 Status: **formalized**
 
@@ -2135,14 +2136,14 @@ Status: **formalized**
 - `Counting.BitStep.probe_output_last` ([SchubertCounting/Paper/CountingBitStep3Recover.lean](../SchubertCounting/Paper/CountingBitStep3Recover.lean))
 - `Counting.BitStep.probeRead_eq` ([SchubertCounting/Paper/CountingBitStep3Recover.lean](../SchubertCounting/Paper/CountingBitStep3Recover.lean))
 
-### Equation (7.69) (`eq:probe-slices`)
+### Equation (8.18) (`eq:probe-slices`)
 
 Status: **formalized**
 
 - `Counting.BitStep.probe_slices` ([SchubertCounting/Paper/CountingBitStep3Probe.lean](../SchubertCounting/Paper/CountingBitStep3Probe.lean))
 - `Counting.BitStep.probe_pairBlock` ([SchubertCounting/Paper/CountingBitStep3Probe.lean](../SchubertCounting/Paper/CountingBitStep3Probe.lean))
 
-### Lemma 7.70 (`lem:integral-columns`)
+### Lemma 8.19 (`lem:integral-columns`)
 
 Status: **formalized**
 
@@ -2152,32 +2153,32 @@ Stated over the Laurent series division ring $\mathfrak B((\pi))$ in place of $\
 - `Counting.BitStep.integral_columns_basis` ([SchubertCounting/Paper/CountingBitStep3Columns.lean](../SchubertCounting/Paper/CountingBitStep3Columns.lean))
 - `Counting.BitStep.integral_rows` ([SchubertCounting/Paper/CountingBitStep3Columns.lean](../SchubertCounting/Paper/CountingBitStep3Columns.lean))
 
-### Lemma 7.72 (`lem:bit-factors`)
+### Lemma 8.21 (`lem:bit-factors`)
 
 Status: **formalized**
 
-Stated for every tuple $T$ with the properties of Proposition 7.48 and Lemma 7.54, over $\mathfrak B((\pi))$ in place of $\mathfrak B(\pi)$.
+Stated for every tuple $T$ with the properties of Proposition 7.48 and Lemma 8.3, over $\mathfrak B((\pi))$ in place of $\mathfrak B(\pi)$.
 
 - `Counting.BitStep.probe_factors` ([SchubertCounting/Paper/CountingBitStep3Factors.lean](../SchubertCounting/Paper/CountingBitStep3Factors.lean))
 - `Counting.BitStep.probe_factors_uni` ([SchubertCounting/Paper/CountingBitStep3Uni.lean](../SchubertCounting/Paper/CountingBitStep3Uni.lean))
 
-### Equation (7.73) (`eq:integral-witnesses`)
+### Equation (8.22) (`eq:integral-witnesses`)
 
 Status: **formalized**
 
 - `Counting.BitStep.probe_factors` ([SchubertCounting/Paper/CountingBitStep3Factors.lean](../SchubertCounting/Paper/CountingBitStep3Factors.lean))
 
-### Proposition 7.74 (`prop:bit-update`)
+### Proposition 8.23 (`prop:bit-update`)
 
 Status: **formalized**
 
-Stated for every tuple $T$ with the properties of Proposition 7.48 and Lemma 7.54, over $\mathfrak B((\pi))$ in place of $\mathfrak B(\pi)$.
+Stated for every tuple $T$ with the properties of Proposition 7.48 and Lemma 8.3, over $\mathfrak B((\pi))$ in place of $\mathfrak B(\pi)$.
 
 - `Counting.BitStep.probe_update` ([SchubertCounting/Paper/CountingBitStep3Update.lean](../SchubertCounting/Paper/CountingBitStep3Update.lean))
 - `Counting.BitStep.probe_system_spec` ([SchubertCounting/Paper/CountingBitStep3Update.lean](../SchubertCounting/Paper/CountingBitStep3Update.lean))
 - `Counting.BitStep.probe_update_uni` ([SchubertCounting/Paper/CountingBitStep3Uni.lean](../SchubertCounting/Paper/CountingBitStep3Uni.lean))
 
-### Equation (7.75) (`eq:bit-congruence`)
+### Equation (8.24) (`eq:bit-congruence`)
 
 Status: **formalized**
 
@@ -2185,14 +2186,14 @@ Status: **formalized**
 - `Counting.BitStep.bitSystem` ([SchubertCounting/Paper/CountingBitStepUpdate.lean](../SchubertCounting/Paper/CountingBitStepUpdate.lean))
 - `Counting.BitStep.bitRhs` ([SchubertCounting/Paper/CountingBitStepUpdate.lean](../SchubertCounting/Paper/CountingBitStepUpdate.lean))
 
-### Equation (7.76) (`eq:bit-answer`)
+### Equation (8.25) (`eq:bit-answer`)
 
 Status: **formalized**
 
 - `Counting.BitStep.probe_answer` ([SchubertCounting/Paper/CountingBitStep3Update.lean](../SchubertCounting/Paper/CountingBitStep3Update.lean))
 - `Counting.BitStep.bitReadout` ([SchubertCounting/Paper/CountingBitStepUpdate.lean](../SchubertCounting/Paper/CountingBitStepUpdate.lean))
 
-### Example 7.77 (`ex:bit-singular`)
+### Example 8.26 (`ex:bit-singular`)
 
 Status: **formalized**
 
@@ -2204,7 +2205,7 @@ Status: **formalized**
 - `Counting.BitStep.probeExS_singular` ([SchubertCounting/Paper/CountingBitStep3Singular.lean](../SchubertCounting/Paper/CountingBitStep3Singular.lean))
 - `Counting.BitStep.probeExS_solution` ([SchubertCounting/Paper/CountingBitStep3Singular.lean](../SchubertCounting/Paper/CountingBitStep3Singular.lean))
 
-### Lemma 7.80 (`lem:scalar-blocks`)
+### Lemma 8.29 (`lem:scalar-blocks`)
 
 Status: **formalized**
 
@@ -2218,7 +2219,7 @@ Status: **formalized**
 - `Counting.ProbePair.realYAlgebra` ([SchubertCounting/Paper/CountingProbePairBlocksRealGen.lean](../SchubertCounting/Paper/CountingProbePairBlocksRealGen.lean))
 - `Counting.ProbePair.squareFit_realY` ([SchubertCounting/Paper/CountingProbePairBlocksFit.lean](../SchubertCounting/Paper/CountingProbePairBlocksFit.lean))
 
-### Lemma 7.82 (`lem:two-solves`)
+### Lemma 8.31 (`lem:two-solves`)
 
 Status: **formalized**
 
@@ -2239,14 +2240,14 @@ Stated for every tuple with the property of Proposition 7.48 in place of $T\_Y$,
 - `Counting.ProbePair.genOut_eq_zero_of_letters` ([SchubertCounting/Paper/CountingProbePairSolvesSplit.lean](../SchubertCounting/Paper/CountingProbePairSolvesSplit.lean))
 - `Counting.ProbePair.YAlgebra.letterSplit` ([SchubertCounting/Paper/CountingProbePairSolvesAlg.lean](../SchubertCounting/Paper/CountingProbePairSolvesAlg.lean))
 
-### Equation (7.84) (`eq:residual`)
+### Equation (8.33) (`eq:residual`)
 
 Status: **formalized**
 
 - `Counting.ProbePair.border_column_residual` ([SchubertCounting/Paper/CountingProbePairSolvesBorder.lean](../SchubertCounting/Paper/CountingProbePairSolvesBorder.lean))
 - `Counting.ProbePair.border_row_residual` ([SchubertCounting/Paper/CountingProbePairSolvesBorder.lean](../SchubertCounting/Paper/CountingProbePairSolvesBorder.lean))
 
-### Proposition 7.86 (`prop:two-list-update`)
+### Proposition 8.35 (`prop:two-list-update`)
 
 Status: **formalized**
 
@@ -2259,7 +2260,7 @@ Status: **formalized**
 - `Counting.ProbePair.yStepWith` ([SchubertCounting/Paper/CountingProbePairUpdateStep.lean](../SchubertCounting/Paper/CountingProbePairUpdateStep.lean))
 - `Counting.ProbePair.xStepWith` ([SchubertCounting/Paper/CountingProbePairUpdateStep.lean](../SchubertCounting/Paper/CountingProbePairUpdateStep.lean))
 
-### Equation (7.90) (`eq:two-list-row-equation`)
+### Equation (8.39) (`eq:two-list-row-equation`)
 
 Status: **formalized**
 

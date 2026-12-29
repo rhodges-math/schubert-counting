@@ -8,7 +8,7 @@ import SchubertCounting.Paper.CountingProbePairRunDigits
 
 The algorithm runs `W + 1` iterations on windows of `6b` coefficients (`tblRun`), with the bits
 of the initial iteration at round `0` and those of digit `t` at round `t + 1`. When the starting
-table is a table of a block of `A_0(S_X, S_Y)⁻¹` and Proposition 7.86 holds for both lists, the
+table is a table of a block of `A_0(S_X, S_Y)⁻¹` and Proposition 8.35 holds for both lists, the
 coefficient systems of every iteration are consistent, so by `tblIter_iterStep` every round is an
 iteration on tables. Hence `tblRun` returns the order stored by a run `RunRel` of tables.
 
@@ -51,7 +51,7 @@ theorem iter_solvable (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t)
 def runCosts (aX aY : ℕ → ℤ) : Fin mF ⊕ Fin mG → ℤ :=
   Sum.elim (fun i => aX i.val) (fun j => aY j.val)
 
-/-- **The run on windows is a run on tables.** Let `b > 0`, let Proposition 7.86 hold for both
+/-- **The run on windows is a run on tables.** Let `b > 0`, let Proposition 8.35 hold for both
 lists (basis indices `0`), let `A_0(S_X, S_Y)` be invertible and `B ≠ 0` its `(r, c)` inverse
 block over `K`, and let every `|a_i| < 2^j`. Then there is a run of tables from the initial
 table of `B` whose stored order is the order returned by `tblRun`. -/

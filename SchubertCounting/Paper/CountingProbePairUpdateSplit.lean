@@ -1,18 +1,18 @@
 import SchubertCounting.Paper.CountingProbePairSolves
 import SchubertCounting.Paper.CountingProbePairBlocksOrders
 
-/-! # Lemma 7.82 for a direct sum of two pencils (proof of Proposition 7.86)
+/-! # Lemma 8.31 for a direct sum of two pencils (proof of Proposition 8.35)
 
-In the proof of Proposition 7.86 for the exponents of `𝖷`, Lemma 7.82 is applied to the direct
+In the proof of Proposition 8.35 for the exponents of `𝖷`, Lemma 8.31 is applied to the direct
 sum `N` of two pencils `N₁`, `N₂` over `K(π)` in the letters of `𝖸`, with
 `N(𝖸) = N₁(𝖸) ⊕ N₂(𝖸)`, and to constant matrices `P`, `Q`, `η` of block form: for (i)
 `P = (P₁ P₂)`, `Q = (Q₁; 0)`, `η_c = (0; η₂)`, and for (ii) `P = (P₁ 0)`, `Q = (Q₁; Q₂)`,
 `η_r = (0 η₂)`. Only one diagonal block of `N(·)⁻¹` contributes to each product, so the
-hypotheses and conclusions of Lemma 7.82 are those for the blocks.
+hypotheses and conclusions of Lemma 8.31 are those for the blocks.
 
 * `dsumPencil N₁ N₂`: the direct sum, on the coordinates `Fin (d₁ + d₂)`.
 * `inverse_fromBlocks_diag`: the inverse of an invertible block diagonal matrix.
-* `two_solves_dsum_column`, `two_solves_dsum_row`: Lemma 7.82 (i), (ii) for the direct sum.
+* `two_solves_dsum_column`, `two_solves_dsum_row`: Lemma 8.31 (i), (ii) for the direct sum.
 -/
 
 namespace Counting.ProbePair
@@ -158,13 +158,13 @@ private theorem map_sumElim (η₂ : Fin d₂ → Laur K) :
   simp only [Function.comp]
   rcases finSumFinEquiv.symm i with a | a <;> simp
 
-/-- **Lemma 7.82 (i) for a direct sum.** Let `T` satisfy the conclusion of Proposition 7.48 for
+/-- **Lemma 8.31 (i) for a direct sum.** Let `T` satisfy the conclusion of Proposition 7.48 for
 pencils of size at most `s` over `K(π)` at the generic size `h`, let `S` be its probe tuple, and
 let `N₁`, `N₂` be pencils over `K(π)` with `N₁(𝖸)`, `N₂(𝖸)` invertible over `E(π)` and
 `d₁ + d₂ + t ≤ s`. If `P₁ N₁(𝖸)⁻¹ Q₁ x = P₂ N₂(𝖸)⁻¹ η₂` has an integral solution over `E(π)`,
 then `N₁(S)`, `N₂(S)` are invertible and
 `(P₁ ⊗ Id) N₁(S)⁻¹ (Q₁ ⊗ Id) x = (P₂ ⊗ Id) N₂(S)⁻¹ (η₂ ⊗ Id)` has an integral solution over
-`K(π)`. (Lemma 7.82 (i) with `N = N₁ ⊕ N₂`, `P = (P₁ P₂)`, `Q = (Q₁; 0)`, `η_c = (0; η₂)`.) -/
+`K(π)`. (Lemma 8.31 (i) with `N = N₁ ⊕ N₂`, `P = (P₁ P₂)`, `Q = (Q₁; 0)`, `η_c = (0; η₂)`.) -/
 theorem two_solves_dsum_column (hP : OutputPreservation K T s h) (e : Fin nT)
     (G : LetterSplit K E Ω m h) (N₁ : Option (Fin m) → Matrix (Fin d₁) (Fin d₁) (Laur K))
     (N₂ : Option (Fin m) → Matrix (Fin d₂) (Fin d₂) (Laur K))
@@ -211,10 +211,10 @@ theorem two_solves_dsum_column (hP : OutputPreservation K T s h) (e : Fin nT)
     fromCols_mul_fromBlocks, fromCols_mul_fromRows, fromCols_mul_fromRows] at hxe
   simpa [rankKronR_zero] using hxe
 
-/-- **Lemma 7.82 (ii) for a direct sum.** As `two_solves_dsum_column`, for the row equation:
+/-- **Lemma 8.31 (ii) for a direct sum.** As `two_solves_dsum_column`, for the row equation:
 if `y P₁ N₁(𝖸)⁻¹ Q₁ = η₂ N₂(𝖸)⁻¹ Q₂` has an integral solution over `E(π)`, then
 `y (P₁ ⊗ Id) N₁(S)⁻¹ (Q₁ ⊗ Id) = (η₂ ⊗ Id) N₂(S)⁻¹ (Q₂ ⊗ Id)` has an integral solution over
-`K(π)`. (Lemma 7.82 (ii) with `N = N₁ ⊕ N₂`, `P = (P₁ 0)`, `Q = (Q₁; Q₂)`,
+`K(π)`. (Lemma 8.31 (ii) with `N = N₁ ⊕ N₂`, `P = (P₁ 0)`, `Q = (Q₁; Q₂)`,
 `η_r = (0 η₂)`.) -/
 theorem two_solves_dsum_row (hP : OutputPreservation K T s h) (e : Fin nT)
     (G : LetterSplit K E Ω m h) (N₁ : Option (Fin m) → Matrix (Fin d₁) (Fin d₁) (Laur K))

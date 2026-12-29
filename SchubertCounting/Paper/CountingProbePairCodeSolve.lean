@@ -2,27 +2,27 @@ import SchubertCounting.Paper.CountingFixedJoinWindowCode
 import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-!
-# The update of one list on coefficient windows (Proposition 7.86, (7.78), (7.79))
+# The update of one list on coefficient windows (Proposition 8.35, (8.27), (8.28))
 
 A table `π^{-d} M mod π^k` of a block `M` of side `n` is stored as a window
 `W : Matrix (Fin n × Fin k) (Fin n) K`: row `(a, t)` and column `c` hold the coefficient of
-`π^t` in `π^{-d} M_{a,c}`. The update of the exponents of one list (proof of Proposition 7.86)
-reads the products (bit-products) from the first block row of the table as in (7.71), forms the
-congruence (7.78) for the probe tuple `S` (letters `m`, size `l = (m + 2) n_T`), with passive
+`π^t` in `π^{-d} M_{a,c}`. The update of the exponents of one list (proof of Proposition 8.35)
+reads the products (bit-products) from the first block row of the table as in (8.20), forms the
+congruence (8.27) for the probe tuple `S` (letters `m`, size `l = (m + 2) n_T`), with passive
 blocks of size `g` (`g = q` for the first list, `g = 1` for the blocks of the second list),
 equates the coefficients of `1, π, …, π^{k-1}`, solves the resulting linear system over `K` by
-Gauss–Jordan elimination with free variables zero, and evaluates (7.79).
+Gauss–Jordan elimination with free variables zero, and evaluates (8.28).
 
 Indices: a window row or column is `o = x g + y` (`x < l`, `y < g`); a row of the congruence is
 `R = (j g + y) l + x` (`j < n_T`), the order `((j, y), x)` of the coefficient systems of
-Proposition 7.86; the flattened system has rows and columns `R k + t`. The readout keeps the
+Proposition 8.35; the flattened system has rows and columns `R k + t`. The readout keeps the
 coefficients of `π^t` for `t < 2k`, enough for the normalization. The basis index of
-Construction 7.63 is `e = 0`.
+Construction 8.12 is `e = 0`.
 
 * `tblProd`: coefficient `t` of the products `C A_l R` (`l = 0` the constant coefficient).
 * `tblSysCoeff`, `tblRhsCoeff`, `tblReadCoeff`: the coefficients of `π^u` of the matrix, the
-  right-hand side of (7.78) and the matrix of (7.79).
-* `tblUpdate`: the computed window of (7.79) (times `π^{2b}`, before normalization), with `2k`
+  right-hand side of (8.27) and the matrix of (8.28).
+* `tblUpdate`: the computed window of (8.28) (times `π^{2b}`, before normalization), with `2k`
   coefficients.
 * `tblUpdateS`, `tblUpdateS_FP`: the computation on codes and its polynomial bound.
 -/
@@ -110,7 +110,7 @@ def tblAt {n k : ℕ} (W : Matrix (Fin n × Fin k) (Fin n) K) (a t c : ℕ) : K 
   if h : a < n ∧ t < k ∧ c < n then W (⟨a, h.1⟩, ⟨t, h.2.1⟩) ⟨c, h.2.2⟩ else 0
 
 /-- **Coefficient `t` of the products** (bit-products), read from the first block row of the
-table as in (7.71): for `l = 0`, `C A_0 R` is the last block plus `E_{ee} ⊗ Id_g` times the first
+table as in (8.20): for `l = 0`, `C A_0 R` is the last block plus `E_{ee} ⊗ Id_g` times the first
 diagonal block; for `l = i + 1`, `C A_i R` is minus block `(0, l)`. Rows and columns
 `a, c < n_T g`. -/
 def tblProd (D : UpdDims) (w : ℕ → ℕ → ℕ → K) (l a c t : ℕ) : K :=
@@ -122,7 +122,7 @@ def tblProd (D : UpdDims) (w : ℕ → ℕ → ℕ → K) (l a c t : ℕ) : K :=
 def tblLetter (sx : ℕ → ℕ → ℕ → K) (i x x' : ℕ) : K :=
   if i = 0 then (if x = x' then 1 else 0) else sx (i - 1) x x'
 
-/-- **The coefficient of `π^u` of the matrix of (7.78)**: block `(j, j')` is
+/-- **The coefficient of `π^u` of the matrix of (8.27)**: block `(j, j')` is
 `∑_i π^{ε_i} S_i ⊗ (C A_i R)_{j,j'}`. -/
 def tblSysCoeff (D : UpdDims) (sx : ℕ → ℕ → ℕ → K) (ε : ℕ → Bool) (w : ℕ → ℕ → ℕ → K)
     (u R R' : ℕ) : K :=
@@ -132,13 +132,13 @@ def tblSysCoeff (D : UpdDims) (sx : ℕ → ℕ → ℕ → K) (ε : ℕ → Boo
         tblProd D w i (D.prodIdx R) (D.prodIdx R') (u - (ε i).toNat)
     else 0
 
-/-- **The coefficient of `π^u` of the right-hand side of (7.78)**: `π^b Id ⊗ (C e_c)_j`. -/
+/-- **The coefficient of `π^u` of the right-hand side of (8.27)**: `π^b Id ⊗ (C e_c)_j`. -/
 def tblRhsCoeff (D : UpdDims) (w : ℕ → ℕ → ℕ → K) (u R c : ℕ) : K :=
   if D.budget ≤ u ∧ D.probeIdx R = c / D.passive then
     w (D.prodIdx R) (u - D.budget) (c % D.passive)
   else 0
 
-/-- **The coefficient of `π^u` of the matrix of (7.79)**: `π^b Id ⊗ (e_r^T R)_{j'}`. -/
+/-- **The coefficient of `π^u` of the matrix of (8.28)**: `π^b Id ⊗ (e_r^T R)_{j'}`. -/
 def tblReadCoeff (D : UpdDims) (w : ℕ → ℕ → ℕ → K) (u o R' : ℕ) : K :=
   if D.budget ≤ u ∧ o / D.passive = D.probeIdx R' then
     w (o % D.passive) (u - D.budget) (D.prodIdx R')
@@ -164,8 +164,8 @@ abbrev tblDims (nT g b m l n k : ℕ) : UpdDims := ⟨m, l, nT, g, b, n, k⟩
 
 variable [DecidableEq K]
 
-/-- **The update of one list on a window** (proof of Proposition 7.86): the flattened system of
-(7.78) is solved column by column with free variables zero, and the readout (7.79) is
+/-- **The update of one list on a window** (proof of Proposition 8.35): the flattened system of
+(8.27) is solved column by column with free variables zero, and the readout (8.28) is
 returned as a window with `2k` coefficients. -/
 def tblUpdate (nT g b : ℕ) {m l n k : ℕ} (S : Fin m → Matrix (Fin l) (Fin l) K) (ε : ℕ → Bool)
     (W : Matrix (Fin n × Fin k) (Fin n) K) : Matrix (Fin n × Fin (2 * k)) (Fin n) K :=

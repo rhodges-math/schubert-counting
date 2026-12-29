@@ -116,7 +116,7 @@ theorem rectDiv_window_dvd (γ : k) {t : ℕ} (g : Fin t → E[X]) (V W : Submod
 /-- The bound of Lemma 7.8 with truncated subtraction: a stretch of length `n < t` contributes
 `(n + 1 - t) dim V_S = 0`. -/
 theorem rectDiv_vanishing_trunc {ι : Type*} [Fintype ι] (γ : k) {d : ℕ}
-    (hγ : d ≤ orderOf γ) (start len : ι → ℕ)
+    (hγ0 : γ ≠ 0) (hγ : orderOf γ = 0 ∨ d ≤ orderOf γ) (start len : ι → ℕ)
     (hdist : Function.Injective fun w : (i : ι) × Fin (len i) => γ ^ (start w.1 + w.2.val))
     (V : Submodule E E[X]) (hV : V ≤ degreeLT E d) :
     ∑ i, (len i + 1 - finrank E V) *
@@ -135,7 +135,11 @@ theorem rectDiv_vanishing_trunc {ι : Type*} [Fintype ι] (γ : k) {d : ℕ}
   -- the folded determinant
   have hdistDeg : Function.Injective fun i => γ ^ deg i := by
     intro i j hij
-    exact hinj (pow_injOn_Iio_orderOf ((hdeg i).trans_le hγ) ((hdeg j).trans_le hγ) hij)
+    rcases hγ with h0 | hγ
+    · have hu : orderOf (Units.mk0 γ hγ0) = 0 := by rw [← orderOf_units]; exact h0
+      refine hinj ((pow_inj_iff_of_orderOf_eq_zero hu).1 (Units.ext ?_))
+      simpa using hij
+    · exact hinj (pow_injOn_Iio_orderOf ((hdeg i).trans_le hγ) ((hdeg j).trans_le hγ) hij)
   obtain ⟨hdet, hnat, hbound⟩ := rectDivFolded_det γ g deg hdeg hupper hlead hdistDeg
   -- the starting points of the windows
   let α : ((i : ι) × Fin (len i + 1 - t)) → k := fun w => γ ^ (start w.1 + w.2.val)
@@ -174,18 +178,19 @@ theorem rectDiv_vanishing_trunc {ι : Type*} [Fintype ι] (γ : k) {d : ℕ}
   exact Nat.le_of_mul_le_mul_left hsum' hr
 
 /-- **Lemma 7.8** ((7.9)). Let `E` be finite-dimensional over the field `k` of central scalars,
-`d ≤ ord γ`, and let the stretches `S_i = (γ^{aᵢ}, …, γ^{aᵢ+nᵢ-1})` have pairwise distinct
-entries. For a `t`-dimensional left subspace `V ⊆ E[x]` of polynomials of degree below `d`,
+`γ ≠ 0` of multiplicative order at least `d` (infinite order, `ord γ = 0`, is allowed), and let the
+stretches `S_i = (γ^{aᵢ}, …, γ^{aᵢ+nᵢ-1})` have pairwise distinct entries. For a `t`-dimensional
+left subspace `V ⊆ E[x]` of polynomials of degree below `d`,
 `∑_{nᵢ ≥ t} (nᵢ - t + 1) dim V_{Sᵢ} ≤ t (d - 1)`. -/
 theorem rectDiv_polynomial_vanishing {ι : Type*} [Fintype ι] (γ : k) {d : ℕ}
-    (hγ : d ≤ orderOf γ) (start len : ι → ℕ)
+    (hγ0 : γ ≠ 0) (hγ : orderOf γ = 0 ∨ d ≤ orderOf γ) (start len : ι → ℕ)
     (hdist : Function.Injective fun w : (i : ι) × Fin (len i) => γ ^ (start w.1 + w.2.val))
     (V : Submodule E E[X]) (hV : V ≤ degreeLT E d) :
     ∑ i ∈ Finset.univ.filter (fun i => finrank E V ≤ len i), (len i - finrank E V + 1) *
         finrank E (rectPolyVanish V (foldedNodes γ (start i) (len i))) ≤
       finrank E V * (d - 1) := by
   classical
-  refine le_trans (le_of_eq ?_) (rectDiv_vanishing_trunc γ hγ start len hdist V hV)
+  refine le_trans (le_of_eq ?_) (rectDiv_vanishing_trunc γ hγ0 hγ start len hdist V hV)
   rw [Finset.sum_filter]
   refine Finset.sum_congr rfl fun i _ => ?_
   split_ifs with h
@@ -196,13 +201,13 @@ theorem rectDiv_polynomial_vanishing {ι : Type*} [Fintype ι] (γ : k) {d : ℕ
 /-- Lemma 7.8 over the integers, summed over all stretches: a stretch of length `n < t`
 contributes the nonpositive term `(n - t + 1) dim V_S`. -/
 theorem rectDiv_vanishing_int {ι : Type*} [Fintype ι] (γ : k) {d : ℕ} (hd : 0 < d)
-    (hγ : d ≤ orderOf γ) (start len : ι → ℕ)
+    (hγ0 : γ ≠ 0) (hγ : orderOf γ = 0 ∨ d ≤ orderOf γ) (start len : ι → ℕ)
     (hdist : Function.Injective fun w : (i : ι) × Fin (len i) => γ ^ (start w.1 + w.2.val))
     (V : Submodule E E[X]) (hV : V ≤ degreeLT E d) :
     ∑ i, ((len i : ℤ) - finrank E V + 1) *
         finrank E (rectPolyVanish V (foldedNodes γ (start i) (len i))) ≤
       finrank E V * ((d : ℤ) - 1) := by
-  have hnatb := rectDiv_vanishing_trunc γ hγ start len hdist V hV
+  have hnatb := rectDiv_vanishing_trunc γ hγ0 hγ start len hdist V hV
   calc ∑ i, ((len i : ℤ) - finrank E V + 1) *
           (finrank E (rectPolyVanish V (foldedNodes γ (start i) (len i))) : ℤ) ≤
         ∑ i, (((len i + 1 - finrank E V) *

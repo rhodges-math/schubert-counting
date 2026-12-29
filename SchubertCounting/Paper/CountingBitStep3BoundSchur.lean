@@ -1,14 +1,14 @@
 import SchubertCounting.Paper.CountingBitStep3BoundDet
 
-/-! # The Schur identity (7.58) and the order of the last inverse block
+/-! # The Schur identity (8.7) and the order of the last inverse block
 
 For a pencil `A` of size `b + 1` let `L = delLast A` be the pencil obtained by deleting the last
 row and column of every coefficient. Grouping the block rows and columns of `A(T)` into the first
 `b` and the last one (`lastSplit`), `L(T)` is the upper left block of `A(T)`, and the last diagonal
-block of `A(T)⁻¹` is `A(T)⁻¹_{a,a}` (`lastBlock`), which is the product of Lemma 7.54 for
+block of `A(T)⁻¹` is `A(T)⁻¹_{a,a}` (`lastBlock`), which is the product of Lemma 8.3 for
 `η_r = e_a^T` and `η_c = e_a` (`outMat_last`).
 
-* **(7.58)** `bit_complement`: replacing the last block column of the identity by the last block
+* **(8.7)** `bit_complement`: replacing the last block column of the identity by the last block
   column of `A(T)⁻¹` and multiplying by `A(T)` gives the first block columns of `A(T)` followed by
   the last block column of the identity.
 * `isOrdDet_complement`: hence (Lemma 7.25) `orddet L(T) = orddet A(T) + orddet A(T)⁻¹_{a,a}`,
@@ -50,12 +50,12 @@ def lastBlock {R : Type*} (M : Matrix (Fin (b + 1) × Fin n) (Fin (b + 1) × Fin
     Matrix (Fin n) (Fin n) R :=
   M.submatrix (fun p => (Fin.last b, p)) (fun q => (Fin.last b, q))
 
-/-- Deleting the last row and column commutes with the bit change (7.55). -/
+/-- Deleting the last row and column commutes with the bit change (8.4). -/
 theorem delLast_bitPencil (ε : Option (Fin m) → Bool)
     (A : Option (Fin m) → Matrix (Fin (b + 1)) (Fin (b + 1)) (Laur D)) :
     delLast (bitPencil ε A) = bitPencil ε (delLast A) := rfl
 
-/-- **(7.53)** For `η_r = e_a^T` and `η_c = e_a` the product of Lemma 7.54 is the block
+/-- **(8.2)** For `η_r = e_a^T` and `η_c = e_a` the product of Lemma 8.3 is the block
 `A(S)⁻¹_{a,a}`. -/
 theorem outMat_last (M : Matrix (Fin (b + 1) × Fin n) (Fin (b + 1) × Fin n) (Laur D)) :
     outMat M (Pi.single (Fin.last b) 1) (Pi.single (Fin.last b) 1) =
@@ -66,7 +66,7 @@ theorem outMat_last (M : Matrix (Fin (b + 1) × Fin n) (Fin (b + 1) × Fin n) (L
     zero_mul, mul_zero]
   simp
 
-/-- **(7.58)**, for a matrix `X` with right inverse `Y` in a two-block grouping:
+/-- **(8.7)**, for a matrix `X` with right inverse `Y` in a two-block grouping:
 `X (Id, Y₁₂; 0, Y₂₂) = (X₁₁, 0; X₂₁, Id)`. -/
 theorem bit_complement {ι κ R : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     [Ring R] (X Y : Matrix (ι ⊕ κ) (ι ⊕ κ) R) (h : X * Y = 1) :
@@ -80,7 +80,7 @@ theorem bit_complement {ι κ R : Type*} [Fintype ι] [Fintype κ] [DecidableEq 
   rw [fromBlocks_multiply]
   simp only [Matrix.mul_one, Matrix.mul_zero, add_zero, h12, h22]
 
-/-- **(7.58) at `T`.** For a pencil `A` of size `b + 1` with `A(T)` invertible, in the grouping
+/-- **(8.7) at `T`.** For a pencil `A` of size `b + 1` with `A(T)` invertible, in the grouping
 `lastSplit`: `A(T) (Id, *; 0, A(T)⁻¹_{a,a}) = (L(T), 0; *, Id)`. -/
 theorem bit_complement_at (A : Option (Fin m) → Matrix (Fin (b + 1)) (Fin (b + 1)) (Laur D))
     (T : Fin m → Matrix (Fin n) (Fin n) K) (hA : IsUnit (tensMat A (optLetter T))) :
@@ -103,7 +103,7 @@ private theorem detOrder_fromBlocks_one {ι κ : Type*} [Fintype ι] [Fintype κ
   rw [fromBlocks_submatrix_sum_swap_sum_swap, detOrder_blockDiag_zero isIntUnit_one.isOrdDet] at h
   exact h.symm
 
-/-- **The order formula from (7.58)** (Lemma 7.25): if `X Y = 1`, `orddet X = d` and the block
+/-- **The order formula from (8.7)** (Lemma 7.25): if `X Y = 1`, `orddet X = d` and the block
 `Y₂₂` has determinant order `e`, then `X₁₁` is invertible with determinant order `d + e`. -/
 theorem isOrdDet_complement {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {X Y : Matrix (ι ⊕ κ) (ι ⊕ κ) (Laur D)} (h : X * Y = 1) {d e : ℤ} (hX : IsOrdDet X d)
@@ -148,7 +148,7 @@ theorem isOrdDet_of_init {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix 
   rw [hM]
   simpa using h0.scale δ
 
-/-- **The order formula of the proof of Lemma 7.54.** For a pencil `A` of size `b + 1` with
+/-- **The order formula of the proof of Lemma 8.3.** For a pencil `A` of size `b + 1` with
 `orddet A(T) = d`, if `A(T)⁻¹_{a,a}` has minimum entry order `δ` and invertible initial matrix,
 then `L(T)` is invertible and `orddet L(T) = orddet A(T) + h_* δ`. -/
 theorem complement_order (A : Option (Fin m) → Matrix (Fin (b + 1)) (Fin (b + 1)) (Laur D))

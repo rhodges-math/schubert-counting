@@ -3,9 +3,9 @@ import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
 import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
 import SchubertCounting.Paper.CountingPreserveOutput
 
-/-! # Splitting `𝔅` at the generic tuple: the determinants in the proof of Lemma 7.54
+/-! # Splitting `𝔅` at the generic tuple: the determinants in the proof of Lemma 8.3
 
-The proof of Lemma 7.54 splits `𝔅` by a representation `ρ : 𝔅 → Mat_J(F)` and takes ordinary
+The proof of Lemma 8.3 splits `𝔅` by a representation `ρ : 𝔅 → Mat_J(F)` and takes ordinary
 determinants of `A(𝖦)` and of the bordered matrix `[[A(𝖦), Id ⊗ η_c], [Id ⊗ η_r, 0]]` over
 `F(𝖦)((π))`.
 

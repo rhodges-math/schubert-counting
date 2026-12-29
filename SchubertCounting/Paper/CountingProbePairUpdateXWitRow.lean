@@ -1,13 +1,13 @@
 import SchubertCounting.Paper.CountingProbePairUpdateXWitCol
 
-/-! # The second witness after substituting `S_Y` (proof of Proposition 7.86, (7.90))
+/-! # The second witness after substituting `S_Y` (proof of Proposition 8.35, (8.39))
 
-Lemma 7.72 over `E` gives an integral `y` with `y (C ⊗ Id_p) = π^b (e_r^T ⊗ Id_p) M_ε(S_X)⁻¹`
-(7.73). For each `i, j ≤ p`, row `i` times `Id_t ⊗ e_j` is (7.90); with the pencil `N` of
+Lemma 8.21 over `E` gives an integral `y` with `y (C ⊗ Id_p) = π^b (e_r^T ⊗ Id_p) M_ε(S_X)⁻¹`
+(8.22). For each `i, j ≤ p`, row `i` times `Id_t ⊗ e_j` is (8.39); with the pencil `N` of
 `x_witness_col` and `Q = (Id_t ⊗ e_1; Id_t ⊗ e_j)`, `P = (e_r^T ⊗ Id_{h_X}, 0)`,
-`η_r = (0, π^b (e_r^T ⊗ e_i^T))`, Lemma 7.82 (ii) gives an integral solution after substituting
+`η_r = (0, π^b (e_r^T ⊗ e_i^T))`, Lemma 8.31 (ii) gives an integral solution after substituting
 `S_Y` (`two_solves_dsum_row`); placing the `p²` solutions at the positions `(i, j)` gives an
-integral solution of the second equation of (7.73) for `π^d A_α(·, S_Y)` at `T_X`
+integral solution of the second equation of (8.22) for `π^d A_α(·, S_Y)` at `T_X`
 (`x_witness_row`).
 -/
 
@@ -22,9 +22,9 @@ variable {K : Type} [Field K] {mF mG h nX nY t s sY : ℕ}
 local notation "PX" => (mF + 2) * nX
 local notation "QY" => (mG + 2) * nY
 
-/-- **The second witness of (7.73) at `S_Y`** (proof of Proposition 7.86, (7.90)). Under the
+/-- **The second witness of (8.22) at `S_Y`** (proof of Proposition 8.35, (8.39)). Under the
 hypotheses of `x_witness_col`, for `B = π^d A_α(·, S_Y)` and the rows `ρ u = (r, u)`, the
-equation `y (C ⊗ Id_p) = π^b (e_r^T ⊗ Id_{qp}) B_ε(S_X)⁻¹` of (7.73), with `C` formed from
+equation `y (C ⊗ Id_p) = π^b (e_r^T ⊗ Id_{qp}) B_ε(S_X)⁻¹` of (8.22), with `C` formed from
 `B(T_X)`, has an integral solution. -/
 theorem x_witness_row (R : YAlgebra K mF mG h)
     {TX : Fin mF → Matrix (Fin nX) (Fin nX) K} (eX : Fin nX)

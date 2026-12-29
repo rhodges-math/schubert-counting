@@ -2,15 +2,15 @@ import SchubertCounting.Paper.CountingProbePairUpdateXWitRow
 import SchubertCounting.Paper.CountingProbePairUpdateYOrd
 import SchubertCounting.Paper.CountingProbePairBlocksLemma
 
-/-! # Orders in the update of the first list (proof of Proposition 7.86)
+/-! # Orders in the update of the first list (proof of Proposition 8.35)
 
 For the exponents of `𝖷` the text works over the division algebra `E ∋ 𝖸` with the pencil `M`
-of (7.81). By Lemma 7.80, `A_α(𝖷, 𝖸)` is invertible; splitting carries `M(𝖷)` to it
+of (8.30). By Lemma 8.29, `A_α(𝖷, 𝖸)` is invertible; splitting carries `M(𝖷)` to it
 (`split_generic`), so `M(𝖷)` is invertible and `A_α(𝖷, 𝖸)⁻¹_{r,c}` has the minimum entry order
-`d` of `M(𝖷)⁻¹_{r,c}` (Proposition 5.29(i)). By Lemma 7.54 for `T_X` over `E`, `π^d M_ε(𝖷)` is
+`d` of `M(𝖷)⁻¹_{r,c}` (Proposition 5.29(i)). By Lemma 8.3 for `T_X` over `E`, `π^d M_ε(𝖷)` is
 invertible and, with `η_r = e_r^T`, `η_c = e_c`, the `(r, c)` block of its inverse is nonzero
-with minimum entry order between `-t` and `t`. By (7.54), `π^d M_ε = π^{d+ε_0} M_{α'}`; splitting
-and Lemma 7.80 with `α'` give the invertibility of `A_{α'}(S_X, S_Y)`, the nonvanishing of its
+with minimum entry order between `-t` and `t`. By (8.3), `π^d M_ε = π^{d+ε_0} M_{α'}`; splitting
+and Lemma 8.29 with `α'` give the invertibility of `A_{α'}(S_X, S_Y)`, the nonvanishing of its
 `(r, c)` block and `|d' - d - ε_0| ≤ t` (`x_orders`).
 -/
 
@@ -52,7 +52,7 @@ theorem isUnit_scalar_iff (R : YAlgebra K mF mG h) (hh : 0 < h)
   exact ⟨isUnit_of_flat _, isUnit_flat _⟩
 
 /-- **The block orders of `A_α(𝖷, 𝖸)⁻¹` are those of `M(𝖷)⁻¹`** (splitting and
-Proposition 5.29(i)), with (7.52) for `η_r = e_r^T`, `η_c = e_c`. -/
+Proposition 5.29(i)), with (8.1) for `η_r = e_r^T`, `η_c = e_c`. -/
 theorem blockMinOrder_scalar (R : YAlgebra K mF mG h) (hh : 0 < h)
     (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K) (α : Fin mF ⊕ Fin mG → ℤ)
     (hO : IsUnit (scalarOrdinarySquare C α h h)) (r c : Fin t) :
@@ -85,8 +85,8 @@ private theorem minOrd_genOut_piScale (R : YAlgebra K mF mG h)
 
 variable {nX nY s : ℕ}
 
-/-- **The orders in the update of the first list** (proof of Proposition 7.86). Let `E ∋ 𝖸` be
-the division algebra of Lemma 7.80 (`R`), let `T_X` satisfy the hypotheses of §7.2 over `E`
+/-- **The orders in the update of the first list** (proof of Proposition 8.35). Let `E ∋ 𝖸` be
+the division algebra of Lemma 8.29 (`R`), let `T_X` satisfy the hypotheses of §7.3 over `E`
 with size bound `s ≥ t ≥ 1`, and `T_Y` those over `K` with size bound `2ps`, at the generic size
 `h > 0`. If `A_α(S_X, S_Y)` is invertible and its `(r, c)` inverse block has minimum entry order
 `d`, then `π^d M(𝖷)` is invertible, `A_{α'}(S_X, S_Y)` is invertible for the exponents

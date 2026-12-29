@@ -1,17 +1,17 @@
 import SchubertCounting.Paper.CountingProbePairUpdateX
 
-/-! # The congruence for the update of the first list (Proposition 7.86, case `𝖷`)
+/-! # The congruence for the update of the first list (Proposition 8.35, case `𝖷`)
 
-With `R = rowFull`, `C = colFull` (the matrices of (7.64) for the pencil `𝓜 = M(·, S_Y)`,
-tensored with `Id_q`), suppose that the two equations (7.73) have integral solutions at `S`:
+With `R = rowFull`, `C = colFull` (the matrices of (8.13) for the pencil `𝓜 = M(·, S_Y)`,
+tensored with `Id_q`), suppose that the two equations (8.22) have integral solutions at `S`:
 `(R ⊗ Id_p) x_0 = π^b 𝓜_ε(S)⁻¹ ((e_c ⊗ Id_q) ⊗ Id_p)` and
-`y (C ⊗ Id_p) = π^b ((e_r^T ⊗ Id_q) ⊗ Id_p) 𝓜_ε(S)⁻¹`. As in the proof of Proposition 7.74,
+`y (C ⊗ Id_p) = π^b ((e_r^T ⊗ Id_q) ⊗ Id_p) 𝓜_ε(S)⁻¹`. As in the proof of Proposition 8.23,
 
-* `x_0` solves the congruence (7.75) exactly (`x_exact`), and
-* multiplying (7.75) on the left by `y` gives (7.76) for every integral solution (`x_answer`).
+* `x_0` solves the congruence (8.24) exactly (`x_exact`), and
+* multiplying (8.24) on the left by `y` gives (8.25) for every integral solution (`x_answer`).
 
 `x_core` translates this into the coefficient system of `xStepWith`, formed from the table by
-the readback of Lemma 7.67 with `Π ⊗ Id_q`: the system is consistent and every solution gives
+the readback of Lemma 8.16 with `Π ⊗ Id_q`: the system is consistent and every solution gives
 the coefficients of `π^{2b} A_{α'}`-block below `k`.
 -/
 
@@ -33,7 +33,7 @@ private theorem prod_eq (hT : IsUnit (tensMat A (optLetter T))) (ρ γ : Fin q �
         x.1 y.1 :=
   Matrix.ext fun x y => colFull_mul_rowFull hT ρ γ l x y
 
-/-- The column part of (7.75) as a matrix read from the blocks `(0, 0)`. -/
+/-- The column part of (8.24) as a matrix read from the blocks `(0, 0)`. -/
 private theorem rhs_eq (hT : IsUnit (tensMat A (optLetter T))) (ρ γ : Fin q → Fin a) :
     (copyDiag (colFull A T ρ e) * selCol γ :
       Matrix ((Fin n × Fin q) × Fin ((m + 2) * n)) (Fin q × Fin ((m + 2) * n)) (Laur K)) =
@@ -43,7 +43,7 @@ private theorem rhs_eq (hT : IsUnit (tensMat A (optLetter T))) (ρ γ : Fin q �
   rw [copyDiag_mul_selCol, colFull_apply_col hT]
   rfl
 
-/-- The row part of (7.76) as a matrix read from the blocks `(0, 0)`. -/
+/-- The row part of (8.25) as a matrix read from the blocks `(0, 0)`. -/
 private theorem rdo_eq (hT : IsUnit (tensMat A (optLetter T))) (ρ γ : Fin q → Fin a) :
     (selRow ρ * copyDiag (rowFull A T γ e) :
       Matrix (Fin q × Fin ((m + 2) * n)) ((Fin n × Fin q) × Fin ((m + 2) * n)) (Laur K)) =
@@ -53,9 +53,9 @@ private theorem rdo_eq (hT : IsUnit (tensMat A (optLetter T))) (ρ γ : Fin q �
   rw [selRow_mul_copyDiag, rowFull_apply_row hT]
   rfl
 
-/-- **Proposition 7.86, case `𝖷`, the computation.** Let `𝓜(T)` and `𝓜_ε(S)` be invertible,
+/-- **Proposition 8.35, case `𝖷`, the computation.** Let `𝓜(T)` and `𝓜_ε(S)` be invertible,
 `S = S_T` the probe tuple, and suppose that `xArray (𝓜(S)⁻¹)` is integral, that the two
-equations (7.73) for the full `R`, `C` have integral solutions, and that the table `T_b` holds the
+equations (8.22) for the full `R`, `C` have integral solutions, and that the table `T_b` holds the
 coefficients of `xArray (𝓜(S)⁻¹)` below `k`, its length. Then the coefficient system of the
 update is consistent, and every solution gives, through `xAnswer`, the coefficients of
 `π^{2b} xArray (𝓜_ε(S)⁻¹)` below `k`. -/

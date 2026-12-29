@@ -1,15 +1,15 @@
 import SchubertCounting.Paper.CountingProbePairUpdateStep
 
-/-! # Coefficients of the data of (7.75) and (7.76) (Proposition 7.86)
+/-! # Coefficients of the data of (8.24) and (8.25) (Proposition 8.35)
 
 The coefficient matrices over `K` used by the step are the coefficients of the matrices over
-`K((π))` in Propositions 7.74 and 7.86:
+`K((π))` in Propositions 8.23 and 8.35:
 
 * `laurCoeffMat_piScale_nat`: coefficient `t` of `π^b X` is coefficient `t - b` of `X` for
   integral `X` (and zero for `t < b`);
 * `laurCoeffMat_rectTensor_bit`: the coefficients of `∑_l π^{ε_l} X_l ⊗ S_l` (the coefficient
-  matrix of (7.75)) are `∑_l (π^{ε_l} X_l)_t ⊗ S_l` (`bitShift`);
-* `laurCoeffMat_probeRead`: the readback (7.68) commutes with taking coefficients.
+  matrix of (8.24)) are `∑_l (π^{ε_l} X_l)_t ⊗ S_l` (`bitShift`);
+* `laurCoeffMat_probeRead`: the readback (8.17) commutes with taking coefficients.
 -/
 
 namespace Counting.ProbePair
@@ -43,7 +43,7 @@ private theorem coeffL_mul_algebraMap (z : Laur K) (c : K) (t : ℤ) :
 
 variable [Fintype β] [DecidableEq β]
 
-/-- **Coefficients of the coefficient matrix of (7.75)**: coefficient `t` of
+/-- **Coefficients of the coefficient matrix of (8.24)**: coefficient `t` of
 `∑_l π^{ε_l} X_l ⊗ S_l` is `∑_l (π^{ε_l} X_l)_t ⊗ S_l` for integral `X_l`. -/
 theorem laurCoeffMat_rectTensor_bit {m : ℕ} (ε : Option (Fin m) → Bool)
     (X : Option (Fin m) → Matrix ι κ (Laur K)) (hX : ∀ l, IsIntMat (X l))
@@ -73,7 +73,7 @@ private theorem single_mul_apply {R : Type*} [Ring R] (e : Fin n) (B : Matrix (F
     simp [Matrix.mul_apply, Matrix.single_apply]
   · simp [Matrix.mul_apply, h, Ne.symm h]
 
-/-- **The readback (7.68) commutes with coefficients.** -/
+/-- **The readback (8.17) commutes with coefficients.** -/
 theorem laurCoeffMat_probeRead (e : Fin n)
     (F : Matrix (Fin ((m + 2) * n)) (Fin ((m + 2) * n)) (Laur K)) (l : Option (Fin m))
     (t : ℤ) : laurCoeffMat (probeRead e F l) t = probeReadK e (laurCoeffMat F t) l := by

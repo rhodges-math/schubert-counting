@@ -2,7 +2,7 @@ import SchubertCounting.Paper.CountingProbePairBlocksRealMap
 import SchubertCounting.Paper.CountingProbePairBlocksSetup
 import SchubertCounting.Paper.CountingGenRealField
 
-/-! # The algebra `E ∋ Y_j` of Lemma 7.80: Proposition 5.31 with no scalars
+/-! # The algebra `E ∋ Y_j` of Lemma 8.29: Proposition 5.31 with no scalars
 
 Let `h = m + 1`. Proposition 5.31(i) with the scalar tuple empty and the generic matrices
 `𝖸_1, …, 𝖸_{m_G}` gives the division algebra `E = realAlg K m T`, `T = GVar m ∅ (Fin m_G)`, inside
@@ -11,7 +11,7 @@ Let `h = m + 1`. Proposition 5.31(i) with the scalar tuple empty and the generic
 * `yPoly`: `K[𝖸] → Ω`, the embedding of Proposition 5.31(i) on polynomials in the entries of `𝖸`.
 * `realToGen`: `K(𝖷, 𝖸) → Ω(𝖷)`, keeping the entries of `𝖷` independent and sending `𝖸_j` to
   `realZ j`; it is well defined since `K[𝖷, 𝖸] = K[𝖸][𝖷] → Ω[𝖷]` is injective.
-* `realYAlgebra K m_F m_G m : YAlgebra K m_F m_G (m + 1)`, the input `R` of Lemma 7.80.
+* `realYAlgebra K m_F m_G m : YAlgebra K m_F m_G (m + 1)`, the input `R` of Lemma 8.29.
 -/
 
 namespace Counting.ProbePair
@@ -91,7 +91,7 @@ theorem realToGen_second (j : Fin mG) :
   rw [yPoly, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, rename_X, h]
   rfl
 
-/-- **The algebra `E` of Lemma 7.80** (Proposition 5.31(i) with the scalar tuple empty, at
+/-- **The algebra `E` of Lemma 8.29** (Proposition 5.31(i) with the scalar tuple empty, at
 `h = m + 1`): `E = realAlg K m T ⊆ Mat_h(Ω)` containing `Y_j = realZ j`, with the embedding
 `K(𝖷, 𝖸) → Ω(𝖷)` carrying `𝖷_i` to independent generic matrices and `𝖸_j` to `Y_j`. -/
 def realYAlgebra : YAlgebra K mF mG (m + 1) where

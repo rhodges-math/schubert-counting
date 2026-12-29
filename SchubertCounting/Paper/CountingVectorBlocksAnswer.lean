@@ -38,7 +38,7 @@ variable (B : FoldedFieldTable) {G R N : List Bool → ℕ}
   (hG : UnaryFn G) (hR : UnaryFn R) (hN : UnaryFn N)
 
 /-- **Corollary 6.13.** Let `h₀ ∣ h`, `h > 0`, where `h₀ = h_X h_Y` is the size of Theorem 6.12
-for the tuples of Construction 7.36 for the inputs of (7.78), let `ν` be the Gauss valuation with
+for the tuples of Construction 7.36 for the inputs of (8.27), let `ν` be the Gauss valuation with
 `ν(q_i) = V_i`, `DV_i ∈ [-Rb, Rb]^L`, `β = 2T + 1` with `T = 2B·Rb`, `B = sh²`, and let the words
 `CX`, `CY` hold the exponents `a_i = λ(V_i)`. Then the first bit of the answers of Theorem 6.12
 (`probePairBlocksRawS`) says whether

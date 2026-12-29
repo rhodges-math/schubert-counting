@@ -48,7 +48,7 @@ theorem tblAt_win_mk {p k : ℕ} (T : PTable K (Fin p × Fin q)) (hT : T.coeffs.
 abbrev xDims (m n q b k : ℕ) : UpdDims :=
   tblDims n q b m ((m + 2) * n) ((m + 2) * n * q) k
 
-/-- **The coefficients of the matrix of (7.78)** for the first list are those of `xSys`. -/
+/-- **The coefficients of the matrix of (8.27)** for the first list are those of `xSys`. -/
 theorem xSys_coeff {b k : ℕ} (SX : Fin m → Matrix (Fin PB) (Fin PB) K)
     (T : PTable K (Fin PB × Fin q)) (hT : T.coeffs.length = k) (hn : 0 < n) (ε : ℕ → Bool)
     (s : ℕ) (j j' : Fin n) (u v : Fin q) (x x' : Fin PB) :
@@ -98,7 +98,7 @@ theorem xSys_coeff {b k : ℕ} (SX : Fin m → Matrix (Fin PB) (Fin PB) K)
         fpf_eq 0 j _ (by simp) hj, fpf_eq (probeCol l) j' _ (by simp [val_probeCol]; ring) hc]
     · simp [h1]
 
-/-- **The coefficients of the right-hand side of (7.78)** for the first list are those of
+/-- **The coefficients of the right-hand side of (8.27)** for the first list are those of
 `xRhs`. -/
 theorem xRhs_coeff {b k : ℕ} (T : PTable K (Fin PB × Fin q)) (hT : T.coeffs.length = k)
     (hn : 0 < n) (s : ℕ) (j : Fin n) (u : Fin q) (x : Fin PB) (c : Fin (PB * q)) :
@@ -121,7 +121,7 @@ theorem xRhs_coeff {b k : ℕ} (T : PTable K (Fin PB × Fin q)) (hT : T.coeffs.l
       simp [h1, h2', h2]
   · simp [h1]
 
-/-- **The coefficients of the matrix of (7.79)** for the first list are those of `xRdo`. -/
+/-- **The coefficients of the matrix of (8.28)** for the first list are those of `xRdo`. -/
 theorem xRdo_coeff {b k : ℕ} (T : PTable K (Fin PB × Fin q)) (hT : T.coeffs.length = k)
     (hn : 0 < n) (s : ℕ) (o : Fin (PB * q)) (j' : Fin n) (v : Fin q) (x' : Fin PB) :
     tblReadCoeff (xDims m n q b k) (tblAt (tblWin T k)) s o ((xIdx n PB q).symm ((j', v), x')) =

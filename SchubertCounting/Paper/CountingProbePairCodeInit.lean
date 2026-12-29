@@ -4,7 +4,7 @@ import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
 /-!
 # The start of the run of Theorem 6.12: `A_0(S_X, S_Y)` and its inverse
 
-At `α = 0` the matrix `A_0(S_X, S_Y)` of (7.79) has entries in `K`:
+At `α = 0` the matrix `A_0(S_X, S_Y)` of (8.28) has entries in `K`:
 `A_0 ⊗ Id_p ⊗ Id_q + ∑_i A_i ⊗ S_{X,i} ⊗ Id_q + ∑_j B_j ⊗ Id_p ⊗ S_{Y,j}`, with rows and columns
 `((r, x), y)` (`r < t`, `x < p`, `y < q`) (`initMat`). The proof of Theorem 6.12 tests its
 invertibility, inverts it by Gaussian elimination (`initInv`), and starts the run of a nonzero

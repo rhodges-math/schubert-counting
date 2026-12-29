@@ -1,6 +1,6 @@
 import SchubertCounting.Paper.CountingBitStepSetup
 
-/-! # Construction 7.63: the probe tuple, (7.69) and invertibility at the probe tuple
+/-! # Construction 8.12: the probe tuple, (8.18) and invertibility at the probe tuple
 
 For a tuple `T = (T_1, …, T_{m_*})` of `n × n` matrices over `K` and a basis index `e`, the probe
 tuple `S = probeTuple T e` has size `p = (m_* + 2) n`. Its matrices are partitioned into blocks
@@ -8,15 +8,15 @@ of size `n` indexed by `0, …, m_* + 1` (block `j` holds the indices `j n, …,
 `T_i` in every diagonal block, `E_{ee}` in block `(0, i)`, `T_i E_{ee}` in block `(0, m_* + 1)`,
 and zero elsewhere (`probeBlock`).
 
-* `probe_slices`: **(7.69)**, `Π^T A(S) Π = [∑_i A_i ⊗ (S_i)_{j,k}]_{j,k}` for the permutation
+* `probe_slices`: **(8.18)**, `Π^T A(S) Π = [∑_i A_i ⊗ (S_i)_{j,k}]_{j,k}` for the permutation
   `Π = probeEquiv` and the blocks `(S_i)_{j,k} = optBlock T e i j k` (`S_0 = Id_p`).
 * `probe_pairBlock`: the diagonal blocks are `A(T)` and all off-diagonal blocks outside block
   row `0` vanish.
-* `probe_isUnit_iff`: `A(S)` is invertible exactly when `A(T)` is (first part of Lemma 7.67);
+* `probe_isUnit_iff`: `A(S)` is invertible exactly when `A(T)` is (first part of Lemma 8.16);
   `probe_inverse`: the inverse of `Π^T A(S) Π` is `probeInv`, with diagonal blocks `A(T)⁻¹`
   and block `(0, k)` equal to `-A(T)⁻¹ X_k A(T)⁻¹` for the block `X_k` of `Π^T A(S) Π`.
 * `outMat_single_apply`: the output for `η_r = e_r^T`, `η_c = e_c` is the block
-  `A(S)⁻¹_{r,c}` of (7.53).
+  `A(S)⁻¹_{r,c}` of (8.2).
 -/
 
 namespace Counting.BitStep
@@ -60,7 +60,7 @@ variable {K : Type*} [Field K] {m n : ℕ}
 
 section Index
 
-/-- The block index of the letter `i` in Construction 7.63 (the letters are numbered
+/-- The block index of the letter `i` in Construction 8.12 (the letters are numbered
 `1, …, m_*`; block `0` is the probe row and block `m_* + 1` the last block). -/
 def probeCol (i : Fin m) : Fin (m + 2) := i.succ.castSucc
 
@@ -108,7 +108,7 @@ end Index
 
 section Construction
 
-/-- **Construction 7.63**, block `(j, k)` of `S_i`: `T_i` on the diagonal, `E_{ee}` in block
+/-- **Construction 8.12**, block `(j, k)` of `S_i`: `T_i` on the diagonal, `E_{ee}` in block
 `(0, i)`, `T_i E_{ee}` in block `(0, m_* + 1)` and zero elsewhere. -/
 def probeBlock (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) (i : Fin m)
     (j k : Fin (m + 2)) : Matrix (Fin n) (Fin n) K :=
@@ -116,7 +116,7 @@ def probeBlock (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) (i : Fin m)
   else if j = 0 ∧ k = probeCol i then Matrix.single e e 1
   else if j = 0 ∧ k = Fin.last (m + 1) then T i * Matrix.single e e 1 else 0
 
-/-- **Construction 7.63.** The probe tuple `S = (S_1, …, S_{m_*})` of `p × p` matrices over `K`,
+/-- **Construction 8.12.** The probe tuple `S = (S_1, …, S_{m_*})` of `p × p` matrices over `K`,
 `p = (m_* + 2) n`: block `j` of size `n` holds the indices `j n, …, j n + n - 1`, and block
 `(j, k)` of `S_i` is `probeBlock T e i j k` (the basis column `e_1` of the text is the basis
 column `e`, so `E_{11}` is `E_{ee}`). -/
@@ -131,7 +131,7 @@ def probeBlk {R : Type*} (X : Matrix (Fin ((m + 2) * n)) (Fin ((m + 2) * n)) R)
     (j k : Fin (m + 2)) : Matrix (Fin n) (Fin n) R :=
   Matrix.of fun x y => X (finProdFinEquiv (j, x)) (finProdFinEquiv (k, y))
 
-/-- The blocks of the probe matrices are those of Construction 7.63. -/
+/-- The blocks of the probe matrices are those of Construction 8.12. -/
 theorem probeBlk_probeTuple (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) (i : Fin m)
     (j k : Fin (m + 2)) : probeBlk (probeTuple T e i) j k = probeBlock T e i j k := by
   refine Matrix.ext fun x y => ?_
@@ -193,7 +193,7 @@ section Slices
 
 variable {E : Type*} [DivisionRing E] [Algebra K E] {a : ℕ}
 
-/-- The permutation `Π` of (7.69): `(j, (u, x)) ↦ (u, j n + x)`; its columns are those of
+/-- The permutation `Π` of (8.18): `(j, (u, x)) ↦ (u, j n + x)`; its columns are those of
 `Id_a ⊗ ι_j` for the block columns `ι_j` of `Id_p`. -/
 def probeEquiv (a m n : ℕ) : Fin (m + 2) × (Fin a × Fin n) ≃ Fin a × Fin ((m + 2) * n) where
   toFun x := (x.2.1, finProdFinEquiv (x.1, x.2.2))
@@ -201,7 +201,7 @@ def probeEquiv (a m n : ℕ) : Fin (m + 2) × (Fin a × Fin n) ≃ Fin a × Fin 
   left_inv x := by simp only [Equiv.symm_apply_apply]
   right_inv y := by simp only [Prod.mk.eta, Equiv.apply_symm_apply]
 
-/-- **(7.69)** `Π^T A(S) Π = [∑_{i=0}^{m_*} A_i ⊗ (S_i)_{j,k}]_{0 ≤ j,k ≤ m_*+1}`. -/
+/-- **(8.18)** `Π^T A(S) Π = [∑_{i=0}^{m_*} A_i ⊗ (S_i)_{j,k}]_{0 ≤ j,k ≤ m_*+1}`. -/
 theorem probe_slices (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
     (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) :
     (tensMat A (optLetter (probeTuple T e))).submatrix (probeEquiv a m n) (probeEquiv a m n) =
@@ -212,7 +212,7 @@ theorem probe_slices (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
   rw [← probeBlk_optLetter]
   rfl
 
-/-- The block `X_k = ∑_i A_i ⊗ (S_i)_{0,k}` in block row `0` of (7.69). -/
+/-- The block `X_k = ∑_i A_i ⊗ (S_i)_{0,k}` in block row `0` of (8.18). -/
 def probeRowBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
     (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) (k : Fin (m + 2)) :
     Matrix (Fin a × Fin n) (Fin a × Fin n) E :=
@@ -223,7 +223,7 @@ private theorem tensMat_zero' (A : Option (Fin m) → Matrix (Fin a) (Fin a) E) 
   refine Matrix.ext fun x y => ?_
   simp [tensMat]
 
-/-- By (7.69), every diagonal block of `Π^T A(S) Π` is `A(T)`, block `(0, k)` is `X_k`, and all
+/-- By (8.18), every diagonal block of `Π^T A(S) Π` is `A(T)`, block `(0, k)` is `X_k`, and all
 off-diagonal blocks outside block row `0` vanish. -/
 theorem probe_pairBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
     (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) (j k : Fin (m + 2)) :
@@ -240,7 +240,7 @@ theorem probe_pairBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
       simp only [hjk, ite_false, ite_true, probeRowBlock]
     · simp only [hjk, hj, ite_false, optBlock_off T e _ hj hjk, tensMat_zero']
 
-/-- The block upper triangular inverse of (7.69): diagonal blocks `V = A(T)⁻¹`, block `(0, k)`
+/-- The block upper triangular inverse of (8.18): diagonal blocks `V = A(T)⁻¹`, block `(0, k)`
 equal to `-V X_k V` for `k ≠ 0`, and zero elsewhere. -/
 def probeInv (V : Matrix (Fin a × Fin n) (Fin a × Fin n) E)
     (X : Fin (m + 2) → Matrix (Fin a × Fin n) (Fin a × Fin n) E) :
@@ -281,7 +281,7 @@ theorem probe_mul_probeInv (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
     · simp [hjk, hV]
     · simp [hjk]
 
-/-- **Lemma 7.67**, first part: `A(S)` is invertible exactly when `A(T)` is, for every affine
+/-- **Lemma 8.16**, first part: `A(S)` is invertible exactly when `A(T)` is, for every affine
 linear pencil `A` over a division ring containing `K`. -/
 theorem probe_isUnit_iff (A : Option (Fin m) → Matrix (Fin a) (Fin a) E)
     (T : Fin m → Matrix (Fin n) (Fin n) K) (e : Fin n) :
@@ -335,7 +335,7 @@ section Output
 
 variable {S : Type*} [DivisionRing S] {a p : ℕ}
 
-/-- **(7.53)** For `η_r = e_r^T` and `η_c = e_c` the output `f = (Id ⊗ η_r) M⁻¹ (Id ⊗ η_c)` is
+/-- **(8.2)** For `η_r = e_r^T` and `η_c = e_c` the output `f = (Id ⊗ η_r) M⁻¹ (Id ⊗ η_c)` is
 the block `M⁻¹_{r,c}`. -/
 theorem outMat_single_apply (M : Matrix (Fin a × Fin p) (Fin a × Fin p) (Laur S))
     (r c : Fin a) (x y : Fin p) :

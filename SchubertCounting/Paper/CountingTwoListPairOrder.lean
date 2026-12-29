@@ -2,11 +2,11 @@ import SchubertCounting.Paper.CountingTwoListTables
 import SchubertCounting.Paper.CountingPreserveSetup
 
 /-!
-# Lemma 7.80 (i) at every pair of table points
+# Lemma 8.29 (i) at every pair of table points
 
 The minimum entry order of a matrix over `D((π))` is `Preserve.minOrd`. This module proves that
 the table blocks `f_α(S_X, S_Y)` have the same minimum entry order as the generic block at every
-pair `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`, following the proof of Lemma 7.80:
+pair `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`, following the proof of Lemma 8.29:
 * with `Y` generic, Proposition 7.48 in the first list (bound `s + 1`) gives the output at `S_X`
   the exact order of the generic output, with invertible initial matrix
   (`fixedTuple_scalar_profile`);
@@ -157,7 +157,7 @@ private theorem activeOutput_rowScale' {α : Type*} [Fintype α] [DecidableEq α
       mul_ite, mul_zero]
   rw [he, piScale_mul_endpoint, piScale_mul_endpoint]
 
-/-- **Lemma 7.80 (i) at a pair of table points.** Under the hypotheses of
+/-- **Lemma 8.29 (i) at a pair of table points.** Under the hypotheses of
 `productHasOrder_of_genericScalar` (the passive model of the generic second list, `T_X`
 preserving fullness with bound `s + 1`, `T_Y` with bound `2 h_X s + 1`), the output block at
 every pair of table points has the minimum entry order of the generic output, `+∞` included. -/

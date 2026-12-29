@@ -1,10 +1,10 @@
 import SchubertCounting.Paper.CountingBitStepRows
 
-/-! # Lemma 7.70: integral right combinations of columns, with a basis of columns
+/-! # Lemma 8.19: integral right combinations of columns, with a basis of columns
 
 Over `𝔅(π) = D((π))` for a division ring `D`:
 
-* `integral_columns`: `R x = z` has an integral solution exactly when the order test (7.71)
+* `integral_columns`: `R x = z` has an integral solution exactly when the order test (8.20)
   holds; and then there is a set `J` of columns of `R` forming a basis of the right column space
   (`R x = 0` with `x` supported on `J` forces `x = 0`, and every column is a right combination
   of the columns in `J`) with `z = ∑_{j ∈ J} R_j x_j` for integral `x_j`.
@@ -28,7 +28,7 @@ private theorem mulVec_supported {r : ℕ} (R : Matrix (Fin a) (Fin n) (Laur D))
   exact (Fintype.sum_of_injective J hJ _ _ (fun j hj => by rw [hx j hj, mul_zero])
     (fun _ => rfl)).symm
 
-/-- **Lemma 7.70**, basis of columns: if the order test (7.71) holds for `R` and `z`, some set
+/-- **Lemma 8.19**, basis of columns: if the order test (8.20) holds for `R` and `z`, some set
 `J` of columns of `R` is a basis of the right column space of `R` over `𝔅(π)`, and
 `z = ∑_{j ∈ J} R_j x_j` with integral `x_j`. -/
 theorem integral_columns_basis (R : Matrix (Fin a) (Fin n) (Laur D)) (z : Fin a → Laur D)
@@ -67,9 +67,9 @@ theorem integral_columns_basis (R : Matrix (Fin a) (Fin n) (Laur D)) (z : Fin a 
     exact (hcl _ htest _ (hsolJ (fun i => R i j)) (hsol0 (fun i => R i j))).2
   · refine ⟨sol z, fun j hj => hsol0 z j (by rwa [← hmem]), hcl z hz _ (hsolJ z) (hsol0 z)⟩
 
-/-- **Lemma 7.70.** Let `R ∈ Mat_{a×n}(𝔅(π))` and `z ∈ 𝔅(π)^a`. The equation `R x = z` has an
-integral solution exactly when the order test (7.71) holds:
-`ord_π(θ z) ≥ min_j ord_π(θ R_j)` for every row `θ`. Moreover, if (7.71) holds, there is a set
+/-- **Lemma 8.19.** Let `R ∈ Mat_{a×n}(𝔅(π))` and `z ∈ 𝔅(π)^a`. The equation `R x = z` has an
+integral solution exactly when the order test (8.20) holds:
+`ord_π(θ z) ≥ min_j ord_π(θ R_j)` for every row `θ`. Moreover, if (8.20) holds, there is a set
 `J` of columns of `R` forming a basis of the right column space of `R` over `𝔅(π)` such that
 `z = ∑_{j ∈ J} R_j x_j` for some integral `x_j`. -/
 theorem integral_columns (R : Matrix (Fin a) (Fin n) (Laur D)) (z : Fin a → Laur D) :
@@ -88,7 +88,7 @@ private theorem vecMul_supported {r : ℕ} (C : Matrix (Fin n) (Fin a) (Laur D))
   exact (Fintype.sum_of_injective I hI _ _ (fun i hi => by rw [hy i hi, zero_mul])
     (fun _ => rfl)).symm
 
-/-- **Lemma 7.70**, basis of rows: if the row order test holds for `C` and the row `z`, some set
+/-- **Lemma 8.19**, basis of rows: if the row order test holds for `C` and the row `z`, some set
 `I` of rows of `C` is a basis of the left row space of `C` over `𝔅(π)`, and
 `z = ∑_{i ∈ I} y_i C_i` with integral `y_i`. -/
 theorem integral_rows_basis (C : Matrix (Fin n) (Fin a) (Laur D)) (z : Fin a → Laur D)
@@ -127,7 +127,7 @@ theorem integral_rows_basis (C : Matrix (Fin n) (Fin a) (Laur D)) (z : Fin a →
     exact (hcl _ htest _ (hsolI (C i)) (hsol0 (C i))).2
   · refine ⟨sol z, fun i hi => hsol0 z i (by rwa [← hmem]), hcl z hz _ (hsolI z) (hsol0 z)⟩
 
-/-- **Lemma 7.70**, rows: `y C = z` has an integral solution exactly when the row order test
+/-- **Lemma 8.19**, rows: `y C = z` has an integral solution exactly when the row order test
 holds (`ord_π(z η) ≥ min_i ord_π(C_i η)` for every column `η`), and then some set `I` of rows of
 `C` forms a basis of the left row space of `C` with `z = ∑_{i ∈ I} y_i C_i`, `y_i` integral. -/
 theorem integral_rows (C : Matrix (Fin n) (Fin a) (Laur D)) (z : Fin a → Laur D) :

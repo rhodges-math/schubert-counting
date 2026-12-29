@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStepSetup
 import SchubertCounting.Paper.CountingPreserveOutput
 
-/-! # Truncated tables and coefficient systems over `K` (Proposition 7.86)
+/-! # Truncated tables and coefficient systems over `K` (Proposition 8.35)
 
-The computation of Proposition 7.86 works with finitely many coefficient matrices over `K`. This
+The computation of Proposition 8.35 works with finitely many coefficient matrices over `K`. This
 module provides the coefficient level of that computation.
 
 * `truncConv S x n = ∑_{j ≤ n} S_{n-j} x_j`: coefficient `n` of a product of integral series
@@ -16,10 +16,10 @@ module provides the coefficient level of that computation.
   of its solutions gives the coefficients of the second congruence.
 * `PTable`: a truncated table, an integer `d` (stored as `ord`) with a list of coefficient
   matrices. `IsTable k T M` says that `d` is the minimum entry order of `M` and that the list
-  is `π^{-d} M mod π^k` (the matrix (7.87)).
+  is `π^{-d} M mod π^k` (the matrix (8.36)).
 * `firstNz`, `finishTable`, `isTable_finish`: the least exponent with a nonzero coefficient, and
-  the passage from (7.88) to the updated table in the last paragraph of the proof of
-  Proposition 7.86.
+  the passage from (8.37) to the updated table in the last paragraph of the proof of
+  Proposition 8.35.
 -/
 
 namespace Counting.ProbePair
@@ -178,7 +178,7 @@ structure PTable (K : Type*) (ι : Type*) where
 def PTable.coeff (T : PTable K ι) (j : ℕ) : Matrix ι ι K := T.coeffs.getD j 0
 
 /-- **A table of `M` with `k` coefficients**: `d` is the minimum entry order of `M` and the list
-holds the `k` matrices `π^{-d} M mod π^k` of (7.87). -/
+holds the `k` matrices `π^{-d} M mod π^k` of (8.36). -/
 def IsTable [Fintype ι] (k : ℕ) (T : PTable K ι) (M : Matrix ι ι (Laur K)) : Prop :=
   T.coeffs.length = k ∧ minOrd M = (T.ord : WithTop ℤ) ∧
     ∀ j < k, T.coeff j = laurCoeffMat M (T.ord + j)
@@ -222,7 +222,7 @@ theorem firstNz_eq [DecidableEq K] {G : ℕ → Matrix ι κ K} {k e : ℕ} (he 
   · exact h
   · exact absurd (h2 e h) hG
 
-/-- **The updated table** (last paragraph of the proof of Proposition 7.86): from the
+/-- **The updated table** (last paragraph of the proof of Proposition 8.35): from the
 coefficients `G_n` of `π^{-c} M'` (`n < k`), the order `c + e` with `e` the least exponent of a
 nonzero coefficient, and the `k - 3b` coefficients `G_e, G_{e+1}, …`. -/
 def finishTable [DecidableEq K] (G : ℕ → Matrix ι ι K) (k b : ℕ) (c : ℤ) : PTable K ι :=
@@ -249,9 +249,9 @@ theorem laurCoeffMat_minOrd_ne {M : Matrix ι ι (Laur K)} {d : ℤ} (h : minOrd
   exact congrFun (congrFun h0 x) y
 
 omit [Fintype κ] in
-/-- **The last paragraph of the proof of Proposition 7.86.** Let `M'` have minimum entry order
+/-- **The last paragraph of the proof of Proposition 8.35.** Let `M'` have minimum entry order
 `d'` with `c + b ≤ d' ≤ c + 3b < c + k`, and let `G_n` be the coefficient of `π^{n+c}` in `M'`
-for `n < k` (the coefficients of (7.88) for `c = d + ε_0 - 2b`). Then `finishTable G k b c`
+for `n < k` (the coefficients of (8.37) for `c = d + ε_0 - 2b`). Then `finishTable G k b c`
 is a table of `M'` with `k - 3b` coefficients, and its stored order is `d'`. -/
 theorem isTable_finish [DecidableEq K] {M : Matrix ι ι (Laur K)} {d c : ℤ} (hM : minOrd M = d)
     {k b : ℕ} (hk : 3 * b < k) (hlo : c + b ≤ d) (hhi : d ≤ c + 3 * b) {G : ℕ → Matrix ι ι K}

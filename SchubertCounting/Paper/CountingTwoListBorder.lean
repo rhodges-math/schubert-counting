@@ -2,17 +2,17 @@ import SchubertCounting.Paper.CountingFixedJoinScalarComputed
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
-# The bordered pencil (7.83)
+# The bordered pencil (8.32)
 
 For a pencil `N₀` in the second list and constant matrices `κ_J`, `ρ_I` over `K((π))`, the
-bordered pencil `N₃ = [[N₀, κ_J], [ρ_I, 0]]` of (7.83). At any evaluation where `N₀` is
+bordered pencil `N₃ = [[N₀, κ_J], [ρ_I, 0]]` of (8.32). At any evaluation where `N₀` is
 invertible, `N₃` is invertible exactly when the Schur complement `ρ_I N₀⁻¹ κ_J` is, and block
 inversion gives `(N₃⁻¹)_{2,1} = (ρ_I N₀⁻¹ κ_J)⁻¹ ρ_I N₀⁻¹` and
-`(N₃⁻¹)_{1,2} = N₀⁻¹ κ_J (ρ_I N₀⁻¹ κ_J)⁻¹`. The pencil `N₀ = diag(N₁, N₂)` of Lemma 7.82 is
+`(N₃⁻¹)_{1,2} = N₀⁻¹ κ_J (ρ_I N₀⁻¹ κ_J)⁻¹`. The pencil `N₀ = diag(N₁, N₂)` of Lemma 8.31 is
 `diagPencil`.
 
 * `borderUnit`: the explicit inverse of `[[N, κ], [ρ, 0]]` from the Schur complement.
-* `borderPencil`, `diagPencil`: the pencils `N₃` of (7.83) and `N₀ = diag(N₁, N₂)`.
+* `borderPencil`, `diagPencil`: the pencils `N₃` of (8.32) and `N₀ = diag(N₁, N₂)`.
 * `tensMat_borderPencil`: at a constant tuple the bordered pencil evaluates to the border of the
   evaluation of `N₀`.
 -/
@@ -28,7 +28,7 @@ section Ring
 variable {R : Type*} [Ring R] {n c : Type*} [Fintype n] [DecidableEq n] [Fintype c]
   [DecidableEq c]
 
-/-- **Block inversion for (7.83).** If `N` is invertible and `S = ρ N⁻¹ κ` is invertible, the
+/-- **Block inversion for (8.32).** If `N` is invertible and `S = ρ N⁻¹ κ` is invertible, the
 bordered matrix `[[N, κ], [ρ, 0]]` is invertible with inverse
 `[[N⁻¹ - N⁻¹ κ S⁻¹ ρ N⁻¹, N⁻¹ κ S⁻¹], [S⁻¹ ρ N⁻¹, -S⁻¹]]`. -/
 def borderUnit (N : (Matrix n n R)ˣ) (κ : Matrix n c R) (ρ : Matrix c n R)
@@ -66,7 +66,7 @@ section Pencils
 variable {E : Type} [Field E] {ι : Type} [Fintype ι] [LinearOrder ι] [WellFoundedLT ι]
   {n c n₁ n₂ : ℕ}
 
-/-- **(7.83)** The bordered pencil `N₃ = [[N₀, κ_J], [ρ_I, 0]]`: the constant coefficient is
+/-- **(8.32)** The bordered pencil `N₃ = [[N₀, κ_J], [ρ_I, 0]]`: the constant coefficient is
 bordered by `κ_J` and `ρ_I`, every other coefficient by zeros. -/
 def borderPencil (N₀ : Option ι → Matrix (Fin n) (Fin n) (Laur E))
     (κ : Matrix (Fin n) (Fin c) (Laur E)) (ρ : Matrix (Fin c) (Fin n) (Laur E)) :
@@ -74,7 +74,7 @@ def borderPencil (N₀ : Option ι → Matrix (Fin n) (Fin n) (Laur E))
   | none => (fromBlocks (N₀ none) κ ρ 0).submatrix finSumFinEquiv.symm finSumFinEquiv.symm
   | some l => (fromBlocks (N₀ (some l)) 0 0 0).submatrix finSumFinEquiv.symm finSumFinEquiv.symm
 
-/-- The block sum `N₀ = diag(N₁, N₂)` of two pencils (Lemma 7.82). -/
+/-- The block sum `N₀ = diag(N₁, N₂)` of two pencils (Lemma 8.31). -/
 def diagPencil (N₁ : Option ι → Matrix (Fin n₁) (Fin n₁) (Laur E))
     (N₂ : Option ι → Matrix (Fin n₂) (Fin n₂) (Laur E)) :
     Option ι → Matrix (Fin (n₁ + n₂)) (Fin (n₁ + n₂)) (Laur E) :=
@@ -86,7 +86,7 @@ def borderIndex (n c q : ℕ) : (Fin n × Fin q) ⊕ (Fin c × Fin q) ≃ Fin (n
     (Equiv.prodCongr finSumFinEquiv (Equiv.refl _))
 
 omit [LinearOrder ι] [WellFoundedLT ι] in
-/-- **(7.83) at a constant tuple.** At a tuple `H` with `H_0 = 1`, the bordered pencil evaluates
+/-- **(8.32) at a constant tuple.** At a tuple `H` with `H_0 = 1`, the bordered pencil evaluates
 to the border of `N₀(H)` by `κ_J ⊗ Id` and `ρ_I ⊗ Id`. -/
 theorem tensMat_borderPencil {q : ℕ} (N₀ : Option ι → Matrix (Fin n) (Fin n) (Laur E))
     (κ : Matrix (Fin n) (Fin c) (Laur E)) (ρ : Matrix (Fin c) (Fin n) (Laur E))

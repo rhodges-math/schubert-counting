@@ -50,6 +50,7 @@ The axioms used by every result of the statement index.
 #print axioms Counting.schubertCat_eq
 #print axioms Counting.rankCode_mem_FP
 #print axioms Counting.isTripleCode_fpPred
+#print axioms Counting.Witness.length_labelBits_le_log
 #print axioms Counting.Witness.schubert_metricComplete
 #print axioms Counting.schubertCat_metricHard
 #print axioms Counting.schubert_le_schubertCat

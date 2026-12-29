@@ -100,7 +100,7 @@ def RunRel (SX : Fin mF → Matrix PX PX K) (SY : Fin mG → Matrix PY PY K) (eX
   ∃ T₁, IterStep SX SY eX eY b (runSignBits (a ∘ Sum.inl)) (runSignBits (a ∘ Sum.inr)) T T₁ ∧
     DigitRun SX SY eX eY b j a j T₁ T'
 
-/-- **Correctness of the run** (proof of Theorem 6.12). Let `b > 0`, let Proposition 7.86 hold
+/-- **Correctness of the run** (proof of Theorem 6.12). Let `b > 0`, let Proposition 8.35 hold
 for both lists, let `A_0(S_X, S_Y)` be invertible and let `T` be a table with `6b` coefficients
 of its `(r, c)` block. If every `|a_i| < 2^j`, then `A_a(S_X, S_Y)` is invertible, a run from
 `T` exists, and every run from `T` ends with a table with `6b` coefficients of the `(r, c)` block

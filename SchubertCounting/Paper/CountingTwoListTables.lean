@@ -7,7 +7,7 @@ import SchubertCounting.Paper.CountingFixedJoinDetSwap
 import SchubertCounting.Paper.CountingFixedJoinComputedModel
 
 /-!
-# Lemma 7.80 at the tables `A_α(S_X, S_Y)`, `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`
+# Lemma 8.29 at the tables `A_α(S_X, S_Y)`, `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`
 
 For the computed tuples `T_X`, `T_Y` (given by their codes, anchors `0`) and a pencil of size
 `1 ≤ t ≤ N`:
@@ -17,14 +17,14 @@ For the computed tuples `T_X`, `T_Y` (given by their codes, anchors `0`) and a p
 * if `A_α(T_X, T_Y)` is invertible, the block selected by rows `u`, `v` vanishes at every pair
   when the intrinsic order `productScalarIntrinsicOrder C cost u v` is `+∞`, and otherwise every
   table block is integral after multiplication by `π^{-d}` and the coefficient of `π^d` is nonzero
-  at `(T_X, T_Y)` (Lemma 7.80 (i)).
+  at `(T_X, T_Y)` (Lemma 8.29 (i)).
 
-The proof follows Lemma 7.80: with `S_X` fixed, the table pencil is a pencil in the second list over
+The proof follows Lemma 8.29: with `S_X` fixed, the table pencil is a pencil in the second list over
 `K(π)` (`passiveXCoeffs`), evaluated at `S_Y`; the preservation of determinant orders for the second
 list with bound `4 h_X s + 1` and the passive model of the generic second list give the
 invertibility, and Proposition 7.48 the orders.
 
-* `tableOrders_of_model`: **Lemma 7.80** at the tables of a specialization model.
+* `tableOrders_of_model`: **Lemma 8.29** at the tables of a specialization model.
 -/
 
 namespace Counting.OrderMin
@@ -63,7 +63,7 @@ section Model
 variable {E D S : Type} [Field E] [DivisionRing D] [Field S] [Algebra E D]
   {g r t hX hY h : ℕ}
 
-/-- **Lemma 7.80 at the tables, for a specialization model.** If the first tuple of a model
+/-- **Lemma 8.29 at the tables, for a specialization model.** If the first tuple of a model
 `M` also preserves fullness over the free extension (bound `t + 1`), then:
 * an invertible evaluation at any pair of table points forces `A_α(T_X, T_Y)` to be invertible;
 * if `A_α(T_X, T_Y)` is invertible, the block selected by rows `u`, `v` vanishes at every pair

@@ -1,15 +1,15 @@
 import SchubertCounting.Paper.CountingBitStep2Bound
 
-/-! # Constant joins and the output orders used in §7.3, for pencils of size `a ≤ s`
+/-! # Constant joins and the output orders used in §8.1, for pencils of size `a ≤ s`
 
 * `constJoin_isUnit`: `A(T(B))` is block upper triangular with two copies of `A(T)` on the
   diagonal, so invertibility at `T` gives invertibility at `T(B)` for every pencil; hence every
   constant join satisfies the hypothesis on `S` in Proposition 7.48.
 * `OutputPreservation D T s H` is the conclusion of Proposition 7.48 for the tuple `T`,
   including the invertibility of `A(T)`. It gives the hypothesis `OutputOrders` of the product
-  readback (`bit_products`), Lemma 7.72 and Proposition 7.74 for every size `1 ≤ a ≤ s`
-  (`outputOrders_of_preservation`) and the hypothesis `GenericInitial` of Lemma 7.54.
-* `bit_bound_le`: **Lemma 7.54** for pencils of size `1 ≤ a ≤ s`.
+  readback (`bit_products`), Lemma 8.21 and Proposition 8.23 for every size `1 ≤ a ≤ s`
+  (`outputOrders_of_preservation`) and the hypothesis `GenericInitial` of Lemma 8.3.
+* `bit_bound_le`: **Lemma 8.3** for pencils of size `1 ≤ a ≤ s`.
 -/
 
 namespace Counting.BitStep
@@ -68,14 +68,14 @@ theorem outputOrders_of_preservation {T : Fin m → Matrix (Fin n) (Fin n) K} {s
     obtain ⟨-, -, h₄⟩ := hP.2 hP.1 T (fun _ _ _ h => h) ha has A hA
     exact ⟨h₁, h₂, fun hne => ⟨(h₃ hne).1, ((h₄ ηr ηc).2.2 hne).2.1, (h₃ hne).2.2⟩⟩⟩
 
-/-- The output orders give the invertible initial matrices at `𝖦` used in Lemma 7.54. -/
+/-- The output orders give the invertible initial matrices at `𝖦` used in Lemma 8.3. -/
 theorem genericInitial_of_outputOrders {T : Fin m → Matrix (Fin n) (Fin n) K} {H a : ℕ}
     (hO : OutputOrders D T H a) : GenericInitial D m H a := fun A hA ηr ηc hne =>
   (((hO A hA).2 ηr ηc (fun _ => 0)).2.2 hne).1
 
-/-- **Lemma 7.54.** Let `T` satisfy the conclusion of Proposition 7.48 for the size bound `s`
+/-- **Lemma 8.3.** Let `T` satisfy the conclusion of Proposition 7.48 for the size bound `s`
 at generic size `H > 0`, let `ρ` split `𝔅`, and let `A` be an affine linear pencil of size
-`1 ≤ a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible. For the bit change (7.53), `A'(𝖦)` is
+`1 ≤ a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible. For the bit change (8.2), `A'(𝖦)` is
 invertible, and for every row `η_r` and column `η_c` the outputs `f(𝖦)` and `f'(𝖦)` are both
 zero or have minimum entry orders differing by at most `a`. -/
 theorem bit_bound_le {F J : Type} [Field F] [Fintype J] [DecidableEq J] [Nonempty J]

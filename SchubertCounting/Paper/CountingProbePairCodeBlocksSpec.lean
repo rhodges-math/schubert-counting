@@ -14,7 +14,7 @@ On the code of a pencil `C` and with the probe tuples `S_X`, `S_Y` encoded by `c
 * every finite answer fits the word width `U` (`tblRun_fits`).
 
 * `abs_loop_le`: **the growth bound** `|d_t| ≤ c (2^t - 1)` for a run starting from `d = 0` whose
-  iterations change `d` by at most `c` after doubling; with `c = 2(b + 1)` (Proposition 7.86)
+  iterations change `d` by at most `c` after doubling; with `c = 2(b + 1)` (Proposition 8.35)
   this is the bound `|d| ≤ 2(b+1)(2^{j+1} - 1)` of the proof of Theorem 6.12.
 * `tblIter_growth`: every iteration of the code changes `d - 2d_{old}` by at most `2(10b + 1)`.
 * `probePairBlocksRawS_spec`: the specification of the answers.

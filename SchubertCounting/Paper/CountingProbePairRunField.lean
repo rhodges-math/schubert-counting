@@ -1,15 +1,15 @@
 import SchubertCounting.Paper.CountingProbePairBlocksOrders
 
 /-!
-# The hypotheses of §7.2 over a finite field (proof of Theorem 6.12)
+# The hypotheses of §7.3 over a finite field (proof of Theorem 6.12)
 
-For the second list the algebra `𝔅` of §7.2 is the finite field `K` itself, with `𝔅_F = F`,
+For the second list the algebra `𝔅` of §7.3 is the finite field `K` itself, with `𝔅_F = F`,
 `𝔅_{F^{(d_z)}} = F^{(d_z)}` and `ρ` the Frobenius of `F^{(d_z)}` over `F`. All hypotheses of
 `UniSquareData.full_square_test` then hold, so the tuple of Construction 7.36 satisfies
 `SquareFit` over `K` at every positive size divisible by `h_*`.
 
 * `center_finiteDimensional_field`: a field is finite-dimensional over its center.
-* `squareFit_field`: the hypotheses of §7.2 over `K` at the tuple of Construction 7.36.
+* `squareFit_field`: the hypotheses of §7.3 over `K` at the tuple of Construction 7.36.
 -/
 
 namespace Counting.ProbePair
@@ -30,7 +30,7 @@ variable {K F L M : Type} [Field K] [Field F] [Field L] [Field M] [Fintype K]
   [Algebra K F] [Algebra F L] [Algebra F M] [Algebra L M] [Algebra K M]
   [Fintype F] [Finite L] [Finite M] [IsScalarTower F L M] [IsScalarTower K F M] {s l : ℕ}
 
-/-- **The hypotheses of §7.2 over a finite field**: with `𝔅 = K`, `𝔅_F = F`,
+/-- **The hypotheses of §7.3 over a finite field**: with `𝔅 = K`, `𝔅_F = F`,
 `𝔅_{F^{(d_z)}} = F^{(d_z)}` and `ρ` the Frobenius over `F`, the tuple `T` of Construction 7.36
 satisfies `SquareFit` over `K` at every positive size `h` divisible by `h_*`. -/
 theorem squareFit_field (U : UniSquareData K F L M s l) (hs : 0 < s) {h : ℕ} (hh : 0 < h)

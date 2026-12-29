@@ -188,7 +188,7 @@ theorem generic_normalization {e₀ : R →+* R₀} (he : HasCentralBasis e₀)
   refine ⟨P, Q, hP, hQ, hint, ?_⟩
   rwa [redMat_genEval _ hint] at hred
 
-/-- **Proposition 7.40 for pencils over `𝔅((π))`**, in the direction used in §7.2: if `A(𝖦)`
+/-- **Proposition 7.40 for pencils over `𝔅((π))`**, in the direction used in §7.3: if `A(𝖦)`
 is invertible, so is `A(T)`. -/
 theorem isUnit_tuple_of_generic {e₀ : R →+* R₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : SquareTest e₀ T s H) (hH : 0 < H)

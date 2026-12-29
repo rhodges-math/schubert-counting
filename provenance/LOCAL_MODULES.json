@@ -4149,7 +4149,7 @@
   "module": "SchubertCounting.Paper.Audit",
   "path": "SchubertCounting/Paper/Audit.lean",
   "origin_kind": "unchanged",
-  "sha256": "df57c149accde18b3612626b465f6ce3ef322c36830ac71e1f2cc65c464971d9"
+  "sha256": "2d6d7de8062d04c530776c7e10f801eceac31311461122d6f7df0e4ff28c8214"
  },
  {
   "module": "SchubertCounting.Paper.CountingAdmissible",
@@ -4389,7 +4389,7 @@
   "module": "SchubertCounting.Paper.CountingBitStep2Bound",
   "path": "SchubertCounting/Paper/CountingBitStep2Bound.lean",
   "origin_kind": "unchanged",
-  "sha256": "af674a7cda4209b2f9733599b15221aac905851d0277fa9b63a314ab87f0c6e6"
+  "sha256": "0d98b7c6e49025de6358353ed758b7f654f566b2243a9d95c1df137e75b85be6"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep2Bridge",
@@ -4401,145 +4401,145 @@
   "module": "SchubertCounting.Paper.CountingBitStep2Orders",
   "path": "SchubertCounting/Paper/CountingBitStep2Orders.lean",
   "origin_kind": "unchanged",
-  "sha256": "67f0b3c41b3d7e009eb695054238191899d6153e1dbd8d693fd4080f9c1a7af6"
+  "sha256": "c74f650116e039319c4189da85c0de6b03916abd07f2650f7d38ceb876db584d"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep2Split",
   "path": "SchubertCounting/Paper/CountingBitStep2Split.lean",
   "origin_kind": "unchanged",
-  "sha256": "8a992ea39e9b87b988b906795651cdd58d1e81346ec57139a477625965b199e9"
+  "sha256": "014ee6c6ed884682a02d48a940015edc1dc65b8b15385e70de49a442fad11b62"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep2Update",
   "path": "SchubertCounting/Paper/CountingBitStep2Update.lean",
   "origin_kind": "unchanged",
-  "sha256": "c2cbea4845ec416660bb186fe9983eabf98fdc9d030d0d79e6a357fa7fa465a8"
+  "sha256": "4e75c797bb0c467d8901bfe87fa41089188d5d11ae708c56779d946e877080ec"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundDet",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundDet.lean",
   "origin_kind": "unchanged",
-  "sha256": "d331ae0e4ff32a6f7bd9b292f4594b9713f1975cecd2e1ddec49799fc98dbb4c"
+  "sha256": "d1234566c552f501efd4422ce9f02a1256f41c5b1c85a58cf0f5595b834acdce"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundLemma",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundLemma.lean",
   "origin_kind": "unchanged",
-  "sha256": "1fcb946d58889d8b744f60419c0f69eb01a3e08b7cbbc6c0e1ff9bae3a6a0d69"
+  "sha256": "06eb60dc05d2eb637c6f6ea381a1367ffe3e9be956252c315b8056e51c9d8906"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundScale",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundScale.lean",
   "origin_kind": "unchanged",
-  "sha256": "2b2df34f19e466b11d4c866bf13372b144f6f39089a0386342d3f0f06aea76c4"
+  "sha256": "5d8bdfe8ca063aac61f3b2e4aa7681b727ec369b7271a09d9d66f4497d48ad23"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundSchur",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundSchur.lean",
   "origin_kind": "unchanged",
-  "sha256": "d9e07411a2a86abb2d7cfa456220282980eb3e0b425c7f5079e695963cd8e18f"
+  "sha256": "36b6c865c81f10d5f2c5977e5de28824fad01b8249de7bee34272bd422d420fe"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundSubst",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundSubst.lean",
   "origin_kind": "unchanged",
-  "sha256": "c66c85dadceb8457ae3e30bd99dd6e95d81845e512d90efedadea74bafa72e13"
+  "sha256": "736bbea1d70e1dff50f2fcc87d48674fa05a93e5fddcdb90a6f71616c4fae9e6"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3BoundUni",
   "path": "SchubertCounting/Paper/CountingBitStep3BoundUni.lean",
   "origin_kind": "unchanged",
-  "sha256": "576ed4c1a35e049af7440760aec9d5f80e1530bfb177315051da534c8f1cf60e"
+  "sha256": "e65f82fc2276283ddb8553670b4446aec82b4de051f75015e9e21e48eda245d4"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Columns",
   "path": "SchubertCounting/Paper/CountingBitStep3Columns.lean",
   "origin_kind": "unchanged",
-  "sha256": "708e05372c69e4b44b353698ef93383437678bb2d2adbc8891d20c2444ceb840"
+  "sha256": "bb33770c2747088c6b78c9ee275c9acfdf3904c33cdf96a023fb87e9a9ef5698"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Example",
   "path": "SchubertCounting/Paper/CountingBitStep3Example.lean",
   "origin_kind": "unchanged",
-  "sha256": "8290099fe4303f13738f38b793dcd831b2687bf06e5ed59e4cbcc445f5f5addb"
+  "sha256": "8ccd285870c484535799c7d510f700637b13b10ccd86004f479aa45d737d28d9"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3ExampleRead",
   "path": "SchubertCounting/Paper/CountingBitStep3ExampleRead.lean",
   "origin_kind": "unchanged",
-  "sha256": "236c69e8705e3d5356581075e18168866c54301fd9b8bb381f5e56d3bbb6da81"
+  "sha256": "53b6154cccbfdab049faf3b3c6a55b46c44c7a7cc9b64b39f26c5fa7c09e2162"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Factors",
   "path": "SchubertCounting/Paper/CountingBitStep3Factors.lean",
   "origin_kind": "unchanged",
-  "sha256": "e52a0eeb0186241abcf2afea4629cfe0de2de040be2fbd454dda8d4265d5e839"
+  "sha256": "c429064b2ba37e36a64af5fd983f45244f61afb27caedafd335f91cf4ef31bb2"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Probe",
   "path": "SchubertCounting/Paper/CountingBitStep3Probe.lean",
   "origin_kind": "unchanged",
-  "sha256": "feb65ef425842e5b345387c0796d3d81c23454332bc59372b4cf89f5397f121c"
+  "sha256": "1ac8f0ce25e7be4b3b4d86bcfe5cf5c6f1f83e2281024b69f59753dd9b191a60"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Recover",
   "path": "SchubertCounting/Paper/CountingBitStep3Recover.lean",
   "origin_kind": "unchanged",
-  "sha256": "2c4a8fa4e7a9591cc2e9d4f9d536c26c3cc1748d7a6155d7a4efdb161d772916"
+  "sha256": "63c3108b4763976f168d462d69cfe7f662c3f9e636dd46903400464daae5db9f"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Singular",
   "path": "SchubertCounting/Paper/CountingBitStep3Singular.lean",
   "origin_kind": "unchanged",
-  "sha256": "4a665b458d7b8caa7158522f5b876cde2c1deb334d93b698efa4c37180c6040e"
+  "sha256": "9e6eef5e33152261feb6a65af9b6f55d94ee4b53b2e15758de8220c0bd930cdd"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Uni",
   "path": "SchubertCounting/Paper/CountingBitStep3Uni.lean",
   "origin_kind": "unchanged",
-  "sha256": "d4c45302b5d2ade4283449b1ae2b7604c32cfc8b871f059b5ba0d41134081469"
+  "sha256": "65b1b52485381c59ad155badc470981261dce711e597cedc1aa37610ef404610"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStep3Update",
   "path": "SchubertCounting/Paper/CountingBitStep3Update.lean",
   "origin_kind": "unchanged",
-  "sha256": "621b431ccf698b9920a810f9db24bf785b8d757bad7209f9111bc026c9a95876"
+  "sha256": "220ebf750ea45c99c72050cf29bda546d4b3471b87644343c0dbc6eaf4fad679"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepExample",
   "path": "SchubertCounting/Paper/CountingBitStepExample.lean",
   "origin_kind": "unchanged",
-  "sha256": "96567230021195508c155ba62fba0fae15f12daab1f53ccb4ff1c9778d9e0667"
+  "sha256": "1e8b6d86ea3357f8f82d1b95dc838b3b385285c5bf74d036e35bbf8706d2cbde"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepExampleBlocks",
   "path": "SchubertCounting/Paper/CountingBitStepExampleBlocks.lean",
   "origin_kind": "unchanged",
-  "sha256": "ebc09892b3118aa6e1c81983c81d3d6bffd8a619aa02454cadc46023526b20f2"
+  "sha256": "0b91baaff8dff0ab94f1ab8119d3f69e6e76de1200a781bc28ef9850e6605989"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepFactors",
   "path": "SchubertCounting/Paper/CountingBitStepFactors.lean",
   "origin_kind": "unchanged",
-  "sha256": "d7734f2a14d23e012adffbc3f348024acfdc8b51821bd5f9e22dc694a5305ab5"
+  "sha256": "263df0ea6f00554f641e3e641b1d20e7ea60c367c60bb55eabd0b5f6fce8f7b0"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepIntegral",
   "path": "SchubertCounting/Paper/CountingBitStepIntegral.lean",
   "origin_kind": "unchanged",
-  "sha256": "54c7892499b295551a08ab5273c4a69a0650cf7430de9374829a99325ef21d9f"
+  "sha256": "2c6e525d9d6d81e5c8bdaff4ffaab23d5256bd60ffaa6583f45846b4820b43a9"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepPivots",
   "path": "SchubertCounting/Paper/CountingBitStepPivots.lean",
   "origin_kind": "unchanged",
-  "sha256": "fd75fcc4126c252c9cf3fd87e52832a452383fba23b4a60aae09dd25841b03cc"
+  "sha256": "0e48149309bdb01577c4b0090bf4da7c8eada4c67106bf32959d3e02466319b3"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepPole",
   "path": "SchubertCounting/Paper/CountingBitStepPole.lean",
   "origin_kind": "unchanged",
-  "sha256": "be6b0901e50b2ff3a094994d95c21007fc765962ab1aacbdd76c17bac5060c74"
+  "sha256": "984586116fe45b31dc2f9c91307364cccf4ec2efc2afcb680112318c2b06e513"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepProducts",
@@ -4551,19 +4551,19 @@
   "module": "SchubertCounting.Paper.CountingBitStepRowReduce",
   "path": "SchubertCounting/Paper/CountingBitStepRowReduce.lean",
   "origin_kind": "unchanged",
-  "sha256": "387ec4df22f95cae336acdb71146a4cbcf545362ee7d8aea9b85f1ea3e74d302"
+  "sha256": "08f2f7e8c622527c0fac6bd00b8f56198e4eebe678362bf2cf3951410c67570c"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepRows",
   "path": "SchubertCounting/Paper/CountingBitStepRows.lean",
   "origin_kind": "unchanged",
-  "sha256": "31f21f852fa0d29b5d65fea821fe597663c8a54e1c0233a54e42ce59bbd7afdf"
+  "sha256": "d10c97be9ca34785309b7bba8b04df9f2aba079a30e5c437b9d5578225c9b96e"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepSetup",
   "path": "SchubertCounting/Paper/CountingBitStepSetup.lean",
   "origin_kind": "unchanged",
-  "sha256": "a4fe21962b2dd10014cebe29ac34e19195a8cb071680027bf96a6c59b482d067"
+  "sha256": "e3a32d07032a23d84953950296bbef72e07cb3858e5cf02f4223377aa867e863"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepTable",
@@ -4575,13 +4575,13 @@
   "module": "SchubertCounting.Paper.CountingBitStepUpdate",
   "path": "SchubertCounting/Paper/CountingBitStepUpdate.lean",
   "origin_kind": "unchanged",
-  "sha256": "b8e4bd694ee0637154c24e87d054cc1ba5c06c4cd2264fd039881640e83e789b"
+  "sha256": "200d20fccfcb5a58b9f7d937dbc29b45f91d6752068656b212d706c3f15ed3e6"
  },
  {
   "module": "SchubertCounting.Paper.CountingBitStepWitness",
   "path": "SchubertCounting/Paper/CountingBitStepWitness.lean",
   "origin_kind": "unchanged",
-  "sha256": "c8fe2a30bca54c41a689cbb560e27dbc589d1e6a209afafc12f84a7b4c899d39"
+  "sha256": "2cd1b54b5c9cc0bcab444da78ac30ad8e350186648d39323e799b759a9f0f42d"
  },
  {
   "module": "SchubertCounting.Paper.CountingBlockChartFiber",
@@ -11463,7 +11463,7 @@
   "module": "SchubertCounting.Paper.CountingOrderMinStep",
   "path": "SchubertCounting/Paper/CountingOrderMinStep.lean",
   "origin_kind": "unchanged",
-  "sha256": "2d8852844ca77b94cf22c70043eb6ff7d6118e6bd0c888986135297e6d971809"
+  "sha256": "9aa62593e2f494c30e9a57403234d25b0f3704ff6efdf0195cb506a760f85ee6"
  },
  {
   "module": "SchubertCounting.Paper.CountingOrderPriceCentralAffine",
@@ -12219,7 +12219,7 @@
   "module": "SchubertCounting.Paper.CountingPreserve2Normalize",
   "path": "SchubertCounting/Paper/CountingPreserve2Normalize.lean",
   "origin_kind": "unchanged",
-  "sha256": "2c3468a165f38bece5b56f214f8b8a1cb9f2a2dba49b8c0e065764bccdcec7ea"
+  "sha256": "9a06fa7ab2cb72878acb84e5a52a059614bb173ffee7880cab228bef27d9d7f3"
  },
  {
   "module": "SchubertCounting.Paper.CountingPreserve2OutOrders",
@@ -12291,13 +12291,13 @@
   "module": "SchubertCounting.Paper.CountingPreserveRename",
   "path": "SchubertCounting/Paper/CountingPreserveRename.lean",
   "origin_kind": "unchanged",
-  "sha256": "8eb511de750e930e04b669090d371db9e32d85d77428558c6cdba77684959337"
+  "sha256": "9122ddb0f14dd67d7d8c52d1c9f778b243caa3f85ab69f1ad95dcf12215968c9"
  },
  {
   "module": "SchubertCounting.Paper.CountingPreserveSetup",
   "path": "SchubertCounting/Paper/CountingPreserveSetup.lean",
   "origin_kind": "unchanged",
-  "sha256": "b042efd749c438ac317417f8c19fe22eeec61b09ee7f15c10b3c7656b2fa58ad"
+  "sha256": "a02dfc609cededa1bcece3db8dbf9e9bd92c4729c798ae03016d31e26485142b"
  },
  {
   "module": "SchubertCounting.Paper.CountingPreserveTransfer",
@@ -12723,61 +12723,61 @@
   "module": "SchubertCounting.Paper.CountingProbePairBlocksClosed",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksClosed.lean",
   "origin_kind": "unchanged",
-  "sha256": "6c154a9091e6cd258e4521eae3b031a36c5345714a51e48e4f481d6cd1f4aefa"
+  "sha256": "1e1bb9dc6e657bb9fcc868c7e6b276b045eeb24b94caf1c3ead07db242401851"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksFirst",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksFirst.lean",
   "origin_kind": "unchanged",
-  "sha256": "338c9211cd900587c5c5f309e29b9af40cc4919c20793c872f9f67e97606b3a0"
+  "sha256": "8bb379b2f31a7ec5bcfc370c2c33457704f71dbe64daab9fa2f2f4b49882a40e"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksFit",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksFit.lean",
   "origin_kind": "unchanged",
-  "sha256": "e61c4c7f2a768143ee31580b298a8d29a639b5d72d816b580a98ace63242dd24"
+  "sha256": "5c96818524978bbda7941c606569341ceb72d1eb9c030389a4204dcf2c475a03"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksLemma",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksLemma.lean",
   "origin_kind": "unchanged",
-  "sha256": "43dae43e3e4c7b6009d178e79ac8f5d8ec1c0306e782b7318f45d8ef127db779"
+  "sha256": "9cfbb7a91c60ea5d0f6bc1f4cf3ac0e3bdb2379cf8b2b0174542157dbce88ab8"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksOrders",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksOrders.lean",
   "origin_kind": "unchanged",
-  "sha256": "d4710f515baafd64faa8858d43f92b320934b0ee80e28cf29051ea0f5601fc4a"
+  "sha256": "07673f015f8ca8b77f0c6fdc4d76729c92833a43e5221ad8401116fe851deec3"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksRealGen",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksRealGen.lean",
   "origin_kind": "unchanged",
-  "sha256": "135afe6afc93aed2ca9825f0755fe6bd508f27a5c5a2db21f347349c141ff204"
+  "sha256": "2ea0dc39fff5c1aeeb80db69289fa9ac07fcd0e6dd841786f9dd647c13e93dd9"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksRealMap",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksRealMap.lean",
   "origin_kind": "unchanged",
-  "sha256": "93c08fe8a561338e4bb7969bdccda087741e08d450ad4a087d8275d766fa8d18"
+  "sha256": "f8a107b567e14bc0d8bf43d1c32d7a2eab54ba0b7cbe849c88df63816dfea502"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksSecond",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksSecond.lean",
   "origin_kind": "unchanged",
-  "sha256": "19e61a0fea85453731c3770f3b2111d33b1cf48cee85a4e1da7d9c9f48a07110"
+  "sha256": "b20dcbf36b77a69483dc273c8206582e14af23bc5176ebd5169d7a1bee796260"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksSetup",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksSetup.lean",
   "origin_kind": "unchanged",
-  "sha256": "cebd977ce0f14d82436428504ba59d9ec3a86f195b906d7f01b74fa884ef90e7"
+  "sha256": "19d53e4f64d0e6f6c62c77d238ef7d734c449d079830bbeba676b7802d37d8fc"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairBlocksSplit",
   "path": "SchubertCounting/Paper/CountingProbePairBlocksSplit.lean",
   "origin_kind": "unchanged",
-  "sha256": "86373e9ea436771d8a6dd1b9307d3d9671c51d07295e52e61b11faeee45231ac"
+  "sha256": "c9259db398521d3c14170975831aa5492c6ab7d5b31b9c507d62cfeff555b4a3"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeAgree",
@@ -12795,7 +12795,7 @@
   "module": "SchubertCounting.Paper.CountingProbePairCodeAgreeX",
   "path": "SchubertCounting/Paper/CountingProbePairCodeAgreeX.lean",
   "origin_kind": "unchanged",
-  "sha256": "8af2ef707a53135b802d1d5c4a892d6b213a08630e561cff1e8136bdfc6d6e6d"
+  "sha256": "dcef0730469d03362ee89ef5f4c72fc50fd9e8ff99ab2270e4c931ff3e64f96f"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeAgreeXStep",
@@ -12807,7 +12807,7 @@
   "module": "SchubertCounting.Paper.CountingProbePairCodeAgreeY",
   "path": "SchubertCounting/Paper/CountingProbePairCodeAgreeY.lean",
   "origin_kind": "unchanged",
-  "sha256": "fa372986998171d24ec2c45c0f6e482abf407dbcf4e7d9466db592082cbd9789"
+  "sha256": "5a7ce66dee538690e02b0af92a6523f2deaef0e1f79c0e462cf977809350bbf6"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeAgreeYStep",
@@ -12819,25 +12819,25 @@
   "module": "SchubertCounting.Paper.CountingProbePairCodeBlocks",
   "path": "SchubertCounting/Paper/CountingProbePairCodeBlocks.lean",
   "origin_kind": "unchanged",
-  "sha256": "653e257ac14488d4c99bef7ffbef8d8b8342bf720819d208d9d776ce91cf2c1c"
+  "sha256": "142c2ac58b944622273443fdd51608addcc77b75ab7c86ac856e57a452ea6ed2"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeBlocksSpec",
   "path": "SchubertCounting/Paper/CountingProbePairCodeBlocksSpec.lean",
   "origin_kind": "unchanged",
-  "sha256": "cdccdbe1eade49ee3b6994d1e0850929b72d77d91bb60604fddcab2c9ac3f8ec"
+  "sha256": "9a54edc5d80a4a147f54aeaf5a0898a496b1aec016cb21cec5abeacaa950291d"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeFlat",
   "path": "SchubertCounting/Paper/CountingProbePairCodeFlat.lean",
   "origin_kind": "unchanged",
-  "sha256": "ce07529b7cd7e0a11e92fccb4a8129437fd9d88ff271a10e2dff7473bda154e1"
+  "sha256": "cac6016a8530c49c8d5c5e83f529fc7a764cb9dcac0c8b73cb032a8d6e556560"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeInit",
   "path": "SchubertCounting/Paper/CountingProbePairCodeInit.lean",
   "origin_kind": "unchanged",
-  "sha256": "69cba9c27e19bce1354ec9631e38e3a21b67cab5bbfbc1a647ec65b300310786"
+  "sha256": "dcc4b9c7add367a415329bcc7aed2327cf7d970dbba81bebce9c86f8ff63bd36"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeInitEnc",
@@ -12855,7 +12855,7 @@
   "module": "SchubertCounting.Paper.CountingProbePairCodeProbe",
   "path": "SchubertCounting/Paper/CountingProbePairCodeProbe.lean",
   "origin_kind": "unchanged",
-  "sha256": "732990153b7011a4ba38fbc8ab0cc270126cd3912b2d240de380f3371c57a30d"
+  "sha256": "0f2f58da05b206714c5644e5e534a9fd5c540cbe7ed2625d577653e27244513d"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeRun",
@@ -12879,31 +12879,31 @@
   "module": "SchubertCounting.Paper.CountingProbePairCodeSizes",
   "path": "SchubertCounting/Paper/CountingProbePairCodeSizes.lean",
   "origin_kind": "unchanged",
-  "sha256": "7671970294c491d4f2b6706994d7cefb0ead6526568e42a34671d950ffdaa74e"
+  "sha256": "cad62e22f2b6ff9d77fa35a40f249009e371a2967743294e2ca5ee271832daed"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeSolve",
   "path": "SchubertCounting/Paper/CountingProbePairCodeSolve.lean",
   "origin_kind": "unchanged",
-  "sha256": "cd785a9619774d6c7950fc7a7e54a0756c043f4f4a7c64dd2c7ced1955950b13"
+  "sha256": "3c38011bdf68ebbeb7a887a38945e3885d0f1f4793e697f15e31e5d9d8751c86"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeSolveEnc",
   "path": "SchubertCounting/Paper/CountingProbePairCodeSolveEnc.lean",
   "origin_kind": "unchanged",
-  "sha256": "cd9426c5cd9570f992c6f3398e32d3f4c6942d2f78a1e8d26e827fa6d8ad00ba"
+  "sha256": "c2fe8a29d4bddda96be5211547dd5107de05a770feb8cd5974b5a37bd705a37f"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeSolveFP",
   "path": "SchubertCounting/Paper/CountingProbePairCodeSolveFP.lean",
   "origin_kind": "unchanged",
-  "sha256": "32b3abfaf70bbf3f5faf81d76e1f7db0282fcbc0b5ab8c7431655ee43686413f"
+  "sha256": "eba3a61c032e603ab3304b25a383a992bca87f3fbadc9097ac5ef59ae053908b"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeStep",
   "path": "SchubertCounting/Paper/CountingProbePairCodeStep.lean",
   "origin_kind": "unchanged",
-  "sha256": "3805d0f4f8d05399cb61e954183eebd838854d044f01628a9bcaa596df68e6b8"
+  "sha256": "982e50589bdc5d10b8324752d2ec65721078707bfb0da2ccc62903488b9b674a"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairCodeStepEnc",
@@ -12927,19 +12927,19 @@
   "module": "SchubertCounting.Paper.CountingProbePairRunAnswer",
   "path": "SchubertCounting/Paper/CountingProbePairRunAnswer.lean",
   "origin_kind": "unchanged",
-  "sha256": "c1e9803a5a41fff76ca8743fa2a7c108863e716cc24b6504a3aaa273bde738c2"
+  "sha256": "ba5d7df68a7392f1926100fdeb11894f904a7c8e6da3f57ac0983275adecede9"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunBlocks",
   "path": "SchubertCounting/Paper/CountingProbePairRunBlocks.lean",
   "origin_kind": "unchanged",
-  "sha256": "78b3813729641581ab0d2dc30166afa3db892a0b270ff0d206b0020c9f555bb7"
+  "sha256": "1477bfde867b845973b31ecdd8dbe6d5361f62ec85c756060fa8c2dfc89572ac"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunChain",
   "path": "SchubertCounting/Paper/CountingProbePairRunChain.lean",
   "origin_kind": "unchanged",
-  "sha256": "f95ead50dd6833667644341bb3d8cec84eab600567e4ab8a4e77d5ad3ad739b6"
+  "sha256": "d1417637a515033fd1b495896d40b318f705c7d156d9400a1a8eacedaef261f0"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunCore",
@@ -12951,19 +12951,19 @@
   "module": "SchubertCounting.Paper.CountingProbePairRunDigits",
   "path": "SchubertCounting/Paper/CountingProbePairRunDigits.lean",
   "origin_kind": "unchanged",
-  "sha256": "a861dc92eba1fb71a9e0bc26c97f9345c9ec575bf481c27ac341696767b0455f"
+  "sha256": "8c59a8f37fc9c56916dc12be8f4dc693be4cf1de0b125e4015272941f42cb11d"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunDouble",
   "path": "SchubertCounting/Paper/CountingProbePairRunDouble.lean",
   "origin_kind": "unchanged",
-  "sha256": "cf119c6a0d8174fd3e5232cab201c7e9c61cacaa1ed7c598090e64a86929f890"
+  "sha256": "5cf7c5363df7abb6678eaa7f9ddd777c34ea0ea0627b1552f5fe42e76ca6f82e"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunField",
   "path": "SchubertCounting/Paper/CountingProbePairRunField.lean",
   "origin_kind": "unchanged",
-  "sha256": "dfa4ee1a985fbd897a1e7ef58e7ce0a96b3a03e3c1d3564653e4dce2c5a8cee8"
+  "sha256": "56e864784f1f62a82580603d41c4682738542d449bf222eae7d8d24aba0bc154"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunFP",
@@ -12975,19 +12975,19 @@
   "module": "SchubertCounting.Paper.CountingProbePairRunInit",
   "path": "SchubertCounting/Paper/CountingProbePairRunInit.lean",
   "origin_kind": "unchanged",
-  "sha256": "25c99fcdc347272290d4433782dd5ff3976c2719abf725fd34ef66b6ae025a04"
+  "sha256": "0b59317ae8f9450c1bdcf4323bcfeb06bd9ac267e3ee459ed11d76989a8d9491"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunIter",
   "path": "SchubertCounting/Paper/CountingProbePairRunIter.lean",
   "origin_kind": "unchanged",
-  "sha256": "fe75559ea7aef122a0adfb797f6a8bb22ccc933d993a4d2264357166ab461e5b"
+  "sha256": "f11dbc715bd81cf6793bfe48b2db0f70133fec08f678897b7c0d63800bd3f086"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunPair",
   "path": "SchubertCounting/Paper/CountingProbePairRunPair.lean",
   "origin_kind": "unchanged",
-  "sha256": "9ada44778be8862501048b6295bc815a8613828059495689c07049cb56d8491b"
+  "sha256": "d13f2644f05ea5a144230b1003b3eddd5ee75982f7a5d35095d3f132fd7a3d19"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairRunScale",
@@ -12999,145 +12999,145 @@
   "module": "SchubertCounting.Paper.CountingProbePairSolves",
   "path": "SchubertCounting/Paper/CountingProbePairSolves.lean",
   "origin_kind": "unchanged",
-  "sha256": "6f4d165cc9ed3e639f1f13abfb2fffe1fe811bf903dc6d65fdf23acb476410c5"
+  "sha256": "7904ee3d553975da04dd7249806a02674f0319f4b0ada73cfc5c935cba1effb1"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairSolvesAlg",
   "path": "SchubertCounting/Paper/CountingProbePairSolvesAlg.lean",
   "origin_kind": "unchanged",
-  "sha256": "83db08103454d945b8254d52ac860925bd64c35b04c5e699bde5202f5dd4451f"
+  "sha256": "7aeea516fb46445e70b9750a1cc06dd9137113bf6c4d44ef566f336d17c62685"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairSolvesBorder",
   "path": "SchubertCounting/Paper/CountingProbePairSolvesBorder.lean",
   "origin_kind": "unchanged",
-  "sha256": "be011cc50c1a2f7ca51840e88facdc89f0434d2c1963987659708e89c5c6aff0"
+  "sha256": "c3cd4a3893b0bea1b08469194bd20fb4ec298dd859dadd7d14ad5fb06a02cacc"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairSolvesSplit",
   "path": "SchubertCounting/Paper/CountingProbePairSolvesSplit.lean",
   "origin_kind": "unchanged",
-  "sha256": "c54633625c75273a6c262dde5fbd59311d5c13579d951c67a7ef15a290da265e"
+  "sha256": "b58c59e871e94e1ed737a4e67baf102ff0385db09ee2f90dfd17dd6d40933c58"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairSolvesTuple",
   "path": "SchubertCounting/Paper/CountingProbePairSolvesTuple.lean",
   "origin_kind": "unchanged",
-  "sha256": "f4e099cca305de5db18109fe9a148611b133866d246e3d9de130c9438528adb0"
+  "sha256": "81266e6db1a0abc49fde90539c56fa7b2ec76e74879d2163e675804dc254262f"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairSolvesUni",
   "path": "SchubertCounting/Paper/CountingProbePairSolvesUni.lean",
   "origin_kind": "unchanged",
-  "sha256": "89dcd120a6774cd2be7c5796014e4b9a852664c93f1eb8beb46ca5ba3ea37c19"
+  "sha256": "f3a5be29d959828def917d3fe4288dbb6930bfda68bf04e113144b66a9898500"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateCoeff",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateCoeff.lean",
   "origin_kind": "unchanged",
-  "sha256": "6d82781b5d325285020e173fab34d5b840d22874f919566f823bd0b1c7080821"
+  "sha256": "1e84d81d0c3df1d9bd84277c3672b7151d0846d06f42ffbcb7d2471563e0c574"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateScale",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateScale.lean",
   "origin_kind": "unchanged",
-  "sha256": "87353802cffdcbd9b0f5b4308228b5dd7df35164890d85ba32fb0e367a50f47b"
+  "sha256": "2248eb84f9e588b6c5e5b0a2692b48ba386257e1a3a6c1be96c46e2a4350df3d"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateSplit",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateSplit.lean",
   "origin_kind": "unchanged",
-  "sha256": "5dfc04a2d3d776f712a2dc251e7f2d0626b04e46a9f17fe5332233c6bbda661e"
+  "sha256": "ea4e12103b356434430d56f994d6cae56be8b4310f763a729e5e2033c73ff68c"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateStep",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateStep.lean",
   "origin_kind": "unchanged",
-  "sha256": "49da58d31536e1d9994a7c77d2867bf93eaeba82ab8e9ec9c06bab969cc35b4d"
+  "sha256": "c5b49e88f3b51f5d540692aa4f9e46d5bcf16e06fbb1b8dd40d1aa45f8214686"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateTrunc",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateTrunc.lean",
   "origin_kind": "unchanged",
-  "sha256": "d7f36790304397b7da351fd5f452a0ba7bd10ce12b3113b7dbee497c4ef654b7"
+  "sha256": "6826f22bf744e7c19dcc9fec9e8bcd4538d3f746e153c33a83473b3c04d2deb3"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateUni",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateUni.lean",
   "origin_kind": "unchanged",
-  "sha256": "d6a015f3c90f2fd0fd432da02c3781b70d5a105c68687c07eb8894e044f428f3"
+  "sha256": "2619d3ea0101e61a2e9276923baf9f37c6cb32eae3009bd7f1d6f3e9c6eb0029"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateX",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateX.lean",
   "origin_kind": "unchanged",
-  "sha256": "e2208fa5fe220fd00f1fa7a1500da781e5cedaf55f156cb52f44c678c8c16f9b"
+  "sha256": "3c77a6e01c0f733024299e6f0ce1b65136f76ffd52b3fb7c6ec201c1655aed25"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXCore",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXCore.lean",
   "origin_kind": "unchanged",
-  "sha256": "c849e313dfd9ea2ead0169ae02e5b4a9819ee0adab35ab587d0ec8d9e799353d"
+  "sha256": "00271e5c68823978579a54c91f656100b03be6311f815495410e7ce512b93edd"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXOrd",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXOrd.lean",
   "origin_kind": "unchanged",
-  "sha256": "bdfc74820db1ffe325bf47f8d2db2931ef1190cbd88f3ea8737de878f4d645ed"
+  "sha256": "e43ff7d167bcbe626d172cd02309aabb085188e5f74f140826fccb9f574afd21"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXPair",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXPair.lean",
   "origin_kind": "unchanged",
-  "sha256": "2be35898f866be0d35f9a068054e4011e877df107ca0c96823196c8e28d0d85a"
+  "sha256": "896b778ba14a970b7304c214709d8f86c38047022c4ee1edc9bd44a2009689ef"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXPencil",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXPencil.lean",
   "origin_kind": "unchanged",
-  "sha256": "967f16304b2e312a3725d688d70a65bc7781364ca9039362d2667317131bf882"
+  "sha256": "e0dbb293805148a17b8540139d7df69587671202134615e64cc8fd9d933ef955"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXSel",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXSel.lean",
   "origin_kind": "unchanged",
-  "sha256": "ffb4b30c6f3fc5f5d77b33c433cc6e5538448cdf48c46bfee773c81944b045f9"
+  "sha256": "186b880bb18f3d286e45e0ed24474bf623b3c38a5301e99888f7c44b53b117a5"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXWitCol",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXWitCol.lean",
   "origin_kind": "unchanged",
-  "sha256": "42cb1c2eb1c285ae2f4cc55c8f8f8e3b624f7de44dbc43bdd430e0c2255795fc"
+  "sha256": "a152f9e15d6274816c77c38c73ddc4787682a7350d9a495e5c29b5afa5aa5ac7"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateXWitRow",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateXWitRow.lean",
   "origin_kind": "unchanged",
-  "sha256": "7f73132da0dfbf850c1b5214778e3d3371fdee6f1267838bf6292ee2a47848b4"
+  "sha256": "697ca0296a6af12c6e1d7f16b00a349330451287667954af8043579436de618c"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateY",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateY.lean",
   "origin_kind": "unchanged",
-  "sha256": "e4cc9b47ce46eb6855d46f75a0740d13c482921cde9331b93a5ad5783876135b"
+  "sha256": "2042c1988b3914429b699d1ae35944bc5e3de437edbd1268c46ed5cfd886f980"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateYMain",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateYMain.lean",
   "origin_kind": "unchanged",
-  "sha256": "c3a856417eab8807ffdf736624762bb6fca45e865e4aff13bfdd81e3a6e16c41"
+  "sha256": "1449a975aa24db93232b65e299d10dd8d7f21e3a499b20b70525bc1dad68e4af"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateYOrd",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateYOrd.lean",
   "origin_kind": "unchanged",
-  "sha256": "c7711b813bfff5902fdeb0ea4eaf46ad0458c2836fdddbb76d3bff993091e9fe"
+  "sha256": "fd2339349542de9941ad4fb3e66f755822388daf5538ffbc721aea0e9d8aac50"
  },
  {
   "module": "SchubertCounting.Paper.CountingProbePairUpdateYPair",
   "path": "SchubertCounting/Paper/CountingProbePairUpdateYPair.lean",
   "origin_kind": "unchanged",
-  "sha256": "e33217f6be123cf9d0f5d77536056cb5ede7c56f060fec1abbfdd60afad68377"
+  "sha256": "cc05e500acf4bb715b5a33eaf21a4e287ca5c0d494b89f34675c62a3cc90d9cd"
  },
  {
   "module": "SchubertCounting.Paper.CountingPuiseux",
@@ -14757,13 +14757,13 @@
   "module": "SchubertCounting.Paper.CountingRectDivTest",
   "path": "SchubertCounting/Paper/CountingRectDivTest.lean",
   "origin_kind": "unchanged",
-  "sha256": "8443ce106c31ad111c9cef83d78958b0152b21e7ebf826e219c33577142f26aa"
+  "sha256": "409f8c743b027e041d6a8d5106bb1a12c384f0b844b404edc5cdee33ebba6d95"
  },
  {
   "module": "SchubertCounting.Paper.CountingRectDivVanishing",
   "path": "SchubertCounting/Paper/CountingRectDivVanishing.lean",
   "origin_kind": "unchanged",
-  "sha256": "1df6fda6c434203eabe323ad9a5ac248a2b59135a99cb9966452830c832c98cd"
+  "sha256": "a603de18fb791032c7661b218c114ca5c29bf7c853a55a9d430d342adab3e5f3"
  },
  {
   "module": "SchubertCounting.Paper.CountingRectObstruction",
@@ -15177,7 +15177,7 @@
   "module": "SchubertCounting.Paper.CountingScalarBlocksLemma",
   "path": "SchubertCounting/Paper/CountingScalarBlocksLemma.lean",
   "origin_kind": "unchanged",
-  "sha256": "07fbc703aa322cdd18a125d75f6870d22c7d4637d7db49217ac18f4430e1a9cc"
+  "sha256": "a6eae562b099af4ed0334538597a3b65f1f4e85b6e2e6e811ad2d2cb771586b1"
  },
  {
   "module": "SchubertCounting.Paper.CountingSchubertTransverseAvoidBoundary",
@@ -16665,37 +16665,37 @@
   "module": "SchubertCounting.Paper.CountingTwoListBorder",
   "path": "SchubertCounting/Paper/CountingTwoListBorder.lean",
   "origin_kind": "unchanged",
-  "sha256": "5aff906eca83795bf05a95fcac88f24ba0cd66c28098a1e8ad9356ad4f5f4ff8"
+  "sha256": "8d4231b156f167fd547de9f0d82bdd0d306b6883a9d1ea4c31b7261877ef50f1"
  },
  {
   "module": "SchubertCounting.Paper.CountingTwoListMiddle",
   "path": "SchubertCounting/Paper/CountingTwoListMiddle.lean",
   "origin_kind": "unchanged",
-  "sha256": "34ac0a66d41f4269ad240f2b8917b01bf914f22dde4c83e46fc0cf17cd5d07d9"
+  "sha256": "aa428e3200a334bfc252515907b2ac1e6a0a780dfbfeaf3393087027bc3d459c"
  },
  {
   "module": "SchubertCounting.Paper.CountingTwoListMiddleProfile",
   "path": "SchubertCounting/Paper/CountingTwoListMiddleProfile.lean",
   "origin_kind": "unchanged",
-  "sha256": "72f1bb7a5215c5e906cee0e7d7c908101c29f026ee37b0033bfce8145c0471b0"
+  "sha256": "f7621dbe9e984a07dd49fb4d38bc851fa6b646ea2b9a967a3f20ec89eb28ce4c"
  },
  {
   "module": "SchubertCounting.Paper.CountingTwoListMiddleTables",
   "path": "SchubertCounting/Paper/CountingTwoListMiddleTables.lean",
   "origin_kind": "unchanged",
-  "sha256": "b2a47fa683bcaf189caa8db604dea32c969d30e654b2185b59c2126c120e4a75"
+  "sha256": "46c1f1db1724ab8fb1bc96681236427e03b004b21bbfb021c1d3189076ec8ed8"
  },
  {
   "module": "SchubertCounting.Paper.CountingTwoListPairOrder",
   "path": "SchubertCounting/Paper/CountingTwoListPairOrder.lean",
   "origin_kind": "unchanged",
-  "sha256": "0b18ee30f1054aa67f046b044ef209683570cb205491311e9c088a2738b031da"
+  "sha256": "9c1fa486edab01197e51d2893c41de78f302a58c78c8b4a8b27de5a763dd8fcd"
  },
  {
   "module": "SchubertCounting.Paper.CountingTwoListTables",
   "path": "SchubertCounting/Paper/CountingTwoListTables.lean",
   "origin_kind": "unchanged",
-  "sha256": "3c68781b96acf94de537b4bbc801fb7c02a234625cea23e3617235c8e996bf51"
+  "sha256": "28bb106f2da0ad39a318ff08da706516d4794ef87d9dc43466320b8d2442d97b"
  },
  {
   "module": "SchubertCounting.Paper.CountingUniSquare2Code",
@@ -17217,7 +17217,7 @@
   "module": "SchubertCounting.Paper.CountingVectorBlocksAnswer",
   "path": "SchubertCounting/Paper/CountingVectorBlocksAnswer.lean",
   "origin_kind": "unchanged",
-  "sha256": "cbd2555cb57730c69788ab2f6fd13e803e81f6427411c2335843a873b9db292d"
+  "sha256": "e40b1a4c7526438466da2f971f175835f42acd274d3e379f1298a856b245f5f1"
  },
  {
   "module": "SchubertCounting.Paper.CountingVectorBlocksClaims",
@@ -17247,13 +17247,13 @@
   "module": "SchubertCounting.Paper.CountingVectorBlocksRun",
   "path": "SchubertCounting/Paper/CountingVectorBlocksRun.lean",
   "origin_kind": "unchanged",
-  "sha256": "2cfecc825e334a081cbad8b2c8fa67bbaec81e7112bf60f3c31bcdfc5e08bd59"
+  "sha256": "d8aab1e6ba7591d81dacda146e2488f097771ba97c21690f8f2bd16334e6264c"
  },
  {
   "module": "SchubertCounting.Paper.CountingVectorBlocksRunCorrect",
   "path": "SchubertCounting/Paper/CountingVectorBlocksRunCorrect.lean",
   "origin_kind": "unchanged",
-  "sha256": "95057b3020ecfd42f4a8b58ad8a1163451ca35ff5fe5a6b60a7659bb9c6c7671"
+  "sha256": "83d3aceae0614f029d2b25040c0f396637c8826eed1dcbe9c68047cc2513849c"
  },
  {
   "module": "SchubertCounting.Paper.CountingVectorBlocksRunFP",
@@ -17436,6 +17436,12 @@
   "sha256": "ebd4185ba7c824c6dab9b41455c277d46965f7c80096da2dfcb62f12a2a54155"
  },
  {
+  "module": "SchubertCounting.Paper.CountingWitnessCodeBits",
+  "path": "SchubertCounting/Paper/CountingWitnessCodeBits.lean",
+  "origin_kind": "unchanged",
+  "sha256": "da079b6163912cf6d92f6ec0f2d773d91b9ca5eb0bc32e5a9beefc4431d1f187"
+ },
+ {
   "module": "SchubertCounting.Paper.CountingWitnessCount",
   "path": "SchubertCounting/Paper/CountingWitnessCount.lean",
   "origin_kind": "unchanged",
@@ -17541,7 +17547,7 @@
   "module": "SchubertCounting.Paper.Main",
   "path": "SchubertCounting/Paper/Main.lean",
   "origin_kind": "unchanged",
-  "sha256": "dc651c35170e580597cae24f0320ad46c07f3f763b5c5a78e624d840e4b0d3ab"
+  "sha256": "dbbe7c9d8d58ed36ddf933ed005eb1108f7e05e6ba1d081568fec01162ce9117"
  },
  {
   "module": "SchubertCounting.Permanents.AllocationBlocks",

@@ -8,10 +8,10 @@ For bits `ε_0, …, ε_m`, one iteration replaces each exponent `α_i` by `2α_
 steps, with the same `ε_0` in both updates:
 
 1. substitute `π²` for `π` in the stored table (`PTable.double`, `6b → 12b` coefficients);
-2. update the exponents of `𝖸` by Proposition 7.86 with `k = 12b` (`yStepWith`, `→ 9b`);
-3. update the exponents of `𝖷` by Proposition 7.86 with `k = 9b` (`xStepWith`, `→ 6b`).
+2. update the exponents of `𝖸` by Proposition 8.35 with `k = 12b` (`yStepWith`, `→ 9b`);
+3. update the exponents of `𝖷` by Proposition 8.35 with `k = 9b` (`xStepWith`, `→ 6b`).
 
-The conclusion of Proposition 7.86 for either list is recorded as `YUpdates`, `XUpdates`: if
+The conclusion of Proposition 8.35 for either list is recorded as `YUpdates`, `XUpdates`: if
 `A_α(S_X, S_Y)` is invertible and `T` is a table of the `(r, c)` block of its inverse with
 `k > 3b` coefficients, then `A_{α'}(S_X, S_Y)` is invertible, the coefficient systems of the
 update are consistent, and every solution gives a table of the `(r, c)` block of
@@ -59,7 +59,7 @@ abbrev runBlock (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (r c : Fin t) : Matrix (PX × PY) (PX × PY) (Laur K) :=
   pqBlock (Ring.inverse (pairPencil C α SX SY)) r c
 
-/-- **Proposition 7.86 for the exponents of `𝖸`**, as used in the proof of Theorem 6.12. -/
+/-- **Proposition 8.35 for the exponents of `𝖸`**, as used in the proof of Theorem 6.12. -/
 def YUpdates (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (SX : Fin mF → Matrix PX PX K) (SY : Fin mG → Matrix PY PY K) (eY : Fin nY) (b : ℕ) :
     Prop :=
@@ -70,7 +70,7 @@ def YUpdates (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
       ∀ sol, YSolves SY eY b ε T sol →
         IsTable (k - 3 * b) (yStepWith b eY ε T sol) (runBlock C (yExp α ε) SX SY r c)
 
-/-- **Proposition 7.86 for the exponents of `𝖷`**, as used in the proof of Theorem 6.12. -/
+/-- **Proposition 8.35 for the exponents of `𝖷`**, as used in the proof of Theorem 6.12. -/
 def XUpdates (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (SX : Fin mF → Matrix PX PX K) (SY : Fin mG → Matrix PY PY K) (eX : Fin nX) (b : ℕ) :
     Prop :=

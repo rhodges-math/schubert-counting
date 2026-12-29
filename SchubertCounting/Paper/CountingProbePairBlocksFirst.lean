@@ -2,14 +2,14 @@ import SchubertCounting.Paper.CountingProbePairBlocksSplit
 import SchubertCounting.Paper.CountingProbePairBlocksSecond
 import SchubertCounting.Paper.CountingBitStep2Split
 
-/-! # Lemma 7.80, first comparison: `A_α(𝖷, 𝖸)` against `A_α(S_X, 𝖸)`
+/-! # Lemma 8.29, first comparison: `A_α(𝖷, 𝖸)` against `A_α(S_X, 𝖸)`
 
 Take `𝔅 = E`, the division algebra of Proposition 5.31 containing `𝖸`, and `𝖦 = 𝖷`. The
-pencil `M` of (7.81) has `M(𝖷)` and `M(S_X)` split to `A_α(𝖷, 𝖸)` and `A_α(S_X, 𝖸)`
+pencil `M` of (8.30) has `M(𝖷)` and `M(S_X)` split to `A_α(𝖷, 𝖸)` and `A_α(S_X, 𝖸)`
 (`split_generic`, `split_probe`). A square matrix is invertible iff its split image is
 (`isUnit_flat`, `isUnit_of_flat`). Proposition 7.40 shows that `M(𝖷)` is invertible iff `M(T_X)`
-is, and Lemma 7.67 that this is equivalent to the invertibility of `M(S_X)`. In the invertible
-case, Proposition 7.48 with `η_r = e_r^T`, `η_c = e_c` and (7.52) give equal minimum entry orders
+is, and Lemma 8.16 that this is equivalent to the invertibility of `M(S_X)`. In the invertible
+case, Proposition 7.48 with `η_r = e_r^T`, `η_c = e_c` and (8.1) give equal minimum entry orders
 for `M(𝖷)⁻¹_{r,c}` and `M(S_X)⁻¹_{r,c}`, and by Proposition 5.29(i) (`ordL_split_inf`) these are
 the minimum entry orders of the split blocks (`blockMinOrder_flat`, `blockMinOrder_flat_swap`).
 -/
@@ -94,8 +94,8 @@ private theorem isUnit_mapL_iff {S S' : Type*} [DivisionRing S] [DivisionRing S'
     IsUnit (X.map (mapL f)) ↔ IsUnit X :=
   OrderPrice.isUnit_matrix_map_divisionRing (mapL f) X
 
-/-- **Lemma 7.80, first comparison.** Let `E ∋ Y_j` be the division algebra of Proposition 5.31
-(`R : YAlgebra K m_F m_G h`, `h > 0`), let `T_X` satisfy the hypotheses of §7.2 for `𝔅 = E` with
+/-- **Lemma 8.29, first comparison.** Let `E ∋ Y_j` be the division algebra of Proposition 5.31
+(`R : YAlgebra K m_F m_G h`, `h > 0`), let `T_X` satisfy the hypotheses of §7.3 for `𝔅 = E` with
 size bound `s` at the generic size `h`, and let `S_X` be its probe tuple. For a pencil of size
 `1 ≤ t ≤ s`, `A_α(𝖷, 𝖸)` is invertible iff `A_α(S_X, 𝖸)` is, and in that case, for every
 `r, c ≤ t`, the blocks `A_α(𝖷, 𝖸)⁻¹_{r,c}` and `A_α(S_X, 𝖸)⁻¹_{r,c}` have the same minimum entry

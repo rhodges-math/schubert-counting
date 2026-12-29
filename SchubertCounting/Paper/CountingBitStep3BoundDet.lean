@@ -1,16 +1,16 @@
 import SchubertCounting.Paper.CountingBitStep3BoundSubst
 import SchubertCounting.Paper.CountingPreserve2OutOrders
 
-/-! # The determinant orders at `T` under one bit ((7.56), (7.57))
+/-! # The determinant orders at `T` under one bit ((8.5), (8.6))
 
 Let `T` satisfy the conclusion of Proposition 7.40 for the size bound `s` (`SquareTest`), with
 `𝔅_F` free over `𝔅` on elements commuting with `𝔅`.
 
-* (7.56) `bit_determinants`: `orddet A(T) ≤ orddet A_ε(T)`. With `P`, `Q` from Lemma 7.45 for
+* (8.5) `bit_determinants`: `orddet A(T) ≤ orddet A_ε(T)`. With `P`, `Q` from Lemma 7.45 for
   `A`, the pencil `P A_i Q` has determinant order zero at `T`, the pencil `π^{ε_i} P A_i Q` is
   integral, so it has nonnegative determinant order, and the same two changes of basis act in
   both cases (Lemma 7.25; `bit_det_le_at`).
-* (7.57) `bit_determinants_upper`: applying (7.56) to `A_ε` and `ε^* = 1 - ε` gives the pencil
+* (8.6) `bit_determinants_upper`: applying (8.5) to `A_ε` and `ε^* = 1 - ε` gives the pencil
   `π A`, so `orddet A_ε(T) ≤ orddet(π A(T)) = orddet A(T) + a h_*` (`bit_det_upper_at`).
 * `isUnit_generic_of_tuple`: Proposition 7.40 for pencils over `𝔅(π)` in the direction
   `A(T)` invertible `⇒` `A(𝖦)` invertible (through Lemma 7.45 at `T`).
@@ -25,7 +25,7 @@ noncomputable section
 variable {D : Type} [DivisionRing D] {K : Type*} [Field K] [Algebra K D] {D₀ : Type*}
   [DivisionRing D₀] {m a n s H : ℕ}
 
-/-- The bit change (7.55) commutes with changes of basis of the coefficients. -/
+/-- The bit change (8.4) commutes with changes of basis of the coefficients. -/
 theorem bitPencil_change (ε : Option (Fin m) → Bool)
     (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D)) (P Q : Matrix (Fin a) (Fin a) (Laur D)) :
     (fun i => P * bitPencil ε A i * Q) = bitPencil ε (fun i => P * A i * Q) := by
@@ -54,7 +54,7 @@ theorem bitPencil_compl (ε : Option (Fin m) → Bool)
   simp only [bitPencil, piScale_piScale_add]
   cases ε i <;> rfl
 
-/-- **(7.56) at `T`.** If `A(T)` and `A_ε(T)` have determinant orders `d` and `d'`, then
+/-- **(8.5) at `T`.** If `A(T)` and `A_ε(T)` have determinant orders `d` and `d'`, then
 `d ≤ d'`. -/
 theorem bit_det_le_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : TupleTest e₀ T s)
@@ -72,7 +72,7 @@ theorem bit_det_le_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
   have h3 := h2.nonneg (isIntMat_tensMat (isIntMat_bitPencil ε hN) T)
   linarith
 
-/-- **(7.57) at `T`.** If `A(T)` and `A_ε(T)` have determinant orders `d` and `d'`, then
+/-- **(8.6) at `T`.** If `A(T)` and `A_ε(T)` have determinant orders `d` and `d'`, then
 `d' ≤ d + a h_*`, where `h_*` is the size of `T`. -/
 theorem bit_det_upper_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : TupleTest e₀ T s)
@@ -98,7 +98,7 @@ theorem isUnit_generic_of_tuple {e₀ : D →+* D₀} (he : HasCentralBasis e₀
   obtain ⟨q, hq⟩ := exists_isOrdDet hQ
   exact (normalized_order_formula_at hT ha A hp hq hN hr).1.isUnit
 
-/-- **(7.56).** Let `A` be a pencil of size `a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible. Then
+/-- **(8.5).** Let `A` be a pencil of size `a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible. Then
 `A(T)` and `A_ε(T)` are invertible (Proposition 7.40) and `orddet A(T) ≤ orddet A_ε(T)`. -/
 theorem bit_determinants {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : SquareTest e₀ T s H) (hH : 0 < H)
@@ -114,7 +114,7 @@ theorem bit_determinants {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
   rw [detOrder_eq_finite hd, detOrder_eq_finite hd']
   exact_mod_cast bit_det_le_at he hT.tuple A ha ε hd hd'
 
-/-- **(7.57).** Under the hypotheses of (7.56), with `ε^* = 1 - ε`:
+/-- **(8.6).** Under the hypotheses of (8.5), with `ε^* = 1 - ε`:
 `orddet A_ε(T) ≤ orddet(π A(T)) = orddet A(T) + a h_*`. -/
 theorem bit_determinants_upper {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : SquareTest e₀ T s H) (hH : 0 < H)

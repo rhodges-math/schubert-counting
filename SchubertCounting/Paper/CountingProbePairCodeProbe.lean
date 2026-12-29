@@ -2,7 +2,7 @@ import SchubertCounting.Paper.CountingBitStep3Probe
 import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-!
-# The code of the probe tuple in polynomial time (Construction 7.63)
+# The code of the probe tuple in polynomial time (Construction 8.12)
 
 For a coded tuple `T = (T_1, …, T_{m_*})` of `n × n` matrices over `K` and a basis index `e`,
 the probe tuple `S = BitStep.probeTuple T e` of size `p = (m_* + 2) n` is written entry by entry
@@ -21,7 +21,7 @@ open Complexity FPLinearAlgebra LinearProgramming Matrix BitStep
 
 variable (F : FieldCode)
 
-/-- Entry `(a, b)` of `S_{f+1}` (Construction 7.63) from the code `ts` of `T`: blocks of size
+/-- Entry `(a, b)` of `S_{f+1}` (Construction 8.12) from the code `ts` of `T`: blocks of size
 `n`, `T_{f+1}` on the diagonal, `E_{ee}` in block `(0, f + 1)`, `T_{f+1} E_{ee}` in block
 `(0, m + 1)`. -/
 def probeEntryS (z ts : List Bool) (m n e f a b : ℕ) : List Bool :=
@@ -32,7 +32,7 @@ def probeEntryS (z ts : List Bool) (m n e f a b : ℕ) : List Bool :=
     (if b % n = e then FPNormRank.ryS F z ts n f (a % n) e else F.zero z)
   else F.zero z
 
-/-- **The code of the probe tuple** of Construction 7.63, of size `p = (m + 2) n`, written entry
+/-- **The code of the probe tuple** of Construction 8.12, of size `p = (m + 2) n`, written entry
 by entry from the code `ts` of `T` in the format of `FPNormRank.subCode`. -/
 def probeCodeS (z ts : List Bool) (m n e : ℕ) : List Bool :=
   (List.range (m * (((m + 2) * n) * ((m + 2) * n)))).flatMap fun v =>
@@ -151,7 +151,7 @@ theorem probeEntryS_subCode (T : Fin m → Matrix (Fin n) (Fin n) (F.K z)) (e : 
       · rw [ite_eq_right h3, ite_eq_right (fun h => h3 (hc2.mp h)), F.zero_eq]
         rfl
 
-/-- **The probe code is the code of the probe tuple** of Construction 7.63. -/
+/-- **The probe code is the code of the probe tuple** of Construction 8.12. -/
 theorem probeCodeS_subCode (T : Fin m → Matrix (Fin n) (Fin n) (F.K z)) (e : Fin n) :
     probeCodeS F z (FPNormRank.subCode F z m n T) m n e.val =
       FPNormRank.subCode F z m ((m + 2) * n) (probeTuple T e) := by

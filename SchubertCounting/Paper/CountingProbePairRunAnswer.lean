@@ -4,15 +4,15 @@ import SchubertCounting.Paper.CountingProbePairRunScale
 /-!
 # The answers of the run (proof of Theorem 6.12)
 
-Let `h` be a positive multiple of `h_0`. By Lemma 7.80, for every `α` the matrices
+Let `h` be a positive multiple of `h_0`. By Lemma 8.29, for every `α` the matrices
 `A_α(𝖷, 𝖸)` and `A_α(S_X, S_Y)` are simultaneously invertible, with blockwise equal minimum entry
-orders. The algorithm tests `A_0(S_X, S_Y)` for invertibility over `K`; by Lemma 7.80 at `α = 0`
+orders. The algorithm tests `A_0(S_X, S_Y)` for invertibility over `K`; by Lemma 8.29 at `α = 0`
 and the automorphism `𝖷_i ↦ π^{α_i} 𝖷_i`, `𝖸_j ↦ π^{α_{m_F+j}} 𝖸_j`, this decides whether
 `A_a(𝖷, 𝖸)` is invertible. If it is, a block vanishing at `α = 0` vanishes at `α = a`, so its
 minimum entry order is `+∞`; for each other block, the order stored at the end of the run is
 the minimum entry order of that block of `A_a(S_X, S_Y)⁻¹`, hence of `A_a(𝖷, 𝖸)⁻¹`.
 
-* `BlocksAgree`: the conclusion of Lemma 7.80 at `(𝖷, 𝖸)` and `(S_X, S_Y)` for exponents `α`.
+* `BlocksAgree`: the conclusion of Lemma 8.29 at `(𝖷, 𝖸)` and `(S_X, S_Y)` for exponents `α`.
 * `isUnit_answer`: the invertibility test at `α = 0` over `K`.
 * `zeroBlock_answer`: a block vanishing at `α = 0` has minimum entry order `+∞` at `a`.
 * `runBlock_answer`: the order stored by every run is the minimum entry order at `a`.
@@ -26,7 +26,7 @@ noncomputable section
 
 variable {K : Type} [Field K] {mF mG t p q h : ℕ}
 
-/-- **The conclusion of Lemma 7.80** comparing `A_α(𝖷, 𝖸)` (`scalarOrdinarySquare C α h h`) and
+/-- **The conclusion of Lemma 8.29** comparing `A_α(𝖷, 𝖸)` (`scalarOrdinarySquare C α h h`) and
 `A_α(S_X, S_Y)`: they are simultaneously invertible, and then every block of their inverses has
 the same minimum entry order. -/
 def BlocksAgree (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
@@ -46,7 +46,7 @@ theorem isUnit_answer (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t)
   (isUnit_scalarOrdinarySquare_cost C a 0).trans (hL.1.trans (isUnit_pairPencil_zero C SX SY))
 
 /-- **A block vanishing at `α = 0` has minimum entry order `+∞`** at the exponents `a`: by
-Lemma 7.80 at `α = 0`, the block of `A_0(𝖷, 𝖸)⁻¹` vanishes, and zero blocks do not depend on the
+Lemma 8.29 at `α = 0`, the block of `A_0(𝖷, 𝖸)⁻¹` vanishes, and zero blocks do not depend on the
 exponents. -/
 theorem zeroBlock_answer (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (SX : Fin mF → Matrix (Fin p) (Fin p) K) (SY : Fin mG → Matrix (Fin q) (Fin q) K)
@@ -71,8 +71,8 @@ variable [DecidableEq K] {nX nY : ℕ}
 local notation "PX" => Fin ((mF + 2) * nX)
 local notation "PY" => Fin ((mG + 2) * nY)
 
-/-- **The order stored by the run is the answer** (proof of Theorem 6.12). Let Lemma 7.80 hold at
-`α = 0` and at `α = a`, let Proposition 7.86 hold for both lists, `b > 0`, every `|a_i| < 2^j`,
+/-- **The order stored by the run is the answer** (proof of Theorem 6.12). Let Lemma 8.29 hold at
+`α = 0` and at `α = a`, let Proposition 8.35 hold for both lists, `b > 0`, every `|a_i| < 2^j`,
 and let `A_0(S_X, S_Y)` be invertible with a nonzero `(r, c)` block `B` of its inverse over `K`.
 Then a run from the initial table of `B` exists, and every run ends with the stored order
 `min_{i,j} ord_π([A_a(𝖷, 𝖸)⁻¹_{r,c}]_{ij})`. -/

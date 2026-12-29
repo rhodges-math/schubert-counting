@@ -1,19 +1,19 @@
 import SchubertCounting.Paper.CountingProbePairUpdateYOrd
 
-/-! # Proposition 7.86 for the second list, for any pencil
+/-! # Proposition 8.35 for the second list, for any pencil
 
 Let `A` be a pencil of size `1 ≤ a ≤ s` over `K(π)` with `A(𝖦)` invertible, let `T` satisfy the
-conclusions of Propositions 7.48 and Lemma 7.54, and let `S = S_T` be its probe tuple. If `T_b`
+conclusions of Propositions 7.48 and Lemma 8.3, and let `S = S_T` be its probe tuple. If `T_b`
 is a table with `k > 3b` coefficients (`b ≥ a`) of the array of `A(S)⁻¹` in rows `ρ i` and
 columns `γ j`, of minimum entry order `d`, and the bit change of `π^d A` is `π^{d+ε_0} A'`, then
 `A'(𝖦)` is invertible, the coefficient systems of `yStepWith` are consistent, and every family
 of solutions gives a table with `k - 3b` coefficients of the array of `A'(S)⁻¹`, whose minimum
 entry order `d'` satisfies `|d' - d - ε_0| ≤ a`.
 
-In Proposition 7.86, `A = A_α(S_X, ·)` of size `pt`, `A' = A_{α'}(S_X, ·)`, and the array is the
-block `A_α(S_X, S_Y)⁻¹_{r,c}`. The proof applies Proposition 7.74 to `B = π^d A`: by (7.87) the
+In Proposition 8.35, `A = A_α(S_X, ·)` of size `pt`, `A' = A_{α'}(S_X, ·)`, and the array is the
+block `A_α(S_X, S_Y)⁻¹_{r,c}`. The proof applies Proposition 8.23 to `B = π^d A`: by (8.36) the
 array of `B(S)⁻¹` is integral with the stored coefficients (`coeff_of_isTable`), `y_core`
-gives the coefficients of (7.88), and `isTable_finish` reads off `d'` (`b ≤ e ≤ 3b < k`).
+gives the coefficients of (8.37), and `isTable_finish` reads off `d'` (`b ≤ e ≤ 3b < k`).
 -/
 
 namespace Counting.ProbePair
@@ -30,7 +30,7 @@ private theorem laurCoeffMat_piScale' {ι κ : Type*} (j : ℤ) (X : Matrix ι �
     laurCoeffMat (piScale j X) t = laurCoeffMat X (t - j) :=
   Matrix.ext fun _ _ => coeffL_piPow_mul j _ t
 
-/-- **Proposition 7.86 for the exponents of `𝖸`, for any pencil.** See the module
+/-- **Proposition 8.35 for the exponents of `𝖸`, for any pencil.** See the module
 documentation. -/
 theorem y_update (hP : OutputPreservation K T s H) (hBit : BitBound K m H a) (ha : 1 ≤ a)
     (has : a ≤ s) {A A' : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur K)}

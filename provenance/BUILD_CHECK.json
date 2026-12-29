@@ -1,24 +1,30 @@
 {
  "success": true,
- "verified_utc": "2026-12-29T19:22:46.790028+00:00",
+ "verified_utc": "2026-12-29T22:22:32.471404+00:00",
  "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
  "mathlib_rev": "b2bf051988bf69448bce88722cc09a05fea31662",
  "tauceti_rev": "48fe7a5f9ba49e3b1c11a72f54f665abc128b36a",
  "entry": "SchubertCounting.Paper.Audit",
- "local_modules": 4192,
+ "local_modules": 4193,
  "vendored_complexitylib_modules": 228,
- "source_lines": 496907,
- "build_method": "python build.py --jobs 3: lake build of the imported Tau Ceti modules and of the vendored complexitylib library, then all local sources compiled with lake env lean and dependency-sensitive source fingerprints",
- "lake_phase_seconds": 793.0,
- "build_seconds": 30707.53,
+ "source_lines": 497042,
+ "build_method": "python build.py --jobs 3: lake build of the imported Tau Ceti modules and of the vendored complexitylib library, then all local sources compiled with lake env lean and dependency-sensitive source fingerprints (resumed: see resumed_build)",
+ "lake_phase_seconds": 15.22,
+ "build_seconds": 1715.56,
  "copied_local_olean_files": 0,
- "public_dependencies": "Pinned public Lake dependencies (lake-manifest.json): .lake/packages is a directory junction to the .lake/packages of a development project, which holds the same revisions, with Mathlib objects from the public Mathlib build cache. No compiled local module was reused.",
+ "public_dependencies": "Pinned public Lake dependencies (lake-manifest.json): .lake/packages is a directory junction to the .lake/packages of a development project, which holds the same revisions, with Mathlib objects from the public Mathlib build cache.",
  "origin_kinds": {
-  "unchanged": 4192
+  "unchanged": 4193
+ },
+ "resumed_build": {
+  "method": "python build.py --jobs 3 --resume in the tree of the previous clean build: a module is kept only if its dependency-sensitive source fingerprint matches a successful compilation recorded there; every other module is recompiled",
+  "kept_modules": 4040,
+  "recompiled_modules": 153,
+  "previous_clean_build_seconds": 30708
  },
  "nonfatal_compiler_warnings": 0,
  "endpoint_audit": {
-  "declarations": 836,
+  "declarations": 837,
   "axiom_free": 15,
   "axioms": [
    "Classical.choice",
@@ -27,8 +33,8 @@
   ]
  },
  "environment_axiom_audit": {
-  "local_declarations": 62225,
-  "theorems": 45020,
+  "local_declarations": 62249,
+  "theorems": 45044,
   "definitions": 16625,
   "axioms_declared": [],
   "reachable_axioms": [
@@ -39,7 +45,7 @@
  },
  "linters": {
   "command": "#lint in SchubertCounting (Batteries default linters)",
-  "declarations": 34078,
+  "declarations": 34082,
   "errors": 0
  }
 }

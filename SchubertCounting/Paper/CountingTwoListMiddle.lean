@@ -2,21 +2,21 @@ import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
 import SchubertCounting.Paper.CountingFixedJoinProductXOrder
 
 /-!
-# The middle matrix `A_α(S_X, Y)` of Lemma 7.80 after splitting
+# The middle matrix `A_α(S_X, Y)` of Lemma 8.29 after splitting
 
-Fix a constant tuple `S_X` of size `p` in the first list. The pencil (7.81) has coefficients in
+Fix a constant tuple `S_X` of size `p` in the first list. The pencil (8.30) has coefficients in
 the division algebra containing the second list; evaluated at `S_X` it is `M(S_X)`. Splitting the
-division algebra by `ρ` turns `M(S_X)` into the two-list evaluation `A_α(S_X, Y)` of (7.79),
+division algebra by `ρ` turns `M(S_X)` into the two-list evaluation `A_α(S_X, Y)` of (8.28),
 with the pencil index and the `S_X` index interchanged. Through a coefficient embedding which
 identifies the generic second list with the split passive matrices, the determinant order and
 every inverse block of the ordinary evaluation `A_α(S_X, Y)` are read from `M(S_X)`.
 
 * `split_activeX_const`: splitting `M(S_X)` gives `A_α(S_X, ·)` at the split matrices.
-* `middleSquare`: the matrix `A_α(S_X, Y)` of (7.79) at the generic second list.
+* `middleSquare`: the matrix `A_α(S_X, Y)` of (8.28) at the generic second list.
 * `middleSquare_map`: the coefficient embedding sends `A_α(S_X, Y)` to the split `M(S_X)`.
 * `detOrder_middleSquare`: `ord_π det A_α(S_X, Y) = b · ord_π det M(S_X)`.
 * `middleSquare_profile`: every inverse block of `A_α(S_X, Y)` has the order and invertible
-  initial matrix of the corresponding block of `M(X)` (Lemma 7.80 (i)).
+  initial matrix of the corresponding block of `M(X)` (Lemma 8.29 (i)).
 -/
 
 namespace Counting.OrderMin
@@ -67,8 +67,8 @@ theorem split_letterTensor_central {m n : Type*} {ι : Type*} [Fintype ι]
   rw [map_mul, splitSeries_central ρ ψ hφ, mapL_id_eq, mapL_id_eq, Matrix.scalar_apply,
     Matrix.mul_diagonal]
 
-/-- **Splitting `M(S_X)`.** After splitting, the pencil (7.81) evaluated at a constant tuple
-`S_X` is the two-list evaluation `A_α(S_X, ·)` of (7.79) at the split second-list matrices,
+/-- **Splitting `M(S_X)`.** After splitting, the pencil (8.30) evaluated at a constant tuple
+`S_X` is the two-list evaluation `A_α(S_X, ·)` of (8.28) at the split second-list matrices,
 with the pencil index and the `S_X` index interchanged. -/
 theorem split_activeX_const (ρ : D →+* Matrix (Fin b) (Fin b) F) (ψ : k →+* F)
     (hφ : ∀ x, ρ (algebraMap k D x) = Matrix.scalar (Fin b) (ψ x))
@@ -87,7 +87,7 @@ theorem split_activeX_const (ρ : D →+* Matrix (Fin b) (Fin b) F) (ψ : k →+
   · exact ψ.mapMatrix.map_one
   · rfl
 
-/-- The pencil (7.81) at a central constant tuple, written with the coefficient embedding, is
+/-- The pencil (8.30) at a central constant tuple, written with the coefficient embedding, is
 the ordinary tensor evaluation. -/
 theorem letterTensor_active_eq (C : Option (Fin g ⊕ Fin r) → Matrix (Fin t) (Fin t) (Laur k))
     (Y : Fin r → D) (X : Fin g → Matrix (Fin p) (Fin p) k) :
@@ -103,7 +103,7 @@ variable {k : Type} [Field k] {g r t p : ℕ} (a b : ℕ)
 
 local notation "𝕋" => TensorGenField k (Fin g) (Fin r) a b
 
-/-- **(7.79) at `(S_X, Y)`.** The pencil `A_α` with exponents `cost`, evaluated at a constant
+/-- **(8.28) at `(S_X, Y)`.** The pencil `A_α` with exponents `cost`, evaluated at a constant
 tuple `S_X` of size `p` in the first list and at the generic matrices `Y` of size `b` in the
 second list. Its entries lie in `K(X, Y)((π))`, where `X` has size `a`. The index order is
 (pencil, `Y`, `S_X`), as for `A_α(X, Y)` (`scalarOrdinarySquare`). -/
@@ -117,7 +117,7 @@ def middleSquare (C : Option (Fin g ⊕ Fin r) → Matrix (Fin t) (Fin t) k)
 variable {D F K : Type} [DivisionRing D] [Field F] [Field K] [Algebra k D] {a b}
 
 /-- The coefficient embedding `χ`, which sends the generic second list to the split passive
-matrices `ρ(Y_j)`, sends `A_α(S_X, Y)` to the split evaluation `M(S_X)` (Lemma 7.80). -/
+matrices `ρ(Y_j)`, sends `A_α(S_X, Y)` to the split evaluation `M(S_X)` (Lemma 8.29). -/
 theorem middleSquare_map (ρ : D →+* Matrix (Fin b) (Fin b) F) (ψ : k →+* F)
     (hφ : ∀ x, ρ (algebraMap k D x) = Matrix.scalar (Fin b) (ψ x))
     (χ : 𝕋 →+* K) (κ : F →+* K) (hχ : ∀ x, χ (algebraMap k 𝕋 x) = κ (ψ x))

@@ -1,19 +1,19 @@
 import SchubertCounting.Paper.CountingProbePairUpdateCoeff
 import SchubertCounting.Paper.CountingBitStep3Update
 
-/-! # The update of the second list (Proposition 7.86, case `𝖸`)
+/-! # The update of the second list (Proposition 8.35, case `𝖸`)
 
-Proposition 7.86 for the exponents of `𝖸` applies Proposition 7.74 directly at `S = S_Y`. Here
-this is done for any pencil `B` of size `a` over `K(π)` in `m` variables (in Proposition 7.86,
-`B` is `π^d A_α(S_X, ·)` of size `pt`), any tuple `T` (in Proposition 7.86, `T_Y`) satisfying the
-conclusions of Proposition 7.48 and Lemma 7.54, and rows `ρ i`, columns `γ j` (in Proposition
-7.86, `(r, i)` and `(c, j)`).
+Proposition 8.35 for the exponents of `𝖸` applies Proposition 8.23 directly at `S = S_Y`. Here
+this is done for any pencil `B` of size `a` over `K(π)` in `m` variables (in Proposition 8.35,
+`B` is `π^d A_α(S_X, ·)` of size `pt`), any tuple `T` (in Proposition 8.35, `T_Y`) satisfying the
+conclusions of Proposition 7.48 and Lemma 8.3, and rows `ρ i`, columns `γ j` (in Proposition
+8.35, `(r, i)` and `(c, j)`).
 
 * `yArray M ρ γ`: the `p × p` array of blocks of size `q` of `M` in rows `ρ i` and columns `γ j`
-  (the partition of `A_α(S_X, S_Y)⁻¹_{r,c}` in the proof of Lemma 7.80).
+  (the partition of `A_α(S_X, S_Y)⁻¹_{r,c}` in the proof of Lemma 8.29).
 * `y_core`: if the array at `S` is integral and the table holds its coefficients below `k`,
   then the `p²` coefficient systems of `yStepWith` are consistent, and every family of solutions
-  gives the coefficients of `π^{2b}` times the array of `B_ε` at `S` below `k` (by (7.76) for each
+  gives the coefficients of `π^{2b}` times the array of `B_ε` at `S` below `k` (by (8.25) for each
   block, applied with `η_r = e_{ρ i}^T`, `η_c = e_{γ j}`).
 -/
 
@@ -31,7 +31,7 @@ def yArray {R : Type*} (M : Matrix (Fin a × Fin q) (Fin a × Fin q) R) (ρ γ :
     Matrix (Fin p × Fin q) (Fin p × Fin q) R :=
   Matrix.of fun x y => M (ρ x.1, x.2) (γ y.1, y.2)
 
-/-- Block `(i, j)` of the array is the output for `η_r = e_{ρ i}^T`, `η_c = e_{γ j}` (7.53). -/
+/-- Block `(i, j)` of the array is the output for `η_r = e_{ρ i}^T`, `η_c = e_{γ j}` (8.2). -/
 theorem tupOut_single_yArray {B : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur K)}
     (S : Fin m → Matrix (Fin q) (Fin q) K) (ρ γ : Fin p → Fin a) (i j : Fin p) :
     tupOut B S (Pi.single (ρ i) 1) (Pi.single (γ j) 1) =
@@ -45,7 +45,7 @@ private theorem isIntMat_block {M : Matrix (Fin p × Fin q) (Fin p × Fin q) (La
     (hM : IsIntMat M) (i j : Fin p) : IsIntMat (Matrix.of fun u v => M (i, u) (j, v)) :=
   fun u v => hM (i, u) (j, v)
 
-/-- The data of (7.75) and (7.76) at `S` for the block `(i, j)`: the coefficients of the
+/-- The data of (8.24) and (8.25) at `S` for the block `(i, j)`: the coefficients of the
 congruence and the multiplier are those formed from the table. -/
 private theorem y_block (hP : OutputPreservation K T s H) (hBit : BitBound K m H a)
     (ha : 1 ≤ a) (has : a ≤ s) (hA : IsUnit (genEval B H)) (ε : Option (Fin m) → Bool)
@@ -128,12 +128,12 @@ private theorem y_block (hP : OutputPreservation K T s H) (hBit : BitBound K m H
       · rfl
     · rfl
 
-/-- **Proposition 7.86 for the exponents of `𝖸`, the computation**, for a pencil `B` of size
+/-- **Proposition 8.35 for the exponents of `𝖸`, the computation**, for a pencil `B` of size
 `1 ≤ a ≤ s` over `K(π)` in `m` variables with `B(𝖦)` invertible, a tuple `T` satisfying the
-conclusions of Proposition 7.48 and Lemma 7.54, `S = S_T` its probe tuple and `b ≥ a`. Suppose
+conclusions of Proposition 7.48 and Lemma 8.3, `S = S_T` its probe tuple and `b ≥ a`. Suppose
 that the array of `B(S)⁻¹` in rows `ρ i`, columns `γ j` is integral and that the table `T_b`
 holds its coefficients below `k`, the length of `T_b`. Then the coefficient systems of the
-update are consistent, and for every family of solutions the coefficients of (7.88) computed
+update are consistent, and for every family of solutions the coefficients of (8.37) computed
 by `yAnswer` are those of `π^{2b}` times the array of `B_ε(S)⁻¹`, below `k`. -/
 theorem y_core (hP : OutputPreservation K T s H) (hBit : BitBound K m H a) (ha : 1 ≤ a)
     (has : a ≤ s) (hA : IsUnit (genEval B H)) (ε : Option (Fin m) → Bool) (ρ γ : Fin p → Fin a)

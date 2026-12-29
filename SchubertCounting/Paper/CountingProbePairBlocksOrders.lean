@@ -2,15 +2,15 @@ import SchubertCounting.Paper.CountingProbePairBlocksSetup
 import SchubertCounting.Paper.CountingBitStep3BoundDet
 import SchubertCounting.Paper.CountingPreserve2Uni
 
-/-! # Tools for Lemma 7.80: the fit of `𝔅`, inverses under maps, block minima
+/-! # Tools for Lemma 8.29: the fit of `𝔅`, inverses under maps, block minima
 
-* `SquareFit.outputPreservation`, `SquareFit.isUnit_generic_iff`: the hypotheses of §7.2 give
+* `SquareFit.outputPreservation`, `SquareFit.isUnit_generic_iff`: the hypotheses of §7.3 give
   Propositions 7.40 and 7.48 (`OutputPreservation`); `squareFit_uni` derives them at the tuple
   of Construction 7.36 from the hypotheses of `UniSquareData.full_square_test`.
 * `inverse_map_of_mul`: a multiplicative map sends the inverse of a unit to the inverse.
 * `ordL_split_inf`: the order of an element of `𝔅((π))` is the least order of the entries of
   its split matrix (the Laurent form of Proposition 5.29(i)).
-* `minOrd_outMat_single`: by (7.52), the output for `η_r = e_a^T`, `η_c = e_b` has the minimum
+* `minOrd_outMat_single`: by (8.1), the output for `η_r = e_a^T`, `η_c = e_b` has the minimum
   entry order of the block `A⁻¹_{a,b}`.
 * `blockMinOrder_pairIndex`: the minimum entry order of a block of size `pk` is the least
   minimum entry order of its `p²` sub-blocks of size `k`.
@@ -27,7 +27,7 @@ section Fit
 variable {K : Type*} [Field K] {D : Type} [DivisionRing D] [Algebra K D] {m n s H : ℕ}
   {T : Fin m → Matrix (Fin n) (Fin n) K}
 
-/-- **Propositions 7.40 and 7.48 from the hypotheses of §7.2**: `T` satisfies the conclusion
+/-- **Propositions 7.40 and 7.48 from the hypotheses of §7.3**: `T` satisfies the conclusion
 of Proposition 7.48 (`OutputPreservation`) for pencils of size at most `s ≥ 1` over `𝔅(π)` at
 the generic size `H > 0`. -/
 theorem SquareFit.outputPreservation (hF : SquareFit D T s H) (hs : 1 ≤ s) (hH : 0 < H) :
@@ -47,7 +47,7 @@ variable {F L M : Type} [Field F] [Field L] [Field M] [Fintype K]
   [Algebra K F] [Algebra F L] [Algebra F M] [Algebra L M] [Algebra K M]
   [Fintype F] [Finite L] [Finite M] [IsScalarTower F L M] {l : ℕ}
 
-/-- **The hypotheses of §7.2 at the tuple of Construction 7.36.** Under the hypotheses of
+/-- **The hypotheses of §7.3 at the tuple of Construction 7.36.** Under the hypotheses of
 `UniSquareData.full_square_test` for `𝔅 = E` (with `𝔅_F = E₀`, `𝔅_{F^{(d_z)}} = E₂` and the
 Frobenius `ρ`), with `𝔅_F` free over `𝔅` on elements commuting with `𝔅`, the tuple `T` of
 Construction 7.36 satisfies `SquareFit` at every positive size `h` divisible by `h_*`. -/
@@ -150,7 +150,7 @@ section Blocks
 
 variable {S : Type*} [DivisionRing S]
 
-/-- **(7.52)**: the output for `η_r = e_a^T` and `η_c = e_b` has the minimum entry order of the
+/-- **(8.1)**: the output for `η_r = e_a^T` and `η_c = e_b` has the minimum entry order of the
 block `A⁻¹_{a,b}`. -/
 theorem minOrd_outMat_single {a k : ℕ} (A : Matrix (Fin a × Fin k) (Fin a × Fin k) (Laur S))
     (r c : Fin a) :

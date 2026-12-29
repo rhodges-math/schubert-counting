@@ -2,14 +2,14 @@ import SchubertCounting.Paper.CountingBitStepTable
 import SchubertCounting.Paper.CountingBitStepRows
 import SchubertCounting.Paper.CountingDigitsBounded
 
-/-! # Integral witnesses for the bit update (Lemma 7.72, (7.73))
+/-! # Integral witnesses for the bit update (Lemma 8.21, (8.22))
 
 For `S ∈ 𝒯` of size `p` and `b ≥ a` there are integral `x`, `y` with
 `π^b A'(S)⁻¹ (Id ⊗ η_c) = (Id ⊗ R) x` and `π^b (Id ⊗ η_r) A'(S)⁻¹ = y (Id ⊗ C)`. Each block is
-given by Lemma 7.70: the order test (7.71) for a row `θ` compares row `e` of the output at `T`
+given by Lemma 8.19: the order test (8.20) for a row `θ` compares row `e` of the output at `T`
 for `θ, η_c` (whose least order is the generic minimum, by Proposition 7.48) with an entry of the
 output of `A'` at `S`, whose order is at least the new generic minimum (Proposition 7.48), which
-is at most `a` smaller (Lemma 7.54).
+is at most `a` smaller (Lemma 8.3).
 -/
 
 namespace Counting.BitStep
@@ -120,7 +120,7 @@ theorem tablePoint_orders {T : Fin m → Matrix (Fin n) (Fin n) K} {e : Fin n}
   | indiv i => exact ⟨join_isUnit hT _, (h ηr ηc _).2.1, fun hne => ((h ηr ηc _).2.2 hne).2.2⟩
   | simul => exact ⟨join_isUnit hT _, (h ηr ηc _).2.1, fun hne => ((h ηr ηc _).2.2 hne).2.2⟩
 
-/-- The order test of Lemma 7.70 for one block: the generic minimum read at `T` is at most the
+/-- The order test of Lemma 8.19 for one block: the generic minimum read at `T` is at most the
 order of `π^b` times an entry of the new output at `S`. -/
 theorem block_order_test {T : Fin m → Matrix (Fin n) (Fin n) K} {e : Fin n}
     (hO : OutputOrders D T H a) (hBit : BitBound D m H a)

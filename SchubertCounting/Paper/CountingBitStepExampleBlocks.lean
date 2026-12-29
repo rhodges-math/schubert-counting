@@ -1,6 +1,6 @@
 import SchubertCounting.Paper.CountingBitStepPole
 
-/-! # Example 7.77: the products of the pole example
+/-! # Example 8.26: the products of the pole example
 
 For `A(𝖦) = π^{2j} 𝖦_1`, `η_r = η_c = π^j` and `V = T_1⁻¹` with row `r = V_{e,·}` and column
 `c = V_{·,e}`: `R = π^{-j} r`, `C = π^{-j} c`, hence `η_r R = r`, `C η_c = c`, `C A_1 R = c r`,
@@ -57,7 +57,7 @@ private theorem central_prod (a b c : ℤ) (h : a + b + c = 0) (x y : K) :
     ← mul_assoc (piPow b), piPow_mul, ← mul_assoc, piPow_mul, show a + (b + c) = 0 by omega,
     piPow_zero, one_mul, ← map_mul]
 
-/-- **Example 7.77**: `η_r R = r` and `C η_c = c`. -/
+/-- **Example 8.26**: `η_r R = r` and `C η_c = c`. -/
 theorem pole_eta_products (j : ℤ) :
     (poleEta j ᵥ* rowBlock (poleA (D := D) (2 * j)) T (poleEta j) e = fun l => alg (V e l)) ∧
       (colBlock (poleA (D := D) (2 * j)) T (poleEta j) e *ᵥ poleEta j = fun l => alg (V l e)) := by
@@ -70,7 +70,7 @@ theorem pole_eta_products (j : ℤ) :
     funext l
     exact congrFun (congrFun hf l) e
 
-/-- **Example 7.77**: `C A_1 R = c r`. -/
+/-- **Example 8.26**: `C A_1 R = c r`. -/
 theorem pole_product (j : ℤ) :
     colBlock (poleA (D := D) (2 * j)) T (poleEta j) e * poleA (2 * j) (some 0) *
       rowBlock (poleA (D := D) (2 * j)) T (poleEta j) e =

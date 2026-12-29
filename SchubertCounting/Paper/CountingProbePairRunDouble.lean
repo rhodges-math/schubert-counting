@@ -7,7 +7,7 @@ import SchubertCounting.Paper.CountingBitStepWitness
 /-!
 # The substitution `π ↦ π²` (step (i) of the proof of Theorem 6.12)
 
-By (7.79), substituting `π²` for `π` replaces `A_α(S_X, S_Y)` by `A_{2α}(S_X, S_Y)`. Since
+By (8.28), substituting `π²` for `π` replaces `A_α(S_X, S_Y)` by `A_{2α}(S_X, S_Y)`. Since
 substitution commutes with inversion, the blocks of `A_{2α}(S_X, S_Y)⁻¹` are those of
 `A_α(S_X, S_Y)⁻¹` with `π²` for `π`: the minimum entry order doubles, and a table with `k`
 coefficients becomes a table with `2k` coefficients after inserting a zero matrix after each
@@ -33,7 +33,7 @@ section Blocks
 
 variable {R : Type*} {t p q : ℕ}
 
-/-- **The `(r, c)` block** of a matrix with rows `((r, i), u)` (the order of (7.79)), with rows
+/-- **The `(r, c)` block** of a matrix with rows `((r, i), u)` (the order of (8.28)), with rows
 and columns `(i, u)`. -/
 def pqBlock (M : Matrix ((Fin t × Fin p) × Fin q) ((Fin t × Fin p) × Fin q) R)
     (r c : Fin t) : Matrix (Fin p × Fin q) (Fin p × Fin q) R :=
@@ -144,7 +144,7 @@ section Pencil
 
 variable {mF mG t p q : ℕ}
 
-/-- **(7.79) with `π²` for `π`**: substituting `π²` for `π` in `A_α(S_X, S_Y)` gives
+/-- **(8.28) with `π²` for `π`**: substituting `π²` for `π` in `A_α(S_X, S_Y)` gives
 `A_{2α}(S_X, S_Y)`. -/
 theorem pairPencil_double (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SX : Fin mF → Matrix (Fin p) (Fin p) K)

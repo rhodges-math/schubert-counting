@@ -1,6 +1,6 @@
 # Lean verification of *The Weight of Three Flags*
 
-This repository, `rhodges-math/schubert-counting` (release 1.0.0), contains a
+This repository, `rhodges-math/schubert-counting` (release 1.1.0), contains a
 Lean 4 formalization of *The Weight of Three Flags* (Reuven Hodges and Hanzhang
 Yin, 2026), [arXiv:2612.45309](https://arxiv.org/abs/2612.45309).
 
@@ -15,8 +15,9 @@ $\\#\mathrm{P}$ (Theorem 1.1); with the reduction from $\\#\mathrm{SAT}$ of
 *A Schubert Sandwich: #P-Hardness and Conditional Completeness* (Reuven Hodges
 and Hanzhang Yin, 2026),
 [arXiv:2612.11453](https://arxiv.org/abs/2612.11453), it is
-$\\#\mathrm{P}$-complete under
-polynomial-time metric reductions (Corollary 1.2). Over an algebraically closed
+$\\#\mathrm{P}$-complete under polynomial-time Turing reductions
+(Corollary 1.2), and in fact under polynomial-time metric reductions, the
+stronger form stated after the corollary and formalized here. Over an algebraically closed
 field of any characteristic, Schubert cells with respect to general complete
 flags meet transversely at every point of their intersection, and when their
 codimensions sum to $\dim\mathrm{Fl}(n)$ the intersection of the Schubert
@@ -39,8 +40,8 @@ cites from Draxl and Oki, and the reduction from $\\#\mathrm{SAT}$ to
 $\mathrm{Schubert}$ of *A Schubert Sandwich*, with the parsimonious Cook–Levin
 theorem. Every other statement of the paper is formalized too: its
 definitions, constructions, examples and remarks, its lemmas, propositions and
-corollaries, and the displayed equations its proofs use, 213 entries in all,
-listed in [docs/STATEMENTS.md](docs/STATEMENTS.md).
+corollaries, and the 101 displayed equations that its proofs cite as results,
+213 entries in all, listed in [docs/STATEMENTS.md](docs/STATEMENTS.md).
 
 These results are proved with no hypotheses beyond Lean's standard axioms. The
 development uses Lean **4.35.0-rc3**, a pinned version of **Mathlib**, and the
@@ -114,10 +115,12 @@ $\mathbb Q^b$ indexed by the lower triangular positions is ordered
 lexicographically; the paper's bases of $\mathbb Q^N$ are the case $b=N$. The
 set $\mathrm{Lab}\_\omega(\mathbf w)$ of consistent labels is given by the
 Cramer-ratio test of Lemma 2.42 over $\mathbb C$, and it is proved equal to the
-set of Definition 2.38 over every algebraically closed field
-(`consistentLabelsWrt_eq_valuation`, `IsConsistentLabel`). The chart
-permutations of the paper are $w\_0u$, $w\_0v$ and $w\_0w$, which index the labels
-in Lean.
+set of Definition 2.38 over every algebraically closed field when $\omega$
+satisfies the strict Monge inequalities (`valuationConsistentLabels_lex`,
+`IsConsistentLabel`); the comparison of Definition 2.38 with the Cramer form of
+Lemma 2.42 over one field is a separate step
+(`consistentLabelsWrt_eq_valuation`). The chart permutations of the paper are
+$w\_0u$, $w\_0v$ and $w\_0w$, which index the labels in Lean.
 
 Inputs are bitstrings (`List Bool`). A triple is encoded as in Section 6.4: the
 $3n$ entries of $u$, $v$ and $w$ in one-line notation, each a positive integer
@@ -170,9 +173,11 @@ witness. The witness of $(L,j)$ is its code of Section 6.4 padded with zeros to
 the length $p\_{\mathrm{wit}}(\lvert x\rvert)=3(\lvert x\rvert+1)^{10}$, distinct
 pairs have distinct witnesses, and for every bitstring $x$ the number of
 accepted witnesses of that length is $\mathrm{Schubert}(x)$, so that
-$\mathrm{Schubert}$ is in `RelativizedClasses.SharpP`. The triples are those
-with $n\ge1$; on the empty string, which encodes no such triple,
-$\mathrm{Schubert}$ is $0$.
+$\mathrm{Schubert}$ is in `RelativizedClasses.SharpP`. Before padding, the code
+of a pair has $O(n^4\log(n+1))$ bits, as in Section 6.4: at most
+$40n^4\log\_2(n+1)$ for $n\ge1$ (`Witness.length_labelBits_le_log`). The
+triples are those with $n\ge1$; on the empty string, which encodes no such
+triple, $\mathrm{Schubert}$ is $0$.
 
 The proof follows the paper: by Theorem 1.5 for the basis (6.18), which is
 linearly independent and strictly Monge, the pairs $(L,j)$ number
@@ -185,6 +190,7 @@ These declarations are in `Counting` and `Counting.Witness`
 [CountingWitnessTheorem.lean](SchubertCounting/Paper/CountingWitnessTheorem.lean),
 [CountingWitnessVerifier.lean](SchubertCounting/Paper/CountingWitnessVerifier.lean),
 [CountingWitnessCode.lean](SchubertCounting/Paper/CountingWitnessCode.lean),
+[CountingWitnessCodeBits.lean](SchubertCounting/Paper/CountingWitnessCodeBits.lean),
 [CountingInputCode.lean](SchubertCounting/Paper/CountingInputCode.lean),
 [CountingWeights.lean](SchubertCounting/Paper/CountingWeights.lean),
 [CountingConsistencyBasis.lean](SchubertCounting/Paper/CountingConsistencyBasis.lean)).
@@ -196,6 +202,7 @@ These declarations are in `Counting` and `Counting.Witness`
 | `Witness.verifier_iff` | The accepting witnesses on an admissible triple are the encodings of the pairs $(L,j)$ |
 | `Witness.verifier_reject` | No accepting witnesses on other inputs |
 | `Witness.witness_inj`, `Witness.length_witness` | Distinct pairs have distinct witnesses, all of length $p\_{\mathrm{wit}}(\lvert x\rvert)$ |
+| `Witness.length_labelBits_le_log` | The code of a pair has $O(n^4\log(n+1))$ bits before padding |
 | `Witness.schubert_eq_witnessCount` | $\mathrm{Schubert}(x)$ is the number of accepted witnesses |
 | `Witness.consistency_mem_P` | Theorem 6.16 for the basis (6.18) |
 | `stdWeight`, `linearIndependent_stdWeight`, `isStrictMonge_stdWeight` | Construction 6.17: the basis (6.18), linearly independent and strictly Monge |
@@ -203,10 +210,13 @@ These declarations are in `Counting` and `Counting.Witness`
 
 ### Corollary 1.2: $\\#\mathrm{P}$-completeness
 
-$\mathrm{Schubert}$ is $\\#\mathrm{P}$-complete under polynomial-time metric
+$\mathrm{Schubert}$ is $\\#\mathrm{P}$-complete under polynomial-time Turing
 reductions.
 
-The hardness, which the paper cites from *A Schubert Sandwich*, is proved here
+The Lean statement is the stronger form that the paper states right after the
+corollary: $\mathrm{Schubert}$ is $\\#\mathrm{P}$-complete under polynomial-time
+metric reductions, each of which is a Turing reduction with a single query. The
+hardness, which the paper cites from *A Schubert Sandwich*, is proved here
 by the reduction of that paper, in the
 [SchubertHardness library](#the-schuberthardness-library). That paper writes
 the rank $n$ in front of the entries of a triple; a polynomial-time map sends
@@ -224,7 +234,7 @@ These declarations are in `Counting` and `Counting.Witness`
 
 | Declaration | Result |
 | --- | --- |
-| `Witness.schubert_metricComplete` | All of Corollary 1.2 |
+| `Witness.schubert_metricComplete` | Corollary 1.2, in its stronger form for metric reductions |
 | `schubertCat_metricHard` | $\mathrm{Schubert}$ is $\\#\mathrm{P}$-hard under polynomial-time metric reductions |
 | `schubert_metricHard` | The hardness of $\mathrm{Schubert}$ on the encoding of *A Schubert Sandwich* |
 | `schubert_le_schubertCat`, `schubertCat_eq` | The two encodings reduce to each other with one query |
@@ -460,13 +470,13 @@ $Z\_{m\_F+j}=\mathbf Y\_j\otimes\mathrm{Id}\_h$. The output is a bitstring whose
 first bit is the invertibility of $A(Z)$, followed by the minima in words of a
 fixed width.
 
-The proof follows Section 7: the generic matrices are replaced by explicit
+The proof follows Sections 7 and 8: the generic matrices are replaced by explicit
 matrices over $K$, built from the rectangular test of Proposition 7.16 and the
 universal squares of Proposition 7.40, which preserve invertibility and the
 minimal orders, and the exponents, which may be exponentially large, are
-incorporated one bit at a time after doubling (Proposition 7.74), for both
-lists of variables (Proposition 7.86). The
-results of Section 7 that the paper states over $\mathfrak B(\pi)$ are stated
+incorporated one bit at a time after doubling (Proposition 8.23), for both
+lists of variables (Proposition 8.35). The
+results of Sections 7 and 8 that the paper states over $\mathfrak B(\pi)$ are stated
 over the Laurent series division ring $\mathfrak B((\pi))$.
 
 These declarations are in `Counting.ProbePair`
@@ -482,8 +492,8 @@ These declarations are in `Counting.ProbePair`
 | `ProbePair.probePairMinOrder_multiple` | Positive multiples of $h\_0$ give the same answers |
 | `rectDiv_test` | Proposition 7.16: the rectangular test |
 | `UniSquareData.full_test_generic` | Proposition 7.40 |
-| `BitStep.probe_update` | Proposition 7.74: the update by one bit |
-| `ProbePair.two_list_update_uni` | Proposition 7.86: the update for two lists |
+| `BitStep.probe_update` | Proposition 8.23: the update by one bit |
+| `ProbePair.two_list_update_uni` | Proposition 8.35: the update for two lists |
 
 ### Corollary 6.13: block values of a Gauss valuation
 
@@ -561,10 +571,10 @@ These declarations are in `Counting`, `Counting.AnchorPencil` and
 Every other statement of the paper is formalized as well. The formalized
 statements comprise:
 
-- the definitions of Sections 2 to 7, among them the incidence map and the incidence matrix, subexpressions, labels and the solutions that carry them, consistent labels, the pivot valuations and Gauss valuations;
-- the constructions, examples and remarks of Sections 2 to 7, among them the two labels of Remark 4.54, which the paper found by a computer search;
-- the lemmas, propositions and corollaries of Sections 2 to 7;
-- the displayed equations their proofs use;
+- the definitions of Sections 2 to 8, among them the incidence map and the incidence matrix, subexpressions, labels and the solutions that carry them, consistent labels, the pivot valuations and Gauss valuations;
+- the constructions, examples and remarks of Sections 2 to 8, among them the two labels of Remark 4.54, which the paper found by a computer search;
+- the lemmas, propositions and corollaries of Sections 2 to 8;
+- the displayed equations that their proofs cite as results;
 - the results it cites, among them the rank criterion for the Bruhat order (Björner and Brenti), the Marsh–Rietsch parametrization, the extension of valuations (Lang), the length and reducedness of binomial schemes (Eisenbud and Sturmfels), the local Bézout theorem of Alonso and Lombardi, the Bruhat normal form over division rings (Draxl), the valuation of the Dieudonné determinant (Draxl and Oki), and the reduction from $\\#\mathrm{SAT}$ of *A Schubert Sandwich*.
 
 [docs/STATEMENTS.md](docs/STATEMENTS.md) lists each statement, in the order of
@@ -574,6 +584,27 @@ statement or proof differs from the paper.
 Remark 4.48 is formalized through its three identities, proved for each
 exchange of pivot vectors; its interpretation of these identities through the
 spline modules of Lesnevich is outside the scope of the formalization.
+
+## Computational examples
+
+The Python script [verify_labels.py](verify_labels.py), which the paper cites,
+checks the two examples of the paper exactly, in rational arithmetic: the
+rank-fourteen triple of Remark 4.54, with two consistent labels of weights one
+and two for the basis (6.18), and the rank-seven triple of Remark 5.26 and
+Appendix A, with three consistent labels of weight one for the basis (6.18) and
+two of weights one and two for a second basis. For each list it checks the
+consistency and the weights of the labels, and it computes the Schubert
+coefficient $3$ independently by Monk's rule, so that by Theorem 1.5 each list
+is complete. It needs only the Python standard library and runs in a few
+seconds:
+
+```text
+python verify_labels.py
+```
+
+The script is separate from the Lean development, which proves independently
+that the triple of Remark 4.54 has exactly these two consistent labels
+(`RankExample.example_labels_exact`).
 
 ## Libraries
 
@@ -1319,16 +1350,17 @@ folders, their namespaces and the SHA-256 hash of every file.
 
 ### The paper
 
-[SchubertCounting/Paper/](SchubertCounting/Paper) (namespace `Counting`, 2233
+[SchubertCounting/Paper/](SchubertCounting/Paper) (namespace `Counting`, 2234
 files) contains every result of the paper, as described above. Its files cover
 the transversality of Schubert cells and the Marsh–Rietsch parametrization of
 Section 2, with labels and consistent labels; the recovery of labels and the
 counts of solutions of Section 3; the tensors of rank $N$, the three flags and
 the ramification of Section 4; the transfer to generic matrices in
 characteristic two of Section 5; the anchor pencils, the vector valuations and
-the verifier of Section 6; and the computation of orders in polynomial time of
-Section 7. The general geometric, algebraic and complexity-theoretic results
-that the paper uses are proved in the libraries.
+the verifier of Section 6; the substitutions preserving invertibility and orders
+of Section 7; and the computation of orders in polynomial time of Section 8.
+The general geometric, algebraic and complexity-theoretic results that the
+paper uses are proved in the libraries.
 
 ## Build and verify
 
@@ -1349,7 +1381,7 @@ On Windows, `py -3` can replace `python`; a short project path is recommended.
 The first setup requires internet access and space for Lean and Mathlib.
 The first command downloads public dependency caches. The Python helper first
 has Lake build the Tau Ceti modules used here and the vendored complexitylib
-files, then recompiles all **4192 local Lean modules** in dependency
+files, then recompiles all **4193 local Lean modules** in dependency
 order, and exits with a nonzero status if a module fails. The full build took
 about 8½ hours on a laptop with 16 GB of memory; fewer jobs use less memory and
 take longer. The modules that check certificates by kernel evaluation
@@ -1367,7 +1399,7 @@ python build.py --check
 A standard `lake build` target is also configured.
 
 The audit prints the transitive axiom dependencies of every declaration listed
-in [docs/STATEMENTS.md](docs/STATEMENTS.md), 836 declarations in all.
+in [docs/STATEMENTS.md](docs/STATEMENTS.md), 837 declarations in all.
 The expected axioms are only `propext`, `Classical.choice`, and `Quot.sound`.
 
 Recorded checks:
@@ -1403,9 +1435,11 @@ updating the hash inventory before that integrity check can pass again.
   (Construction 2.22 and Lemma 4.38), `CountingTriangleLattice` and
   `CountingSpan` Section 4, `CountingAnchorPencil`,
   `CountingAnchorBlock` and `CountingVectorBlocks` Section 6, and
-  `CountingProbePair` and `CountingBitStep` Section 7.
+  `CountingRectDiv` and `CountingUniSquare` Section 7, and `CountingProbePair`
+  and `CountingBitStep` Section 8.
 - `SchubertCounting/Paper/Main.lean`: imports every result of the paper.
 - `SchubertCounting/Paper/Audit.lean`: the audit described above.
+- `verify_labels.py`: the computational check of the two examples of the paper.
 - `vendor/complexitylib/`: 228 vendored source files of complexitylib, with
   their upstream records in `UPSTREAM_SOURCES.json`.
 - `LIBRARY_MANIFEST.json`: the version, folders and file hashes of the general

@@ -5,7 +5,7 @@ import SchubertCounting.Paper.CountingJoinCongruenceExactCode
 # The coded update of one list computes the update on windows
 
 On the code of a window `W` and the code of the probe tuple `S`, every coded entry of the
-system, right-hand side and readout of (7.78), (7.79) is the code of the corresponding entry
+system, right-hand side and readout of (8.27), (8.28) is the code of the corresponding entry
 over `K`; the coded column solver then returns the code of `tblUpdate`.
 
 * `tblAtS_enc`, `tupAtS_enc`: reading a coded window or tuple.

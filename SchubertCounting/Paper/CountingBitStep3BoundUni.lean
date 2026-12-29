@@ -1,7 +1,7 @@
 import SchubertCounting.Paper.CountingBitStep3BoundLemma
 import SchubertCounting.Paper.CountingPreserve2Uni
 
-/-! # Lemma 7.54 at the tuple of Construction 7.36
+/-! # Lemma 8.3 at the tuple of Construction 7.36
 
 Fix `m_* ≥ 1` and `s ≥ 1`, and let `T = (T_1, …, T_{m_*})` be the tuple of size `h_*` from
 Construction 7.36 for `K`, `s`, `m_* + 1` (`U.tuple` for `U : UniSquareData K F L M s l` with
@@ -21,11 +21,11 @@ variable {E : Type} {E₀ E₂ : Type*} [DivisionRing E] [DivisionRing E₀] [Di
   [Algebra K E] [Algebra F E₀] [Algebra F E₂] [Algebra L E₂] [Algebra M E₂]
   [IsScalarTower F L E₂] [IsScalarTower L M E₂]
 
-/-- **Lemma 7.54 (the bit bound) at the tuple of Construction 7.36.** Under the hypotheses of
+/-- **Lemma 8.3 (the bit bound) at the tuple of Construction 7.36.** Under the hypotheses of
 `UniSquareData.full_square_test`, with `𝔅_F` free over `𝔅` on elements commuting with `𝔅` and
 `𝖦` of size `h > 0` divisible by `h_*`: let `A` be an affine linear pencil of size `1 ≤ a ≤ s`
 over `𝔅(π)` with `A(𝖦)` invertible. For every `ε ∈ {0,1}^{m_*+1}` the matrix `A_ε(𝖦)` of
-(7.55) is invertible, and for every row `η_r` and column `η_c` of length `a` over `𝔅(π)` the
+(8.4) is invertible, and for every row `η_r` and column `η_c` of length `a` over `𝔅(π)` the
 products `(η_r ⊗ Id_h) A(𝖦)⁻¹ (η_c ⊗ Id_h)` and `(η_r ⊗ Id_h) A_ε(𝖦)⁻¹ (η_c ⊗ Id_h)` are both
 zero or have minimum entry orders differing by at most `a`. -/
 theorem bit_bound_uni_at (U : UniSquareData K F L M s l)
@@ -47,7 +47,7 @@ theorem bit_bound_uni_at (U : UniSquareData K F L M s l)
         minOrd (genOut (bitPencil ε A) h ηr ηc) = d' ∧ |d' - d| ≤ a) :=
   bit_bound_at hc (squareTest_uni_at U hs e₀ g hg he hb ρ hρM hρ hρg hh hdiv) hs hh A ha has hA ε
 
-/-- **Lemma 7.54 at the tuple of Construction 7.36**, for every pencil of size `1 ≤ a ≤ s`
+/-- **Lemma 8.3 at the tuple of Construction 7.36**, for every pencil of size `1 ≤ a ≤ s`
 (`BitBound`). -/
 theorem bitBound_uni_at (U : UniSquareData K F L M s l)
     [FiniteDimensional (Subring.center E) E] [FiniteDimensional (Subring.center E₀) E₀]

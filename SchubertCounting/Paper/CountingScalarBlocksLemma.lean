@@ -1,7 +1,7 @@
 import SchubertCounting.Paper.CountingScalarBlocks
 
 /-!
-# Lemma 7.80 and the independence of the multiple of `H₀` (Theorem 6.12)
+# Lemma 8.29 and the independence of the multiple of `H₀` (Theorem 6.12)
 
 For a positive multiple `h` of `H₀` with `A(Z)` invertible, the normalized determinant order
 `h⁻² ord_π det A(π^a Z)` is an integer, and every nonzero block of `A(π^a Z)⁻¹` has an invertible
@@ -10,7 +10,7 @@ Theorem 6.12 does not depend on `h`, replacing `H₀` by a positive multiple cha
 invertibility of `A(Z)` nor the minima.
 
 * `exists_costWords`: integer exponents are given by words.
-* `scalarBlocks_initial`: **Lemma 7.80**.
+* `scalarBlocks_initial`: **Lemma 8.29**.
 -/
 
 namespace Counting.ScalarBlocks
@@ -64,7 +64,7 @@ theorem exists_costWords (z : List Bool) (a : Fin (G z) ⊕ Fin (R z) → ℤ) :
     simp only [fY, j.isLt, dite_true]
     exact wordInt_word (hfit _)
 
-/-- **Lemma 7.80.** Let `H₀ ∣ h`, `h > 0`, and let `A(Z)` be invertible. For all integer
+/-- **Lemma 8.29.** Let `H₀ ∣ h`, `h > 0`, and let `A(Z)` be invertible. For all integer
 exponents `a`, the normalized determinant order `h⁻² ord_π det A(π^a Z)` is an integer, and every
 block of `A(π^a Z)⁻¹` has an exact profile at its minimum entry order: it is zero with order
 `+∞`, or its initial matrix at the order is invertible and its lower coefficients vanish. -/

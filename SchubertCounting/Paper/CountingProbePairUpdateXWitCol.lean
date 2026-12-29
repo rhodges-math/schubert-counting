@@ -2,17 +2,17 @@ import SchubertCounting.Paper.CountingProbePairUpdateXSel
 import SchubertCounting.Paper.CountingProbePairSolvesAlg
 import SchubertCounting.Paper.CountingBitStep3Factors
 
-/-! # The first witness after substituting `S_Y` (proof of Proposition 7.86, (7.89))
+/-! # The first witness after substituting `S_Y` (proof of Proposition 8.35, (8.38))
 
-Lemma 7.72 applied over `E` to `π^d M` (the pencil (7.81) of size `t` at `T_X`, `S = S_X`) gives
-an integral `x_0` over `E(π)` with `(R ⊗ Id_p) x_0 = π^b M_ε(S_X)⁻¹ (e_c ⊗ Id_p)` (7.73). For
+Lemma 8.21 applied over `E` to `π^d M` (the pencil (8.30) of size `t` at `T_X`, `S = S_X`) gives
+an integral `x_0` over `E(π)` with `(R ⊗ Id_p) x_0 = π^b M_ε(S_X)⁻¹ (e_c ⊗ Id_p)` (8.22). For
 each `i, j ≤ p`, column `j` of row block `i` is `R (Id_{h_X} ⊗ e_i^T) x_0 e_j = z` with `R`, `z`
-as in (7.89); with `N = N₁ ⊕ N₂` for the pencils `N₁ = π^d A_α(T_X, ·)` and
+as in (8.38); with `N = N₁ ⊕ N₂` for the pencils `N₁ = π^d A_α(T_X, ·)` and
 `N₂ = π^{d+ε_0} A_{α'}(S_X, ·)` (so `N(𝖸) = π^d M(T_X) ⊕ π^d M_ε(S_X)`) and the matrices
 `P = (Id_t ⊗ e_1^T, π^b (Id_t ⊗ e_i^T))`, `Q = (e_c ⊗ Id_{h_X}; 0)`, `η_c = (0; e_c ⊗ e_j)`,
-Lemma 7.82 (i) gives an integral solution after substituting `S_Y` (`two_solves_dsum_column`).
+Lemma 8.31 (i) gives an integral solution after substituting `S_Y` (`two_solves_dsum_column`).
 Placing the `p²` solutions at the positions of the entries `(i, j)` gives an integral solution of
-the first equation of (7.73) for the pencil `π^d A_α(·, S_Y)` at `T_X` (`x_witness_col`).
+the first equation of (8.22) for the pencil `π^d A_α(·, S_Y)` at `T_X` (`x_witness_col`).
 -/
 
 namespace Counting.ProbePair
@@ -96,11 +96,11 @@ theorem tensMat_fixedY_piScale (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t
 local notation "PX" => (mF + 2) * nX
 local notation "QY" => (mG + 2) * nY
 
-/-- **The first witness of (7.73) at `S_Y`** (proof of Proposition 7.86, (7.89)). Let `T_X`
-satisfy the conclusions of Proposition 7.48 and Lemma 7.54 over `E` (size `1 ≤ t ≤ s`), let
+/-- **The first witness of (8.22) at `S_Y`** (proof of Proposition 8.35, (8.38)). Let `T_X`
+satisfy the conclusions of Proposition 7.48 and Lemma 8.3 over `E` (size `1 ≤ t ≤ s`), let
 `T_Y` satisfy that of Proposition 7.48 over `K` with `(h_X + p + 1) t ≤ s_Y`, let `π^d M(𝖷)` be
 invertible and `b ≥ t`. Then for `B = π^d A_α(·, S_Y)` and the columns `γ v = (c, v)`, the
-equation `(R ⊗ Id_p) x = π^b B_ε(S_X)⁻¹ (e_c ⊗ Id_{qp})` of (7.73), with `R` formed from
+equation `(R ⊗ Id_p) x = π^b B_ε(S_X)⁻¹ (e_c ⊗ Id_{qp})` of (8.22), with `R` formed from
 `B(T_X)`, has an integral solution. -/
 theorem x_witness_col (R : YAlgebra K mF mG h)
     {TX : Fin mF → Matrix (Fin nX) (Fin nX) K} (eX : Fin nX)

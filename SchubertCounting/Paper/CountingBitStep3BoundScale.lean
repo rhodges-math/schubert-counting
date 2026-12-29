@@ -2,7 +2,7 @@ import SchubertCounting.Paper.CountingBitStepSetup
 
 /-! # Scaling the central indeterminates by powers of `π`
 
-The division ring `𝔅(𝖦, π)` of the proof of Lemma 7.54 is realized as the central fractions
+The division ring `𝔅(𝖦, π)` of the proof of Lemma 8.3 is realized as the central fractions
 `Frac (Laur D) ι` of the polynomials in the independent central indeterminates `X_i` (`i ∈ ι`)
 over `𝔅(π) = Laur D`.
 

@@ -7,8 +7,8 @@ abstract: >-
   a deterministic polynomial-time verifier whose accepting witnesses on a
   balanced permutation triple are the pairs of a consistent label and an index
   bounded by its weight, so that type A Schubert structure constants belong to
-  #P (Theorem 1.1) and are #P-complete under polynomial-time metric reductions
-  (Corollary 1.2); transversality of Schubert cells in general position on
+  #P (Theorem 1.1) and are #P-complete under polynomial-time Turing reductions
+  (Corollary 1.2), in fact under polynomial-time metric reductions; transversality of Schubert cells in general position on
   complete and partial flag varieties in arbitrary characteristic (Theorem 1.3
   and Corollary 1.4); and the weight formula expressing each structure constant
   as a sum of determinants of consistent labels, each equal to a ramification
@@ -20,7 +20,7 @@ abstract: >-
 authors:
   - family-names: Hodges
     given-names: Reuven
-version: "1.0.0"
+version: "1.1.0"
 repository-code: "https://github.com/rhodges-math/schubert-counting"
 license: Apache-2.0
 keywords:

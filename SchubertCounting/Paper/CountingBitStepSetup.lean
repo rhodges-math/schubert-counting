@@ -3,22 +3,22 @@ import SchubertCounting.Paper.CountingFixedJoinAssembly
 import SchubertCounting.Paper.CountingFixedJoinConstant
 import SchubertCounting.Paper.CountingRankOrdTrunc
 
-/-! # The setting of §7.3: bits, congruences, the block row `R` and block column `C`
+/-! # The setting of §8.1: bits, congruences, the block row `R` and block column `C`
 
-The objects of §7.3 in the setting of §7.2 (`Counting.Preserve`): a pencil
+The objects of §8.1 in the setting of §7.3 (`Counting.Preserve`): a pencil
 `A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D)` over `𝔅(π) = D((π))`, a tuple `T` of
 `n × n` matrices over `K`, evaluations `A(S) = tensMat A (optLetter S)` and outputs
 `f(S) = outMat (A(S)) η_r η_c`.
 
-* (7.53) `bitPencil ε A`: `A'_i = π^{ε_i} A_i`.
+* (8.2) `bitPencil ε A`: `A'_i = π^{ε_i} A_i`.
 * `ModPi k X Y`: `X ≡ Y (mod π^k)`.
-* (7.59) `rowBlock A T η_c e` and `colBlock A T η_r e`: the block row `R` and block column `C`
+* (8.8) `rowBlock A T η_c e` and `colBlock A T η_r e`: the block row `R` and block column `C`
   at the copy index `e` (the basis column `e_1` of the text is a general basis column `e`).
 * `coefficient_eq`: `(Id ⊗ C) A'(S) (Id ⊗ R) = ∑_i S_i ⊗ (C A'_i R)`.
 * `TablePoint T e`: the tuples of the table `𝒯`, namely `T` and the joins with upper blocks
   `B_i = P` for one `i` or `B_i = T_i P` for all `i`, where `P = E_{ee}`.
 * `OutputOrders T H a`: the conclusion of Proposition 7.48 for all pencils of size
-  `a`; `BitBound m H a`: the conclusion of Lemma 7.54.
+  `a`; `BitBound m H a`: the conclusion of Lemma 8.3.
 -/
 
 namespace Counting.BitStep
@@ -92,19 +92,19 @@ end Congruence
 
 variable {K : Type*} [Field K] [Algebra K D] {m a n p : ℕ}
 
-/-- **(7.53)** Increasing the exponents by the bits `ε`: `A'_i = π^{ε_i} A_i` for
+/-- **(8.2)** Increasing the exponents by the bits `ε`: `A'_i = π^{ε_i} A_i` for
 `0 ≤ i ≤ m` (`none` is the constant coefficient). -/
 def bitPencil (ε : Option (Fin m) → Bool) (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D)) :
     Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D) :=
   fun i => piScale ((ε i).toNat : ℤ) (A i)
 
-/-- **(7.59)** The block row `R = (e^T ⊗ Id_a) A(T)⁻¹ (Id ⊗ η_c)` of size `a × n`. -/
+/-- **(8.8)** The block row `R = (e^T ⊗ Id_a) A(T)⁻¹ (Id ⊗ η_c)` of size `a × n`. -/
 def rowBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (T : Fin m → Matrix (Fin n) (Fin n) K) (ηc : Fin a → Laur D) (e : Fin n) :
     Matrix (Fin a) (Fin n) (Laur D) :=
   rightSlice e (Ring.inverse (tensMat A (optLetter T)) * repeatCol ηc)
 
-/-- **(7.59)** The block column `C = (Id ⊗ η_r) A(T)⁻¹ (e ⊗ Id_a)` of size `n × a`. -/
+/-- **(8.8)** The block column `C = (Id ⊗ η_r) A(T)⁻¹ (e ⊗ Id_a)` of size `n × a`. -/
 def colBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (T : Fin m → Matrix (Fin n) (Fin n) K) (ηr : Fin a → Laur D) (e : Fin n) :
     Matrix (Fin n) (Fin a) (Laur D) :=
@@ -131,13 +131,13 @@ theorem leftSlice_mulVec (X : Matrix (Fin a × Fin n) (Fin a × Fin n) (Laur D))
   simp [mulVec, dotProduct, leftSlice, repeatCol, Matrix.mul_apply, Fintype.sum_prod_type,
     mul_ite]
 
-/-- **(7.59)** `η_r R` is row `e` of `f(T)`. -/
+/-- **(8.8)** `η_r R` is row `e` of `f(T)`. -/
 theorem vecMul_rowBlock (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (T : Fin m → Matrix (Fin n) (Fin n) K) (ηr ηc : Fin a → Laur D) (e : Fin n) :
     ηr ᵥ* rowBlock A T ηc e = fun j => outMat (tensMat A (optLetter T)) ηr ηc e j :=
   vecMul_rightSlice _ ηr ηc e
 
-/-- **(7.59)** `C η_c` is column `e` of `f(T)`. -/
+/-- **(8.8)** `C η_c` is column `e` of `f(T)`. -/
 theorem colBlock_mulVec (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (T : Fin m → Matrix (Fin n) (Fin n) K) (ηr ηc : Fin a → Laur D) (e : Fin n) :
     colBlock A T ηr e *ᵥ ηc = fun i => outMat (tensMat A (optLetter T)) ηr ηc i e :=
@@ -192,7 +192,7 @@ def OutputOrders (T : Fin m → Matrix (Fin n) (Fin n) K) (H a : ℕ) : Prop :=
             IsUnit (initMat (tupOut A (constJoin T B) ηr ηc)))
 
 variable (D m) in
-/-- **The conclusion of Lemma 7.54** for pencils of size `a` at the generic size `H`: the bit
+/-- **The conclusion of Lemma 8.3** for pencils of size `a` at the generic size `H`: the bit
 change keeps `A(𝖦)` invertible, and `f(𝖦)`, `f'(𝖦)` are both zero or have minimum entry orders
 differing by at most `a`. -/
 def BitBound (H a : ℕ) : Prop :=

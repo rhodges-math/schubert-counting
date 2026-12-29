@@ -4,7 +4,7 @@ import SchubertCounting.Paper.CountingProbePairCodeProbe
 /-!
 # The update of one list on codes is computed in polynomial time
 
-Every entry of the coded system, right-hand side and readout of (7.78), (7.79) is a bounded
+Every entry of the coded system, right-hand side and readout of (8.27), (8.28) is a bounded
 sum of products of entries read from the coded window and the coded probe tuple; the solve is
 the polynomial-time column solver `FixedJoin.congruenceReadS`.
 

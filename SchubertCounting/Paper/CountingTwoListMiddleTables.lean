@@ -2,7 +2,7 @@ import SchubertCounting.Paper.CountingTwoListMiddleProfile
 import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
 
 /-!
-# Lemma 7.80 for the middle matrices `A_α(S_X, Y)`, `S_X ∈ 𝒯_X`
+# Lemma 8.29 for the middle matrices `A_α(S_X, Y)`, `S_X ∈ 𝒯_X`
 
 Let `h` be a positive multiple of `h_0` and let `T_X` be the computed first tuple (given by its
 code), with anchor `0`. For every point `S_X` of `𝒯_X` (the tuple and its joins), the
@@ -11,7 +11,7 @@ of `A_α(S_X, Y)⁻¹` selected by a row and a column has the intrinsic order of
 generic block, no lower terms and an invertible initial matrix. At `S_X = T_X` the determinant
 order is `h · h_X` times the generic order.
 
-The proof follows Lemma 7.80: the generic second list is identified with the split passive
+The proof follows Lemma 8.29: the generic second list is identified with the split passive
 matrices of a cyclic division algebra of degree `h` (the coefficient embedding
 `scalarCyclicOrdinaryMap`), and Proposition 7.48 in the first list, with bound `s + 1`, is the
 fullness of `T_X` and of its joins over that division algebra.

@@ -1,17 +1,17 @@
 import SchubertCounting.Paper.CountingBitStep2Split
 
-/-! # Lemma 7.54: the change of the generic output order under one bit, for `a ≤ s`
+/-! # Lemma 8.3: the change of the generic output order under one bit, for `a ≤ s`
 
 The proof: split `𝔅` by `ρ : 𝔅 → Mat_J(F)` and take ordinary determinants of `A(𝖦)` and of the
 bordered matrix `[[A(𝖦), Id ⊗ η_c], [Id ⊗ η_r, 0]]` over `F(𝖦)((π))`. By Proposition 7.48 the
 initial matrix of `f(𝖦)` is invertible when `f(𝖦) ≠ 0`, so by the Schur complement the two
 determinant orders differ by `h |J| δ`, where `δ` is the minimum entry order of `f(𝖦)`
 (`split_border_detOrder`, `isOrdDet_flat_of_init`). Comparing coefficients of monomials in the
-entries of the generic matrices, the bit change (7.53) raises both determinant orders by amounts in
+entries of the generic matrices, the bit change (8.2) raises both determinant orders by amounts in
 `[0, a h |J|]` (`FixedJoin.ordinaryAffine_det_bit`, `FixedJoin.ordinaryAffine_border_bit`), and the
 same monomial supports show that `A'(𝖦)` is invertible and that `f(𝖦)`, `f'(𝖦)` vanish together.
 
-The only input from §7.2 is the invertibility of the initial matrices at `𝖦`
+The only input from §7.3 is the invertibility of the initial matrices at `𝖦`
 (`GenericInitial`), which Proposition 7.48 gives for all pencils of size `1 ≤ a ≤ s`.
 -/
 
@@ -99,8 +99,8 @@ private theorem card_split (a : ℕ) (J : Type) [Fintype J] (H : ℕ) :
   push_cast
   ring
 
-/-- **Lemma 7.54.** Let `A(𝖦)` be invertible at generic size `H > 0` and let `A'` be obtained by
-the bit change (7.53). Assume the initial matrices of the outputs at `𝖦` are invertible for
+/-- **Lemma 8.3.** Let `A(𝖦)` be invertible at generic size `H > 0` and let `A'` be obtained by
+the bit change (8.2). Assume the initial matrices of the outputs at `𝖦` are invertible for
 pencils of size `a` (Proposition 7.48, `GenericInitial`), and let `ρ` split `𝔅`. Then `A'(𝖦)` is
 invertible, and for every row `η_r` and column `η_c` the outputs `f(𝖦)` and `f'(𝖦)` are both zero
 or have minimum entry orders differing by at most `a`. -/

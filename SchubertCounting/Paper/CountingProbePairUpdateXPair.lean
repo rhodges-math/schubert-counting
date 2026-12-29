@@ -2,18 +2,18 @@ import SchubertCounting.Paper.CountingProbePairUpdateXOrd
 import SchubertCounting.Paper.CountingProbePairUpdateXCore
 import SchubertCounting.Paper.CountingProbePairUpdateYPair
 
-/-! # Proposition 7.86 for the exponents of `𝖷`
+/-! # Proposition 8.35 for the exponents of `𝖷`
 
 With `S_Y` fixed, `B = π^d A_α(·, S_Y)` is a pencil of size `qt` in the variables of `𝖷`; the
 `(r, c)` block of `A_α(S_X, S_Y)⁻¹` is the array `xArray` of `A_α(·, S_Y)(S_X)⁻¹`
-(`pqBlock_pairPencil_x`), and (7.54) gives `B_ε = π^{d+ε_0} A_{α'}(·, S_Y)`
+(`pqBlock_pairPencil_x`), and (8.3) gives `B_ε = π^{d+ε_0} A_{α'}(·, S_Y)`
 (`bitPencil_fixedY`). The orders and invertibility come from `E` (`x_orders`), the two
-witnesses (7.73) at `S_Y` from Lemma 7.82 (`x_witness_col`, `x_witness_row`), and `x_core`
-gives the coefficients of (7.88); `isTable_finish` reads off `d'`.
+witnesses (8.22) at `S_Y` from Lemma 8.31 (`x_witness_col`, `x_witness_row`), and `x_core`
+gives the coefficients of (8.37); `isTable_finish` reads off `d'`.
 
-* `two_list_update_x`: Proposition 7.86 for the exponents of `𝖷`.
+* `two_list_update_x`: Proposition 8.35 for the exponents of `𝖷`.
 * `xUpdates_of`: the same in the form `XUpdates` used in the proof of Theorem 6.12.
-* `two_list_update`: Proposition 7.86 for both lists with `b = ps`.
+* `two_list_update`: Proposition 8.35 for both lists with `b = ps`.
 -/
 
 namespace Counting.ProbePair
@@ -44,13 +44,13 @@ private theorem laurCoeffMat_piScale'' {ι κ : Type*} (j : ℤ) (X : Matrix ι 
     laurCoeffMat (piScale j X) n = laurCoeffMat X (n - j) :=
   Matrix.ext fun _ _ => coeffL_piPow_mul j _ n
 
-/-- **Proposition 7.86 for the exponents of `𝖷`.** Let `E ∋ 𝖸` be the division algebra of
-Lemma 7.80 (`R`, with `K` finite), let `T_X` satisfy the hypotheses of §7.2 over `E` with size
+/-- **Proposition 8.35 for the exponents of `𝖷`.** Let `E ∋ 𝖸` be the division algebra of
+Lemma 8.29 (`R`, with `K` finite), let `T_X` satisfy the hypotheses of §7.3 over `E` with size
 bound `s ≥ t ≥ 1` and `T_Y` those over `K` with size bound `2ps`, at the generic size `h > 0`,
 let `S_X`, `S_Y` be their probe tuples, `b ≥ t` and `k > 3b`. If `A_α(S_X, S_Y)` is invertible
 and `T` is a table with `k` coefficients of `A_α(S_X, S_Y)⁻¹_{r,c}` (of minimum entry order
-`d = T.ord`; (7.87)), then for the exponents `α'_i = α_i + ε_i - ε_0` of `𝖷`:
-`A_{α'}(S_X, S_Y)` is invertible, the coefficient system (7.75) formed from `T` is consistent,
+`d = T.ord`; (8.36)), then for the exponents `α'_i = α_i + ε_i - ε_0` of `𝖷`:
+`A_{α'}(S_X, S_Y)` is invertible, the coefficient system (8.24) formed from `T` is consistent,
 and every solution gives a table with `k - 3b` coefficients of `A_{α'}(S_X, S_Y)⁻¹_{r,c}` (so this
 block is nonzero), whose minimum entry order `d'` satisfies `|d' - d - ε_0| ≤ t ≤ b`. -/
 theorem two_list_update_x (R : YAlgebra K mF mG h) (hh : 0 < h)
@@ -133,7 +133,7 @@ theorem two_list_update_x (R : YAlgebra K mF mG h) (hh : 0 < h)
   rw [hstep, hfin.2]
   exact ⟨hfin.1, hdd⟩
 
-/-- **Proposition 7.86 for the exponents of `𝖷`, in the form used in the proof of Theorem 6.12**
+/-- **Proposition 8.35 for the exponents of `𝖷`, in the form used in the proof of Theorem 6.12**
 (`XUpdates`), under the hypotheses of `two_list_update_x`. -/
 theorem xUpdates_of (R : YAlgebra K mF mG h) (hh : 0 < h)
     {TX : Fin mF → Matrix (Fin nX) (Fin nX) K} (eX : Fin nX)
@@ -145,12 +145,12 @@ theorem xUpdates_of (R : YAlgebra K mF mG h) (hh : 0 < h)
     let H := two_list_update_x R hh eX eY hFX hFY ht hts C α ε r c hb hk hU hT
     ⟨H.1, H.2.1, fun sol hsol => (H.2.2 sol hsol).1⟩
 
-/-- **Proposition 7.86** (`prop:two-list-update`). Let `E ∋ 𝖸` be the division algebra of
-Lemma 7.80 (`R`, with `K` finite), let `T_X` satisfy the hypotheses of §7.2 over `E` with size
+/-- **Proposition 8.35** (`prop:two-list-update`). Let `E ∋ 𝖸` be the division algebra of
+Lemma 8.29 (`R`, with `K` finite), let `T_X` satisfy the hypotheses of §7.3 over `E` with size
 bound `s ≥ t ≥ 1` and `T_Y` those over `K` with size bound `2ps`, at the generic size `h > 0`, and
 let `S_X`, `S_Y` be their probe tuples, `b = ps` and `k > 3b`. Suppose `A_α(S_X, S_Y)` is
 invertible and `T` is a table with `k` coefficients of `A_α(S_X, S_Y)⁻¹_{r,c}` (so this block is
-nonzero with minimum entry order `d = T.ord`, and `T` holds (7.87)). For the exponents of `𝖸`
+nonzero with minimum entry order `d = T.ord`, and `T` holds (8.36)). For the exponents of `𝖸`
 (first part) or of `𝖷` (second part), with `α'_i = α_i + ε_i - ε_0`: `A_{α'}(S_X, S_Y)` is
 invertible, the coefficient systems formed from `T` are consistent, and every solution gives a
 table with `k - 3b` coefficients of `A_{α'}(S_X, S_Y)⁻¹_{r,c}` (so this block is nonzero), whose

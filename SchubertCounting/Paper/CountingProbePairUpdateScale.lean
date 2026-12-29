@@ -3,17 +3,17 @@ import SchubertCounting.Paper.CountingProbePairBlocksSecond
 import SchubertCounting.Paper.CountingProbePairRunDouble
 import SchubertCounting.Paper.CountingTwoListPairOrder
 
-/-! # The scaled pencil `π^d A_α` (proof of Proposition 7.86)
+/-! # The scaled pencil `π^d A_α` (proof of Proposition 8.35)
 
-The proof of Proposition 7.86 works with the scaled pencil `π^d A_α`: the scaling multiplies
+The proof of Proposition 8.35 works with the scaled pencil `π^d A_α`: the scaling multiplies
 the inverse by `π^{-d}`, so the `(r, c)` block of its inverse has minimum entry order zero and
-is given modulo `π^k` by the table (7.87); and applying (7.54) to it gives `π^{d+ε_0} A_{α'}`.
+is given modulo `π^k` by the table (8.36); and applying (8.3) to it gives `π^{d+ε_0} A_{α'}`.
 
 * `minOrd_piScale`: `π^j M` has minimum entry order `minOrd M + j`.
 * `inverse_diag_mul`: `(π^j X)⁻¹ = X⁻¹ π^{-j}`; `yArray_piScale`, `xArray_piScale`: the arrays
   of the inverse of a scaled pencil.
 * `coeff_of_isTable`: the table holds the coefficients of `π^{-d} M` below `k`.
-* `bitPencil_fixedX`: (7.54) applied to `π^d A_α(S_X, ·)` with the bits of the second list gives
+* `bitPencil_fixedX`: (8.3) applied to `π^d A_α(S_X, ·)` with the bits of the second list gives
   `π^{d+ε_0} A_{α'}(S_X, ·)`.
 * `pqBlock_pairPencil`: the `(r, c)` block of `A_α(S_X, S_Y)⁻¹` is the array of the inverse of
   the pencil of size `pt` evaluated at `S_Y`, in rows `(r, i)` and columns `(c, j)`.
@@ -138,7 +138,7 @@ theorem xArray_piScale (B : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur K))
   rfl
 
 /-- A table of `M` holds the coefficients of `π^{-d} M` below `k`, and `π^{-d} M` is integral
-(the matrix (7.87)). -/
+(the matrix (8.36)). -/
 theorem coeff_of_isTable {ι : Type*} [Fintype ι] {k : ℕ} {T : PTable K ι}
     {M : Matrix ι ι (Laur K)} (hT : IsTable k T M) :
     IsIntMat (piScale (-T.ord) M) ∧
@@ -161,7 +161,7 @@ private theorem piPow_mul_C (u v : ℤ) (c : Laur K) :
     piPow u * (c * piPow v) = c * piPow (u + v) := by
   rw [← mul_assoc, piPow_comm, mul_assoc, piPow_mul]
 
-/-- **(7.54) for the second list applied to `π^d A_α(S_X, ·)`**: if `α'` agrees with `α` on
+/-- **(8.3) for the second list applied to `π^d A_α(S_X, ·)`**: if `α'` agrees with `α` on
 the first list and `α'_{m_F+j} + ε_0 = α_{m_F+j} + ε_j`, the bit change gives
 `π^{d+ε_0} A_{α'}(S_X, ·)`. -/
 theorem bitPencil_fixedX (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)

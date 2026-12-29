@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStepIntegral
 
-/-! # The pivot submatrix of Lemma 7.70
+/-! # The pivot submatrix of Lemma 8.19
 
 The pivot columns `J` of the row reduction are independent; some rows `I` give an invertible
-submatrix `R_{I,J}` of size the rank `r` of `R`, and whenever the order test (7.71) holds the
+submatrix `R_{I,J}` of size the rank `r` of `R`, and whenever the order test (8.20) holds the
 integral solution is `x_J = R_{I,J}⁻¹ z_I` with all other coordinates zero.
 -/
 
@@ -33,7 +33,7 @@ variable {a n : ℕ}
 
 /-- The pivot data of a complete row reduction: an invertible submatrix `R_{I,J}` whose size
 is the rank of `R`, a factorization of `R` through its columns `J`, and the solution formula
-`x_J = R_{I,J}⁻¹ z_I` under the order test (7.71). -/
+`x_J = R_{I,J}⁻¹ z_I` under the order test (8.20). -/
 theorem exists_pivot_minor (R : Matrix (Fin a) (Fin n) (Laur D)) :
     ∃ (r : ℕ) (I : Fin r → Fin a) (J : Fin r → Fin n) (P : (Matrix (Fin r) (Fin r) (Laur D))ˣ),
       P.val = R.submatrix I J ∧ Function.Injective J ∧
@@ -137,8 +137,8 @@ theorem exists_pivot_minor (R : Matrix (Fin a) (Fin n) (Laur D)) :
   rw [hxeq]
   exact ⟨hint, hsol⟩
 
-/-- **Lemma 7.70**, second assertion (columns): if `R` has rank `r`, there is an
-invertible `r × r` submatrix `R_{I,J}` such that, whenever the order test (7.71) holds, the
+/-- **Lemma 8.19**, second assertion (columns): if `R` has rank `r`, there is an
+invertible `r × r` submatrix `R_{I,J}` such that, whenever the order test (8.20) holds, the
 column with `x_J = R_{I,J}⁻¹ z_I` and all other coordinates zero is an integral solution of
 `R x = z`. For `r = 0` this says that `z = 0`. -/
 theorem integral_columns_pivots (R : Matrix (Fin a) (Fin n) (Laur D)) (r : ℕ)

@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStepWitness
 
-/-! # Lemma 7.72: integral factors of the updated inverse
+/-! # Lemma 8.21: integral factors of the updated inverse
 
-The identities (7.73) `π^b A'(S)⁻¹ (Id_p ⊗ η_c) = (Id_p ⊗ R) x` and
-`π^b (Id_p ⊗ η_r) A'(S)⁻¹ = y (Id_p ⊗ C)` with integral `x`, `y`, block by block from Lemma 7.70,
+The identities (8.22) `π^b A'(S)⁻¹ (Id_p ⊗ η_c) = (Id_p ⊗ R) x` and
+`π^b (Id_p ⊗ η_r) A'(S)⁻¹ = y (Id_p ⊗ C)` with integral `x`, `y`, block by block from Lemma 8.19,
 including the choice of blocks `x_J = R_{I,J}⁻¹ z_I` (zero off `J`) and its row analogue.
 -/
 
@@ -55,7 +55,7 @@ private theorem ne_zero_of_gen (hO : OutputOrders D T H a) (hA : IsUnit (genEval
   rw [← minOrd_eq_top, ((hO A hA).2 ηr ηc 0).1, minOrd_eq_top]
   exact h
 
-/-- The order test (7.71) for the block row `R` and every column block of
+/-- The order test (8.20) for the block row `R` and every column block of
 `π^b A'(S)⁻¹ (Id ⊗ η_c)`. -/
 theorem col_test (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) (hS : TablePoint T e S)
@@ -68,7 +68,7 @@ theorem col_test (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
   have hT := tablePoint_orders hO hA (TablePoint.base (e := e)) θ ηc
   exact row_inf_le_minOrd (ne_zero_of_gen hO hA hg) (hT.2.2 hg) e
 
-/-- The row order test of Lemma 7.70 for the block column `C` and every row block of
+/-- The row order test of Lemma 8.19 for the block column `C` and every row block of
 `π^b (Id ⊗ η_r) A'(S)⁻¹`. -/
 theorem row_test (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) (hS : TablePoint T e S)
@@ -96,8 +96,8 @@ private theorem blocks_mul_copyDiag (C : Matrix (Fin n) (Fin a) (Laur D))
       (yb c' c ᵥ* C) k := by
   simp [copyDiag, Matrix.mul_apply, Fintype.sum_prod_type, vecMul, dotProduct, mul_ite]
 
-/-- **Lemma 7.72.** For `S ∈ 𝒯` of size `p` and `b ≥ a` there are integral matrices `x` and `y`
-with **(7.73)** `π^b A'(S)⁻¹ (Id_p ⊗ η_c) = (Id_p ⊗ R) x` and
+/-- **Lemma 8.21.** For `S ∈ 𝒯` of size `p` and `b ≥ a` there are integral matrices `x` and `y`
+with **(8.22)** `π^b A'(S)⁻¹ (Id_p ⊗ η_c) = (Id_p ⊗ R) x` and
 `π^b (Id_p ⊗ η_r) A'(S)⁻¹ = y (Id_p ⊗ C)`. -/
 theorem bit_factors (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) (ηr ηc : Fin a → Laur D)
@@ -124,8 +124,8 @@ theorem bit_factors (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     rw [blocks_mul_copyDiag, (hyb c' c).2]
     rfl
 
-/-- **Lemma 7.72**, with the choice of blocks: with an invertible submatrix `R_{I,J}` of size
-the rank of `R`, every `x` whose blocks are `x_J = R_{I,J}⁻¹ z_I` and zero off `J` satisfies (7.73).
+/-- **Lemma 8.21**, with the choice of blocks: with an invertible submatrix `R_{I,J}` of size
+the rank of `R`, every `x` whose blocks are `x_J = R_{I,J}⁻¹ z_I` and zero off `J` satisfies (8.22).
 If `R = 0`, the rank is `0` and `x = 0`. -/
 theorem bit_factors_cols (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) (ηc : Fin a → Laur D)
@@ -149,8 +149,8 @@ theorem bit_factors_cols (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
   rw [h, (hblk c j).2]
   rfl
 
-/-- **Lemma 7.72**, with the row choice of blocks: with an invertible submatrix `C_{I,J}` of size
-the rank of `C`, every `y` with blocks `y_I = z_J C_{I,J}⁻¹` and zero off `I` satisfies (7.73). If
+/-- **Lemma 8.21**, with the row choice of blocks: with an invertible submatrix `C_{I,J}` of size
+the rank of `C`, every `y` with blocks `y_I = z_J C_{I,J}⁻¹` and zero off `I` satisfies (8.22). If
 `C = 0`, the rank is `0` and `y = 0`. -/
 theorem bit_factors_rows (hO : OutputOrders D T H a) (hBit : BitBound D m H a)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) (ηr : Fin a → Laur D)

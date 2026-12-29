@@ -5,9 +5,9 @@ import SchubertCounting.Paper.CountingCoeffPathTensor
 import SchubertCounting.Paper.CountingCoeffCompressLaurent
 import SchubertCounting.Paper.CountingDetOrderBlocks
 
-/-! # Evaluations, outputs and constant joins (§7.2)
+/-! # Evaluations, outputs and constant joins (§7.3)
 
-The setting of §7.2. The division ring `𝔅` is `R`, with a central field `K`; `𝔅(π)` enters as
+The setting of §7.3. The division ring `𝔅` is `R`, with a central field `K`; `𝔅(π)` enters as
 the Laurent series `Laur R = R((π))`, and a pencil is a family
 `A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur R)` (`none` is the constant coefficient `A_0`).
 

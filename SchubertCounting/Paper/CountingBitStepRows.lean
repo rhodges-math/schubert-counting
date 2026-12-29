@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStepPivots
 import SchubertCounting.Paper.CountingJoinMinorOpposite
 
-/-! # Integral row solutions (Lemma 7.70, row assertion)
+/-! # Integral row solutions (Lemma 8.19, row assertion)
 
-The row assertion of Lemma 7.70 for `y C = z`. Column reduction of `C` by right multiples is row
+The row assertion of Lemma 8.19 for `y C = z`. Column reduction of `C` by right multiples is row
 reduction of the opposite transpose `reverseLaur C` over `D((π))ᵒᵖ`, so the row statements are
 the column statements of `Counting.BitStep.integral_columns_iff` and
 `Counting.BitStep.integral_columns_pivots` for `reverseLaur C`.
@@ -83,7 +83,7 @@ section Rows
 
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- The order test of Lemma 7.70 for the rows of `C` and the row `z`: for every column `θ`, the
+/-- The order test of Lemma 8.19 for the rows of `C` and the row `z`: for every column `θ`, the
 order of `z θ` is at least the least order of an entry of `C θ`. -/
 def RowOrderTest (C : Matrix n m (Laur D)) (z : m → Laur D) : Prop :=
   ∀ θ : m → Laur D, Finset.univ.inf (fun i => ordL ((C *ᵥ θ) i)) ≤ ordL (z ⬝ᵥ θ)
@@ -102,7 +102,7 @@ theorem rowOrderTest_iff (C : Matrix n m (Laur D)) (z : m → Laur D) :
     rw [oppVec_vecMul, oppVec_dotProduct, ordL_laurOpp] at h'
     simpa only [oppVec, ordL_laurOpp] using h'
 
-/-- **Lemma 7.70**, row assertion: `y C = z` has an integral row solution if and only if
+/-- **Lemma 8.19**, row assertion: `y C = z` has an integral row solution if and only if
 `ord(z θ) ≥ min_i ord((C θ)_i)` for every column `θ`. -/
 theorem integral_rows_iff (C : Matrix n m (Laur D)) (z : m → Laur D) :
     (∃ y : n → Laur D, (∀ i, IsIntL (y i)) ∧ y ᵥ* C = z) ↔ RowOrderTest C z := by
@@ -121,7 +121,7 @@ section RowPivots
 
 variable {a n : ℕ}
 
-/-- **Lemma 7.70**, row assertion: if `C` has rank `r`, there is an invertible `r × r` submatrix
+/-- **Lemma 8.19**, row assertion: if `C` has rank `r`, there is an invertible `r × r` submatrix
 `C_{I,J}` such that, whenever the row test holds, the row with `y_I = z_J C_{I,J}⁻¹` and all other
 coordinates zero is an integral solution of `y C = z`. -/
 theorem integral_rows_pivots (C : Matrix (Fin n) (Fin a) (Laur D)) (r : ℕ)

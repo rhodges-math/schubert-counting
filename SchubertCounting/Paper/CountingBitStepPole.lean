@@ -1,11 +1,11 @@
 import SchubertCounting.Paper.CountingBitStepUpdate
 
-/-! # The pole example of §7.3
+/-! # The pole example of §8.1
 
 The pencil in one variable of size `a = 1` with `A_0 = 0` and `A_1 = π^t`, with
 `η_r = η_c = π^s`. At a tuple `S` with `S_1` invertible (inverse `V`), `A(S) = π^t S_1`,
 `A(S)⁻¹ (Id ⊗ η_c)` and `(Id ⊗ η_r) A(S)⁻¹` are `π^{s-t} V`, and `f(S) = π^{2s-t} V`. For
-`t = 2j`, `s = j` (the example before (7.59)) `f(S) = V = S_1⁻¹` is integral while the
+`t = 2j`, `s = j` (the example before (8.8)) `f(S) = V = S_1⁻¹` is integral while the
 intermediate matrices have entries of order `-j`.
 -/
 
@@ -135,7 +135,7 @@ theorem ordL_piPow_alg (t : ℤ) {v : K} (hv : v ≠ 0) : ordL (piPow t * alg v)
   change coeffL (MNSeries.C (algebraMap K D v)) (i - t) = 0
   rw [coeffL_C, ite_eq_right (by omega)]
 
-/-- **The pole example** (before (7.59)): for `A(𝖦) = π^{2j} 𝖦_1` and `η_r = η_c = π^j`, at a
+/-- **The pole example** (before (8.8)): for `A(𝖦) = π^{2j} 𝖦_1` and `η_r = η_c = π^j`, at a
 tuple `S` with `S_1⁻¹ = V`, `f(S) = V` is integral, while `A(S)⁻¹ (Id ⊗ η_c)` and
 `(Id ⊗ η_r) A(S)⁻¹` have entries `π^{-j} V_{cd}`, of order `-j` where `V_{cd} ≠ 0`. -/
 theorem pole_example (j : ℤ) (S : Fin 1 → Matrix (Fin p) (Fin p) K)

@@ -1,15 +1,15 @@
 import SchubertCounting.Paper.CountingBitStep3ExampleRead
 
-/-! # Example 7.77: a singular congruence that determines the updated block
+/-! # Example 8.26: a singular congruence that determines the updated block
 
-For the pencil `probeExPencil j` of Example 7.65, `r = 1`, `c = 2`, `ε = (0, 1)` (`probeExEps`)
+For the pencil `probeExPencil j` of Example 8.14, `r = 1`, `c = 2`, `ε = (0, 1)` (`probeExEps`)
 and `b = 2`, at a tuple `T = (T_1)` with `T_1` invertible (`V = T_1⁻¹`), the probe tuple
 `S = probeTuple T e` and `W = S_1⁻¹`:
 
 * `probeExS_vanish`: for `0 ≤ k ≤ j`, both `A_0` and `A_1` vanish modulo `π^k`;
 * `probeExS_output`, `probeExS_minOrd`: `A_ε(S)⁻¹_{1,2} = π^{-1} W`, so
   `π^4 A_ε(S)⁻¹_{1,2} = π^3 W` and the updated block has minimum entry order `-1`;
-* `probeExS_system`: the congruence (7.75) reads
+* `probeExS_system`: the congruence (8.24) reads
   `(π V E_{ee} V ⊗ S_1) x ≡ π^2 (V e ⊗ Id_p)`, with output multiplier `π^2 (e^T V ⊗ Id_p)`;
 * `probeExS_singular`: for `n ≥ 2` its coefficient matrix is singular;
 * `probeExS_solution`: `x = π (T_1 e ⊗ W)` is an integral solution;
@@ -26,17 +26,17 @@ variable {D : Type} [DivisionRing D] {K : Type*} [Field K] [Algebra K D] {n : �
 
 local notation "alg" => algebraMap K (Laur D)
 
-/-- The exponent vector `ε = (0, 1)` of Example 7.77: keep `A_0`, replace `A_1` by `π A_1`. -/
+/-- The exponent vector `ε = (0, 1)` of Example 8.26: keep `A_0`, replace `A_1` by `π A_1`. -/
 def probeExEps : Option (Fin 1) → Bool := fun i => i.isSome
 
-/-- **Example 7.77**: `A_ε(Z) = π A_1 ⊗ Z_1`. -/
+/-- **Example 8.26**: `A_ε(Z) = π A_1 ⊗ Z_1`. -/
 theorem probeExS_eval {p : ℕ} (j : ℤ) (Z : Fin 1 → Matrix (Fin p) (Fin p) K) :
     tensMat (bitPencil probeExEps (probeExPencil (D := D) j)) (optLetter Z) =
       kronLaur (piScale 1 (probeExA1 j)) (Z 0) := by
   refine Matrix.ext fun x y => ?_
   simp [tensMat, kronLaur, probeExPencil, optLetter, bitPencil, probeExEps, piScale]
 
-/-- **Example 7.77**: `A_ε(Z)⁻¹ = π^{-1} A(Z)⁻¹` when `Z_1` is invertible. -/
+/-- **Example 8.26**: `A_ε(Z)⁻¹ = π^{-1} A(Z)⁻¹` when `Z_1` is invertible. -/
 theorem probeExS_inverse {p : ℕ} (j : ℤ) (Z : Fin 1 → Matrix (Fin p) (Fin p) K)
     (hZ : IsUnit (Z 0)) :
     Ring.inverse (tensMat (bitPencil probeExEps (probeExPencil (D := D) j)) (optLetter Z)) =
@@ -56,7 +56,7 @@ theorem probeExS_inverse {p : ℕ} (j : ℤ) (Z : Fin 1 → Matrix (Fin p) (Fin 
   rw [probeExS_eval]
   exact Ring.inverse_unit ⟨_, _, h1, h2⟩
 
-/-- **Example 7.77**: for `0 ≤ k ≤ j`, both coefficient matrices `A_0 = 0` and `A_1` vanish
+/-- **Example 8.26**: for `0 ≤ k ≤ j`, both coefficient matrices `A_0 = 0` and `A_1` vanish
 modulo `π^k`. -/
 theorem probeExS_vanish (j k : ℤ) (hjk : k ≤ j) (hk : 0 ≤ k) :
     ModPi k (probeExPencil (D := D) j none) 0 ∧ ModPi k (probeExPencil (D := D) j (some 0)) 0 := by
@@ -81,7 +81,7 @@ theorem probeExS_vanish (j k : ℤ) (hjk : k ≤ j) (hk : 0 ≤ k) :
 
 variable (T : Fin 1 → Matrix (Fin n) (Fin n) K) (e : Fin n) (j : ℤ)
 
-/-- **Example 7.77**: `A_ε(S)⁻¹_{1,2} = π^{-1} S_1⁻¹`, so the scaled block of (7.76) is
+/-- **Example 8.26**: `A_ε(S)⁻¹_{1,2} = π^{-1} S_1⁻¹`, so the scaled block of (8.25) is
 `π^4 A_ε(S)⁻¹_{1,2} = π^3 S_1⁻¹`. -/
 theorem probeExS_output (hT : IsUnit (T 0)) :
     tupOut (bitPencil probeExEps (probeExPencil (D := D) j)) (probeTuple T e) (Pi.single 0 1)
@@ -99,7 +99,7 @@ theorem probeExS_output (hT : IsUnit (T 0)) :
   rw [h, piScale_piScale_add]
   rfl
 
-/-- **Example 7.77**: the updated block `A_ε(S)⁻¹_{1,2}` has minimum entry order `-1`. -/
+/-- **Example 8.26**: the updated block `A_ε(S)⁻¹_{1,2}` has minimum entry order `-1`. -/
 theorem probeExS_minOrd (hT : IsUnit (T 0)) :
     minOrd (tupOut (bitPencil probeExEps (probeExPencil (D := D) j)) (probeTuple T e)
       (Pi.single 0 1) (Pi.single 1 1)) = -1 := by
@@ -118,8 +118,8 @@ def probeExSysK : Matrix (Fin n × Fin ((1 + 2) * n)) (Fin n × Fin ((1 + 2) * n
   Matrix.kroneckerMap (· * ·) (Ring.inverse (T 0) * Matrix.single e e 1 * Ring.inverse (T 0))
     (probeTuple T e 0)
 
-/-- **Example 7.77**, the congruence (7.75): its coefficient matrix is `π V E_{ee} V ⊗ S_1`, its
-right-hand side is `π^2 (V e ⊗ Id_p)` and the multiplier of (7.76) is `π^2 (e^T V ⊗ Id_p)`. -/
+/-- **Example 8.26**, the congruence (8.24): its coefficient matrix is `π V E_{ee} V ⊗ S_1`, its
+right-hand side is `π^2 (V e ⊗ Id_p)` and the multiplier of (8.25) is `π^2 (e^T V ⊗ Id_p)`. -/
 theorem probeExS_system (hT : IsUnit (T 0)) :
     bitSystem probeExEps (probeExPencil (D := D) j) T (probeTuple T e) (Pi.single 0 1)
         (Pi.single 1 1) e = piScale 1 ((probeExSysK T e).map alg) ∧
@@ -186,7 +186,7 @@ private theorem sum_row_kron {P : Type*} [Fintype P] (M : Matrix (Fin n) (Fin n)
 def probeExSolK : Matrix (Fin n × Fin ((1 + 2) * n)) (Fin ((1 + 2) * n)) K :=
   Matrix.of fun q d => T 0 q.1 e * Ring.inverse (probeTuple T e 0) q.2 d
 
-/-- **Example 7.77**: `x = π (T_1 e ⊗ S_1⁻¹)` is an integral solution of the congruence (7.75),
+/-- **Example 8.26**: `x = π (T_1 e ⊗ S_1⁻¹)` is an integral solution of the congruence (8.24),
 in fact of the equation, for every `k`. -/
 theorem probeExS_solution (hT : IsUnit (T 0)) (k : ℤ) :
     IsIntMat (piScale 1 ((probeExSolK T e).map alg) : Matrix _ _ (Laur D)) ∧
@@ -215,7 +215,7 @@ theorem probeExS_solution (hT : IsUnit (T 0)) (k : ℤ) :
   simp only [piScale, Matrix.of_apply, Matrix.map_apply, apply_ite alg, map_zero]
   norm_num
 
-/-- **Example 7.77**: every integral solution `x` of the congruence (7.75) gives
+/-- **Example 8.26**: every integral solution `x` of the congruence (8.24) gives
 `π^2 (e^T V ⊗ Id_p) x ≡ π^3 S_1⁻¹ = π^4 A_ε(S)⁻¹_{1,2} (mod π^k)`, by multiplying on the left
 by the integral matrix `π (e^T T_1 ⊗ S_1⁻¹)`. -/
 theorem probeExS_every (hT : IsUnit (T 0)) (k : ℤ)
@@ -272,7 +272,7 @@ theorem probeExS_every (hT : IsUnit (T 0)) (k : ℤ)
   have h := ModPi.mul_left hΘ hx
   rwa [← Matrix.mul_assoc, hL, hRr] at h
 
-/-- **Example 7.77**: for `n ≥ 2` the coefficient matrix `π V E_{ee} V ⊗ S_1` of (7.75) is
+/-- **Example 8.26**: for `n ≥ 2` the coefficient matrix `π V E_{ee} V ⊗ S_1` of (8.24) is
 singular: it annihilates `T_1 e' ⊗ e_d` for `e' ≠ e`. -/
 theorem probeExS_singular (hT : IsUnit (T 0)) {e' : Fin n} (he : e' ≠ e) :
     ¬ IsUnit (bitSystem probeExEps (probeExPencil (D := D) j) T (probeTuple T e) (Pi.single 0 1)

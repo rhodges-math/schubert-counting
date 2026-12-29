@@ -2,17 +2,17 @@ import SchubertCounting.Paper.CountingProbePairCodeProbe
 import SchubertCounting.Paper.CountingUniSquare2Code
 
 /-!
-# The tuples and sizes of the proof of Theorem 6.12 (7.78)
+# The tuples and sizes of the proof of Theorem 6.12 (8.27)
 
 From the input (the field table `B`, the numbers `m_F = G z`, `m_G = R z` of letters and the size
 bound `s = N z`, all in unary):
 
 * `shapeX`: Construction 7.36 with `m_F` letters and size bound `s`, the tuple `T_X` of size
-  `h_X`; `sizeP = (m_F + 2) h_X` is the size `p` of the probe tuple `S_X` (Construction 7.63);
+  `h_X`; `sizeP = (m_F + 2) h_X` is the size `p` of the probe tuple `S_X` (Construction 8.12);
 * `probePairBudget`: `b = p s`;
 * `shapeY`: Construction 7.36 with `m_G` letters and size bound `2 p s`, the tuple `T_Y` of size
   `h_Y`; `sizeQ = (m_G + 2) h_Y`;
-* `probePairH0`: `h_0 = h_X h_Y` of (7.78);
+* `probePairH0`: `h_0 = h_X h_Y` of (8.27);
 * `codeSX`, `codeSY`: the codes of the probe tuples `S_X`, `S_Y` at the basis index `0`;
 * `probePairWidth`: the width `W + 10 b + 4` of the words storing the orders.
 
@@ -44,7 +44,7 @@ def sizeP (z : List Bool) : ℕ := (G z + 2) * (shapeX B hG hN).tupleSize z
 theorem sizeP_unary : UnaryFn (sizeP B hG hN) :=
   (hG.add (UnaryFn.const 2)).mul (shapeX B hG hN).tupleSize_unary
 
-/-- **The bound `b = p s`** of (7.78). -/
+/-- **The bound `b = p s`** of (8.27). -/
 def probePairBudget (z : List Bool) : ℕ := sizeP B hG hN z * N z
 
 /-- `b` is a unary polynomial-time number. -/
@@ -66,7 +66,7 @@ def sizeQ (z : List Bool) : ℕ := (R z + 2) * (shapeY B hG hR hN).tupleSize z
 theorem sizeQ_unary : UnaryFn (sizeQ B hG hR hN) :=
   (hR.add (UnaryFn.const 2)).mul (shapeY B hG hR hN).tupleSize_unary
 
-/-- **The size `h_0 = h_X h_Y`** of (7.78). -/
+/-- **The size `h_0 = h_X h_Y`** of (8.27). -/
 def probePairH0 (z : List Bool) : ℕ :=
   (shapeX B hG hN).tupleSize z * (shapeY B hG hR hN).tupleSize z
 
@@ -102,7 +102,7 @@ theorem UniSquareData.size_pos' {K F L M : Type} [Field K] [Field F] [Field L] [
     (D : UniSquareData K F L M s l) : 0 < D.size :=
   Nat.mul_pos (Nat.succ_pos _) (Fin.pos_iff_nonempty.mpr D.basis.index_nonempty)
 
-/-- **The code of `S_X` on a valid input** (Lemma 7.37 and Construction 7.63): there is a datum
+/-- **The code of `S_X` on a valid input** (Lemma 7.37 and Construction 8.12): there is a datum
 `UX` of Construction 7.36 with `m_F` letters and size bound `s`, of size `h_X`, such that
 `codeSX` encodes the probe tuple of `UX.tuple` at the basis index `0`. -/
 theorem codeSX_spec (z : List Bool) (hv : B.Valid z) (hs : 0 < N z) :

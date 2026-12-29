@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStep3Uni
 import SchubertCounting.Paper.CountingBitStep2Split
 
-/-! # The generic second list inside a division algebra (proof of Lemma 7.82)
+/-! # The generic second list inside a division algebra (proof of Lemma 8.31)
 
-In the proof of Lemma 7.80 the matrices `𝖸_1, …, 𝖸_{m_G}` lie in a division algebra `E` with a
+In the proof of Lemma 8.29 the matrices `𝖸_1, …, 𝖸_{m_G}` lie in a division algebra `E` with a
 splitting field `Ω ⊇ K(𝖸)` (Proposition 5.31). A pencil `N` over `K(π)` in the `m_G` variables
 can be evaluated at `𝖸` over `E(π)`; splitting `E` carries `N(𝖸)` to the generic evaluation
 `N(𝖸)` over `K(𝖸)(π)` of (7.41), with each entry of `E(π)` becoming an `h × h` block.

@@ -4,7 +4,7 @@ import SchubertCounting.Paper.CountingSquareTestDeform
 /-! # The division algebra of Proposition 5.31 under changes of the constants
 
 For a field `k`, `realAlg k m T` is the division algebra `D = cycText k m T ⊆ Mat_h(K(T))` of
-Proposition 5.31, `h = m + 1`. This module provides what §7.2 asks of `𝔅 = D`.
+Proposition 5.31, `h = m + 1`. This module provides what §7.3 asks of `𝔅 = D`.
 
 * `realConst`: the constants `k → D`, central (`realConst_commute`).
 * `realMap`: for a homomorphism `k → k'` (an algebra `k'` over `k`), the map `D_k → D_{k'}` applying
@@ -21,7 +21,7 @@ open Matrix CyclicText GenReal TensorProduct
 
 noncomputable section
 
-/-- A division ring finite dimensional over its center, the standing hypothesis of §7.2 on `𝔅`. -/
+/-- A division ring finite dimensional over its center, the standing hypothesis of §7.3 on `𝔅`. -/
 abbrev CenterFinite (E : Type) [DivisionRing E] : Prop := FiniteDimensional (Subring.center E) E
 
 /-- A division ring spanned over its center by finitely many elements is finite dimensional over

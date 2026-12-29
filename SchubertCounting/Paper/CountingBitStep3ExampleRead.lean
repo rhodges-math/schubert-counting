@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStep3Example
 import SchubertCounting.Paper.CountingBitStep3Update
 
-/-! # Example 7.65: the blocks, orders and products
+/-! # Example 8.14: the blocks, orders and products
 
-For the pencil `probeExPencil j` of Example 7.65 (`A_0 = 0`, `A_1 = [[π^j, -π^{2j}], [0, π^j]]`),
+For the pencil `probeExPencil j` of Example 8.14 (`A_0 = 0`, `A_1 = [[π^j, -π^{2j}], [0, π^j]]`),
 `r = 1`, `c = 2`, a tuple `T = (T_1)` with `T_1` invertible (`V = T_1⁻¹`) and the probe tuple
 `S = probeTuple T e`:
 
@@ -43,7 +43,7 @@ theorem minOrd_piScale_map {p : ℕ} (t : ℤ) (V : Matrix (Fin p) (Fin p) K) (h
 
 variable (T : Fin 1 → Matrix (Fin n) (Fin n) K) (e : Fin n) (j : ℤ)
 
-/-- **Example 7.65**: `A(S)⁻¹_{1,2} = S_1⁻¹` and `A(S)⁻¹_{2,2} = π^{-j} S_1⁻¹`. -/
+/-- **Example 8.14**: `A(S)⁻¹_{1,2} = S_1⁻¹` and `A(S)⁻¹_{2,2} = π^{-j} S_1⁻¹`. -/
 theorem probeEx_out_blocks (hT : IsUnit (T 0)) :
     tupOut (probeExPencil (D := D) j) (probeTuple T e) (Pi.single 0 1) (Pi.single 1 1) =
       (Ring.inverse (probeTuple T e 0)).map alg ∧
@@ -56,7 +56,7 @@ theorem probeEx_out_blocks (hT : IsUnit (T 0)) :
   · rw [tupOut, outMat_single_apply, hS]
     simp [kronLaur, probeExB, piScale]
 
-/-- **Example 7.65**: `A(S)⁻¹_{1,2} = S_1⁻¹` has minimum entry order `0` and
+/-- **Example 8.14**: `A(S)⁻¹_{1,2} = S_1⁻¹` has minimum entry order `0` and
 `A(S)⁻¹_{2,2} = π^{-j} S_1⁻¹` has minimum entry order `-j` (for `n ≥ 1`). -/
 theorem probeEx_minOrd (hn : 0 < n) (hT : IsUnit (T 0)) :
     minOrd (tupOut (probeExPencil (D := D) j) (probeTuple T e) (Pi.single 0 1)
@@ -76,7 +76,7 @@ theorem probeEx_minOrd (hn : 0 < n) (hT : IsUnit (T 0)) :
   · rw [h2]
     exact minOrd_piScale_map (-j) _ hV
 
-/-- **Example 7.65**: `R = (1, π^{-j})^T e^T T_1⁻¹` and `C = T_1⁻¹ e (π^{-j}, 1)`. -/
+/-- **Example 8.14**: `R = (1, π^{-j})^T e^T T_1⁻¹` and `C = T_1⁻¹ e (π^{-j}, 1)`. -/
 theorem probeEx_rowColumn (hT : IsUnit (T 0)) :
     rowBlock (probeExPencil (D := D) j) T (Pi.single 1 1) e =
       Matrix.of (fun u x => probeExB j u 1 * alg (Ring.inverse (T 0) e x)) ∧
@@ -88,7 +88,7 @@ theorem probeEx_rowColumn (hT : IsUnit (T 0)) :
   · rw [colBlock_single, probeEx_inverse j T hT]
     rfl
 
-/-- **Example 7.65**: the products (7.62): `e_1^T R = e^T T_1⁻¹`, `C e_2 = T_1⁻¹ e`,
+/-- **Example 8.14**: the products (8.11): `e_1^T R = e^T T_1⁻¹`, `C e_2 = T_1⁻¹ e`,
 `C A_0 R = 0` and `C A_1 R = T_1⁻¹ E_{ee} T_1⁻¹`. -/
 theorem probeEx_products (hT : IsUnit (T 0)) :
     (Pi.single 0 1 ᵥ* rowBlock (probeExPencil (D := D) j) T (Pi.single 1 1) e =
@@ -147,7 +147,7 @@ theorem probeEx_products (hT : IsUnit (T 0)) :
     refine Matrix.ext fun x y => ?_
     simp [colV, rowV, Matrix.mul_apply, Matrix.single_apply, ite_and, Finset.sum_ite_eq]
 
-/-- **Example 7.65**: `f(T) = A(T)⁻¹_{1,2} = T_1⁻¹`. -/
+/-- **Example 8.14**: `f(T) = A(T)⁻¹_{1,2} = T_1⁻¹`. -/
 theorem probeEx_tuple_out (hT : IsUnit (T 0)) :
     tupOut (probeExPencil (D := D) j) T (Pi.single 0 1) (Pi.single 1 1) =
       (Ring.inverse (T 0)).map alg := by
@@ -155,7 +155,7 @@ theorem probeEx_tuple_out (hT : IsUnit (T 0)) :
   rw [tupOut, outMat_single_apply, probeEx_inverse j T hT]
   simp [kronLaur, probeExB]
 
-/-- **Example 7.65**, recovery: the first block row of `A(S)⁻¹_{1,2} = S_1⁻¹` is
+/-- **Example 8.14**, recovery: the first block row of `A(S)⁻¹_{1,2} = S_1⁻¹` is
 `(T_1⁻¹, -T_1⁻¹ E_{ee} T_1⁻¹, -E_{ee} T_1⁻¹)` (blocks `0`, `1`, `2`); negating the second block
 gives `C A_1 R` and adding `E_{ee} T_1⁻¹` to the third gives `C A_0 R = 0`. -/
 theorem probeEx_recovery (hT : IsUnit (T 0)) :

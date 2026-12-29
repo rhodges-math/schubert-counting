@@ -8,7 +8,7 @@ The state after `j` steps either records `+∞` for a singular evaluation `A_α(
 the code of a pencil `A'` of size `S - j` and an integer `e` with
 `ord_π det A_α(X, Y) = ord_π det A'_α(X, Y) + h² e`. One step keeps this invariant: by
 Theorem 6.12 it detects a singular evaluation, and otherwise it picks a block `(r, c)` with finite
-minimum entry order `d`, whose initial matrix is invertible by Lemma 7.80, and deletes row `c`
+minimum entry order `d`, whose initial matrix is invertible by Lemma 8.29, and deletes row `c`
 and column `r` (`detOrder_deletePencil`).
 
 * `orderMinCost`: the exponents `α` read from the two lists of signed words.

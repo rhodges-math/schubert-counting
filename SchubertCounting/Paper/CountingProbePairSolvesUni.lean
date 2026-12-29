@@ -1,14 +1,14 @@
 import SchubertCounting.Paper.CountingProbePairSolves
 
-/-! # Lemma 7.82 at the tuples of Construction 7.36
+/-! # Lemma 8.31 at the tuples of Construction 7.36
 
-In §7.4, `T_Y` is the tuple of Construction 7.36 with inputs `K, 2ps, m_G + 1` (`T_Y = U.tuple`,
+In §8.4, `T_Y` is the tuple of Construction 7.36 with inputs `K, 2ps, m_G + 1` (`T_Y = U.tuple`,
 of size `h_Y = U.size`, with size bound `U`'s `s = 2ps`) and `S_Y = probeTuple T_Y e`, of size
 `q = (m_G + 2) h_Y`. Here `𝔅 = K`: the hypotheses are those of `BitStep.probe_products_uni` with
 `𝔅 = K`, and `outputPreservation_uni` gives the conclusion of Proposition 7.48 for `T_Y` at every
 generic size `h > 0` divisible by `h_Y`.
 
-* `two_solves_column_uni`, `two_solves_row_uni`: **Lemma 7.82** (i), (ii) at `S_Y`.
+* `two_solves_column_uni`, `two_solves_row_uni`: **Lemma 8.31** (i), (ii) at `S_Y`.
 -/
 
 namespace Counting.ProbePair
@@ -28,8 +28,8 @@ variable {E Ω : Type} [DivisionRing E] [Algebra K E] [DivisionRing Ω]
 
 local notation "ι" => mapL (algebraMap K E)
 
-/-- **Lemma 7.82 (i) at `S_Y`.** Let `T_Y = U.tuple` be the tuple of Construction 7.36 with size
-bound `s` (in §7.4, `s = 2ps`) and `S_Y` its probe tuple, under the hypotheses of
+/-- **Lemma 8.31 (i) at `S_Y`.** Let `T_Y = U.tuple` be the tuple of Construction 7.36 with size
+bound `s` (in §8.4, `s = 2ps`) and `S_Y` its probe tuple, under the hypotheses of
 Proposition 7.40 with `𝔅 = K`, and let `h > 0` be divisible by `h_Y`. If `N(𝖸)` is invertible over
 `E(π)` and `d + t ≤ s`, then `N(S_Y)` is invertible, and an integral solution over `E(π)` of
 `(P N(𝖸)⁻¹ Q) x = P N(𝖸)⁻¹ η_c` gives an integral solution in `Mat_{nq × q}(K(π))` of
@@ -59,7 +59,7 @@ theorem two_solves_column_uni (U : UniSquareData K F L M s l)
   two_solves_column (outputPreservation_uni U hs e₀ hc g hg he hb ρ hρM hρ hρg hh hdiv) e G N hN
     hdt P Q ηc hx
 
-/-- **Lemma 7.82 (ii) at `S_Y`.** Under the hypotheses of `two_solves_column_uni`, an integral
+/-- **Lemma 8.31 (ii) at `S_Y`.** Under the hypotheses of `two_solves_column_uni`, an integral
 solution `y ∈ Mat_{1×n}(E(π))` of `y (P N(𝖸)⁻¹ Q) = η_r N(𝖸)⁻¹ Q` gives an integral solution in
 `Mat_{q × nq}(K(π))` of `y (P ⊗ Id) N(S_Y)⁻¹ (Q ⊗ Id) = (η_r ⊗ Id) N(S_Y)⁻¹ (Q ⊗ Id)`. -/
 theorem two_solves_row_uni (U : UniSquareData K F L M s l)

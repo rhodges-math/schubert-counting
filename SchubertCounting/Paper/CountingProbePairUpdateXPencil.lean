@@ -1,19 +1,19 @@
 import SchubertCounting.Paper.CountingProbePairUpdateScale
 import SchubertCounting.Paper.CountingProbePairUpdateSplit
 
-/-! # The pencils of the update of the first list (proof of Proposition 7.86)
+/-! # The pencils of the update of the first list (proof of Proposition 8.35)
 
-For the exponents of `𝖷`, Proposition 7.86 fixes `S_Y` in (7.79): this gives the pencil
+For the exponents of `𝖷`, Proposition 8.35 fixes `S_Y` in (8.28): this gives the pencil
 `A_α(·, S_Y)` of size `qt` in the `m_F` variables of `𝖷` (`fixedYPencil`), whose evaluation at a
 tuple `T` is `A_α(T, S_Y)` with the coordinates regrouped (`tensMat_fixedY`). Over the division
-algebra `E` the text uses the pencil `M` of (7.81), whose evaluation at `T` is the evaluation
+algebra `E` the text uses the pencil `M` of (8.30), whose evaluation at `T` is the evaluation
 at `𝖸` of the pencil `A_α(T, ·)` over `K(π)` (`evalLetters_fixedX`).
 
 * `swapIndex`: the regrouping `((r, u), x) ↦ ((r, x), u)`.
 * `tensMat_fixedY`: `A_α(·, S_Y)` at `T` is `A_α(T, ·)` at `S_Y`, regrouped.
 * `pqBlock_pairPencil_x`: the `(r, c)` block of `A_α(S_X, S_Y)⁻¹` is the array `xArray` of the
   inverse of `A_α(·, S_Y)` at `S_X`, in rows `(r, u)` and columns `(c, v)`.
-* `bitPencil_fixedY`, `bitPencil_firstList`: (7.54) applied to `π^d A_α(·, S_Y)` and to `π^d M`
+* `bitPencil_fixedY`, `bitPencil_firstList`: (8.3) applied to `π^d A_α(·, S_Y)` and to `π^d M`
   with the bits of the first list gives `π^{d+ε_0} A_{α'}(·, S_Y)` and `π^{d+ε_0} M_{α'}`.
 * `evalLetters_fixedX`: `M(T)` is `A_α(T, ·)` evaluated at `𝖸`.
 -/
@@ -26,7 +26,7 @@ noncomputable section
 
 variable {K : Type} [Field K] {mF mG t p q n : ℕ}
 
-/-- **The coefficients of `A_α(·, S_Y)`**: (7.79) with `S_Y` fixed, as a pencil in the `m_F`
+/-- **The coefficients of `A_α(·, S_Y)`**: (8.28) with `S_Y` fixed, as a pencil in the `m_F`
 variables of `𝖷` on the coordinates `(r, u)`. -/
 def fixedYCoeffs (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SY : Fin mG → Matrix (Fin q) (Fin q) K) :
@@ -92,7 +92,7 @@ private theorem piPow_mul_C' (u v : ℤ) (c : Laur K) :
     piPow u * (c * piPow v) = c * piPow (u + v) := by
   rw [← mul_assoc, piPow_comm, mul_assoc, piPow_mul]
 
-/-- **(7.54) for the first list applied to `π^d A_α(·, S_Y)`**: if `α'` agrees with `α` on the
+/-- **(8.3) for the first list applied to `π^d A_α(·, S_Y)`**: if `α'` agrees with `α` on the
 second list and `α'_i + ε_0 = α_i + ε_i` on the first, the bit change gives
 `π^{d+ε_0} A_{α'}(·, S_Y)`. -/
 theorem bitPencil_fixedY (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
@@ -125,7 +125,7 @@ theorem bitPencil_fixedY (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin
       omega
     · simp
 
-/-- **(7.54) for the first list applied to `π^d M`** over `E(π)`: with the same `α'`, the bit
+/-- **(8.3) for the first list applied to `π^d M`** over `E(π)`: with the same `α'`, the bit
 change gives `π^{d+ε_0} M_{α'}`. -/
 theorem bitPencil_firstList {E : Type} [DivisionRing E] [Algebra K E]
     (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K) (α α' : Fin mF ⊕ Fin mG → ℤ)
@@ -174,7 +174,7 @@ theorem tensMat_piScale_E {a : ℕ} (j : ℤ) (M : Option (Fin mF) → Matrix (F
   refine Matrix.ext fun x y => ?_
   simp only [tensMat, piScale, Matrix.of_apply, Finset.mul_sum, mul_assoc]
 
-/-- **`M(T)` is `A_α(T, ·)` evaluated at `𝖸`** (by (7.81)), with the coordinates of `Fin (tn)`
+/-- **`M(T)` is `A_α(T, ·)` evaluated at `𝖸`** (by (8.30)), with the coordinates of `Fin (tn)`
 regrouped as `(r, x)`. -/
 theorem evalLetters_fixedX (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (Y : Fin mG → E) (T : Fin mF → Matrix (Fin n) (Fin n) K) :

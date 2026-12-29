@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingBitStepExampleBlocks
 
-/-! # Example 7.77: a singular congruence that still determines the answer
+/-! # Example 8.26: a singular congruence that still determines the answer
 
 For `A(𝖦) = π^{2j} 𝖦_1`, `η_r = η_c = π^j` with `j ≥ k`, the data `A_1, η_r, η_c` vanish modulo
-`π^k`. With `A' = π A` and `b = 1`, the congruence (7.75) at `T` is
+`π^k`. With `A' = π A` and `b = 1`, the congruence (8.24) at `T` is
 `(π T_1 ⊗ c r) x̃ ≡ π (Id ⊗ c) (mod π^k)`; multiplying by `T_1⁻¹ ⊗ θ` with `θ c = 1` shows that
 every integral solution gives `π (Id ⊗ r) x̃ ≡ π T_1⁻¹ = π^2 f'(T) (mod π^k)`, so the new minimum
 entry order is `-1`.
@@ -66,8 +66,8 @@ def crMat : Matrix (Fin n) (Fin n) K := Matrix.of fun l l' => V l e * V e l'
 
 include h₁ h₂
 
-/-- **Example 7.77**, the simplified congruence: the coefficient matrix of (7.75) at `T` is
-`π T_1 ⊗ c r`, the right-hand side is `π (Id ⊗ c)` and the multiplier of (7.76) is
+/-- **Example 8.26**, the simplified congruence: the coefficient matrix of (8.24) at `T` is
+`π T_1 ⊗ c r`, the right-hand side is `π (Id ⊗ c)` and the multiplier of (8.25) is
 `π (Id ⊗ r)`. -/
 theorem pole_congruence (j : ℤ) (ε : Option (Fin 1) → Bool) (hε : ε (some 0) = true) :
     bitSystem ε (poleA (D := D) (2 * j)) T T (poleEta j) (poleEta j) e =
@@ -90,7 +90,7 @@ theorem pole_congruence (j : ℤ) (ε : Option (Fin 1) → Bool) (hε : ε (some
     refine Matrix.ext fun c q => ?_
     simp only [piScale, Matrix.of_apply, Nat.cast_one]
 
-/-- **Example 7.77**: `π^2 f'(T) = π T_1⁻¹`. -/
+/-- **Example 8.26**: `π^2 f'(T) = π T_1⁻¹`. -/
 theorem pole_new_output (j : ℤ) (ε : Option (Fin 1) → Bool) (hε : ε (some 0) = true) :
     tupOut (bitPencil ε (poleA (D := D) (2 * j))) T (poleEta j) (poleEta j) =
         piScale (-1) (V.map alg) ∧

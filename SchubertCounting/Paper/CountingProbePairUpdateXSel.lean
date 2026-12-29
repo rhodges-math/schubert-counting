@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingProbePairUpdateXPencil
 
-/-! # Selection matrices (proof of Proposition 7.86)
+/-! # Selection matrices (proof of Proposition 8.35)
 
-The constant matrices `P`, `Q`, `η` in the applications of Lemma 7.82 in the proof of
-Proposition 7.86 are built from coordinate vectors: `Id_t ⊗ e_i^T` selects the rows `(r, i)`,
+The constant matrices `P`, `Q`, `η` in the applications of Lemma 8.31 in the proof of
+Proposition 8.35 are built from coordinate vectors: `Id_t ⊗ e_i^T` selects the rows `(r, i)`,
 `e_c ⊗ Id_{h_X}` the columns `(c, x)`, and `e_c ⊗ e_j` one column. Here `rowSel f a` has the
 entry `a` in row `r`, column `f r`, and `colSel g` the entry `1` in row `g k`, column `k`;
 products with them, and with their copies `⊗ Id_q`, pick out entries.

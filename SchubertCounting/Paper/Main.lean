@@ -281,6 +281,7 @@ import SchubertCounting.Paper.CountingVectorBlocksRunFP
 import SchubertCounting.Paper.CountingVectorsMax
 import SchubertCounting.Paper.CountingWeightFormulaGeneric
 import SchubertCounting.Paper.CountingWeightFormulaOmega
+import SchubertCounting.Paper.CountingWitnessCodeBits
 import SchubertCounting.Paper.CountingWitnessMain
 import SchubertCounting.Paper.CountingWordsShears
 import SchubertCounting.Paper.CountingProbePairSolvesUni

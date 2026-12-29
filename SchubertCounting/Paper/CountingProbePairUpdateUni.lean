@@ -1,16 +1,16 @@
 import SchubertCounting.Paper.CountingProbePairUpdateXPair
 import SchubertCounting.Paper.CountingProbePairBlocksClosed
 
-/-! # Proposition 7.86 at the tuples of Construction 7.36
+/-! # Proposition 8.35 at the tuples of Construction 7.36
 
 Let `T_X = UX.tuple` and `T_Y = UY.tuple` be the tuples of Construction 7.36 for the inputs of
-(7.78), with probe tuples `S_X = probeX UX eX`, `S_Y = probeY UY eY`, `b = budget UX = ps`, and
+(8.27), with probe tuples `S_X = probeX UX eX`, `S_Y = probeY UY eY`, `b = budget UX = ps`, and
 let `h` be a positive multiple of `h_0 = h_X h_Y`. The algebra `E ∋ Y_j` of Proposition 5.31
-(`realYAlgebra`) satisfies the hypotheses of §7.2 at `T_X` (`squareFit_realY`), and `K` satisfies
-them at `T_Y` with size bound `2b` (`squareFit_field`), so Proposition 7.86 holds with no further
+(`realYAlgebra`) satisfies the hypotheses of §7.3 at `T_X` (`squareFit_realY`), and `K` satisfies
+them at `T_Y` with size bound `2b` (`squareFit_field`), so Proposition 8.35 holds with no further
 hypotheses.
 
-* `two_list_update_uni`: Proposition 7.86 for both lists.
+* `two_list_update_uni`: Proposition 8.35 for both lists.
 * `yUpdates_uni`, `xUpdates_uni`: the same in the form used in the proof of Theorem 6.12.
 -/
 
@@ -28,7 +28,7 @@ variable {K : Type} [Field K] [Fintype K] [DecidableEq K] {F L M F' L' M' : Type
   [IsScalarTower K F' M'] {s mF mG h t : ℕ}
 
 omit [DecidableEq K] in
-/-- The two fits of §7.2 at the tuples of Construction 7.36, for `h` a positive multiple of
+/-- The two fits of §7.3 at the tuples of Construction 7.36, for `h` a positive multiple of
 `h_0`: `E` of Proposition 5.31 at `T_X` and `K` at `T_Y` with size bound `2b`. -/
 theorem pair_fits_uni (UX : UniSquareData K F L M s mF)
     (UY : UniSquareData K F' L' M' (2 * budget UX) mG) (hh : 0 < h) (hdiv : pairH0 UX UY ∣ h)
@@ -43,12 +43,12 @@ theorem pair_fits_uni (UX : UniSquareData K F L M s mF)
   exact ⟨realYAlgebra K mF mG m, squareFit_realY UX hs mF mG m hX,
     squareFit_field UY hb hh hY⟩
 
-/-- **Proposition 7.86** (`prop:two-list-update`) at the tuples of Construction 7.36. Let
+/-- **Proposition 8.35** (`prop:two-list-update`) at the tuples of Construction 7.36. Let
 `T_X = UX.tuple`, `T_Y = UY.tuple` be the tuples of Construction 7.36 with inputs `K, s, m_F + 1`
 and `K, 2ps, m_G + 1`, `S_X = probeX UX eX`, `S_Y = probeY UY eY`, `b = budget UX = ps`, let `h`
-be a positive multiple of `h_0 = h_X h_Y` (7.78), `1 ≤ t ≤ s` and `k > 3b`. Suppose
+be a positive multiple of `h_0 = h_X h_Y` (8.27), `1 ≤ t ≤ s` and `k > 3b`. Suppose
 `A_α(S_X, S_Y)` is invertible and `T` is a table with `k` coefficients of `A_α(S_X, S_Y)⁻¹_{r,c}`
-(so this block is nonzero with minimum entry order `d = T.ord`, and `T` holds (7.87)). For the
+(so this block is nonzero with minimum entry order `d = T.ord`, and `T` holds (8.36)). For the
 exponents of `𝖸` (first part) or of `𝖷` (second part), with `α'_i = α_i + ε_i - ε_0`:
 `A_{α'}(S_X, S_Y)` is invertible, the coefficient systems formed from `T` are consistent, and
 every solution gives a table with `k - 3b` coefficients of `A_{α'}(S_X, S_Y)⁻¹_{r,c}` (so this
@@ -87,7 +87,7 @@ private theorem t_le_tp {n : ℕ} (e : Fin n) (ht : 1 ≤ t) (hts : t ≤ s) :
     exact Nat.mul_le_mul_left _ hts
   exact ⟨Nat.mul_le_mul ht hp, htp, le_trans (by simpa using Nat.mul_le_mul_left t hp) htp⟩
 
-/-- **Proposition 7.86 for the exponents of `𝖸`** at the tuples of Construction 7.36, in the
+/-- **Proposition 8.35 for the exponents of `𝖸`** at the tuples of Construction 7.36, in the
 form `YUpdates` used in the proof of Theorem 6.12, with `b = budget UX`, for every positive
 multiple `h` of `h_0` and `1 ≤ t ≤ s`. -/
 theorem yUpdates_uni (UX : UniSquareData K F L M s mF)
@@ -99,7 +99,7 @@ theorem yUpdates_uni (UX : UniSquareData K F L M s mF)
   obtain ⟨h1, h2, -⟩ := t_le_tp (mF := mF) eX ht hts
   exact yUpdates_of eY hFY hh h1 (h2.trans (by unfold budget; omega)) C (probeX UX eX) h2
 
-/-- **Proposition 7.86 for the exponents of `𝖷`** at the tuples of Construction 7.36, in the
+/-- **Proposition 8.35 for the exponents of `𝖷`** at the tuples of Construction 7.36, in the
 form `XUpdates` used in the proof of Theorem 6.12, with `b = budget UX`, for every positive
 multiple `h` of `h_0` and `1 ≤ t ≤ s`. -/
 theorem xUpdates_uni (UX : UniSquareData K F L M s mF)

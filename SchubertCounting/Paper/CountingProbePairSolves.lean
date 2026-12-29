@@ -1,23 +1,23 @@
 import SchubertCounting.Paper.CountingProbePairSolvesTuple
 
-/-! # Lemma 7.82: two solves
+/-! # Lemma 8.31: two solves
 
 Let `N` be an affine linear pencil of size `d` over `K(π)` in the `m_G` variables of the second
 list, with `N(𝖸)` invertible over `E(π)`, and let `d + t ≤ s`, where `s` is the size bound of the
-tuple `T` (in §7.4, `T = T_Y` with bound `2ps`). Then `N(S)` is invertible, and integral solutions
-over `E(π)` of the column and row equations of Lemma 7.82 give integral solutions at `S`.
+tuple `T` (in §8.4, `T = T_Y` with bound `2ps`). Then `N(S)` is invertible, and integral solutions
+over `E(π)` of the column and row equations of Lemma 8.31 give integral solutions at `S`.
 
-The proof follows the text: Proposition 7.40 and Lemma 7.67 give the invertibility at `S`
-(through `OutputPreservation`, the conclusion of Proposition 7.48 for `T`); Lemma 7.70 (with its
+The proof follows the text: Proposition 7.40 and Lemma 8.16 give the invertibility at `S`
+(through `OutputPreservation`, the conclusion of Proposition 7.48 for `T`); Lemma 8.19 (with its
 pivot minor, `integral_columns_pivots`) chooses `J` and `I` with `R_{I,J}` invertible; the
-auxiliary pencil (7.83) of size `d + |J| ≤ d + t ≤ s` is invertible with residual (7.84);
+auxiliary pencil (8.32) of size `d + |J| ≤ d + t ≤ s` is invertible with residual (8.33);
 Proposition 7.48 applied to it, with Proposition 5.29(i) after splitting
 (`isIntMat_genOut_of_letters`, `genOut_eq_zero_of_letters`), carries integrality and vanishing to
-the solution of (7.85) at `S`; and the solution is extended by zero blocks.
+the solution of (8.34) at `S`; and the solution is extended by zero blocks.
 
-* `two_solves_column_at`, `two_solves_row_at`: **Lemma 7.82** (i), (ii) at any tuple `S` that
+* `two_solves_column_at`, `two_solves_row_at`: **Lemma 8.31** (i), (ii) at any tuple `S` that
   receives fullness from `T` up to size `s`.
-* `two_solves_column`, `two_solves_row`: **Lemma 7.82** at the probe tuple `S_Y` of `T`.
+* `two_solves_column`, `two_solves_row`: **Lemma 8.31** at the probe tuple `S_Y` of `T`.
 -/
 
 namespace Counting.ProbePair
@@ -63,7 +63,7 @@ private theorem empty_mul_zero {p : ℕ} {a b : Type*} (A : Matrix a (Fin 0 × F
     (B : Matrix (Fin 0 × Fin p) b (Laur K)) : A * B = 0 :=
   Matrix.ext fun i j => by simp [Matrix.mul_apply]
 
-/-- **Lemma 7.82 (i)** at a tuple `S` receiving fullness from `T`. Let `T` satisfy the conclusion
+/-- **Lemma 8.31 (i)** at a tuple `S` receiving fullness from `T`. Let `T` satisfy the conclusion
 of Proposition 7.48 for pencils over `K` of size at most `s` at generic size `h`, let `N(𝖸)` be
 invertible over `E(π)` and `d + t ≤ s`. Then `N(S)` is invertible, and if
 `(P N(𝖸)⁻¹ Q) x = P N(𝖸)⁻¹ η_c` has an integral solution `x ∈ E(π)^n`, then
@@ -111,7 +111,7 @@ theorem two_solves_column_at {T : Fin m → Matrix (Fin nT) (Fin nT) K}
   · rw [← minOrd_eq_top, ← (hOut _ _).2.1, minOrd_eq_top]
     exact genOut_eq_zero_of_letters G hB (hi i)
 
-/-- **Lemma 7.82 (ii)** at a tuple `S` receiving fullness from `T`. Under the hypotheses of
+/-- **Lemma 8.31 (ii)** at a tuple `S` receiving fullness from `T`. Under the hypotheses of
 `two_solves_column_at`, if `y (P N(𝖸)⁻¹ Q) = η_r N(𝖸)⁻¹ Q` has an integral solution
 `y ∈ Mat_{1×n}(E(π))`, then `y (P ⊗ Id) N(S)⁻¹ (Q ⊗ Id) = (η_r ⊗ Id) N(S)⁻¹ (Q ⊗ Id)` has an
 integral solution `y ∈ Mat_{p × np}(K(π))`. -/
@@ -158,7 +158,7 @@ theorem two_solves_row_at {T : Fin m → Matrix (Fin nT) (Fin nT) K}
   · rw [← minOrd_eq_top, ← (hOut _ _).2.1, minOrd_eq_top]
     exact genOut_eq_zero_of_letters G hB (hj j)
 
-/-- **Lemma 7.82 (i)** at the probe tuple `S_Y = probeTuple T e` of Construction 7.63, of size
+/-- **Lemma 8.31 (i)** at the probe tuple `S_Y = probeTuple T e` of Construction 8.12, of size
 `q = (m_G + 2) n_T`: `N(S_Y)` is invertible and integral solutions over `E(π)` give integral
 solutions in `Mat_{nq × q}(K(π))`. -/
 theorem two_solves_column {T : Fin m → Matrix (Fin nT) (Fin nT) K}
@@ -177,7 +177,7 @@ theorem two_solves_column {T : Fin m → Matrix (Fin nT) (Fin nT) K}
   two_solves_column_at hP (probe_size_pos hP.1) (probeTuple T e) (probe_preserves T e s) G N hN
     hdt P Q ηc hx
 
-/-- **Lemma 7.82 (ii)** at the probe tuple `S_Y = probeTuple T e` of Construction 7.63, of size
+/-- **Lemma 8.31 (ii)** at the probe tuple `S_Y = probeTuple T e` of Construction 8.12, of size
 `q = (m_G + 2) n_T`: `N(S_Y)` is invertible and integral solutions over `E(π)` give integral
 solutions in `Mat_{q × nq}(K(π))`. -/
 theorem two_solves_row {T : Fin m → Matrix (Fin nT) (Fin nT) K}

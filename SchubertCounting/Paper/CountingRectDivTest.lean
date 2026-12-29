@@ -194,8 +194,11 @@ theorem rectDiv_injective_of_noLoss [FiniteDimensional (Subring.center E) E] (γ
     have h' := congrArg (fun x : Subring.center E => (x : E)) h
     simp only [rectDivCentral_pow] at h'
     exact (algebraMap k E).injective h'
-  have h78 := rectDiv_vanishing_int (rectDivCentral (E := E) γ) hd hord L.start L.len
-    hdistc (rectDivSpace L γ U) hdeg
+  have hγ0 : rectDivCentral (E := E) γ ≠ 0 := fun h =>
+    not_isUnit_zero (h ▸ (orderOf_pos_iff.1 (by omega : 0 < orderOf
+      (rectDivCentral (E := E) γ))).isUnit)
+  have h78 := rectDiv_vanishing_int (rectDivCentral (E := E) γ) hd hγ0 (Or.inr hord) L.start
+    L.len hdistc (rectDivSpace L γ U) hdeg
   simp only [rectDivCentral_finrank] at h78
   rw [RectSlot.sum_eq] at h78
   set t := finrank E (rectDivSpace L γ U)

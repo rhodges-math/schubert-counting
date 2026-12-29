@@ -1,9 +1,9 @@
 import SchubertCounting.Paper.CountingTwoListMiddle
 
 /-!
-# Inverse blocks of the middle matrix `A_α(S_X, Y)` (Lemma 7.80 (i))
+# Inverse blocks of the middle matrix `A_α(S_X, Y)` (Lemma 8.29 (i))
 
-Let `M` be the pencil (7.81) over the division algebra containing the second list, and let `S_X`
+Let `M` be the pencil (8.30) over the division algebra containing the second list, and let `S_X`
 be a constant tuple whose evaluations preserve fullness for pencils of size `t + 1`
 (Proposition 7.48 in the first list, with bound `s + 1`). The block `f(S_X)` of `M(S_X)⁻¹`
 selected by a row and a column has the minimum entry order of the generic block `f(X)`, no
@@ -25,7 +25,7 @@ variable {k D F : Type} [Field k] [DivisionRing D] [Field F] [Algebra k D]
 
 local notation "ActLaur" => Laur (MNSeries (CostGroup (Fin g) 0) D)
 
-/-- **Lemma 7.80 (i), split block of `M(S_X)⁻¹`.** If the constant tuple `S_X` preserves
+/-- **Lemma 8.29 (i), split block of `M(S_X)⁻¹`.** If the constant tuple `S_X` preserves
 fullness for pencils of size `t + 1`, the block of `M(S_X)⁻¹` selected by `u` and `v`, after
 splitting, has the order of the generic block of `M(X)⁻¹`, no lower terms and an invertible
 initial matrix. -/
@@ -99,7 +99,7 @@ variable {K : Type} [Field K] {a : ℕ}
 
 local notation "𝕋" => TensorGenField k (Fin g) (Fin r) a b
 
-/-- **Lemma 7.80 (i) for `A_α(S_X, Y)`.** Let `S_X` preserve fullness for pencils of size
+/-- **Lemma 8.29 (i) for `A_α(S_X, Y)`.** Let `S_X` preserve fullness for pencils of size
 `t + 1`. If `A_α(S_X, Y)` is invertible, the block of its inverse selected by `u` and `v` has
 the order of the generic block of `M(X)⁻¹`, no lower terms and an invertible initial matrix. -/
 theorem middleSquare_profile (hb : 0 < b) (ρ : D →+* Matrix (Fin b) (Fin b) F) (ψ : k →+* F)

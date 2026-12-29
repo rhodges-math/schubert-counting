@@ -9,8 +9,8 @@ stored order `d` and the window of `6b` coefficients and performs:
 
 * `π ↦ π²` (`FixedJoin.doubleCoeffWindow`, `12b` coefficients, `d ↦ 2d`);
 * the update of the second list with `k = 12b` (`tblStepY`: `p²` updates with base size `h_Y`
-  and passive size `1` on the `q × q` blocks `(i, j)`, `2k` coefficients of (7.88)), followed by
-  the normalization `tblNorm` (Proposition 7.86: `e < k` the least exponent with a nonzero
+  and passive size `1` on the `q × q` blocks `(i, j)`, `2k` coefficients of (8.37)), followed by
+  the normalization `tblNorm` (Proposition 8.35: `e < k` the least exponent with a nonzero
   coefficient, `e = k` if there is none, `d' = d + e - 2b + ε₀`, keep `9b` coefficients from `e`
   on);
 * the update of the first list with `k = 9b` (`tblStepX`: base size `h_X`, passive size `q`),
@@ -44,7 +44,7 @@ def tblHead (k₀ : ℕ) {n k : ℕ} (W : Matrix (Fin n × Fin k) (Fin n) K) :
 
 variable [DecidableEq K]
 
-/-- **The update of the second list** (proof of Proposition 7.86, `Y`-case): the generic update
+/-- **The update of the second list** (proof of Proposition 8.35, `Y`-case): the generic update
 with base size `h_Y` and passive size `1` on each block `(i, j)` of side `q` of a window of side
 `p q`, reassembled. -/
 def tblStepY (hY b p q : ℕ) {m k : ℕ} (SY : Fin m → Matrix (Fin q) (Fin q) K) (ε : ℕ → Bool)
@@ -53,14 +53,14 @@ def tblStepY (hY b p q : ℕ) {m k : ℕ} (SY : Fin m → Matrix (Fin q) (Fin q)
   Matrix.of fun x c =>
     tblAt (tblUpdate hY 1 b SY ε (tblSub q W (x.1 / q) (c / q))) (x.1 % q) x.2 (c % q)
 
-/-- **The update of the first list** (proof of Proposition 7.86, `X`-case): the generic update
+/-- **The update of the first list** (proof of Proposition 8.35, `X`-case): the generic update
 with base size `h_X` and passive size `q`. -/
 def tblStepX (hX b q : ℕ) {m p k : ℕ} (SX : Fin m → Matrix (Fin p) (Fin p) K) (ε : ℕ → Bool)
     (W : Matrix (Fin (p * q) × Fin k) (Fin (p * q)) K) :
     Matrix (Fin (p * q) × Fin (2 * k)) (Fin (p * q)) K :=
   tblUpdate hX q b SX ε W
 
-/-- **The normalization** at the end of the proof of Proposition 7.86: with `e` the least
+/-- **The normalization** at the end of the proof of Proposition 8.35: with `e` the least
 exponent `e < k₀` of a nonzero coefficient (`e = k₀` if there is none), the new order
 `d + e - 2b + ε₀` and the `M` coefficients from `e` on. -/
 def tblNorm (b : ℕ) (c : Bool) (M k₀ : ℕ) {n k : ℕ} (d : ℤ)

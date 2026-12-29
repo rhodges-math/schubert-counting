@@ -18,6 +18,7 @@
 'Counting.schubertCat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.rankCode_mem_FP' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.isTripleCode_fpPred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Counting.Witness.length_labelBits_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.Witness.schubert_metricComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.schubertCat_metricHard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Counting.schubert_le_schubertCat' depends on axioms: [propext, Classical.choice, Quot.sound]

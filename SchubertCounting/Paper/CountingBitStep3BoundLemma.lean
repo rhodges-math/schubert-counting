@@ -1,10 +1,10 @@
 import SchubertCounting.Paper.CountingBitStep3BoundSchur
 
-/-! # Lemma 7.54 (the bit bound) for a tuple passing the square test
+/-! # Lemma 8.3 (the bit bound) for a tuple passing the square test
 
 Let `T` satisfy the conclusion of Proposition 7.40 for the size bound `s ≥ 1` at the generic size
 `H > 0` (`SquareTest`), with `𝔅_F` free over `𝔅` on elements commuting with `𝔅`.
-The proof of Lemma 7.54:
+The proof of Lemma 8.3:
 
 1. the substitution `𝖦_i ↦ π^{ε_i - ε_0} 𝖦_i` gives the invertibility of `A_ε(𝖦)` and the
    simultaneous vanishing of the two products (`bit_subst`);
@@ -12,9 +12,9 @@ The proof of Lemma 7.54:
    `η_r = e_a^T` and `η_c = e_a` (`exists_row_last`, `exists_col_last`); the same bases serve
    for `A_ε` (`bitPencil_change`), and the products become `A(𝖦)⁻¹_{a,a}`, `A_ε(𝖦)⁻¹_{a,a}`;
 3. by Proposition 7.48 at `S = T`, `A(T)⁻¹_{a,a}` has minimum entry order `δ` and invertible
-   initial matrix, so (7.58) gives `h_* δ = orddet L(T) - orddet A(T)`, and likewise for `A_ε`
+   initial matrix, so (8.7) gives `h_* δ = orddet L(T) - orddet A(T)`, and likewise for `A_ε`
    and `L_ε` (`complement_order`);
-4. by (7.56) and (7.57) for `A` and `L`, the two orders on the right increase by amounts in
+4. by (8.5) and (8.6) for `A` and `L`, the two orders on the right increase by amounts in
    `[0, (a-1) h_*]` and `[0, a h_*]`.
 -/
 
@@ -95,12 +95,12 @@ private theorem repeatCol_zero {α : Type*} [DecidableEq α] {R : Type*}
   refine Matrix.ext fun x y => ?_
   simp [repeatCol]
 
-/-- The product of Lemma 7.54 vanishes for the zero row. -/
+/-- The product of Lemma 8.3 vanishes for the zero row. -/
 theorem genOut_zero_row (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (ηc : Fin a → Laur D) : genOut A H 0 ηc = 0 := by
   simp only [genOut, outMat, Pi.zero_apply, map_zero, repeatRow_zero, Matrix.zero_mul]
 
-/-- The product of Lemma 7.54 vanishes for the zero column. -/
+/-- The product of Lemma 8.3 vanishes for the zero column. -/
 theorem genOut_zero_col (A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D))
     (ηr : Fin a → Laur D) : genOut A H ηr 0 = 0 := by
   simp only [genOut, outMat, Pi.zero_apply, map_zero, repeatCol_zero, Matrix.mul_zero]
@@ -116,7 +116,7 @@ theorem tupOut_eq_lastBlock {b : ℕ}
     tupOut A T ηr ηc = lastBlock (Ring.inverse (tensMat (fun i => P * A i * Q) (optLetter T))) := by
   rw [tupOut, ← outMat_change hA hP hQ ηr ηc, hr, hc, ← tensMat_change_base, outMat_last]
 
-/-- **Lemma 7.54 (the bit bound)** for a tuple `T` passing the square test of Proposition 7.40 for
+/-- **Lemma 8.3 (the bit bound)** for a tuple `T` passing the square test of Proposition 7.40 for
 the size bound `s ≥ 1` at size `H > 0`, with `𝔅_F` free over `𝔅` on elements commuting with `𝔅`.
 Let `A` be an affine linear pencil of size `1 ≤ a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible. For
 every `ε ∈ {0,1}^{m+1}`, `A_ε(𝖦)` is invertible, and for every row `η_r` and column `η_c` the
@@ -172,7 +172,7 @@ theorem bit_bound_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
   have hL := complement_order A₁ T hd (by rw [← hB, ← hmin, ← hδ]) (hB ▸ hI)
   have hL' := complement_order (bitPencil ε A₁) T hd' (by rw [← hB', ← hmin', ← hδ']) (hB' ▸ hI')
   rw [delLast_bitPencil] at hL'
-  -- (7.56) and (7.57) for `A` and for `L`
+  -- (8.5) and (8.6) for `A` and for `L`
   have h1 := bit_det_le_at he hT.tuple A₁ has ε hd hd'
   have h2 := bit_det_upper_at he hT.tuple A₁ has ε hd hd'
   have h3 := bit_det_le_at he hT.tuple (delLast A₁) (by omega) ε hL hL'
@@ -183,7 +183,7 @@ theorem bit_bound_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
   have hl : (n : ℤ) * (-(b + 1)) ≤ n * (δ' - δ) := by nlinarith
   exact abs_le.mpr ⟨le_of_mul_le_mul_left hl hn', le_of_mul_le_mul_left hu hn'⟩
 
-/-- **Lemma 7.54** for every pencil of size `a` at once (`BitBound`). -/
+/-- **Lemma 8.3** for every pencil of size `a` at once (`BitBound`). -/
 theorem bitBound_at {e₀ : D →+* D₀} (he : HasCentralBasis e₀)
     {T : Fin m → Matrix (Fin n) (Fin n) K} (hT : SquareTest e₀ T s H) (hs : 1 ≤ s) (hH : 0 < H)
     (ha : 1 ≤ a) (has : a ≤ s) : BitBound D m H a :=

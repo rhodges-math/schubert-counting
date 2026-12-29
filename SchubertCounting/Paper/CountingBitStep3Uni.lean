@@ -2,20 +2,20 @@ import SchubertCounting.Paper.CountingBitStep3Update
 import SchubertCounting.Paper.CountingBitStep2Bridge
 import SchubertCounting.Paper.CountingBitStep3BoundUni
 
-/-! # Lemmas 7.67, 7.72 and Proposition 7.74 for the probe tuple of Construction 7.36
+/-! # Lemmas 8.16, 8.21 and Proposition 8.23 for the probe tuple of Construction 7.36
 
 Let `T` be the tuple of Construction 7.36 with inputs `K, s, m_* + 1` (`T = U.tuple`, of size
-`h_* = U.size`) and `S = probeTuple T e` the tuple of Construction 7.63, of size
+`h_* = U.size`) and `S = probeTuple T e` the tuple of Construction 8.12, of size
 `p = (m_* + 2) h_*`. Under the hypotheses of Proposition 7.40 (`UniSquareData.full_square_test`),
 with `𝔅_F` free over `𝔅` on elements commuting with `𝔅` (`HasCentralBasis e₀`) and `𝖦` of size
 `h > 0` divisible by `h_*`:
 
-* `probe_products_uni`: the last assertion of Lemma 7.67 (the products (7.62) are integral when
+* `probe_products_uni`: the last assertion of Lemma 8.16 (the products (8.11) are integral when
   `f(𝖦)` is);
-* `probe_factors_uni`: Lemma 7.72 with (7.73);
-* `probe_update_uni`: Proposition 7.74 with (7.75) and (7.76).
+* `probe_factors_uni`: Lemma 8.21 with (8.22);
+* `probe_update_uni`: Proposition 8.23 with (8.24) and (8.25).
 
-Proposition 7.48 enters through `outputPreservation_uni`, and Lemma 7.54 through
+Proposition 7.48 enters through `outputPreservation_uni`, and Lemma 8.3 through
 `bitBound_uni_at`.
 -/
 
@@ -33,9 +33,9 @@ variable {E : Type} {E₀ E₂ : Type*} [DivisionRing E] [DivisionRing E₀] [Di
   [Algebra K E] [Algebra F E₀] [Algebra F E₂] [Algebra L E₂] [Algebra M E₂]
   [IsScalarTower F L E₂] [IsScalarTower L M E₂]
 
-/-- **Lemma 7.67 at the tuple of Construction 7.36**, last assertion: if `A(𝖦)` is invertible
+/-- **Lemma 8.16 at the tuple of Construction 7.36**, last assertion: if `A(𝖦)` is invertible
 and `f(𝖦)` is integral, then `f(S)` is integral at the probe tuple `S`, and so are `η_r R`,
-`C η_c` and every product `C A_i R` of (7.62). -/
+`C η_c` and every product `C A_i R` of (8.11). -/
 theorem probe_products_uni (U : UniSquareData K F L M s l)
     [FiniteDimensional (Subring.center E) E] [FiniteDimensional (Subring.center E₀) E₀]
     (hs : 0 < s) (e₀ : E →+* E₀) (hc : HasCentralBasis e₀) (g : E₀ →+* E₂)
@@ -56,7 +56,7 @@ theorem probe_products_uni (U : UniSquareData K F L M s l)
   probe_products_int (outputPreservation_uni U hs e₀ hc g hg he hb ρ hρM hρ hρg hh hdiv) ha has
     hA hf
 
-/-- **Lemma 7.72 at the tuple of Construction 7.36** with **(7.73)**: for `A` of size
+/-- **Lemma 8.21 at the tuple of Construction 7.36** with **(8.22)**: for `A` of size
 `1 ≤ a ≤ s` with `A(𝖦)` invertible, every bit vector `ε` and `b ≥ a`, `A_ε(S)` is invertible at
 the probe tuple `S` and there are integral `x_0`, `y` with
 `(R ⊗ Id_p) x_0 = π^b A_ε(S)⁻¹ (η_c ⊗ Id_p)` and `y (C ⊗ Id_p) = π^b (η_r ⊗ Id_p) A_ε(S)⁻¹`. -/
@@ -86,11 +86,11 @@ theorem probe_factors_uni (U : UniSquareData K F L M s l)
   probe_factors (outputPreservation_uni U hs e₀ hc g hg he hb ρ hρM hρ hρg hh hdiv)
     (bitBound_uni_at U hs e₀ hc g hg he hb ρ hρM hρ hρg hh hdiv ha has) ha has hA ε ηr ηc b hab
 
-/-- **Proposition 7.74 at the tuple of Construction 7.36**: for `A` of size `1 ≤ a ≤ s` with
+/-- **Proposition 8.23 at the tuple of Construction 7.36**: for `A` of size `1 ≤ a ≤ s` with
 `A(𝖦)` invertible and `f(𝖦)` integral, `b ≥ a` and `k` an integer, at the probe tuple `S` the
-coefficient matrix of (7.75) is integral and formed from the first block row of `f(S)`, which
-determines the products `C A_i R` modulo `π^k`; the congruence (7.75) has an integral solution;
-and every integral solution `x` satisfies (7.76)
+coefficient matrix of (8.24) is integral and formed from the first block row of `f(S)`, which
+determines the products `C A_i R` modulo `π^k`; the congruence (8.24) has an integral solution;
+and every integral solution `x` satisfies (8.25)
 `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)`. -/
 theorem probe_update_uni (U : UniSquareData K F L M s l)
     [FiniteDimensional (Subring.center E) E] [FiniteDimensional (Subring.center E₀) E₀]

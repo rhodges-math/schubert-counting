@@ -107,7 +107,7 @@ theorem fpf_eq {A B : ℕ} (i : Fin A) (a : Fin B) (v : ℕ) (hv : v = a + B * i
 abbrev yDims (m n b k : ℕ) : UpdDims := tblDims n 1 b m ((m + 2) * n) ((m + 2) * n) k
 
 omit [DecidableEq K] in
-/-- **The coefficients of the matrix of (7.78)** on block `(i, j)` are those of `ySys`. -/
+/-- **The coefficients of the matrix of (8.27)** on block `(i, j)` are those of `ySys`. -/
 theorem ySys_coeff {b k : ℕ} (SY : Fin m → Matrix (Fin Q) (Fin Q) K)
     (T : PTable K (Fin p × Fin Q)) (hT : T.coeffs.length = k) (hn : 0 < n) (i j : Fin p)
     (ε : ℕ → Bool) (s : ℕ) (a a' : Fin n) (x x' : Fin Q) :
@@ -166,7 +166,7 @@ theorem ite_mat_apply {ι κ : Type*} (c : Prop) [Decidable c] (M : Matrix ι κ
   split_ifs <;> rfl
 
 omit [DecidableEq K] in
-/-- **The coefficients of the right-hand side of (7.78)** on block `(i, j)` are those of
+/-- **The coefficients of the right-hand side of (8.27)** on block `(i, j)` are those of
 `yRhs`. -/
 theorem yRhs_coeff {b k : ℕ} (T : PTable K (Fin p × Fin Q)) (hT : T.coeffs.length = k)
     (hn : 0 < n) (i j : Fin p) (s : ℕ) (a : Fin n) (x c : Fin Q) :
@@ -189,7 +189,7 @@ theorem yRhs_coeff {b k : ℕ} (T : PTable K (Fin p × Fin Q)) (hT : T.coeffs.le
   · simp [h1]
 
 omit [DecidableEq K] in
-/-- **The coefficients of the matrix of (7.79)** on block `(i, j)` are those of `yRdo`. -/
+/-- **The coefficients of the matrix of (8.28)** on block `(i, j)` are those of `yRdo`. -/
 theorem yRdo_coeff {b k : ℕ} (T : PTable K (Fin p × Fin Q)) (hT : T.coeffs.length = k)
     (hn : 0 < n) (i j : Fin p) (s : ℕ) (o : Fin Q) (a' : Fin n) (x' : Fin Q) :
     tblReadCoeff (yDims m n b k) (tblAt (tblSub Q (tblWin T k) i j)) s o

@@ -1,13 +1,13 @@
 import SchubertCounting.Paper.CountingProbePairBlocksOrders
 import SchubertCounting.Paper.CountingBitStep3Recover
 
-/-! # Lemma 7.80, second comparison: `A_α(S_X, 𝖸)` against `A_α(S_X, S_Y)`
+/-! # Lemma 8.29, second comparison: `A_α(S_X, 𝖸)` against `A_α(S_X, S_Y)`
 
-Take `𝔅 = K` and `𝖦 = 𝖸`. Fixing `S_X` in (7.79) gives the pencil `N = fixedXPencil C α S_X`
+Take `𝔅 = K` and `𝖦 = 𝖸`. Fixing `S_X` in (8.28) gives the pencil `N = fixedXPencil C α S_X`
 of size `pt` over `K(π)` in the `m_G` variables of `𝖸`. If `pt` is at most the size bound of
-`T_Y`, Proposition 7.40 shows that `N(𝖸)` is invertible iff `N(T_Y)` is, and by Lemma 7.67
+`T_Y`, Proposition 7.40 shows that `N(𝖸)` is invertible iff `N(T_Y)` is, and by Lemma 8.16
 this is equivalent to the invertibility of `N(S_Y)` (`probe_second`). In the invertible case
-Proposition 7.48 with `η_r = e_{(r,i)}^T`, `η_c = e_{(c,j)}` and (7.52) give equal minimum entry
+Proposition 7.48 with `η_r = e_{(r,i)}^T`, `η_c = e_{(c,j)}` and (8.1) give equal minimum entry
 orders for the blocks in row `(r, i)` and column `(c, j)` of `N(𝖸)⁻¹` and `N(S_Y)⁻¹`; taking the
 minimum over the `p²` pairs `(i, j)` gives `second_blocks`.
 -/
@@ -38,11 +38,11 @@ theorem genOut_single {D : Type} [DivisionRing D] {m a : ℕ}
   unfold genOut
   rw [mapL_piSingle, mapL_piSingle]
 
-/-- **Lemma 7.80, second comparison, for one pencil.** Let `T_Y` satisfy the hypotheses of §7.2
+/-- **Lemma 8.29, second comparison, for one pencil.** Let `T_Y` satisfy the hypotheses of §7.3
 for `𝔅 = K` with size bound `s'` at the generic size `h > 0`, and let `N` be a pencil of size
 `1 ≤ a ≤ s'` over `K(π)`. Then `N(𝖸)` is invertible iff `N(S_Y)` is, for the probe tuple `S_Y`
 of `T_Y`, and in that case the outputs for coordinate vectors have equal minimum entry orders
-(Propositions 7.40, 7.48 and Lemma 7.67). -/
+(Propositions 7.40, 7.48 and Lemma 8.16). -/
 theorem probe_second {mG nY s' a h : ℕ} {TY : Fin mG → Matrix (Fin nY) (Fin nY) K}
     (eY : Fin nY) (hF : SquareFit K TY s' h) (hh : 0 < h)
     (N : Option (Fin mG) → Matrix (Fin a) (Fin a) (Laur K)) (ha1 : 1 ≤ a) (ha : a ≤ s') :
@@ -58,7 +58,7 @@ theorem probe_second {mG nY s' a h : ℕ} {TY : Fin mG → Matrix (Fin nY) (Fin 
     rw [genOut_single] at h1
     exact h1
 
-/-- **Lemma 7.80, second comparison.** Let `T_Y` satisfy the hypotheses of §7.2 for `𝔅 = K`
+/-- **Lemma 8.29, second comparison.** Let `T_Y` satisfy the hypotheses of §7.3 for `𝔅 = K`
 with a size bound `s' ≥ pt` at the generic size `h > 0`, and let `S_Y` be its probe tuple. Then
 `A_α(S_X, 𝖸)` is invertible iff `A_α(S_X, S_Y)` is, and in that case, for every `r, c ≤ t`, the
 blocks `A_α(S_X, 𝖸)⁻¹_{r,c}` and `A_α(S_X, S_Y)⁻¹_{r,c}` have the same minimum entry order,

@@ -4,17 +4,17 @@ import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
 import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
 import SchubertCounting.Paper.CountingScalarBlocksDefs
 
-/-! # The setting of §7.4: two probe tuples, (7.78), (7.79) and (7.81)
+/-! # The setting of §8.4: two probe tuples, (8.27), (8.28) and (8.30)
 
 Let `K` be a field, `m_F, m_G ≥ 1` and `s ≥ 1`.
 
 * `T_X` is the tuple of Construction 7.36 with inputs `K, s, m_F + 1` (a `UniSquareData` with
   size bound `s` and `l = m_F`), of size `h_X`; `S_X = probeTuple T_X e_X` is its probe tuple
-  (Construction 7.63), of size `p = (m_F + 2) h_X` (`probeSize`).
+  (Construction 8.12), of size `p = (m_F + 2) h_X` (`probeSize`).
 * `T_Y` is the tuple of Construction 7.36 with inputs `K, 2ps, m_G + 1`, of size `h_Y`;
   `S_Y = probeTuple T_Y e_Y`, of size `q = (m_G + 2) h_Y`.
-* (7.78): `h_0 = h_X h_Y` (`pairH0`) and `b = ps` (`budget`).
-* (7.79): for an affine pencil `A` of size `t` in `m_F + m_G` variables over `K` with
+* (8.27): `h_0 = h_X h_Y` (`pairH0`) and `b = ps` (`budget`).
+* (8.28): for an affine pencil `A` of size `t` in `m_F + m_G` variables over `K` with
   coefficients `C` and exponents `α`, `A_α(S_X, S_Y)` is `pairPencil C α S_X S_Y`, the evaluation
   at `S_Y` of the pencil `fixedXPencil C α S_X` of size `pt` in the `m_G` variables of `𝖸`
   obtained by fixing `S_X` (coefficients `fixedXCoeffs`, rows numbered by `pairIndex`). With
@@ -22,13 +22,13 @@ Let `K` be a field, `m_F, m_G ≥ 1` and `s ≥ 1`.
   `A_0 ⊗ Id_{pq} + ∑_i π^{α_i} A_i ⊗ S_{X,i} ⊗ Id_q + ∑_j π^{α_{m_F+j}} A_{m_F+j} ⊗ Id_p ⊗ S_{Y,j}`.
   At the generic second list it is `midPencil C α S_X h` over `K(𝖸)((π))`, and at both generic
   lists it is the matrix `scalarOrdinarySquare C α h h` of Theorem 6.12.
-* (7.81): `firstListPencil C α Y` is the pencil `M` of size `t` over `E(π)` in the `m_F`
+* (8.30): `firstListPencil C α Y` is the pencil `M` of size `t` over `E(π)` in the `m_F`
   variables of `𝖷`, where `Y_j ∈ E`: `M_0 = A_0 + ∑_j π^{α_{m_F+j}} A_{m_F+j} Y_j` and
   `M_i = π^{α_i} A_i`.
 * `YAlgebra K m_F m_G h`: the division algebra `E` of Proposition 5.31 containing the generic
   matrices `𝖸_1, …, 𝖸_{m_G}`, with its splitting `E → Mat_h(Ω)`; the entries of `𝖷` are
   independent over `Ω` (`toGen`).
-* `SquareFit D T s H`: `𝔅 = D` satisfies the hypotheses of §7.2 for the tuple `T`, in the form
+* `SquareFit D T s H`: `𝔅 = D` satisfies the hypotheses of §7.3 for the tuple `T`, in the form
   used there: a ring `𝔅_F ⊇ 𝔅`, free over `𝔅` on elements commuting with `𝔅`, for which the
   conclusion of Proposition 7.40 holds at `T` (`Preserve.SquareTest`).
 -/
@@ -39,7 +39,7 @@ open Matrix SkewFields FixedJoin Preserve CentralMultivar BitStep
 
 noncomputable section
 
-/-- The size `(m + 2) n` of the probe tuple of Construction 7.63 built from a tuple of `m`
+/-- The size `(m + 2) n` of the probe tuple of Construction 8.12 built from a tuple of `m`
 matrices of size `n`: `p = (m_F + 2) h_X` and `q = (m_G + 2) h_Y`. -/
 abbrev probeSize (m n : ℕ) : ℕ := (m + 2) * n
 
@@ -49,22 +49,22 @@ variable {K F L M : Type} [Field K] [Field F] [Field L] [Field M] [Fintype K]
   [Algebra K F] [Algebra F L] [Algebra F M] [Algebra L M] [Algebra K M]
   [Fintype F] [Finite L] [Finite M] [IsScalarTower F L M] {s mF mG : ℕ}
 
-/-- **(7.78)**, second part: `b = ps`, with `p = (m_F + 2) h_X`. -/
+/-- **(8.27)**, second part: `b = ps`, with `p = (m_F + 2) h_X`. -/
 abbrev budget (UX : UniSquareData K F L M s mF) : ℕ := probeSize mF UX.size * s
 
-/-- **(7.78)**, first part: `h_0 = h_X h_Y`. -/
+/-- **(8.27)**, first part: `h_0 = h_X h_Y`. -/
 abbrev pairH0 {F' L' M' : Type} [Field F'] [Field L'] [Field M'] [Algebra K F'] [Algebra F' L']
     [Algebra F' M'] [Algebra L' M'] [Algebra K M'] (UX : UniSquareData K F L M s mF)
     (UY : UniSquareData K F' L' M' (2 * budget UX) mG) : ℕ :=
   UX.size * UY.size
 
-/-- The probe tuple `S_X` of Construction 7.63 built from `T_X` (inputs `K, s, m_F + 1`) at the
+/-- The probe tuple `S_X` of Construction 8.12 built from `T_X` (inputs `K, s, m_F + 1`) at the
 basis index `e_X`; its size is `p = (m_F + 2) h_X`. -/
 abbrev probeX (UX : UniSquareData K F L M s mF) (eX : Fin UX.size) :
     Fin mF → Matrix (Fin (probeSize mF UX.size)) (Fin (probeSize mF UX.size)) K :=
   probeTuple UX.tuple eX
 
-/-- The probe tuple `S_Y` of Construction 7.63 built from `T_Y` (inputs `K, 2ps, m_G + 1`) at
+/-- The probe tuple `S_Y` of Construction 8.12 built from `T_Y` (inputs `K, 2ps, m_G + 1`) at
 the basis index `e_Y`; its size is `q = (m_G + 2) h_Y`. -/
 abbrev probeY {F' L' M' : Type} [Field F'] [Field L'] [Field M'] [Algebra K F'] [Algebra F' L']
     [Algebra F' M'] [Algebra L' M'] [Algebra K M'] [Fintype F'] [Finite L']
@@ -79,14 +79,14 @@ section Pencils
 
 variable {K : Type} [Field K] {mF mG t p q : ℕ}
 
-/-- **(7.79) with `S_X` fixed**, coefficients with rows `(r, i)`: `N_0 = A_0 ⊗ Id_p +
+/-- **(8.28) with `S_X` fixed**, coefficients with rows `(r, i)`: `N_0 = A_0 ⊗ Id_p +
 ∑_i π^{α_i} A_i ⊗ S_{X,i}` and `N_j = π^{α_{m_F+j}} A_{m_F+j} ⊗ Id_p`. -/
 def fixedXCoeffs (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SX : Fin mF → Matrix (Fin p) (Fin p) K) :
     Option (Fin mG) → Matrix (Fin t × Fin p) (Fin t × Fin p) (Laur K) :=
   passiveXCoeffs (OrderPrice.valuedCoefficients C α) (optLetter SX)
 
-/-- **(7.79) with `S_X` fixed**: the affine pencil `fixedXCoeffs` of size `pt` over `K(π)` in the
+/-- **(8.28) with `S_X` fixed**: the affine pencil `fixedXCoeffs` of size `pt` over `K(π)` in the
 `m_G` variables of the second list, with the rows `(r, i)` numbered by `Fin (t p)`. -/
 def fixedXPencil (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SX : Fin mF → Matrix (Fin p) (Fin p) K) :
@@ -98,7 +98,7 @@ pencil of size `pt` (`finProdFinEquiv` numbers the pairs `(r, i)`). -/
 def pairIndex (t p q : ℕ) : (Fin t × Fin p) × Fin q ≃ Fin (t * p) × Fin q :=
   finProdFinEquiv.prodCongr (Equiv.refl _)
 
-/-- **(7.79)**: `A_α(S_X, S_Y)` of size `tpq` over `K(π)`, rows `((r, i), j)` with `r ≤ t`,
+/-- **(8.28)**: `A_α(S_X, S_Y)` of size `tpq` over `K(π)`, rows `((r, i), j)` with `r ≤ t`,
 `i ≤ p`, `j ≤ q`; it is the evaluation at `S_Y` of the pencil with `S_X` fixed. -/
 def pairPencil (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SX : Fin mF → Matrix (Fin p) (Fin p) K)
@@ -106,7 +106,7 @@ def pairPencil (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     Matrix ((Fin t × Fin p) × Fin q) ((Fin t × Fin p) × Fin q) (Laur K) :=
   (tensMat (fixedXPencil C α SX) (optLetter SY)).submatrix (pairIndex t p q) (pairIndex t p q)
 
-/-- **(7.79) at the generic second list**: `A_α(S_X, 𝖸)` over `K(𝖸)((π))`, where `𝖸` consists
+/-- **(8.28) at the generic second list**: `A_α(S_X, 𝖸)` over `K(𝖸)((π))`, where `𝖸` consists
 of `m_G` generic `h × h` matrices; rows `((r, i), y)`. -/
 def midPencil (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
     (α : Fin mF ⊕ Fin mG → ℤ) (SX : Fin mF → Matrix (Fin p) (Fin p) K) (h : ℕ) :
@@ -114,7 +114,7 @@ def midPencil (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t) K)
       (Laur (Frac K (FoldedPassiveVar mG h))) :=
   (genEval (fixedXPencil C α SX) h).submatrix (pairIndex t p h) (pairIndex t p h)
 
-/-- **(7.81)**: the pencil `M` of size `t` over `E(π)` in the `m_F` variables of the first list,
+/-- **(8.30)**: the pencil `M` of size `t` over `E(π)` in the `m_F` variables of the first list,
 for elements `Y_j` of a division ring `E ⊇ K`: `M_0 = A_0 + ∑_j π^{α_{m_F+j}} A_{m_F+j} Y_j` and
 `M_i = π^{α_i} A_i`. -/
 def firstListPencil {E : Type} [DivisionRing E] [Algebra K E]
@@ -160,7 +160,7 @@ structure YAlgebra (K : Type) [Field K] (mF mG h : ℕ) where
 
 attribute [instance] YAlgebra.divE YAlgebra.algE YAlgebra.fieldΩ
 
-/-- **The hypotheses of §7.2 on `𝔅 = D` for the tuple `T`**, in the form used there: a division
+/-- **The hypotheses of §7.3 on `𝔅 = D` for the tuple `T`**, in the form used there: a division
 ring `𝔅_F` containing `𝔅`, free over `𝔅` on elements commuting with `𝔅`, such that the
 conclusion of Proposition 7.40 holds at `T` for pencils of size at most `s` and the generic
 size `H`. -/

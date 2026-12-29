@@ -6,8 +6,8 @@ import SchubertCounting.Paper.CountingRankSecondBound
 
 /-! # Integral solutions of linear systems over `D((π))`
 
-The column assertion of Lemma 7.70: an equation `R x = z` has an integral solution if and only if
-the order test (7.71) holds, and then the solution can be read from an invertible submatrix
+The column assertion of Lemma 8.19: an equation `R x = z` has an integral solution if and only if
+the order test (8.20) holds, and then the solution can be read from an invertible submatrix
 `R_{I,J}` of size the rank of `R` as `x_J = R_{I,J}⁻¹ z_I`, zero off `J`. The proof is the row
 reduction of `Counting.BitStep.PivotState`.
 -/
@@ -69,7 +69,7 @@ section Columns
 
 variable {m n : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n]
 
-/-- The order test (7.71) for the columns of `R` and the column `z`: for every row `θ`, the
+/-- The order test (8.20) for the columns of `R` and the column `z`: for every row `θ`, the
 order of `θ z` is at least the least order of an entry of `θ R`. -/
 def ColumnOrderTest (R : Matrix m n (Laur D)) (z : m → Laur D) : Prop :=
   ∀ θ : m → Laur D, Finset.univ.inf (fun j => ordL ((θ ᵥ* R) j)) ≤ ordL (θ ⬝ᵥ z)
@@ -130,8 +130,8 @@ theorem PivotState.sol_spec (S : PivotState R) (hS : S.Complete) (z : m → Laur
       _ = z := by
           rw [← Matrix.mulVec_mulVec, hM, hz', Matrix.mulVec_mulVec, S.inv_mul, Matrix.one_mulVec]
 
-/-- **Lemma 7.70**, first assertion (columns): `R x = z` has an integral solution if and only if
-the order test (7.71) holds. -/
+/-- **Lemma 8.19**, first assertion (columns): `R x = z` has an integral solution if and only if
+the order test (8.20) holds. -/
 theorem integral_columns_iff (R : Matrix m n (Laur D)) (z : m → Laur D) :
     (∃ x : n → Laur D, (∀ j, IsIntL (x j)) ∧ R *ᵥ x = z) ↔ ColumnOrderTest R z := by
   constructor

@@ -1,17 +1,17 @@
 import SchubertCounting.Paper.CountingProbePairSolvesSplit
 import SchubertCounting.Paper.CountingTwoListBorder
 
-/-! # The auxiliary bordered system (7.83) and the residual (7.84)
+/-! # The auxiliary bordered system (8.32) and the residual (8.33)
 
-In the proof of Lemma 7.82, `N(𝖸)` is invertible over `E(π)`, `R = P N(𝖸)⁻¹ Q` and the chosen
-index maps `I`, `J` make `R_{I,J}` invertible. The auxiliary pencil of (7.83) is the bordered
+In the proof of Lemma 8.31, `N(𝖸)` is invertible over `E(π)`, `R = P N(𝖸)⁻¹ Q` and the chosen
+index maps `I`, `J` make `R_{I,J}` invertible. The auxiliary pencil of (8.32) is the bordered
 pencil `OrderMin.borderPencil N Q_J P_I` of size `d + |J|`, in the same variables as `N`.
 
 * `evalLetters_borderPencil`: its evaluation at `𝖸` is the border `[[N(𝖸), Q_J], [P_I, 0]]`.
-* `isUnit_border_letters`: the coefficient matrix of (7.83) is invertible (block inversion with
+* `isUnit_border_letters`: the coefficient matrix of (8.32) is invertible (block inversion with
   the invertible Schur complement `R_{I,J}`).
-* `border_column_solution`: **(7.83)**, the solution `(z_N, x_J)` of the column system, and
-  `border_column_residual`: **(7.84)**, `P z_N = 0`; `border_column_outputs` reads `x_J` and
+* `border_column_solution`: **(8.32)**, the solution `(z_N, x_J)` of the column system, and
+  `border_column_residual`: **(8.33)**, `P z_N = 0`; `border_column_outputs` reads `x_J` and
   `P z_N` as products of the inverse with constant rows and the column `(η_c; 0)`.
 * `border_row_solution`, `border_row_residual`, `border_row_outputs`: the same for the row system
   of item (ii).
@@ -27,7 +27,7 @@ variable {K : Type} [Field K] {E : Type} [DivisionRing E] [Algebra K E] {m d r :
 
 local notation "ι" => mapL (algebraMap K E)
 
-/-- **(7.83) at `𝖸`.** The bordered pencil evaluates to the border of `N(𝖸)` by `κ` and `ρ`. -/
+/-- **(8.32) at `𝖸`.** The bordered pencil evaluates to the border of `N(𝖸)` by `κ` and `ρ`. -/
 theorem evalLetters_borderPencil (Y : Fin m → E)
     (N : Option (Fin m) → Matrix (Fin d) (Fin d) (Laur K)) (κ : Matrix (Fin d) (Fin r) (Laur K))
     (ρ : Matrix (Fin r) (Fin d) (Laur K)) :
@@ -48,7 +48,7 @@ private theorem isUnit_submatrix_equiv {R : Type*} [Ring R] {α β : Type*} [Fin
   · rw [submatrix_mul_equiv, u.mul_inv, submatrix_one_equiv]
   · rw [submatrix_mul_equiv, u.inv_mul, submatrix_one_equiv]
 
-/-- **The coefficient matrix of (7.83) is invertible.** If `N(𝖸)` is invertible and the Schur
+/-- **The coefficient matrix of (8.32) is invertible.** If `N(𝖸)` is invertible and the Schur
 complement `ρ N(𝖸)⁻¹ κ` (here `R_{I,J}`) is invertible, the bordered pencil is invertible at
 `𝖸`. -/
 theorem isUnit_border_letters (Y : Fin m → E)
@@ -118,7 +118,7 @@ private theorem vecMul_supp {t n : ℕ} (C : Matrix (Fin n) (Fin t) (Laur E)) (I
 
 variable {t n : ℕ}
 
-/-- **(7.83).** Let `x` solve `R x = z` with `R = P N(𝖸)⁻¹ Q`, `z = P N(𝖸)⁻¹ η_c` and `x_j = 0`
+/-- **(8.32).** Let `x` solve `R x = z` with `R = P N(𝖸)⁻¹ Q`, `z = P N(𝖸)⁻¹ η_c` and `x_j = 0`
 outside `J`. With `z_N = N(𝖸)⁻¹ (η_c - Q x)`, the vector `(z_N; x_J)` solves the bordered system
 `[[N(𝖸), Q_J], [P_I, 0]] (z_N; x_J) = (η_c; 0)`. -/
 theorem border_column_solution (Y : Fin m → E)
@@ -144,7 +144,7 @@ theorem border_column_solution (Y : Fin m → E)
     have h := congrFun hres (I k)
     simpa [mulVec, dotProduct] using h
 
-/-- **(7.84)**: the residual `P z_N = P N(𝖸)⁻¹ (η_c - Q_J x_J) = z - R x` vanishes, also on the
+/-- **(8.33)**: the residual `P z_N = P N(𝖸)⁻¹ (η_c - Q_J x_J) = z - R x` vanishes, also on the
 rows outside `I`. -/
 theorem border_column_residual (Y : Fin m → E)
     {N : Option (Fin m) → Matrix (Fin d) (Fin d) (Laur K)}
@@ -171,7 +171,7 @@ private theorem map_single {a : ℕ} (j : Fin a) :
     simp
   · simp [h]
 
-/-- **Lemma 7.82 (i) at `𝖸`: the entries of `x_J` and `P z_N` as outputs of (7.83).** Under the
+/-- **Lemma 8.31 (i) at `𝖸`: the entries of `x_J` and `P z_N` as outputs of (8.32).** Under the
 hypotheses of `border_column_solution`, if `R_{I,J}` is invertible then the bordered pencil is
 invertible at `𝖸`; the product of its inverse with the column `(η_c; 0)` and the row
 `(0, e_k)` is `x_{J(k)}`, and with the row `(P_i, 0)` it is `(P z_N)_i = 0`. -/
@@ -205,7 +205,7 @@ theorem border_column_outputs (Y : Fin m → E)
       Finset.sum_const_zero, add_zero]
     simpa [mulVec, dotProduct] using congrFun hres i
 
-/-- **The row system of Lemma 7.82 (ii) at `𝖸`.** Let `y` solve `y C = z` with
+/-- **The row system of Lemma 8.31 (ii) at `𝖸`.** Let `y` solve `y C = z` with
 `C = P N(𝖸)⁻¹ Q`, `z = η_r N(𝖸)⁻¹ Q` and `y_i = 0` outside `I`. With
 `z_N = (η_r - y P) N(𝖸)⁻¹`, the row `(z_N, y_I)` solves
 `(z_N, y_I) [[N(𝖸), Q_J], [P_I, 0]] = (η_r, 0)`. -/
@@ -242,7 +242,7 @@ theorem border_row_residual (Y : Fin m → E)
     (((fun i => ι (ηr i)) - y ᵥ* P.map ι) ᵥ* Ring.inverse (evalLetters Y N)) ᵥ* Q.map ι = 0 := by
   rw [vecMul_vecMul, sub_vecMul, vecMul_vecMul, ← Matrix.mul_assoc, hy, vecMul_vecMul, sub_self]
 
-/-- **Lemma 7.82 (ii) at `𝖸`: the entries of `y_I` and `z_N Q` as outputs.** Under the
+/-- **Lemma 8.31 (ii) at `𝖸`: the entries of `y_I` and `z_N Q` as outputs.** Under the
 hypotheses of `border_row_solution`, if `C_{I,J}` is invertible then the bordered pencil is
 invertible at `𝖸`; the product of its inverse with the row `(η_r, 0)` and the column `(0; e_k)`
 is `y_{I(k)}`, and with the column `(Q_j; 0)` it is `(z_N Q)_j = 0`. -/

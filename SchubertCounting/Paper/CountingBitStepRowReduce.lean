@@ -8,7 +8,7 @@ Row reduction of a matrix `R` over `D((π))` in which each pivot is a nonzero en
 order among the rows not yet used as pivot rows. The pivot row is divided by the pivot and the
 pivot column is cleared in every other row by left multiples of the pivot row. Every pivot row
 is then integral, and when no unused row has a nonzero entry, every row is integral. This is
-the row reduction in the proof of Lemma 7.70.
+the row reduction in the proof of Lemma 8.19.
 -/
 
 namespace Counting.BitStep

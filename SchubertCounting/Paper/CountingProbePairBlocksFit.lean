@@ -1,7 +1,7 @@
 import SchubertCounting.Paper.CountingProbePairBlocksOrders
 import SchubertCounting.Paper.CountingProbePairBlocksRealGen
 
-/-! # The hypotheses of §7.2 for the algebra `E` of Proposition 5.31
+/-! # The hypotheses of §7.3 for the algebra `E` of Proposition 5.31
 
 Let `T` be the tuple of Construction 7.36 with fields `K ⊆ F ⊆ L ⊆ M = F^{(d_z)}`.
 
@@ -106,7 +106,7 @@ private theorem frobHom_pow : frobHom F M ^ Module.finrank F M = RingHom.id M :=
   rw [← AlgEquiv.coe_pow, frobenius_pow_finrank]
   rfl
 
-/-- **The hypotheses of §7.2 for the algebra of Proposition 5.31.** For `𝔅 = realAlg K m T'`
+/-- **The hypotheses of §7.3 for the algebra of Proposition 5.31.** For `𝔅 = realAlg K m T'`
 (over `K` through its constants), with `𝔅_F = realAlg F m T'`, `𝔅_{F^{(d_z)}} = realAlg M m T'`
 and `ρ` the Frobenius of `M/F` on the coefficients, the tuple of Construction 7.36 satisfies
 `SquareFit` at every positive multiple `h` of `h_*` (Proposition 5.31(iii)). -/
@@ -153,7 +153,7 @@ theorem squareFit_real (U : UniSquareData K F L M s l) (hs : 0 < s) (m : ℕ) (T
   · rw [← U.degM]
     exact frobMap_iterate (frobHom F M) m T' frobHom_pow
 
-/-- **The hypotheses of §7.2 for the algebra `E` of Lemma 7.80** (`realYAlgebra`). -/
+/-- **The hypotheses of §7.3 for the algebra `E` of Lemma 8.29** (`realYAlgebra`). -/
 theorem squareFit_realY (U : UniSquareData K F L M s l) (hs : 0 < s) (mF mG m : ℕ)
     (hdiv : U.size ∣ m + 1) : SquareFit (realYAlgebra K mF mG m).E U.tuple s (m + 1) :=
   squareFit_real U hs m (GVar m Empty (Fin mG)) (Nat.succ_pos m) hdiv

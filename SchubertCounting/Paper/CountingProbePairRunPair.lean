@@ -5,8 +5,8 @@ import SchubertCounting.Paper.CountingProbePairRunAnswer
 # The answers at the tuples of Construction 7.36 (proof of Theorem 6.12)
 
 Let `T_X`, `T_Y` be the tuples of Construction 7.36 (inputs `K, s, m_F` and `K, 2ps, m_G`), with
-probe tuples `S_X`, `S_Y`, and let `h` be a positive multiple of `h_0 = h_X h_Y`. Lemma 7.80 holds
-for every exponent vector (`scalar_blocks_pair_uni`), and Proposition 7.86 holds for both lists
+probe tuples `S_X`, `S_Y`, and let `h` be a positive multiple of `h_0 = h_X h_Y`. Lemma 8.29 holds
+for every exponent vector (`scalar_blocks_pair_uni`), and Proposition 8.35 holds for both lists
 with `b = ps` (`yUpdates_uni`, `xUpdates_uni`). So the invertibility test at `α = 0` and the runs
 give all answers.
 

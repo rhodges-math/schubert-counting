@@ -4,7 +4,7 @@ import SchubertCounting.Paper.CountingScalarBlocksLemma
 /-!
 # Theorem 6.12
 
-Let `T_X`, `T_Y` be the tuples of Construction 7.36 for the inputs of (7.78), of sizes `h_X`,
+Let `T_X`, `T_Y` be the tuples of Construction 7.36 for the inputs of (8.27), of sizes `h_X`,
 `h_Y`, and let `h` be a positive multiple of `h_0 = h_X h_Y` (`probePairH0`). For a pencil `A` of
 size `t ≤ s` and integer exponents `a` given by words of width `W`, the computation
 `probePairBlocksRawS` tests whether `A(Z)` is invertible and, if so, returns

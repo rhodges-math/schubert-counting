@@ -2,7 +2,7 @@ import SchubertCounting.Paper.CountingProbePairUpdateTrunc
 import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
 
 /-!
-# Flattened coefficient systems (proof of Proposition 7.86)
+# Flattened coefficient systems (proof of Proposition 8.35)
 
 Equating the coefficients of `1, π, …, π^{k-1}` in a congruence `S x ≡ r (mod π^k)` gives a
 block lower triangular linear system over `K` in the unknowns `x_t (j, c)`, `t < k`. Its matrix

@@ -1,20 +1,20 @@
 import SchubertCounting.Paper.CountingBitStep3Factors
 import SchubertCounting.Paper.CountingBitStepExample
 
-/-! # Proposition 7.74, (7.75) and (7.76): one bit update at the probe tuple
+/-! # Proposition 8.23, (8.24) and (8.25): one bit update at the probe tuple
 
-Let `S = probeTuple T e` (Construction 7.63), `A` a pencil of size `1 ≤ a ≤ s` with `A(𝖦)`
+Let `S = probeTuple T e` (Construction 8.12), `A` a pencil of size `1 ≤ a ≤ s` with `A(𝖦)`
 invertible and `f(𝖦) = (Id ⊗ η_r) A(𝖦)⁻¹ (Id ⊗ η_c)` integral (the block `A(𝖦)⁻¹_{r,c}` for
 `η_r = e_r^T`, `η_c = e_c`), `b ≥ a`, `k` an integer and `ε` a bit vector.
 
-* The coefficient matrix `bitSystem ε A T S η_r η_c e = (C ⊗ Id_p) A_ε(S) (R ⊗ Id_p)` of (7.75)
+* The coefficient matrix `bitSystem ε A T S η_r η_c e = (C ⊗ Id_p) A_ε(S) (R ⊗ Id_p)` of (8.24)
   is `∑_i π^{ε_i} C A_i R ⊗ S_i`, formed from the first block row of `f(S)` by `probeRead`;
   it is integral. The right-hand side `π^b (C η_c ⊗ Id_p)` and the multiplier
-  `π^b (η_r R ⊗ Id_p)` of (7.76) are formed from block `(0, 0)` of `f(S)`. Congruent first block
+  `π^b (η_r R ⊗ Id_p)` of (8.25) are formed from block `(0, 0)` of `f(S)`. Congruent first block
   rows modulo `π^k` give congruent products (`probeRead_modPi`).
-* **(7.75)** `probe_congruence`: the congruence has an integral solution (`x_0` of Lemma 7.72).
-* **(7.76)** `probe_answer`: every integral solution `x` gives
-  `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)` (multiplication by `y` of Lemma 7.72).
+* **(8.24)** `probe_congruence`: the congruence has an integral solution (`x_0` of Lemma 8.21).
+* **(8.25)** `probe_answer`: every integral solution `x` gives
+  `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)` (multiplication by `y` of Lemma 8.21).
 -/
 
 namespace Counting.BitStep
@@ -27,9 +27,9 @@ variable {D : Type} [DivisionRing D] {K : Type*} [Field K] [Algebra K D] {m a n 
   {T : Fin m → Matrix (Fin n) (Fin n) K} {e : Fin n}
   {A : Option (Fin m) → Matrix (Fin a) (Fin a) (Laur D)}
 
-/-- The coefficient matrix of (7.75) at the probe tuple is `∑_i π^{ε_i} C A_i R ⊗ S_i` with the
+/-- The coefficient matrix of (8.24) at the probe tuple is `∑_i π^{ε_i} C A_i R ⊗ S_i` with the
 products read from the first block row of `f(S)`, and it is integral when `f(𝖦)` is
-(Lemma 7.67). The right-hand side and the multiplier of (7.76) are formed from block `(0, 0)`
+(Lemma 8.16). The right-hand side and the multiplier of (8.25) are formed from block `(0, 0)`
 of `f(S)`. -/
 theorem probe_system_spec (hP : OutputPreservation D T s H) (ha : 1 ≤ a) (has : a ≤ s)
     (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool) {ηr ηc : Fin a → Laur D}
@@ -59,8 +59,8 @@ theorem probe_system_spec (hP : OutputPreservation D T s H) (ha : 1 ≤ a) (has 
   · rw [bitRhs, copyDiag_mul_repeatCol, hC]
   · rw [bitReadout, repeatRow_mul_copyDiag, hR]
 
-/-- **(7.75)** The congruence `(∑_i π^{ε_i} C A_i R ⊗ S_i) x ≡ π^b (C η_c ⊗ Id_p) (mod π^k)` at
-the probe tuple has an integral solution: `x_0` of Lemma 7.72 solves it exactly. -/
+/-- **(8.24)** The congruence `(∑_i π^{ε_i} C A_i R ⊗ S_i) x ≡ π^b (C η_c ⊗ Id_p) (mod π^k)` at
+the probe tuple has an integral solution: `x_0` of Lemma 8.21 solves it exactly. -/
 theorem probe_congruence (hP : OutputPreservation D T s H) (hBit : BitBound D m H a)
     (ha : 1 ≤ a) (has : a ≤ s) (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool)
     (ηr ηc : Fin a → Laur D) (b : ℕ) (hb : a ≤ b) (k : ℤ) :
@@ -71,7 +71,7 @@ theorem probe_congruence (hP : OutputPreservation D T s H) (hBit : BitBound D m 
   rw [bitSystem, Matrix.mul_assoc, hX, mul_piScaleR, bitRhs, ← Matrix.mul_assoc,
     Matrix.mul_assoc _ _ (Ring.inverse _), Ring.mul_inverse_cancel _ hU, Matrix.mul_one]
 
-/-- **(7.76)** Every integral solution `x` of the congruence (7.75) at the probe tuple satisfies
+/-- **(8.25)** Every integral solution `x` of the congruence (8.24) at the probe tuple satisfies
 `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)`, where `f_ε(S)` is the output of `A_ε` at `S`. -/
 theorem probe_answer (hP : OutputPreservation D T s H) (hBit : BitBound D m H a)
     (ha : 1 ≤ a) (has : a ≤ s) (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool)
@@ -91,15 +91,15 @@ theorem probe_answer (hP : OutputPreservation D T s H) (hBit : BitBound D m H a)
   rw [← hyM, Matrix.mul_assoc, ← hyR]
   exact ModPi.mul_left hy hcong
 
-/-- **Proposition 7.74.** Let `T` satisfy the conclusion of Proposition 7.48 for the size bound
-`s` and Lemma 7.54 hold for pencils of size `a`. Let `A` be an affine linear pencil of size
+/-- **Proposition 8.23.** Let `T` satisfy the conclusion of Proposition 7.48 for the size bound
+`s` and Lemma 8.3 hold for pencils of size `a`. Let `A` be an affine linear pencil of size
 `1 ≤ a ≤ s` over `𝔅(π)` with `A(𝖦)` invertible and `f(𝖦)` integral, `S` the tuple of
-Construction 7.63, `k` an integer and `b ≥ a`. Given `ε` and the first block row of `f(S)`
-modulo `π^k`, the data of the congruence (7.75) are determined modulo `π^k`: the coefficient
+Construction 8.12, `k` an integer and `b ≥ a`. Given `ε` and the first block row of `f(S)`
+modulo `π^k`, the data of the congruence (8.24) are determined modulo `π^k`: the coefficient
 matrix `∑_i π^{ε_i} C A_i R ⊗ S_i` is integral and formed from the first block row of `f(S)`,
 and replacing that block row by a congruent one modulo `π^k` changes each `C A_i R` only modulo
-`π^k`. The congruence (7.75) has an integral solution, and every integral solution `x`
-satisfies (7.76) `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)`. -/
+`π^k`. The congruence (8.24) has an integral solution, and every integral solution `x`
+satisfies (8.25) `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)`. -/
 theorem probe_update (hP : OutputPreservation D T s H) (hBit : BitBound D m H a)
     (ha : 1 ≤ a) (has : a ≤ s) (hA : IsUnit (genEval A H)) (ε : Option (Fin m) → Bool)
     {ηr ηc : Fin a → Laur D} (hf : IsIntMat (genOut A H ηr ηc)) (b : ℕ) (hb : a ≤ b) (k : ℤ) :
