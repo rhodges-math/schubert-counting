@@ -1,0 +1,51 @@
+import SchubertCounting.BruhatIntervals.Demazure.Basic
+import SchubertCounting.BruhatIntervals.Demazure.Greedy
+import SchubertCounting.BruhatIntervals.Demazure.GreedyOrder
+import SchubertCounting.BruhatIntervals.Demazure.Order
+import SchubertCounting.BruhatIntervals.Demazure.Parabolic
+import SchubertCounting.BruhatIntervals.Demazure.ParabolicGreedy
+import SchubertCounting.BruhatIntervals.Demazure.Product
+import SchubertCounting.BruhatIntervals.ForMathlib.CoxeterEquivalence
+import SchubertCounting.BruhatIntervals.Graph.Basic
+import SchubertCounting.BruhatIntervals.Order.Basic
+import SchubertCounting.BruhatIntervals.Order.Interval
+import SchubertCounting.BruhatIntervals.Permutations.Bruhat
+import SchubertCounting.BruhatIntervals.Permutations.Generators
+import SchubertCounting.BruhatIntervals.Permutations.PositiveRoots
+import SchubertCounting.BruhatIntervals.Permutations.RankCounts
+import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+import SchubertCounting.BruhatIntervals.Permutations.RankIdentity
+import SchubertCounting.BruhatIntervals.Permutations.RankLifting
+import SchubertCounting.BruhatIntervals.Permutations.RankRecursion
+import SchubertCounting.BruhatIntervals.Permutations.Realization
+import SchubertCounting.BruhatIntervals.Permutations.Roots
+import SchubertCounting.BruhatIntervals.Permutations.Size
+import SchubertCounting.BruhatIntervals.Realizations.Alternating
+import SchubertCounting.BruhatIntervals.Realizations.Basic
+import SchubertCounting.BruhatIntervals.Realizations.Conjugation
+import SchubertCounting.BruhatIntervals.Realizations.Form
+import SchubertCounting.BruhatIntervals.Realizations.Geometric
+import SchubertCounting.BruhatIntervals.Realizations.Inversions
+import SchubertCounting.BruhatIntervals.Realizations.Reflections
+import SchubertCounting.BruhatIntervals.Realizations.Roots
+import SchubertCounting.BruhatIntervals.Realizations.Sign
+import SchubertCounting.BruhatIntervals.SubexpressionPaths
+import SchubertCounting.BruhatIntervals.Words.Alternating
+import SchubertCounting.BruhatIntervals.Words.Parabolic
+import SchubertCounting.BruhatIntervals.Words.ParabolicDescents
+import SchubertCounting.BruhatIntervals.Words.ParabolicOrder
+import SchubertCounting.BruhatIntervals.Words.ParabolicRightOrder
+import SchubertCounting.BruhatIntervals.Words.Positions
+import SchubertCounting.BruhatIntervals.Words.Positive
+import SchubertCounting.BruhatIntervals.Words.Prefix
+import SchubertCounting.BruhatIntervals.Words.PrefixInjective
+import SchubertCounting.BruhatIntervals.Words.StepCount
+import SchubertCounting.BruhatIntervals.Words.Subexpression
+import SchubertCounting.BruhatIntervals.Words.Subword
+import SchubertCounting.BruhatIntervals.Words.Support
+
+/-! # Bruhat intervals
+
+Bruhat order on Coxeter groups: subexpressions, positive and distinguished
+subexpressions, step counts, and the rank criterion for the symmetric group.
+-/

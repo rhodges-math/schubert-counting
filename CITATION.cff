@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use or adapt this code, please cite this repository."
+type: software
+title: "schubert-counting: Lean verification of The Weight of Three Flags"
+abstract: >-
+  A Lean 4 formalization of R. Hodges and H. Yin, "The Weight of Three Flags":
+  a deterministic polynomial-time verifier whose accepting witnesses on a
+  balanced permutation triple are the pairs of a consistent label and an index
+  bounded by its weight, so that type A Schubert structure constants belong to
+  #P (Theorem 1.1) and are #P-complete under polynomial-time metric reductions
+  (Corollary 1.2); transversality of Schubert cells in general position on
+  complete and partial flag varieties in arbitrary characteristic (Theorem 1.3
+  and Corollary 1.4); and the weight formula expressing each structure constant
+  as a sum of determinants of consistent labels, each equal to a ramification
+  index (Theorem 1.5), together with every other statement of the paper. The
+  accompanying libraries develop flag varieties, Schubert cells and Deodhar
+  decompositions, valued division rings and noncommutative series, exact
+  polynomial-time arithmetic over finite fields, and the counting classes used
+  for membership and hardness.
+authors:
+  - family-names: Hodges
+    given-names: Reuven
+version: "1.0.0"
+repository-code: "https://github.com/rhodges-math/schubert-counting"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Schubert calculus
+  - Schubert structure constants
+  - counting complexity
+  - transversality
+  - valuations
+references:
+  - type: article
+    title: "The Weight of Three Flags"
+    authors:
+      - family-names: Hodges
+        given-names: Reuven
+      - family-names: Yin
+        given-names: Hanzhang
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.45309"
+        description: "arXiv identifier"
+      - type: url
+        value: "https://arxiv.org/abs/2612.45309"

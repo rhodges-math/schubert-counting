@@ -1,0 +1,112 @@
+import Mathlib.RingTheory.Valuation.LocalSubring
+import Mathlib.FieldTheory.Minpoly.Basic
+
+/-!
+# Valuation extensions and algebraic elements
+
+A valuation on a field extends up to equivalence to an extension field by
+dominating the local image of its valuation ring. For any nonzero algebraic
+element a positive power of its value comes from the base field.
+-/
+
+namespace Counting
+
+open Polynomial
+
+variable {F E Γ : Type*} [Field F] [Field E] [Algebra F E] [LinearOrderedCommGroupWithZero Γ]
+
+/-- The valuation ring in an extension field may be chosen to dominate the
+image of the original valuation ring. -/
+theorem exists_equiv_valuation_comap (v : Valuation F Γ) :
+    ∃ V : ValuationSubring E, v.IsEquiv (V.valuation.comap (algebraMap F E)) := by
+  let f : F →+* E := algebraMap F E
+  let A := LocalSubring.map f v.valuationSubring.toLocalSubring
+  obtain ⟨V, hV⟩ := A.exists_le_valuationSubring
+  refine ⟨V, Valuation.isEquiv_iff_val_le_one.mpr fun {x} => ?_⟩
+  change v x ≤ 1 ↔ V.valuation (f x) ≤ 1
+  rw [V.valuation_le_one_iff]
+  constructor
+  · intro hx
+    exact hV.1 ⟨x, hx, rfl⟩
+  · intro hx
+    by_contra h
+    have hgt : 1 < v x := lt_of_not_ge h
+    have hx0 : x ≠ 0 := by
+      intro he
+      simp [he] at hgt
+    have hxinv : x⁻¹ ∈ v.valuationSubring := by
+      rw [v.mem_valuationSubring_iff, map_inv₀, inv_le_one_iff₀]
+      exact Or.inr hgt.le
+    have hA : f x⁻¹ ∈ A.toSubring := ⟨x⁻¹, hxinv, rfl⟩
+    let u : A.toSubring := ⟨_, hA⟩
+    let _ : IsLocalHom (Subring.inclusion hV.1) := hV.2
+    have hu : IsUnit ((Subring.inclusion hV.1) u) := by
+      apply isUnit_iff_exists_inv.mpr
+      refine ⟨⟨f x, hx⟩, Subtype.ext ?_⟩
+      change f x⁻¹ * f x = 1
+      rw [← map_mul, inv_mul_cancel₀ hx0, map_one]
+    obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp (IsUnit.of_map (Subring.inclusion hV.1) u hu)
+    have hymem : (y : E) ∈ v.valuationSubring.toSubring.map f := y.2
+    obtain ⟨t, ht, he⟩ := hymem
+    have hf : f (x⁻¹ * t) = 1 := by
+      have hh := congrArg Subtype.val hy
+      change f x⁻¹ * (y : E) = 1 at hh
+      simpa only [map_mul, he] using hh
+    have hFt : x⁻¹ * t = 1 := f.injective (hf.trans (map_one f).symm)
+    have ht' : t = x := by
+      have hh := congrArg (fun a : F => x * a) hFt
+      simpa [← mul_assoc, mul_inv_cancel₀ hx0] using hh
+    exact h ((v.mem_valuationSubring_iff x).mp (ht' ▸ ht))
+
+private theorem power_eq_of_two_terms (v : Valuation E Γ) {x : E} (hx : x ≠ 0)
+    {a b : F} (hb : b ≠ 0) {i j : ℕ} (hij : i < j)
+    (he : v (algebraMap F E a * x ^ i) = v (algebraMap F E b * x ^ j)) :
+    v x ^ (j - i) = v (algebraMap F E (a / b)) := by
+  have hnx := (v.ne_zero_iff).mpr hx
+  have hnb := (v.ne_zero_iff).mpr ((_root_.map_ne_zero (algebraMap F E)).mpr hb)
+  rw [map_div₀, v.map_div, eq_div_iff hnb]
+  apply mul_right_cancel₀ (pow_ne_zero i hnx)
+  rw [v.map_mul, v.map_mul, v.map_pow, v.map_pow] at he
+  calc
+    _ = v (algebraMap F E b) * (v x ^ i * v x ^ (j - i)) := by ac_rfl
+    _ = v (algebraMap F E a) * v x ^ i := by
+      rw [← pow_add, Nat.add_sub_of_le hij.le, ← he]
+
+/-- In an algebraic extension, every nonzero value has a positive power
+which is the value of a nonzero base field element. -/
+theorem valuation_power_of_isAlgebraic (v : Valuation E Γ) {x : E}
+    (hx : x ≠ 0) (ha : IsAlgebraic F x) :
+    ∃ (m : ℕ) (r : F), 0 < m ∧ r ≠ 0 ∧ v x ^ m = v (algebraMap F E r) := by
+  classical
+  let P := minpoly F x
+  have hp : P ≠ 0 := minpoly.ne_zero ha.isIntegral
+  let term (i : ℕ) := algebraMap F E (P.coeff i) * x ^ i
+  have ht : ∑ i ∈ P.support, term i = 0 := by
+    have h := minpoly.aeval F x
+    rw [aeval_def, eval₂_eq_sum] at h
+    exact h
+  obtain ⟨i, hi, hmax⟩ := P.support.exists_max_image (fun i => v (term i))
+    (Polynomial.support_nonempty.mpr hp)
+  have hterm0 (j : ℕ) (hj : j ∈ P.support) : term j ≠ 0 :=
+    mul_ne_zero ((_root_.map_ne_zero (algebraMap F E)).mpr (Polynomial.mem_support_iff.mp hj))
+      (pow_ne_zero _ hx)
+  have htie : ∃ j ∈ P.support, j ≠ i ∧ v (term j) = v (term i) := by
+    by_contra he
+    have hstrict : ∀ j ∈ P.support \ {i}, v (term j) < v (term i) := by
+      intro j hj
+      have h₁ := (Finset.mem_sdiff.mp hj).1
+      have h₂ : j ≠ i := by simpa using (Finset.mem_sdiff.mp hj).2
+      exact lt_of_le_of_ne (hmax j h₁) (fun hb => he ⟨j, h₁, h₂, hb⟩)
+    have h := v.map_sum_eq_of_lt hi hstrict
+    rw [ht, map_zero] at h
+    exact ((v.ne_zero_iff).mpr (hterm0 i hi)) h.symm
+  obtain ⟨j, hj, hji, he⟩ := htie
+  have hci := Polynomial.mem_support_iff.mp hi
+  have hcj := Polynomial.mem_support_iff.mp hj
+  rcases lt_or_gt_of_ne hji with h | h
+  · exact ⟨i - j, P.coeff j / P.coeff i, Nat.sub_pos_of_lt h, div_ne_zero hcj hci,
+      power_eq_of_two_terms v hx hci h he⟩
+  · exact ⟨j - i, P.coeff i / P.coeff j, Nat.sub_pos_of_lt h, div_ne_zero hci hcj,
+      power_eq_of_two_terms v hx hcj h he.symm⟩
+
+end Counting

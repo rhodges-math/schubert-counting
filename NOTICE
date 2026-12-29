@@ -1,0 +1,13 @@
+schubert-counting: Lean verification of The Weight of Three Flags
+Copyright 2026 Reuven Hodges
+
+This formalization accompanies R. Hodges and H. Yin, *The Weight of Three Flags*
+(arXiv:2612.45309). If you use or adapt this code, please cite this repository.
+
+The 228 files under vendor/complexitylib/Complexitylib/ are unchanged sources of complexitylib
+(SamuelSchlesinger/complexitylib), under the Apache License 2.0, and keep their copyright notices.
+The files SchubertCounting/FreeField/QuantumSeries.lean and QuantumMatrices.lean are adapted from
+OpenAI's Lean sources (openai/math), under the Apache License 2.0. Mathlib, Tau Ceti and their
+dependencies are downloaded by Lake at pinned revisions and keep their own licenses.
+
+See THIRD_PARTY_NOTICES.md.
