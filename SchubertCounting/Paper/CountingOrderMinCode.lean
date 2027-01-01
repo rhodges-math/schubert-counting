@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOrderMinDeleteCode
-import SchubertCounting.Paper.CountingScalarBlocks
-import SchubertCounting.Ellipsoid.WordSem
+module
+
+public import SchubertCounting.Paper.CountingOrderMinDeleteCode
+public import SchubertCounting.Paper.CountingScalarBlocks
+public import SchubertCounting.Ellipsoid.WordSem
 
 /-!
 # The deletion algorithm for the minimum normalized determinant order
@@ -16,6 +18,8 @@ matrix. After `S` steps the accumulator is the normalized determinant order.
 * `orderMinStateS`, `orderMinRawS`: the loop and its packed answer.
 * `orderMinStateS_FP`: the loop runs in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

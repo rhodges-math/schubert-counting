@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingLocalTangent
-import SchubertCounting.Paper.CountingSchubertTransverseLower
-import SchubertCounting.Paper.CountingPerturbScaledUnique
+module
+
+public import SchubertCounting.Paper.CountingLocalTangent
+public import SchubertCounting.Paper.CountingSchubertTransverseLower
+public import SchubertCounting.Paper.CountingPerturbScaledUnique
 
 /-! # The pair tangent isomorphism for scalar chart solutions -/
+
+@[expose] public section
 
 namespace Counting
 

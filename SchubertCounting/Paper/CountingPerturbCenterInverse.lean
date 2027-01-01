@@ -1,5 +1,27 @@
-import SchubertCounting.Paper.CountingPerturbCenterOrder
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterOrder
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-! # The formal inverse of a formal map with invertible linear part
 
@@ -15,6 +37,8 @@ more total degree, and the coefficientwise limit `formalInv A' F` is a fixed poi
 * `formal_inverse`: **the formal inverse**: `G` is the unique list without constant terms with
   `F(G) = X`, and also `G(F) = X`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

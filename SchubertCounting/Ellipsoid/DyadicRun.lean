@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Dyadic
+module
+
+public import SchubertCounting.Ellipsoid.Dyadic
 
 /-!
 # The dyadic run
@@ -24,6 +26,8 @@ Optimization*, (2.1.4)). The cut direction is `−c` at centres in `P` and `g` e
 
 * `Ellipsoid.dyRun_runStep`, `Ellipsoid.dyRun_best`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -98,7 +102,7 @@ theorem eq_of_dyA_eq {p : ℕ} {M N : Matrix (Fin d) (Fin d) ℤ} (h : dyA p M =
   have := congrFun (congrFun h i) j
   simp only [dyA] at this
   have h4 : (4 : ℝ) ^ p ≠ 0 := by positivity
-  rw [div_left_inj' h4] at this
+  rw [div_left_inj₀ h4] at this
   exact_mod_cast this
 
 /-- The cut direction at an accepted centre is `−c`. -/

@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingGenRealValuation
-import SchubertCounting.Paper.CountingGenRealAlg
+module
+
+public import SchubertCounting.Paper.CountingGenRealValuation
+public import SchubertCounting.Paper.CountingGenRealAlg
 
 /-! # The valuation of Proposition 5.31(ii) on `realAlg`
 
 * `realAlg_valuation`: Proposition 5.31(ii) for `D = realAlg k m T`, `T = GVar m σq ρ`, with the
   inclusion `realIota : D → Mat_h(Ω)`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 

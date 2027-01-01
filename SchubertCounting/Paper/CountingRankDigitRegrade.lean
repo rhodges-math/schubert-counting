@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-!
 # Regrading series at costs by the primary value (for the weight-change bounds)
@@ -17,6 +19,8 @@ costs.
 * `regrade a : SeriesField k ι a →+* Laur (SeriesField k ι 0)`;
 * `regrade_U`, `regrade_algebraMap`: its values on the letters and the constants.
 -/
+
+@[expose] public section
 
 namespace Counting
 

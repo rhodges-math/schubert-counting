@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriAllocationPrefixes
-import SchubertCounting.SchubertHardness.PieriAllocationSequence
+module
+
+public import SchubertCounting.SchubertHardness.PieriAllocationPrefixes
+public import SchubertCounting.SchubertHardness.PieriAllocationSequence
 
 /-! # Recovering site owners from even endpoints
 
@@ -7,6 +9,8 @@ The A value of a job changes exactly when its site has been completed.
 Consequently equal even endpoint sequences give equal site owners, and the
 allocation-to-sequence map is injective.
 -/
+
+@[expose] public section
 
 noncomputable section
 

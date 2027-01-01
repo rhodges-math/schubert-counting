@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.BoundedLists
+module
+
+public import SchubertCounting.Encodings.BoundedLists
 
 /-!
 # Polynomial-time permutation-list validation
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.BoundedLists
 The parser checks length, bounded entries and injectivity using bounded unary quantifiers.
 Canonical re-encoding rejects malformed data independently of the permutation conditions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

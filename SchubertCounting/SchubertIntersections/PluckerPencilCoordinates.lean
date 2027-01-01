@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryPolynomial
-import Mathlib.Topology.Algebra.Module.Equiv.Pi
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryPolynomial
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
 /-! # Product coordinates for a pencil and its normal parameter
 
 Splitting off the two singleton summands identifies the indexed polynomial
 coordinates with the tangential, normal and parameter product spaces.
 -/
+
+@[expose] public section
 
 noncomputable section
 

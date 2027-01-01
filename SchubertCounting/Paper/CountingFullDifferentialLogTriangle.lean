@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
 
 /-! # The exact tensor identity for the three flag representatives -/
+
+@[expose] public section
 
 namespace Counting
 

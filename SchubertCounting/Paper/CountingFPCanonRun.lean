@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonState
+module
+
+public import SchubertCounting.Paper.CountingFPCanonState
 
 /-!
 # The rounds of the canonical form on codes
@@ -8,6 +10,8 @@ selected at bound `j` (`SkewFields.canonUpTo`, `Counting.CanonFP.round_spec`). A
 `0, …, D` the list is the set of canonical words (`Counting.CanonFP.runS_spec`) when the Hankel
 rank is at most `D`; the rounds are polynomial-time (`Counting.CanonFP.runS_FP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

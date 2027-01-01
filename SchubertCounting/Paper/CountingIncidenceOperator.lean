@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFormulaSpace
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.RingTheory.Nilpotent.Basic
+module
+
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.RingTheory.Nilpotent.Basic
 
 /-!
 # The incidence operator and its support square
@@ -10,6 +12,8 @@ are the entries of the inverse chart evaluated over the opposite ring.
 The submatrix on the allowed positions has a polynomial inverse because its
 strictly triangular part moves entries farther from the diagonal.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

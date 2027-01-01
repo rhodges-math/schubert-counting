@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueCount
-import SchubertCounting.Paper.CountingSchubertTransverseReduced
+module
+
+public import SchubertCounting.Paper.CountingResidueCount
+public import SchubertCounting.Paper.CountingSchubertTransverseReduced
 
 /-! # Reducedness on the generic side of an integral localization -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSkewFull
-import SchubertCounting.SkewFields.ProductCanon
+module
+
+public import SchubertCounting.Paper.CountingSkewFull
+public import SchubertCounting.SkewFields.ProductCanon
 
 /-!
 # Multiplication and free cancellation
@@ -22,6 +24,8 @@ The positive cycles of the factors and the well-foundedness of `≺` on the pref
 with nonzero derivative are those of the full canonical form
 (`SkewFields.IsFullCanon.positiveCycles`, `SkewFields.wellFounded_wordCoeff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

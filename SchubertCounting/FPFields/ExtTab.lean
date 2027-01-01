@@ -1,6 +1,50 @@
-import SchubertCounting.FPFields.TabBasis
-import Mathlib.RingTheory.AdjoinRoot
-import Mathlib.RingTheory.AlgebraTower
+module
+
+public import SchubertCounting.FPFields.TabBasis
+public import Mathlib.RingTheory.AdjoinRoot
+public import Mathlib.RingTheory.AlgebraTower
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.CompletionName
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # The tower basis of `K[X]/(f)`
@@ -13,6 +57,8 @@ Let `K` be a field with a basis `b` over `F₀`, and `f` a monic polynomial of d
 `X^m mod f` (`FPFields.tabOf_towB`), and the coordinates of the elements of `K`
 (`FPFields.crd_towB_algebraMap`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

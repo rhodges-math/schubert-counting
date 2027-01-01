@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartVar
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartVar
 
 /-!
 # The numbering of the coordinates of `H` on the input of a triple
@@ -7,6 +9,8 @@ With `(a', z) = (w₀v, w₀w)`: the keys of the coordinates are the numbers wit
 (`Counting.PrimeChart.vImg_of`), and the count of the coordinates of `primeVarEquiv`
 (`Counting.PrimeChart.card_primeVar_of`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

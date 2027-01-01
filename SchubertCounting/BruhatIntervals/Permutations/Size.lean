@@ -1,5 +1,8 @@
-import SchubertCounting.BruhatIntervals.Permutations.Realization
-import TauCeti.GroupTheory.Coxeter.Bruhat
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.Realization
+public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-! # Coxeter systems indexed by permutation size
 
@@ -12,11 +15,14 @@ system is definitionally the existing type-A system of rank one less than the si
 * `TypeA.permutationCoxeterSystem`: the adjacent-transposition system on `Equiv.Perm (Fin n)`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace BruhatIntervals.TypeA
 
-private def emptyPermutationEquiv : Equiv.Perm (Fin 1) ≃* Equiv.Perm (Fin 0) where
+/-- The permutation groups of one entry and of no entries are isomorphic, both being trivial. -/
+def emptyPermutationEquiv : Equiv.Perm (Fin 1) ≃* Equiv.Perm (Fin 0) where
   toFun _ := 1
   invFun _ := 1
   left_inv _ := Subsingleton.elim _ _

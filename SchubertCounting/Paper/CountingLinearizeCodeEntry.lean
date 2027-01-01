@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeCodeSteps
+module
+
+public import SchubertCounting.Paper.CountingLinearizeCodeSteps
 
 /-!
 # Writing the pencil of `Lin(Σ)` in polynomial time
@@ -14,6 +16,8 @@ The input is read through `AnchorPencil.primeOf`, as for the update pencil.
 * `linPencilCode`: **the code of the pencil**.
 * `linPencilCode_FP`: it is written in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting.LinearizeCode
 

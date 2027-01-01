@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.CompleteMonic
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.CompleteMonic
 
 /-! # Monic triangular generators in finite variables
 
@@ -11,6 +13,8 @@ the displayed leading exponent requires a nontrivial coefficient ring.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

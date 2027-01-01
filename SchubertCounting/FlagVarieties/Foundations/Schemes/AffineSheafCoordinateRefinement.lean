@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateDescent
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateDescent
 
 /-!
 # Principal refinement of finite-rank local trivializations
@@ -7,6 +9,8 @@ All local frames are isomorphisms of the module sheaf. The affine
 principal basis supplies the cover used to derive the finite projective
 global-section module; no principal cover is part of the input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTwoListMiddle
+module
+
+public import SchubertCounting.Paper.CountingTwoListMiddle
 
 /-!
 # Inverse blocks of the middle matrix `A_α(S_X, Y)` (Lemma 8.29 (i))
@@ -13,6 +15,8 @@ the same holds for the corresponding block `f_α(S_X, Y)` of `A_α(S_X, Y)⁻¹`
 * `middle_split_profile`: the split block of `M(S_X)⁻¹` has the generic order and profile.
 * `middleSquare_profile`: the block `f_α(S_X, Y)` of `A_α(S_X, Y)⁻¹` has the same profile.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

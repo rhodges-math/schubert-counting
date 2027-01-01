@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 
 /-!
 # Replacing coefficients by trial scalars
@@ -6,6 +8,8 @@ import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 Each step tests the same bounded list of scalars in one coordinate. Its invariant is stated for
 any test that stays true for at least one of the trials at each step.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

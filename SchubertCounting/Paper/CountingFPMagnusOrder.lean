@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPCanonWordOrd
-import SchubertCounting.Paper.CountingFPCanonStep
-import SchubertCounting.Paper.CountingFPMagnusDescend
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWordOrd
+public import SchubertCounting.Paper.CountingFPCanonStep
+public import SchubertCounting.Paper.CountingFPMagnusDescend
 
 /-!
 # Comparing word codes in the Magnus order
@@ -9,6 +11,8 @@ The sign of the first nonzero Magnus coefficient of the quotient gives the group
 If all coefficients through the word length vanish, the quotient is the identity. The word
 order then compares the lengths and, for equal lengths, the letter numbers.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -57,7 +61,9 @@ private theorem magFirstS_lt_iff {g D : ℕ} (x : List (Fin g × Bool)) (hx : x.
 /-- Comparing a group element with the identity on codes gives the Magnus comparison. -/
 theorem magPosS_wordCode {g D : ℕ} (x : List (Fin g × Bool)) (hx : x.length ≤ D) :
     magPosS g D (wordCode g D x) = magnusPos x := by
-  rw [magPosS, wlenS_wordCode x hx]
+  rw [magPosS]
+  dsimp only
+  rw [wlenS_wordCode x hx]
   by_cases h : (posDegs x).Nonempty
   · let m := (posDegs x).min' h
     have hm := Finset.min'_mem _ h
@@ -125,7 +131,9 @@ theorem magWordB_spec {g D : ℕ} (u v : List (Fin g × Bool))
     | nil => rfl
     | cons ℓ w ih => simpa only [costSum, List.map_cons, List.sum_cons, neg_zero, ite_self,
         zero_add] using ih
-  rw [magWordB, quotW_wordCode u v hu hv]
+  rw [magWordB]
+  dsimp only
+  rw [quotW_wordCode u v hu hv]
   change (magPosS g (2 * D) (wordCode g (2 * D) q) || _) = true ↔ _
   rw [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, magPosS_wordCode q hq,
     magnusPos_iff, hf, ← magnus_lt_iff,

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingMarshRietschDeodhar
-import SchubertCounting.Paper.CountingWordsRoots
-import SchubertCounting.Paper.CountingPerturbCompareShear
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschDeodhar
+public import SchubertCounting.Paper.CountingWordsRoots
+public import SchubertCounting.Paper.CountingPerturbCompareShear
 
 /-! # The positive Deodhar component (Lemma 2.24, points)
 
@@ -12,6 +14,8 @@ distinguished subexpression `scanSubexpr word γ` this is the ordered shear prod
 `shearProd ((shearRoots word γ).map Prod.swap)` of the torus chart `deodharWordTorusMorphism`,
 whose image is open and dense (`deodharWordTorusMorphism_denseRange`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -92,7 +96,9 @@ private theorem prod_map_ite_eq {α : Type*} (p : α → Prop) [DecidablePred p]
     · simp [hx, ih]
     · simp [hx, ih]
 
-private theorem mem_omissions_of_mem {γ : Equiv.Perm (Fin n)} {x : Fin word.length}
+/-- An omitted position of the scan from `γ` is an omitted position of the scanned
+subexpression. -/
+theorem mem_omissions_of_mem {γ : Equiv.Perm (Fin n)} {x : Fin word.length}
     (hx : x ∈ omittedPositions word γ) : x ∈ subexprOmissions (scanSubexpr word γ) := by
   have h := (List.mem_filter.mp hx).2
   change (scanSubexpr word γ).choiceAt x = false

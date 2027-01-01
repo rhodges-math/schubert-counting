@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetIdeal
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetIdeal
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-!
 # Polynomial coordinates on closed root-support groups
@@ -9,18 +11,14 @@ Ordered multiplication of root subgroups identifies each closed root-support quo
 with a polynomial algebra. The kernel calculation uses the exact rational-point subgroup.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups.BorelRootSubset
 open TauCeti
 universe u
 variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
-
-private abbrev Tangent (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 variable (I J : HopfIdeal K B) (hJI : J ≤ I)
   (hI : HopfIdeal.IsMaximalTorus K (CommHopfAlgCat.of K B) I)
@@ -47,7 +45,9 @@ private theorem product_mem (l : List S) (a : S → K) :
   exact borelRootSubsetProduct_mem I J hJI hI hJ π hπ hker hB x e he hx
     (tangent_mem J π hπ x e he) hS l a
 
-private theorem coordinate_surjective (l : List S) (hl : l.Nodup) (hall : ∀ i, i ∈ l) :
+/-- The pullback along ordered multiplication of the root subgroups in the support is
+surjective. -/
+theorem coordinate_surjective (l : List S) (hl : l.Nodup) (hall : ∀ i, i ∈ l) :
     Function.Surjective (gaProductCoordinate (fun i : S => x i.val) l) := by
   obtain ⟨F, hF⟩ := exists_borelRootSubset_polynomialEquiv I J hJI hI hJ π hπ hker hB
     x e he hx S l hl hall
@@ -65,7 +65,9 @@ private theorem coordinate_surjective (l : List S) (hl : l.Nodup) (hall : ∀ i,
   refine ⟨L (F.symm p), ?_⟩
   exact (DFunLike.congr_fun hcomp (F.symm p)).trans (F.apply_symm_apply p)
 
-private theorem coordinate_ker (l : List S) (hl : l.Nodup) (hall : ∀ i, i ∈ l) :
+/-- The kernel of the pullback along ordered root multiplication is the Hopf ideal of the closed
+root-support subgroup. -/
+theorem coordinate_ker (l : List S) (hl : l.Nodup) (hall : ∀ i, i ∈ l) :
     RingHom.ker (gaProductCoordinate (fun i : S => x i.val) l).toRingHom =
       (ideal I J hJI hI hJ π hπ hker hB x e he hx S hS).toIdeal := by
   ext b

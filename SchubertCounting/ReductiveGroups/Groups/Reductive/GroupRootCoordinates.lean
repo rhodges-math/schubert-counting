@@ -1,10 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPinnedRootMaps
-import Mathlib.LinearAlgebra.Basis.SMul
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChartInv
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.ProductPolynomialEquiv
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetCoordinates
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSets
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPinnedRootMaps
+public import Mathlib.LinearAlgebra.Basis.SMul
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChartInv
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.ProductPolynomialEquiv
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSets
 
 /-!
 # Coordinate algebras of closed positive-root subgroups
@@ -13,6 +15,8 @@ A single choice of Borel root maps and tangent basis gives closed subgroups
 for integrally closed positive-root sets. Their coordinate algebras are polynomial
 algebras indexed by the positive roots in the specified support.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -93,7 +97,9 @@ theorem borelRootMaps_weight (i : borelRootCharacterIndex G.borelIdeal G.torusSp
     (G.rootCharacter (G.borelCharacterRootEquiv i).val) at h
   simpa only [borelRootMaps, G.borelCharacter_root i] using h
 
-private theorem basis_exists :
+/-- The unipotent tangent has a basis, indexed by Borel root characters, formed by the tangents
+of the chosen root subgroup maps. -/
+theorem basis_exists :
     ∃ e : Module.Basis (borelRootCharacterIndex G.borelIdeal G.torusSplit) K
         G.unipotentTangent,
       ∀ i, (e i).val = gaAffineGroupTangent (G.borelRootMaps i) := by
@@ -114,7 +120,7 @@ private theorem basis_exists :
       have he0 : (e i).val = 0 :=
         congrArg (fun v : G.rootWeightSpace r => (v : G.tangent)) hz
       exact e.ne_zero i (Subtype.ext he0)
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ he0).mp
+    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ he0).mp
       (G.rootWeightSpace_finrank r) (⟨gaAffineGroupTangent (G.borelRootMaps i), hn⟩ :
         G.rootWeightSpace r)
     have hc0 : c ≠ 0 := by
@@ -166,11 +172,13 @@ def rootSubsetOrder (R : Set G.rootIndex) : List (G.rootCharacters R) := by
   let _ : Fintype (G.rootCharacters R) := Fintype.ofFinite _
   exact Finset.univ.toList
 
-private theorem rootSubsetOrder_nodup (R : Set G.rootIndex) : (G.rootSubsetOrder R).Nodup := by
+/-- The fixed ordering of the coordinate roots in the support has no repetitions. -/
+theorem rootSubsetOrder_nodup (R : Set G.rootIndex) : (G.rootSubsetOrder R).Nodup := by
   classical
   simp only [rootSubsetOrder, Finset.nodup_toList]
 
-private theorem rootSubsetOrder_complete (R : Set G.rootIndex) (i : G.rootCharacters R) :
+/-- Every coordinate root in the support occurs in the fixed ordering. -/
+theorem rootSubsetOrder_complete (R : Set G.rootIndex) (i : G.rootCharacters R) :
     i ∈ G.rootSubsetOrder R := by
   classical
   simp only [rootSubsetOrder, Finset.mem_toList, Finset.mem_univ]

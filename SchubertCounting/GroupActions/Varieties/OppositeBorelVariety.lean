@@ -1,6 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-! # Opposite Borel subgroups as affine varieties
 
@@ -19,6 +22,8 @@ The quotient map of coordinate algebras gives its closed inclusion into the redu
 * `GroupActions.oppositeBorelInclusion_isMonHom`: the inclusion preserves the group operation.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry
 
 namespace GroupActions
@@ -30,12 +35,14 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
+/-- The coordinate algebra of the opposite borel subgroup is smooth. -/
 private theorem oppositeBorelSmooth : Algebra.Smooth K G.oppositeBorelAlgebra :=
   G.oppositeBorel_smooth
 
 attribute [local instance] oppositeBorelSmooth
 
-private theorem oppositeBorelReduced : IsReduced G.oppositeBorelAlgebra :=
+/-- The coordinate algebra of the opposite borel subgroup is reduced. -/
+theorem oppositeBorelReduced : IsReduced G.oppositeBorelAlgebra :=
   TauCeti.isReduced_of_smooth K G.oppositeBorelAlgebra
 
 attribute [local instance] oppositeBorelReduced
@@ -45,8 +52,8 @@ def oppositeBorelVariety : Variety K := affineVariety K G.oppositeBorelAlgebra
 
 /-- The variety of the opposite Borel subgroup is connected. -/
 instance oppositeBorelVarietyConnected : ConnectedSpace (oppositeBorelVariety G).scheme :=
-  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace K
-    (CommHopfAlgCat.of K G.oppositeBorelAlgebra) G.oppositeBorel_geometricallyConnected
+  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace
+    (H := CommHopfAlgCat.of K G.oppositeBorelAlgebra) G.oppositeBorel_geometricallyConnected
 
 /-- The variety of the opposite Borel subgroup is integral. -/
 instance oppositeBorelVarietyIntegral : IsIntegral (oppositeBorelVariety G).scheme := by
@@ -67,7 +74,7 @@ instance oppositeBorelVarietyGroup : GrpObj (oppositeBorelVariety G).toOver := b
 /-- The opposite Borel subgroup includes into the reductive group by restriction of functions. -/
 def oppositeBorelInclusion : (oppositeBorelVariety G).toOver ⟶ (reductiveVariety G).toOver :=
   ((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeBorelIdeal).op).hom.hom
 
 /-- The underlying opposite Borel inclusion is the spectrum map of the coordinate quotient. -/
@@ -83,7 +90,7 @@ instance oppositeBorelInclusion_isClosed : IsClosedImmersion (oppositeBorelInclu
 /-- The opposite Borel inclusion preserves multiplication. -/
 instance oppositeBorelInclusion_isMonHom : IsMonHom (oppositeBorelInclusion G) := by
   change IsMonHom (((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeBorelIdeal).op).hom.hom)
   infer_instance
 

@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Rosenlicht.PointFibres
-import SchubertCounting.GroupActions.Rosenlicht.ProductSections
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.PointFibres
+public import SchubertCounting.GroupActions.Rosenlicht.ProductSections
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting
 
 /-!
 # Product fibres over rational points
@@ -9,6 +11,8 @@ The fibre of a product projection over a rational point is the other factor.
 The identifications are scheme isomorphisms obtained from pullback pasting,
 with explicit projection formulas.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
 

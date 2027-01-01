@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarProfile
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarProfile
 
 /-! # Reading an inverse entry with two basis vectors -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

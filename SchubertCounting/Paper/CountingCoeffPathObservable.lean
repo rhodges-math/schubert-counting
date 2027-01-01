@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathBases
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBases
 
 /-!
 # Invisible states and targets
@@ -8,6 +10,8 @@ Its matching source is the kernel of the output row intersected with the preimag
 all coefficient matrices. At a full point the pencil maps copies of this source
 isomorphically onto copies of the common target kernel.
 -/
+
+@[expose] public section
 
 namespace Counting
 

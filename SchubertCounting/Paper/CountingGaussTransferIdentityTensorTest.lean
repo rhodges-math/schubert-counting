@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferIdentityTensorValue
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferIdentityTensorValue
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! Comparing the scalar and identity-tensor anchor tests. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistencyTestFPRule
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestFPRule
 
 /-!
 # Computing the consecutive-prime cutoff in polynomial time (§6)
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingConsistencyTestFPRule
 For each candidate bound, multiply the primes below it by trial division. The product and the
 threshold fit in words of polynomial width. A bounded search returns the first crossing in unary.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagFamily
-import SchubertCounting.Paper.CountingPerturbCriticalReduce
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagFamily
+public import SchubertCounting.Paper.CountingPerturbCriticalReduce
 
 /-! # The third chart for fixed flags from the reduction of the scaled prefix fractions
 
@@ -11,6 +13,8 @@ prefix fractions that all `f_{ℓ,I}` have integral Taylor coefficients (`prefix
 and that bound gives the integrality of every block of the third chart;
 past the number of parameters of the chart the block is `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

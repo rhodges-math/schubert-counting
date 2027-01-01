@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductCancel
+module
+
+public import SchubertCounting.SkewFields.ProductCancel
 
 /-! # The representation of a product
 
@@ -13,6 +15,8 @@ import SchubertCounting.SkewFields.ProductCancel
   cycles of the factors give positive cycles of `cutRep` and of its filter
   (`SkewFields.LinRep.positiveCycles_filter_cutRep`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

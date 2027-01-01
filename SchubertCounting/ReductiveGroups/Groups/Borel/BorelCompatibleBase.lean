@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTangent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTorusRootSystem
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSolvablePullback
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanCompatibleBase
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTangent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTorusRootSystem
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSolvablePullback
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanCompatibleBase
 
 /-!
 # Borel Compatible Base
 
 The fixed geometric Borel selects a compatible base of the
 center-quotient Cartan root system. The center quotient has a nondegenerate Killing form. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -32,11 +36,11 @@ theorem borel_centerQuotientTorus_le
     (diagonalizableTangentImage π).map
       (centerQuotientLieHom (K := K)) ≤
     ((TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map
         (centerQuotientLieHom (K := K)) := by
   have hbase : diagonalizableTangentImage π ≤
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
+        (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
     intro d hd
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro a ha
@@ -46,7 +50,7 @@ theorem borel_centerQuotientTorus_le
   obtain ⟨d, hd, rfl⟩ :=
     ((diagonalizableTangentImage π).mem_map (centerQuotientLieHom (K := K)) y).mp hy
   exact (((TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map
       (centerQuotientLieHom (K := K)) _).mpr ⟨d, hbase hd, rfl⟩
 
 /-- The root support of the fixed original Borel image is positive for a
@@ -65,7 +69,7 @@ theorem BorelCompatibleBase.exists_centerQuotientBase
     let q := centerQuotientLieHom (K := K) (L := 𝔤)
     let H := (diagonalizableTangentImage π).map q
     let S := ((TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
     letI : FiniteDimensional K 𝔤 := finiteTypeAffineGroup_tangent_finite (K := K) (B := B)
     letI : IsKilling K (𝔤 ⧸ LieAlgebra.center K 𝔤) :=
       ReductiveTorusRootSystem.tangent_centerQuotient_isKilling hB
@@ -82,21 +86,21 @@ theorem BorelCompatibleBase.exists_centerQuotientBase
   let q := centerQuotientLieHom (K := K) (L := 𝔤)
   let H := (diagonalizableTangentImage π).map q
   let S := ((TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
   have hS : S = (q.comp
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range.incl).range := by
+        (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range.incl).range := by
     ext z
     constructor
     · intro hz
       obtain ⟨y, hy, rfl⟩ :=
         ((TauCeti.derivationCompLieHom (B := K)
-          (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map q z
+          (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map q z
           |>.mp hz
       exact ⟨⟨y, hy⟩, rfl⟩
     · rintro ⟨y, rfl⟩
       exact (((TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map q _).mpr
+        (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).mem_map q _).mpr
         ⟨y, y.property, rfl⟩
   let _ : LieAlgebra.IsSolvable S := by
     rw [hS]

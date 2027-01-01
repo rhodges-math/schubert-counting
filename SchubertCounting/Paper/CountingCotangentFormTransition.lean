@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCotangentTransition
-import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+module
+
+public import SchubertCounting.Paper.CountingCotangentTransition
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
 
 /-! # Naturality of the canonical cotangent one-form -/
+
+@[expose] public section
 
 open KaehlerDifferential
 open scoped TensorProduct
@@ -23,7 +27,7 @@ theorem cotangentDualMap_apply_map (u : Module.Dual A Ω[A⁄k]) (m : Ω[A⁄k])
     rw [LinearEquiv.symm_apply_eq, tensorKaehlerEquivOfFormallyEtale_apply, mapBaseChange_tmul,
       one_smul]
   simp only [cotangentDualMap, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-    TensorProduct.mk_apply, LinearEquiv.coe_coe, LinearEquiv.dualMap_apply,
+    TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.dualMap_apply,
     h, TauCeti.Module.Dual.baseChangeEvaluation_tmul, mul_one, one_mul]
 
 variable {L : Type*} [CommRing L] [Algebra A L] [Algebra B L] [IsScalarTower A B L]

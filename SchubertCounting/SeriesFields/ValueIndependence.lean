@@ -1,6 +1,8 @@
-import SchubertCounting.SeriesFields.TowerIntegers
-import Mathlib.RingTheory.AlgebraicIndependent.Defs
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+module
+
+public import SchubertCounting.SeriesFields.TowerIntegers
+public import Mathlib.RingTheory.AlgebraicIndependent.Defs
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 /-!
 # Values and algebraic independence
@@ -8,6 +10,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Defs
 Elements of `IterPuiseux n` whose values are linearly independent over `ℚ` are algebraically
 independent over `ℂ`, since distinct monomials have distinct values.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 
@@ -94,7 +98,7 @@ theorem algebraicIndependent_of_valVec {ι : Type*} (T : ι → IterPuiseux n) (
     rw [hval d hd, hval d' hd'] at h
     exact Finsupp.mapRange_injective _ Nat.cast_zero Nat.cast_injective (hlin h)
   apply sum_ne_zero_of_injOn n p.support
-    (Finset.nonempty_iff_ne_empty.2 (by rwa [Ne, support_eq_empty])) term hterm hinj
+    (Finset.ne_empty_iff_nonempty.1 (by rwa [Ne, support_eq_empty])) term hterm hinj
   rw [aeval_def, eval₂_eq] at hp
   exact hp
 

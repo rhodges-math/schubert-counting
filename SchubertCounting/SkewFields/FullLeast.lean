@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.FullFree
-import SchubertCounting.SkewFields.CanonicalArith
+module
+
+public import SchubertCounting.SkewFields.FullFree
+public import SchubertCounting.SkewFields.CanonicalArith
 
 /-! # The least primary value
 
@@ -8,6 +10,8 @@ word of the support; its coefficient is `βⱼ`, and its primary value `ρ(pⱼ)
 value of the support, which is also `min {ρ(pᵢ) | βᵢ ≠ 0}`
 (`SkewFields.IsFullCanon.leastPrimary`). With no such state the function vanishes.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertPolynomials.Products.PieriOperators
-import SchubertCounting.Permutations.Statistics.TwoCoverWeights
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.PieriOperators
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeights
 
 /-! # Two-step coordinates of the elementary quadratic class
 
 The quadratic initial-sum identity and the signed root matrices give the
 truncated root-inner-product weight along each two-step upward path.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -51,18 +55,18 @@ theorem two_mul_coinvariantColumn_coordinates {n : ℕ} (cut : Fin (n - 1))
           (Ideal.Quotient.mk (symmetricIdeal ℤ n) (X i)) ^ 2 else 0) * b u) w =
         ∑ i : Fin n, if i.val ≤ cut.val then
           b.repr ((Ideal.Quotient.mk (symmetricIdeal ℤ n) (X i)) ^ 2 * b u) w else 0 := by
-    rw [Finset.sum_mul, map_sum, Finsupp.finsetSum_apply]
+    rw [Finset.sum_mul, map_sum, sum_apply]
     apply Finset.sum_congr rfl
     intro i _
     by_cases hi : i.val ≤ cut.val
     · rw [ite_eq_left hi, ite_eq_left hi]
-    · rw [ite_eq_right hi, zero_mul, map_zero, Finsupp.zero_apply, ite_eq_right hi]
+    · rw [ite_eq_right hi, zero_mul, map_zero, zero_apply, ite_eq_right hi]
   have hleft : b.repr ((2 * coinvariantColumn ℤ cut) * b u) w =
       2 * b.repr (coinvariantColumn ℤ cut * b u) w := by
-    simp only [two_mul, add_mul, map_add, Finsupp.add_apply]
+    simp only [two_mul, add_mul, map_add, add_apply]
   have hcol := congrArg (fun a : Coinvariant ℤ n => b.repr (a * b u) w)
     (two_mul_coinvariantColumn (R := ℤ) cut)
-  rw [hleft, sub_mul, map_sub, Finsupp.sub_apply, hsum] at hcol
+  rw [hleft, sub_mul, map_sub, sub_apply, hsum] at hcol
   dsimp only [b] at hcol
   rw [coinvariantDivisor_sq_coordinates] at hcol
   simp_rw [coinvariantVariable_sq_coordinates] at hcol

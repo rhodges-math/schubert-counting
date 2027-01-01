@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Schubert.SimpleBruhat
-import SchubertCounting.FlagVarieties.Schubert.BorelUnits
-import Mathlib.Tactic.FieldSimp
-import Lean.Elab.Tactic.Omega
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.SimpleBruhat
+public import SchubertCounting.FlagVarieties.Schubert.BorelUnits
+public import Mathlib.Tactic.FieldSimp
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Passing upper triangular factors through an adjacent Bruhat representative
@@ -10,6 +12,8 @@ An invertible upper triangular factor changes the adjacent affine parameter
 by a bijective affine map. The remaining right factor is upper triangular
 and invertible, so the operation can be repeated along a word.
 -/
+
+@[expose] public section
 
 noncomputable section
 

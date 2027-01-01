@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeFields
-import SchubertCounting.Paper.CountingCyclicFactors
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeFields
+public import SchubertCounting.Paper.CountingCyclicFactors
 
 /-! # Rational target recovery in the backstep frame -/
+
+@[expose] public section
 
 namespace Counting
 

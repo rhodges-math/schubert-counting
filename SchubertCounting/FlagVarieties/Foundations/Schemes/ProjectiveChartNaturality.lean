@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineCompatibility
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineCompatibility
 
 /-! # Naturality of the homogeneous chart maps -/
+
+@[expose] public section
 
 noncomputable section
 

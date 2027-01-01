@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipCode
-import SchubertCounting.Ellipsoid.WordSem
+module
+
+public import SchubertCounting.Paper.CountingMembershipCode
+public import SchubertCounting.Ellipsoid.WordSem
 
 /-!
 # The code of a basis of `ℚ^N`
@@ -16,6 +18,8 @@ rational coordinates in binary: the numerator and the denominator of every coord
 * `AnchorBasis.codeWidth`, `AnchorBasis.codeEntry`: reading the width and the integers back;
   `codeEntry_basisCode` and `codeEntry_wordFn` show that this is correct and polynomial-time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

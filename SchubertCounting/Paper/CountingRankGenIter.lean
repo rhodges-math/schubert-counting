@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankGenGalois
+module
+
+public import SchubertCounting.Paper.CountingRankGenGalois
 
 /-!
 # The pair iteration: slices of the inverse
@@ -16,6 +18,8 @@ inclusions are equalities. This gives equality in the volume bound
 * `secondPencil_ins`: the slices of `H(Y)` applied to a column in slice `j` are
   `∑_f A_f z · (Y_f)_{aj}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonRow
-import SchubertCounting.Paper.CountingFPCanonKernel
+module
+
+public import SchubertCounting.Paper.CountingFPCanonRow
+public import SchubertCounting.Paper.CountingFPCanonKernel
 
 /-!
 # The suffix computation and the vectors of words on codes
@@ -11,6 +13,8 @@ vector of a word code is `X a` for the reached row `a = α M_w` (`Counting.Canon
 families of words have the same linear relations among their vectors as among their derivatives
 (`Counting.CanonFP.ker_kMap`). Everything is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

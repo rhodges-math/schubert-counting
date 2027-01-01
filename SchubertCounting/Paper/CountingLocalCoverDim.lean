@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLocalPair
+module
+
+public import SchubertCounting.Paper.CountingLocalPair
 
 /-!
 # Two Borel subalgebras and a conjugate (dimension count for the tangent space of the chart)
@@ -9,6 +11,8 @@ In matrix form (`finrank_upper_inf_sup`): with `U = 𝔟⁺`, `L = 𝔟⁻` (blo
 matrices) and `W`,
 `dim (U ∩ (L + W)) + dim (L ∩ W) + n² h² = 3 · N h²`, `N = n(n+1)/2`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

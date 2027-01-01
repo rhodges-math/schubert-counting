@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductFilter
+module
+
+public import SchubertCounting.SkewFields.ProductFilter
 
 /-! # Free cancellation of two reduced words
 
@@ -8,6 +10,8 @@ second. For reduced words `X`, `Y` there are words `u, h, v` with `X = u h`,
 inverts its letters (`FreeGroup.invRev`). The decomposition with `u v` equal to a given word is
 unique (`SkewFields.eq_of_cancel`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingValuedChartPath
+module
+
+public import SchubertCounting.Paper.CountingValuedChartPath
 
 /-! # Tracking chart omissions when a word is extended -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanRealLowest
-import SchubertCounting.Paper.CountingFormulaCoset
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLowest
+public import SchubertCounting.Paper.CountingFormulaCoset
 
 /-! # Cramer minima in the real-valued chart
 -/
+
+@[expose] public section
 
 namespace Counting
 

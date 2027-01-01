@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGenericCount
-import SchubertCounting.Paper.CountingSpanChartValueSpan
-import SchubertCounting.Paper.CountingFormulaUnique
-import Mathlib.Algebra.Order.Group.Equiv
+module
+
+public import SchubertCounting.Paper.CountingGenericCount
+public import SchubertCounting.Paper.CountingSpanChartValueSpan
+public import SchubertCounting.Paper.CountingFormulaUnique
+public import Mathlib.Algebra.Order.Group.Equiv
 
 /-! # Chart solutions at an arbitrary lexicographically valued target -/
+
+@[expose] public section
 
 namespace Counting
 

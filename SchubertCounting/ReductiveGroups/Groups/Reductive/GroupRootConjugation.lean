@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTransport
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTransport
 
 /-!
 # Conjugation of closed root-support subgroups
@@ -11,6 +13,8 @@ whose tangents contain the transformed root spaces. Inversion supports land in
 the opposite unipotent subgroup, and positive noninversion supports land in the
 unipotent subgroup.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -30,7 +34,7 @@ private theorem weylPoint_inv_rootWeightSpace (w : G.weylGroup) (r : G.rootIndex
     intro d
     change affineGroupAdjointRepresentation (G.weylPoint w)⁻¹
       (affineGroupAdjointRepresentation (G.weylPoint w) d) = d
-    rw [← Module.End.mul_apply, ← map_mul]
+    rw [← mul_apply_eq_comp, ← map_mul]
     simp
   have h := congrArg (fun S : Submodule K G.tangent => S.map
     ((affineGroupAdjointLieEquiv (G.weylPoint w)⁻¹ ).toLinearEquiv.toLinearMap))

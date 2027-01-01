@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsLiftStep
+module
+
+public import SchubertCounting.Paper.CountingChartsLiftStep
 
 /-!
 # The insertions one at a time (recovery of the chart parameters)
@@ -11,6 +13,8 @@ The insertion word of `a` is the word of the letters inserted before `m`, follow
 for the shorter word of the recovery of the chart parameters. At `m = n` it is the chart
 `chartMatrix a z q`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

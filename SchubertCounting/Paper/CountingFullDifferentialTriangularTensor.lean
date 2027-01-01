@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartTensorMatrix
+module
+
+public import SchubertCounting.Paper.CountingSpanChartTensorMatrix
 
 /-! # Integral unitriangular coefficient matrices for logarithmic tensors -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

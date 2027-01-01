@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarPublic
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarPublic
 
 /-!
 # Reading the answers of Theorem 6.12
@@ -7,6 +9,8 @@ The answers of Theorem 6.12 for a list of rows are stored one row after the othe
 finiteness flag and a signed word. Here we read the answer for one row, and we restate
 Theorem 6.12 for letter counts given up to equality.
 -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

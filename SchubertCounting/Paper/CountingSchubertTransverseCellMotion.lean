@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransverseDual
-import SchubertCounting.Paper.CountingSchubertTransverseCodim
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseDual
+public import SchubertCounting.Paper.CountingSchubertTransverseCodim
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
 
 /-! # First-order motions of Schubert cell points -/
+
+@[expose] public section
 
 namespace Counting
 

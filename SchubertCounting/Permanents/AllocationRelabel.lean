@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.AllocationSlots
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
 
 /-! # Relabelling the jobs of a capacity allocation
 
 A bijection of job labels preserves every site fibre and its cardinality. Thus it gives a
 bijection of allocations when allowed-site predicates are pulled back by the same label map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

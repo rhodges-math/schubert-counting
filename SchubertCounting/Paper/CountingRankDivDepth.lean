@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.Words
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Words
 
 /-!
 # Bounds on sequences of internal divided differences
@@ -7,6 +9,8 @@ A polynomial has depth less than d if every length-d word from the allowed
 positions kills it. The twisted product rule and the quotient identity make
 depth minus one subadditive under multiplication.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -112,7 +116,7 @@ theorem mul {a b : ℕ} (hp : DivDepth allowed a p) (hq : DivDepth allowed b q) 
       DivDepth allowed a p → DivDepth allowed b q → DivDepth allowed (a + b - 1) (p * q) := by
     intro s
     induction s using Nat.strong_induction_on with
-    | h s ih =>
+    | ind s ih =>
       intro a b hs p q hp hq
       cases a with
       | zero => rw [show p = 0 from hp, zero_mul]; exact zero _

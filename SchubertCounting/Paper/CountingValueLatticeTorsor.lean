@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingValueLatticeCharacters
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeCharacters
 
 /-! # The torsor action of the ramification quotient's characters -/
+
+@[expose] public section
 
 namespace Counting.Label
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
-import SchubertCounting.Paper.CountingJoinCongruenceExactCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+public import SchubertCounting.Paper.CountingJoinCongruenceExactCode
 
 /-! # Correctness of the inverse-output packet at zero costs -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

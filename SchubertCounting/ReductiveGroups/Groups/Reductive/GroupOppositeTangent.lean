@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.WeightIndependence
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.WeightIndependence
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
 
 /-!
 # Complementary tangents of an opposite unipotent subgroup and a Borel subgroup
@@ -15,6 +17,8 @@ independent of the torus and positive subspaces, giving the tangent direct sum.
 * `ReductiveGroups.ReductiveGroupData.oppositeUnipotentTangent_eq_sum`: negative root subspaces.
 * `ReductiveGroups.ReductiveGroupData.oppositeUnipotent_isCompl_borel`: complementary tangents.
 -/
+
+@[expose] public section
 
 noncomputable section
 

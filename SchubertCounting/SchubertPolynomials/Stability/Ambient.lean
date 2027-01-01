@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Stability.Construction
-import SchubertCounting.SchubertPolynomials.Stability.Cycle
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Construction
+public import SchubertCounting.SchubertPolynomials.Stability.Cycle
 
 /-! # Ambient stability of Schubert polynomials
 
@@ -17,6 +19,8 @@ lowers the next staircase, including the empty-interval boundary case.
 
 L. Manivel, *Symmetric functions, Schubert polynomials and degeneracy loci*, Sections 2.3--2.5.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

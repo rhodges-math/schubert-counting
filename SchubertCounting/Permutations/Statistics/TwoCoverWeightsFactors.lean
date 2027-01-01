@@ -1,10 +1,14 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
 
 /-! # Disjoint two-swap factorizations
 
 The two final two-point cycle classes force any first factor to be one of the original
 swaps. Cancellation then determines the second factor, so only the two commuting orders remain.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

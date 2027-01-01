@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryChart
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryChart
 
 /-! # Closedness of the transverse family in the starting pivot chart
 
@@ -6,6 +8,8 @@ The adapted frame in that chart recovers the polynomial lower frame of the
 transverse family. Its coordinate reader therefore gives a continuous left inverse,
 so the family is closed in the entire pivot chart.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

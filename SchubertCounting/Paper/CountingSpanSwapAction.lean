@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanRowBraid
+module
+
+public import SchubertCounting.Paper.CountingSpanRowBraid
 
 /-! # Adjacent swaps acting on an invertible matrix and a tensor -/
+
+@[expose] public section
 
 namespace Counting
 

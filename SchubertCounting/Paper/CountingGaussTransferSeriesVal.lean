@@ -1,5 +1,18 @@
-import SchubertCounting.SkewFields.MNSeriesInv
-import Mathlib.RingTheory.Valuation.Basic
+module
+
+public import SchubertCounting.SkewFields.MNSeriesInv
+public import Mathlib.RingTheory.Valuation.Basic
+public import Lean.Meta.CompletionName
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.Tactic.ToFun
 
 /-!
 # Leading values of Malcev–Neumann series
@@ -8,6 +21,8 @@ The leading exponents of nonzero factors multiply without cancellation.
 For an additive exponent group this gives a valuation on the corresponding
 division ring of series.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -50,7 +65,8 @@ end Products
 
 variable {Γ D : Type*} [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ] [DivisionRing D]
 
-private noncomputable def leadingValFun (f : MNSeries (Multiplicative Γ) D) : WithTop Γ :=
+/-- The order of a series in `WithTop Γ`, equal to `⊤` for the zero series. -/
+noncomputable def leadingValFun (f : MNSeries (Multiplicative Γ) D) : WithTop Γ :=
   open scoped Classical in
   if f = 0 then ⊤ else ↑(Multiplicative.toAdd f.order)
 
@@ -58,7 +74,8 @@ omit [IsOrderedAddMonoid Γ] in
 private theorem leadingValFun_of_ne {f : MNSeries (Multiplicative Γ) D} (hf : f ≠ 0) :
     leadingValFun f = ↑(Multiplicative.toAdd f.order) := by simp [leadingValFun, hf]
 
-private theorem leadingValFun_add (f g : MNSeries (Multiplicative Γ) D) :
+/-- The order of a sum is at least the minimum of the orders of the summands. -/
+theorem leadingValFun_add (f g : MNSeries (Multiplicative Γ) D) :
     min (leadingValFun f) (leadingValFun g) ≤ leadingValFun (f + g) := by
   by_cases hf : f = 0
   · subst f

@@ -1,5 +1,12 @@
-import SchubertCounting.SkewFields.CanonicalEchelon
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+module
+
+public import SchubertCounting.SkewFields.CanonicalEchelon
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Algebra.Module.End
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! # First independent members of a list
 
@@ -18,6 +25,8 @@ a spanning family (`SkewFields.sum_coords_smul`).
 Cost: `greedy` on `N` vectors of length `m` with an echelon list of at most `m` entries uses at
 most `N · m · (2m + 1)` field operations and `N` inversions.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

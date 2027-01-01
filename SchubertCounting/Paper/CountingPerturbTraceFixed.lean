@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbTraceCompare
-import SchubertCounting.Paper.CountingPerturbThirdFlagCenter
+module
+
+public import SchubertCounting.Paper.CountingPerturbTraceCompare
+public import SchubertCounting.Paper.CountingPerturbThirdFlagCenter
 
 /-! # The prefix determinants of `𝓗` on the rows `a([ℓ])` are constant
 
@@ -16,6 +18,8 @@ determinant of its first `ℓ` rows and columns.
 * `prefixDet_fixed`: for `W` upper unitriangular and `B₁, B₂` upper triangular,
   `det (W B₁ P_a B₂)_{a([ℓ]),[ℓ]} = ∏ det (B₁)_{a(s),a(s)} · ∏ det (B₂)_{s,s}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -53,7 +57,7 @@ theorem det_flatBlk_tri_inj {ι : Type*} [Fintype ι] [DecidableEq ι]
   have : Unique {y // e y = e x} :=
     { default := ⟨x, rfl⟩, uniq := fun y => Subtype.ext (he y.2) }
   have hd : ((default : {y // e y = e x}) : ι) = x := he (default : {y // e y = e x}).2
-  rw [det_flatBlk_unique, Matrix.toSquareBlock_def, Matrix.of_apply, hd]
+  rw [det_flatBlk_unique, Matrix.toSquareBlock_def, Matrix.toBlock_apply, hd]
 
 /-- **On the columns `[ℓ]`, `P_a B₂` lives on the rows `a([ℓ])`**: for `B₂` upper triangular,
 `(Y P_a B₂)_{a([ℓ]),[ℓ]} = Y_{a([ℓ]),a([ℓ])} (B₂)_{[ℓ],[ℓ]}`. -/

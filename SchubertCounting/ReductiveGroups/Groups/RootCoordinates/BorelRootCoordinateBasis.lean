@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootTangentBasis
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootTangentBasis
+public import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!
 # Borel Root Coordinate Basis
 
 Bases of the original Ga-only subgroup tangent, indexed by
 the Borel characters and realized by Ga tangents. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -15,12 +19,6 @@ open TauCeti
 universe u v
 variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CommRing B] [HopfAlgebra K B]
   [Algebra.FiniteType K B] [CharZero K]
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- A family spanning the original subgroup tangent gives a basis of
 that very tangent space, with no replacement ambient vector space. -/

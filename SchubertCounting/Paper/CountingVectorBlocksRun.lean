@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorBlocksPack
-import SchubertCounting.Paper.CountingProbePairRunBlocks
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksPack
+public import SchubertCounting.Paper.CountingProbePairRunBlocks
 
 /-!
 # The procedure of Corollary 6.13
@@ -22,6 +24,8 @@ a finiteness flag followed by `d_ν` and the `k` numerators as words of width `W
 * `blockValue`: reading the value of the block `(r, c)` from an output.
 * `blockValue_vectorBlocksRaw`: the value read back is the stored flag and quotients.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

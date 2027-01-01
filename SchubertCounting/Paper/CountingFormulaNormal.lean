@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaResidue
-import SchubertCounting.Paper.CountingLabelValue
+module
+
+public import SchubertCounting.Paper.CountingFormulaResidue
+public import SchubertCounting.Paper.CountingLabelValue
 
 /-!
 # Normalized polynomials at scaled parameters (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ reducing to a single nonzero monomial."
 * `map_residue_normPoly`: for independent `W` its reduction is the single monomial
   `c q^{α}` of the lowest term `c q^α` of `f`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

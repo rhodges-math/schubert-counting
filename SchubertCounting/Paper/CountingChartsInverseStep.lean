@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsRecoverMain
+module
+
+public import SchubertCounting.Paper.CountingChartsRecoverMain
 
 /-!
 # One letter of the inverse of the chart (recovery of the chart parameters)
@@ -13,6 +15,8 @@ squares and observations:
   of the shorter word once the new pivot entry vanishes (`inUpperOrbit_of_sel`,
   `inUpperOrbit_of_omit`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

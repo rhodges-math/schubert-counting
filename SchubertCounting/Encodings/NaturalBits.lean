@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.IntEncode
-import Mathlib.Data.Nat.Log
+module
+
+public import SchubertCounting.Encodings.IntEncode
+public import Mathlib.Data.Nat.Log
 
 /-!
 # Polynomial-time natural bit lengths and binary ceiling logarithms
@@ -7,6 +9,8 @@ import Mathlib.Data.Nat.Log
 Unary size parameters have polynomial-time significant binary lengths. The ceiling base-two
 logarithm is the significant length of the predecessor, including the zero and one cases.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

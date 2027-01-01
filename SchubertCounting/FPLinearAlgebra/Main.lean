@@ -1,18 +1,20 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordan
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
-import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolve
-import SchubertCounting.FPLinearAlgebra.GaussJordanRank
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.FPLinearAlgebra.GaussJordanStr
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
-import SchubertCounting.FPLinearAlgebra.GaussJordanOut
-import SchubertCounting.FPLinearAlgebra.GaussJordanOutFP
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
-import SchubertCounting.FPLinearAlgebra.ZModCode
-import SchubertCounting.FPLinearAlgebra.ExtCode
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
-import SchubertCounting.FPLinearAlgebra.ExtCodeOver
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordan
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+public import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolve
+public import SchubertCounting.FPLinearAlgebra.GaussJordanRank
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordanStr
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+public import SchubertCounting.FPLinearAlgebra.GaussJordanOut
+public import SchubertCounting.FPLinearAlgebra.GaussJordanOutFP
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+public import SchubertCounting.FPLinearAlgebra.ZModCode
+public import SchubertCounting.FPLinearAlgebra.ExtCode
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOver
 
 /-!
 # Polynomial-time linear algebra over fields with polynomial-time codes
@@ -22,3 +24,5 @@ Gauss–Jordan elimination over any field (rank, kernel basis, solutions), its r
 (`FPLinearAlgebra.zmodCode`) and of the simple extensions `K[X]/(q)` of coded fields, for example
 `𝔽_p[X]/(q)` (`FPLinearAlgebra.FieldCode.extCodeOver`).
 -/
+
+@[expose] public section

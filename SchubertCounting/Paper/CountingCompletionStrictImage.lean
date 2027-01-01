@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOptimizerSpan
+module
+
+public import SchubertCounting.Paper.CountingOptimizerSpan
 
 /-!
 # Images of lattices under coefficient maps
@@ -12,6 +14,8 @@ entry by entry (`vecMap φ`):
 * `latOf_mul_unit`: right multiplication of a basis by a unit over `𝒪` does not change the
   lattice; `isIntUnit_map`: units over `𝒪` are preserved.
 -/
+
+@[expose] public section
 
 namespace Counting
 

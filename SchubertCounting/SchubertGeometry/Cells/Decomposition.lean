@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
-import SchubertCounting.GroupActions.Varieties.Images
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
+public import SchubertCounting.GroupActions.Varieties.Images
 
 /-! # The Schubert decomposition on scheme points
 
 Constructibility extends rational-point coverage and disjointness to all scheme points.
 -/
+
+@[expose] public section
 
 open AlgebraicGeometry Topology
 

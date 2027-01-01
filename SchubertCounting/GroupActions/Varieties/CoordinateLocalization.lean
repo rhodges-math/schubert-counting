@@ -1,9 +1,91 @@
-import TauCeti.Algebra.MonoidAlgebra.Localization
-import Mathlib.Data.Finsupp.Indicator
-import Mathlib.Algebra.Group.TypeTags.Hom
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
-import Mathlib.Tactic
+module
+
+public import TauCeti.Algebra.MonoidAlgebra.Localization
+public import Mathlib.Data.Finsupp.Indicator
+public import Mathlib.Algebra.Group.TypeTags.Hom
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
+public import Mathlib.Tactic
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.TypeStar
 
 /-! # Partial inversion of polynomial coordinates
 
@@ -11,13 +93,17 @@ Splitting selected exponents into integer and nonnegative coordinates describes 
 away from the product of the selected variables.
 -/
 
+@[expose] public section
+
 noncomputable section
 open scoped TensorProduct
 namespace GroupActions
 universe u v w z
 variable {ι : Type v} [Finite ι]
 
-private def splitExponent (S : Finset ι) :
+/-- Split an exponent vector into its exponents on `S`, read as integers, and its exponents off
+`S`. -/
+def splitExponent (S : Finset ι) :
     (ι →₀ ℕ) →+ ((S → ℤ) × ({j // j ∉ S} → ℕ)) where
   toFun a := (fun j => (a j : ℤ), fun j => a j)
   map_zero' := by ext j <;> rfl
@@ -87,11 +173,14 @@ private theorem mixed_localization (R : Type u) [CommRing R] (S : Finset ι) :
     obtain ⟨n, a, ha⟩ := split_surj S y.toAdd
     exact ⟨n, .ofAdd a, ha⟩
 
-private def polyEquiv (R : Type u) [CommRing R] :
+/-- A polynomial ring as the monoid algebra of the multiplicative monoid of exponent vectors. -/
+def polyEquiv (R : Type u) [CommRing R] :
     MvPolynomial ι R ≃ₐ[R] MonoidAlgebra R (Multiplicative (ι →₀ ℕ)) :=
   AddMonoidAlgebra.toMultiplicativeAlgEquiv R R (ι →₀ ℕ)
 
-private def mixedMap (R : Type u) [CommRing R] (S : Finset ι) :
+/-- The inclusion of polynomials into the monoid algebra of mixed exponents, integral on `S` and
+natural off `S`. -/
+def mixedMap (R : Type u) [CommRing R] (S : Finset ι) :
     MvPolynomial ι R →ₐ[R]
       MonoidAlgebra R (Multiplicative ((S → ℤ) × ({j // j ∉ S} → ℕ))) :=
   (MonoidAlgebra.mapDomainAlgHom R R (splitExponent S).toMultiplicative).comp
@@ -113,7 +202,9 @@ private theorem product_denominator (R : Type u) [CommRing R] (S : Finset ι) :
     Finset.prod_const_one]
   rw [← ofAdd_sum, hd]
 
-private theorem polynomial_localization (R : Type u) [CommRing R] (S : Finset ι) :
+/-- The monoid algebra of mixed exponents is the localization of the polynomial ring at the product
+of the variables in `S`. -/
+theorem polynomial_localization (R : Type u) [CommRing R] (S : Finset ι) :
     letI := (mixedMap R S).toRingHom.toAlgebra
     IsLocalization.Away (∏ j ∈ S, (MvPolynomial.X j : MvPolynomial ι R))
       (MonoidAlgebra R (Multiplicative ((S → ℤ) × ({j // j ∉ S} → ℕ)))) := by
@@ -130,7 +221,8 @@ private theorem polynomial_localization (R : Type u) [CommRing R] (S : Finset ι
   · intro a
     rfl
 
-private def exponentEquiv (S : Finset ι) :
+/-- Mixed exponent vectors as pairs of natural exponents off `S` and integral exponents on `S`. -/
+def exponentEquiv (S : Finset ι) :
     Multiplicative ((S → ℤ) × ({j // j ∉ S} → ℕ)) ≃*
       Multiplicative ({j // j ∉ S} →₀ ℕ) × Multiplicative (S →₀ ℤ) where
   toFun x := (.ofAdd (Finsupp.equivFunOnFinite.symm x.toAdd.2),
@@ -152,7 +244,9 @@ private def exponentEquiv (S : Finset ι) :
       ext j
       rfl
 
-private def mixedProductEquiv (R : Type u) [CommRing R] (S : Finset ι) :
+/-- The monoid algebra of mixed exponents as the polynomial ring in the variables off `S` over the
+Laurent polynomial ring in the variables of `S`. -/
+def mixedProductEquiv (R : Type u) [CommRing R] (S : Finset ι) :
     MonoidAlgebra R (Multiplicative ((S → ℤ) × ({j // j ∉ S} → ℕ))) ≃ₐ[R]
       MvPolynomial {j // j ∉ S} (MonoidAlgebra R (Multiplicative (S →₀ ℤ))) :=
   (MonoidAlgebra.domCongr R R (exponentEquiv S)).trans

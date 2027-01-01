@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.NestedBlockCountData
-import SchubertCounting.Permanents.AllocationBlocks
+module
+
+public import SchubertCounting.Permanents.NestedBlockCountData
+public import SchubertCounting.Permanents.AllocationBlocks
 
 /-! # Complete allocations as nested block runs
 
@@ -7,6 +9,8 @@ Disjoint blocks whose capacities sum to the number of labelled jobs cover
 every job. Thus choosing these blocks successively preserves complete
 allocations. Reversing the site order makes deadline eligibility nested.
 -/
+
+@[expose] public section
 
 noncomputable section
 

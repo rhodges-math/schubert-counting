@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialFlagCoordinates
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialFlagCoordinates
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-! # Numbered scalar flag coordinates and their logarithmic tensor -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -40,7 +44,9 @@ theorem ThreeFlagSpanData.flagScalar_length (data : ThreeFlagSpanData ν ψ u v 
     omega
   exact hp.symm.trans h₀
 
-private noncomputable def flagScalarEquiv (data : ThreeFlagSpanData ν ψ u v w g F G)
+/-- The flag omission scalars followed by the `m + 1` diagonal entries are indexed by the
+lower positions. -/
+noncomputable def flagScalarEquiv (data : ThreeFlagSpanData ν ψ u v w g F G)
     (hi : LinearIndependent ℚ (fun e : LowerPos (m + 1) => ψ (val0 ν (g e.row e.col)))) :
     Fin data.flagOmissionScalars.length ⊕ Fin (m + 1) ≃ Fin (numLower (m + 1)) :=
   finSumFinEquiv.trans (finCongr (data.flagScalar_length hi))

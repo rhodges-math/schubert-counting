@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
 
 /-!
 # Every reduced word of a Boolean element has distinct letters
@@ -9,6 +11,8 @@ out of a word with distinct letters must have length two, so it is a
 commutation and preserves distinctness. Iterate along the proved
 braid chain. Booleanity retains its existential reduced-word meaning.
 -/
+
+@[expose] public section
 
 noncomputable section
 

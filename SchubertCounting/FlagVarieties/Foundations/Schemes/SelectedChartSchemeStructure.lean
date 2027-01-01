@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartGlueData
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartGlueData
 
 /-!+# The structure morphism of the glued selected-coordinate charts
 
@@ -8,6 +10,8 @@ The gluing universal property and its uniqueness concern scheme morphisms;
 the identification with the quotient Grassmannian functor is
 `Schemes/SelectedAffineClassification.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertIntersections.GenericIntersectionSpec
-import SchubertCounting.SchubertIntersections.LongestSchubertCell
-import SchubertCounting.SchubertIntersections.OppositeFrameMeet
-import SchubertCounting.SchubertIntersections.SmallRanks
+module
+
+public import SchubertCounting.SchubertIntersections.GenericIntersectionSpec
+public import SchubertCounting.SchubertIntersections.LongestSchubertCell
+public import SchubertCounting.SchubertIntersections.OppositeFrameMeet
+public import SchubertCounting.SchubertIntersections.SmallRanks
 
 /-! # The generic intersection coefficient for the identity factor -/
+
+@[expose] public section
 
 noncomputable section
 

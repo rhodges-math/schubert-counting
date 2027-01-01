@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormsBasic
-import SchubertCounting.Paper.CountingFormsUnit
+module
+
+public import SchubertCounting.Paper.CountingFormsBasic
+public import SchubertCounting.Paper.CountingFormsUnit
 
 /-!
 # The pairing and the form `𝒦` under ring homomorphisms
@@ -10,6 +12,8 @@ assertions for the differential uses that the constructions commute with ring ho
 * `map_lpair`: the pairing commutes with ring homomorphisms.
 * `diagBlock_smul`, `kForm_smul`: `Γ_i Γ_j*` and `𝒦` commute with scalars.
 -/
+
+@[expose] public section
 
 namespace Counting
 

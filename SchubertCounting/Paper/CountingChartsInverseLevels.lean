@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseOnto
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseOnto
 
 /-!
 # The induction on insertions, both directions (recovery of the chart parameters)
@@ -14,6 +16,8 @@ product of the letters inserted before `m`, such that (`levelProduct_reads`):
 The data are the records of the last insertion, and the data
 of the shorter product read with the last row adjoined (`liftObs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

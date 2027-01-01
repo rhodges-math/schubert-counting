@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.MultiplicityFreeSupportPartition
-import Mathlib.Algebra.Order.BigOperators.Group.Multiset
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.MultiplicityFreeSupportPartition
+public import Mathlib.Algebra.Order.BigOperators.Group.Multiset
 
 /-!
 # Positive Root Summand Bounds
 
 Coefficient and support bounds for each original occurrence in an
 arbitrary positive-root sum.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

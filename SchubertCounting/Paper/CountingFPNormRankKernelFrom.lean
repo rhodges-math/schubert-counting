@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPNormRankKernelCodeSpec
-import SchubertCounting.Paper.CountingFPOptColumnFP
-import SchubertCounting.Paper.CountingFPOptEchelonSysFP
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankKernelCodeSpec
+public import SchubertCounting.Paper.CountingFPOptColumnFP
+public import SchubertCounting.Paper.CountingFPOptEchelonSysFP
 
 /-!
 # Selecting the kernel projector's pivots
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPOptEchelonSysFP
 Select the first independent columns of the given output and the first independent
 rows of that column basis. Their invertible minor gives the projector.
 -/
+
+@[expose] public section
 
 namespace Counting
 

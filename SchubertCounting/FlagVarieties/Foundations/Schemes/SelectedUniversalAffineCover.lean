@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffinePresented
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffinePresented
 
 /-!
 # Pullback comparisons on the derived principal presentation cover
@@ -9,6 +11,8 @@ quotient is its localized associated quotient, preserving source labels.
 The global identification with the associated sheaf of the original
 quotient is `Schemes/UniversalAffineQuotientComparison.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

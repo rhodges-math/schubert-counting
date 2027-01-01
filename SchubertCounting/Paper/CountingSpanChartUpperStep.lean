@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartUpperOps
+module
+
+public import SchubertCounting.Paper.CountingSpanChartUpperOps
 
 /-! # Multiplying lifted upper normal forms at a reduced step -/
+
+@[expose] public section
 
 namespace Counting
 

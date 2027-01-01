@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.Lists
+module
+
+public import SchubertCounting.Encodings.Lists
 
 /-!
 # Entries of encoded triples
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.Lists
 Each component entry of a natural-number triple is read at a common binary word width.
 The width bounds every encoded value.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

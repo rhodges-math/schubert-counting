@@ -1,9 +1,13 @@
+module
+
 /-!
 # The two scaled valuation matrices for the rank-fourteen paths
 
 Each row is written in base eight after adding three to each integral
 coordinate. The first matrix is scaled by two and the second by one.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

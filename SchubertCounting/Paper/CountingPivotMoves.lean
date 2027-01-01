@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOmissionReflections
+module
+
+public import SchubertCounting.Paper.CountingOmissionReflections
 
 /-! # Unitriangular changes of basis along pivot operations
 
@@ -13,6 +15,8 @@ factors. The change of basis is unitriangular over `ℤ`, and the two lists gene
 lattice together with `L`. Modulo a subgroup containing the parameters, a sequence of
 reflections only permutes the entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

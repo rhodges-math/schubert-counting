@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingSpanClearStep
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import SchubertCounting.Paper.CountingSpanClearStep
+public import SchubertCounting.Paper.CountingSpanValue
 
 /-! # Values of leading row entries
 
 At the first disagreement between three rows, the triangle of differences has two equal
 leading values. This is the valuation identity in the braid relation for the swap lifts.
 -/
+
+@[expose] public section
 
 namespace Counting
 

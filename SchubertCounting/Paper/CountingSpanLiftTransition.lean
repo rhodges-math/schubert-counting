@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanLiftModulo
+module
+
+public import SchubertCounting.Paper.CountingSpanLiftModulo
 
 /-! # Lifting a flag transition between two triangular forms -/
+
+@[expose] public section
 
 namespace Counting
 

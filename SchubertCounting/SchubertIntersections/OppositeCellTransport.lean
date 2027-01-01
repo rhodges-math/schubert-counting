@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.CellFrames
-import SchubertCounting.SchubertIntersections.FlagAction
-import Mathlib.Data.Fin.Rev
+module
+
+public import SchubertCounting.SchubertIntersections.CellFrames
+public import SchubertCounting.SchubertIntersections.FlagAction
+public import Mathlib.Data.Fin.Rev
 
 /-! # Permutation transports of ordinary cell frames -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,7 +38,7 @@ theorem permMatrix_mul_permMatrix {R : Type*} [CommRing R] {n : ℕ}
 theorem permMatrix_toLin_apply {R : Type*} [CommRing R] {n : ℕ}
     (w : Equiv.Perm (Fin n)) (x : Fin n → R) (i : Fin n) :
     Matrix.toLin' (permMatrix n w) x i = x (w.symm i) := by
-  rw [Matrix.toLin'_apply, permMatrix, PEquiv.toMatrix_toPEquiv_mulVec]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, permMatrix, PEquiv.toMatrix_toPEquiv_mulVec]
   rfl
 
 /-- The permutation matrix for the reversal acts as an involution. -/

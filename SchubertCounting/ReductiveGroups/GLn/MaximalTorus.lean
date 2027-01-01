@@ -1,7 +1,14 @@
-import SchubertCounting.ReductiveGroups.GLn.Points
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusPointsCriterion
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSplitPresentation
-import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.Points
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusPointsCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSplitPresentation
+public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+public import TauCeti.Algebra.AlgebraicGroup.Torus.BaseChange
+public import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+public import TauCeti.Algebra.MonoidAlgebra.Frobenius
+public import TauCeti.Algebra.MonoidAlgebra.Reduced
+public import TauCeti.Algebra.Ring.Semireal
 
 /-!
 # The diagonal torus is a maximal torus of `GL_n`
@@ -29,6 +36,8 @@ for the reduced coordinate ring of `T'` gives `T' = D`.
 * T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §§3.2 and 7.1.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups.GLn
 
@@ -43,7 +52,8 @@ variable (K : Type u) [Field K] (n : ℕ)
 /-- Restriction of functions identifies the quotient by the diagonal-torus ideal with the
 Laurent polynomial ring of the split torus. -/
 def torusQuotientIso :
-    FiniteTypeCommHopfAlgCat.quotient (finiteTypeCoordinateHopfAlgebra K n) (torusIdeal K n) ≅
+    FiniteTypeCommHopfAlgCat.quotient
+        (FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n)) (torusIdeal K n) ≅
       DiagonalizableGroup.coordinateRing K (SplitTorus.characterGroup (ULift.{u} (Fin n))) :=
   ObjectProperty.isoMk _ (_root_.CommHopfAlgCat.isoMk
     (HopfIdeal.kerLiftBialgEquiv (torusRestriction K n) (torusRestriction_surjective K n)))
@@ -51,7 +61,7 @@ def torusQuotientIso :
 /-- The diagonal subgroup of `GL_n` is a split torus. -/
 theorem torusIdeal_quotient_splitTorus :
     splitTorusCommHopfAlgProperty K
-      (FiniteTypeCommHopfAlgCat.quotient (finiteTypeCoordinateHopfAlgebra K n)
+      (FiniteTypeCommHopfAlgCat.quotient (FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n))
         (torusIdeal K n)) :=
   (splitTorusCommHopfAlgProperty K).prop_of_iso (torusQuotientIso K n).symm
     (SplitTorus.splitTorus_coordinateRing K _)
@@ -59,7 +69,7 @@ theorem torusIdeal_quotient_splitTorus :
 /-- The diagonal subgroup of `GL_n` is a torus. -/
 theorem torusIdeal_quotient_torus :
     torusCommHopfAlgProperty K
-      (FiniteTypeCommHopfAlgCat.quotient (finiteTypeCoordinateHopfAlgebra K n)
+      (FiniteTypeCommHopfAlgCat.quotient (FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n))
         (torusIdeal K n)) :=
   splitTorusCommHopfAlgProperty.torus K _ (torusIdeal_quotient_splitTorus K n)
 
@@ -108,7 +118,7 @@ theorem diagonal_mem_matrixPoints_torusIdeal (D : GL (Fin n) K) (v : Fin n → K
     (R := K) (N := n) (CommAlgCat.of K K) t
   have heval := congrArg
     (fun q : WithConv (coordinateHopfAlgebra K n →ₐ[K] K) => q.ofConv x) hmap
-  rw [CommHopfAlgCat.mapPointsFunctor_app_apply_apply] at heval
+  rw [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply] at heval
   have hπ : torusRestriction K n x = 0 :=
     (torusRestriction_eq_zero_iff K n x).mpr ((HopfIdeal.mem_toIdeal).mpr hx)
   rw [← ht]
@@ -124,7 +134,8 @@ variable (K : Type u) [Field K] [IsAlgClosed K] (n : ℕ)
 /-- A torus containing the diagonal torus equals it. -/
 theorem torusIdeal_le_of_torus (J : HopfIdeal K (coordinateHopfAlgebra K n))
     (hJ : torusCommHopfAlgProperty K
-      (FiniteTypeCommHopfAlgCat.quotient (finiteTypeCoordinateHopfAlgebra K n) J))
+      (FiniteTypeCommHopfAlgCat.quotient
+        (FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n)) J))
     (hle : J ≤ torusIdeal K n) : torusIdeal K n ≤ J := by
   classical
   -- The competing torus is split, hence reduced and cocommutative.

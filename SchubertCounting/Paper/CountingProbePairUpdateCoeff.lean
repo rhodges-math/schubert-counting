@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateStep
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateStep
 
 /-! # Coefficients of the data of (8.24) and (8.25) (Proposition 8.35)
 
@@ -11,6 +13,8 @@ The coefficient matrices over `K` used by the step are the coefficients of the m
   matrix of (8.24)) are `∑_l (π^{ε_l} X_l)_t ⊗ S_l` (`bitShift`);
 * `laurCoeffMat_probeRead`: the readback (8.17) commutes with taking coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipFP
-import SchubertCounting.RelativizedClasses.DecisionBridge
+module
+
+public import SchubertCounting.Paper.CountingMembershipFP
+public import SchubertCounting.RelativizedClasses.DecisionBridge
 
 /-!
 # The verifier of §6.4 runs in polynomial time
@@ -9,6 +11,8 @@ decoded data is written in polynomial time; `det 𝓔` is computed by exact inte
 (fraction-free elimination on the Gram matrix, `LinearProgramming.safeInverseDen_wordFn`); and
 the test of Theorem 6.16 is in `P`. Hence the verifier is in `P` (`verifier_mem_P`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

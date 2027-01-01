@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsInvariance
+module
+
+public import SchubertCounting.Paper.CountingDigitsInvariance
 
 /-!
 # The window problem in the quotient
@@ -18,6 +20,8 @@ preserves the smallest maximizer), `(X, Y)` is feasible (`W ⊆ Y`,
 correspondence of lattices in the window with `N`-stable subspaces (volume `ls - dim`), this is the
 first assertion of the theorem on least maximizing pairs in a finite range.
 -/
+
+@[expose] public section
 
 namespace Counting
 

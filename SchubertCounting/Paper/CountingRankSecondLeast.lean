@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondTens
+module
+
+public import SchubertCounting.Paper.CountingRankSecondTens
 
 /-!
 # The smallest maximizing subspace
@@ -14,6 +16,8 @@ its direct sum of `h` copies is a maximizing source for the directions and there
   `n - t` is the maximum of `dim L - dim C(L)` over the subspaces of `Eⁿ`, attained by a
   smallest subspace.**
 -/
+
+@[expose] public section
 
 namespace Counting
 

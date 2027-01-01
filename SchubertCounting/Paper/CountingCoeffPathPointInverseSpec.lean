@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathBorderSlots
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 
 /-!
 # Exact code of a substituted inverse copy block
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 The square evaluates the last group at the selected tuple. Its input and output
 ports select the requested copies in the inverse.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.SkewFields.MagnusAutomaton
-import SchubertCounting.LinearProgramming.Matrix.Gram
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.Data.List.GetD
+module
+
+public import SchubertCounting.SkewFields.MagnusAutomaton
+public import SchubertCounting.LinearProgramming.Matrix.Gram
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.Data.List.GetD
 
 /-! # Independence of integer vectors by Gram determinants
 
@@ -18,6 +20,8 @@ vanishes on `c` (`SkewFields.dot_eq_zero_of_not_indep`). The greedy pass `SkewFi
 keeps the independent candidates; a row vanishing on the kept vectors vanishes on all candidates
 (`SkewFields.greedyBasis_spec`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

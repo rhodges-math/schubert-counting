@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanUpperCompat
+module
+
+public import SchubertCounting.Paper.CountingSpanUpperCompat
 
 /-! # The rank-one upper factorization of a lower shear -/
+
+@[expose] public section
 
 namespace Counting
 

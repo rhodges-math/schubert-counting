@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialTriangularTensor
-import SchubertCounting.Paper.CountingTriangleLatticePivots
-import SchubertCounting.Paper.CountingFullDifferentialPivotCost
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialTriangularTensor
+public import SchubertCounting.Paper.CountingTriangleLatticePivots
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCost
 
 /-! # Unitriangular accumulation along forward and backward pivot paths -/
+
+@[expose] public section
 
 namespace Counting
 

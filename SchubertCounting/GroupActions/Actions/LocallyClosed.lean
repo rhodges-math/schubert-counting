@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Actions.Orbits
-import SchubertCounting.GroupActions.Varieties.Images
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
-import SchubertCounting.GroupActions.Varieties.LocallyClosedImages
+module
+
+public import SchubertCounting.GroupActions.Actions.Orbits
+public import SchubertCounting.GroupActions.Varieties.Images
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
+public import SchubertCounting.GroupActions.Varieties.LocallyClosedImages
 
 /-! # Local closedness of orbits
 
@@ -20,6 +22,8 @@ then gives local closedness at each rational point of the orbit.
 * M. Brion, *Introduction to actions of algebraic groups*, Luminy lecture notes (2009),
   Proposition 1.11.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

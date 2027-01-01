@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.RightRank
-import Mathlib.Algebra.Algebra.Basic
+module
+
+public import SchubertCounting.SkewFields.RightRank
+public import Mathlib.Algebra.Algebra.Basic
 
 /-! # Affine pencils and constant subspaces
 
@@ -15,6 +17,8 @@ formula.
 Equality holds when the kernel lies in `L E` and `A (L E)` is all of `(∑ⱼ Bⱼ L) E`
 (`SkewFields.rightNullity_evalPencil_eq`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,5 +1,10 @@
-import SchubertCounting.SchubertPolynomials.Divided.Independence
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Independence
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.Tactic.ComputeDegree
 
 /-! # Homogeneous degrees of divided differences
 
@@ -16,6 +21,8 @@ Degrees use natural subtraction. The zero polynomial is homogeneous in every
 degree, so the statements include inputs below the operator length and arbitrary
 commutative coefficient rings.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

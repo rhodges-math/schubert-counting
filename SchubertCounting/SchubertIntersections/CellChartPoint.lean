@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.ChartPointEvaluation
-import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.ChartPointEvaluation
+public import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
 
 /-!
 # Complex points in the simultaneous incidence charts
@@ -7,6 +9,8 @@ import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
 An cell-incidence point lifts to the three existing pivot charts. The
 three chart projections recover precisely the three normalized cell flags.
 -/
+
+@[expose] public section
 
 noncomputable section
 

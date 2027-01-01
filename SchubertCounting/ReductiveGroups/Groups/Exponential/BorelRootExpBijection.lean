@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialLaws
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Additive.UnipotentPointGaIntegration
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialLaws
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Additive.UnipotentPointGaIntegration
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
 
 /-!
 # Borel Root Exponential Bijection
@@ -11,6 +13,8 @@ on K-points. All group points and tangents are those of the original group;
 regular coordinates and ordered root-product coordinates are in
 `Groups/BorelRootLogarithmCoordinateMap.lean` and
 `Groups/BorelRootOrderedChart.lean`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

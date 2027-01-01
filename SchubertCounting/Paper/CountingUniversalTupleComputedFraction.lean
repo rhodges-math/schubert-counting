@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingUniversalTupleComputed
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionFullness
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleComputed
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionFullness
 
 /-! # One computed tuple for the intrinsic and cyclic-fraction models -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -11,7 +15,8 @@ noncomputable section
 
 attribute [local irreducible] cycS
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance computedCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

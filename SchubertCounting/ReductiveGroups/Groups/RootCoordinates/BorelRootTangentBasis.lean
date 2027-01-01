@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelFiniteRootGenerators
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelFiniteRootGenerators
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
 
 /-!
 # Borel Root Tangent Basis
 
 Finite independent root parameters span exactly the tangent of
 the Borel's Ga-only subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

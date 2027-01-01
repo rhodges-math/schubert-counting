@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChangeCoherence
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChangeCoherence
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
 
 /-!
 # Scalar naturality of selected-coordinate quotient points
@@ -8,6 +10,8 @@ The selected coordinate ordering commutes with the canonical tensor
 comparison. Together with normalized matrix base change, this identifies
 the quotient kernel after arbitrary scalar extension.
 -/
+
+@[expose] public section
 
 noncomputable section
 

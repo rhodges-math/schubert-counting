@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.CanonicalProj
-import SchubertCounting.SkewFields.CanonicalRounds
-import SchubertCounting.SkewFields.Hankel
+module
+
+public import SchubertCounting.SkewFields.CanonicalProj
+public import SchubertCounting.SkewFields.CanonicalRounds
+public import SchubertCounting.SkewFields.Hankel
 
 /-! # Computing the full canonical form
 
@@ -24,6 +26,8 @@ Cost: each round eliminates at most `1 + |A| R` candidates of length `m ≤ R` (
 with `O(|A| R log(|A| R))` comparisons of words of length at most `R + 1`); the reached rows cost
 `O(R³)` each from the row of the parent word. In all `O(|A|² R⁵)` field operations.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

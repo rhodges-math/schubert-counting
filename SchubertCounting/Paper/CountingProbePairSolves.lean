@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairSolvesTuple
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolvesTuple
 
 /-! # Lemma 8.31: two solves
 
@@ -19,6 +21,8 @@ the solution of (8.34) at `S`; and the solution is extended by zero blocks.
   receives fullness from `T` up to size `s`.
 * `two_solves_column`, `two_solves_row`: **Lemma 8.31** at the probe tuple `S_Y` of `T`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
-import Mathlib.RingTheory.Nullstellensatz
-import Mathlib.RingTheory.Nakayama
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
+public import Mathlib.RingTheory.Nullstellensatz
+public import Mathlib.RingTheory.Nakayama
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Finite Type Point Tangent Rigidity
 
 A finite-type affine group with one geometric point and zero identity
 tangent has trivial coordinate augmentation ideal. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -52,7 +56,8 @@ theorem FiniteType.bot_of_unique_maximal_and_tangent_zero
     apply le_sInf
     intro a ha
     exact hmax a ha.2 ▸ le_refl m
-  exact Submodule.eq_bot_of_le_smul_of_le_jacobson_bot m m hfg hsmul hjac
+  exact Submodule.eq_bot_of_le_smul_of_le_jacobson m m hfg hsmul
+    (hjac.trans_eq Ideal.jacobson_bot)
 
 /-- Every maximal ideal of a finite-type algebra over an algebraically
 closed field is the kernel of a ground-field point. -/

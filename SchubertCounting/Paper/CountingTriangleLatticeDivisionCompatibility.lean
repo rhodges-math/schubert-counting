@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionRow
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionRow
 
 /-! # The row-column exchange square over a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

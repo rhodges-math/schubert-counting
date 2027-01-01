@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonRun
+module
+
+public import SchubertCounting.Paper.CountingFPCanonRun
 
 /-!
 # Sorting the canonical words
@@ -10,6 +12,8 @@ of words before it (`Counting.CanonFP.rkB`), and slot `j` holds the word of rank
 increase (`Counting.CanonFP.lt_sIdxB`). On codes, the comparison is that of the word codes
 (`Counting.CanonFP.ltS`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

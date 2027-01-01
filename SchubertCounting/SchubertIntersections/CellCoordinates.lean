@@ -1,7 +1,10 @@
-import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
 /-!
 # Normalized coordinates of a Bruhat cell
@@ -24,6 +27,8 @@ unitriangular matrix times the permutation.
 * `cellFlag_injective` proves uniqueness of its inversion coordinates.
 * `continuous_cellFlag` gives continuity of the complex affine parametrization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

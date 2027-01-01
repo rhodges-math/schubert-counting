@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLineDescent
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLineDescent
 
 /-!
 # Principal refinement of local line-sheaf trivializations
@@ -8,6 +10,8 @@ over open subsets. They restrict to smaller opens by the canonical
 `overMap` functor. The principal basis of an affine scheme then supplies
 the cover and local frames used in the finite-projectivity descent.
 -/
+
+@[expose] public section
 
 noncomputable section
 

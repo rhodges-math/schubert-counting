@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLocalCoverDim
-import SchubertCounting.Paper.CountingFormulaDimension
+module
+
+public import SchubertCounting.Paper.CountingLocalCoverDim
+public import SchubertCounting.Paper.CountingFormulaDimension
 
 /-!
 # Positions of the two stabilizers (dimension count for the tangent space of the chart)
@@ -9,6 +11,8 @@ positions `AllowedPos z` of (2.10) (`allowedEmb`). The stabilizer of `b₁ P_a �
 `b₁ 𝒮⁺ b₁⁻¹`, with `𝒮⁺` supported on the `N - ℓ(a)` upper positions `(i, j)`, `i ≤ j`, with
 `a⁻¹(i) ≤ a⁻¹(j)` (`UpperAllowed`, `card_upperAllowed_add`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

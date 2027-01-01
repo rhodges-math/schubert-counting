@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FiniteSeparatedDetection
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSeparated
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FiniteSeparatedDetection
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSeparated
 
 /-!
 # Separatedness of the original complete flag scheme
@@ -10,6 +12,8 @@ from every scheme, without reducedness hypotheses. Their targets are
 separated. Hence their product embeds the original flag scheme as a
 monomorphism into a separated scheme, proving separatedness itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

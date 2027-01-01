@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorBasisCode
+module
+
+public import SchubertCounting.Paper.CountingAnchorBasisCode
 
 /-!
 # The code of the valuations `ν(q_1), …, ν(q_m)` (Corollary 6.13)
@@ -13,6 +15,8 @@ coordinates of each in order. The code is read back with `AnchorBasis.codeWidth`
 * `ratWidth ν`, `ratCode ν`: the width in unary, then the `2mk` integers as words.
 * `codeEntry_ratCode`: reading the code back.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneIncidenceEdges
+module
+
+public import SchubertCounting.Permanents.ExactlyOneIncidenceEdges
 
 /-! # Summing the exterior incidences by variable pair
 
 Occurrence incidences and unused-variable incidences exhaust one edge at each pair end.
 Reindexing their labelled sums therefore retains every contribution exactly once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

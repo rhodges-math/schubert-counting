@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSkewSystemsOps
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
-import SchubertCounting.FPLinearAlgebra.ZModCode
+module
+
+public import SchubertCounting.Paper.CountingSkewSystemsOps
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+public import SchubertCounting.FPLinearAlgebra.ZModCode
 
 /-!
 # Codes of linear representations over a coded field
@@ -17,6 +19,8 @@ The zero test of the full canonical form (no nonzero terminal entry) is a polyno
 on codes
 (`Counting.SkewFP.canonZeroS_eq`, `Counting.SkewFP.canonZeroS_FP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

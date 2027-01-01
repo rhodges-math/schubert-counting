@@ -1,8 +1,12 @@
-import SchubertCounting.FlagVarieties.Flag.Proper
-import SchubertCounting.FlagVarieties.Schubert.Basic
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Proper
+public import SchubertCounting.FlagVarieties.Schubert.Basic
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
 
 /-! # The scheme projection that retains prescribed ranks of a complete flag -/
+
+@[expose] public section
 
 namespace Counting
 

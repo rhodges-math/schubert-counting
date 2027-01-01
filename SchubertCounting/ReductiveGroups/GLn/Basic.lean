@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusSubgroup
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
-import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
-import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusSubgroup
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
+public import TauCeti.Algebra.AlgebraicGroup.Connected.CommHopfAlgCat
+public import TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-!
 # The general linear group: smoothness, connectedness, and the diagonal torus
@@ -30,6 +32,8 @@ diagonal
 * T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §2.1.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups.GLn
 
@@ -45,12 +49,12 @@ variable (R : Type u) [CommRing R] (n : ℕ)
 /-- The coordinate Hopf algebra of `GL_n` is smooth: it is the localization of a polynomial ring
 at the generic determinant. -/
 theorem smooth : Algebra.Smooth R (coordinateHopfAlgebra R n) := by
-  let _ : Algebra.Smooth R (MatrixMonoid.CoordinateRing R n) := ⟨inferInstance, inferInstance⟩
-  let _ : Algebra.Smooth (MatrixMonoid.CoordinateRing R n) (CoordinateRing R n) :=
+  let _ : Algebra.Smooth R (MatrixMonoid.CoordinateRing R (Fin n)) := ⟨inferInstance, inferInstance⟩
+  let _ : Algebra.Smooth (MatrixMonoid.CoordinateRing R (Fin n)) (CoordinateRing R n) :=
     Algebra.Smooth.of_isLocalization_Away
       (Matrix.det (Matrix.mvPolynomialX (Fin n) (Fin n) R))
   let _ : Algebra.Smooth R (CoordinateRing R n) :=
-    Algebra.Smooth.comp R (MatrixMonoid.CoordinateRing R n) (CoordinateRing R n)
+    Algebra.Smooth.comp R (MatrixMonoid.CoordinateRing R (Fin n)) (CoordinateRing R n)
   exact Algebra.Smooth.of_equiv (coordinateHopfAlgebraAlgEquiv R n)
 
 /-- Over an integral domain, the coordinate Hopf algebra of `GL_n` is an integral domain. -/

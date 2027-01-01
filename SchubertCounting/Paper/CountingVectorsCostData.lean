@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingVectorsRadix
-import SchubertCounting.Paper.CountingWeights
-import SchubertCounting.Paper.CountingLabel
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.Data.Nat.Factorial.Basic
+module
+
+public import SchubertCounting.Paper.CountingVectorsRadix
+public import SchubertCounting.Paper.CountingWeights
+public import SchubertCounting.Paper.CountingLabel
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Data.Nat.Factorial.Basic
 
 /-!
 # The common costs and their digits
@@ -17,6 +19,8 @@ With `N = n(n + 1)/2` and the radix `R = (2N + 1)^{2N + 4}` (`vecRadix`):
 * digit bounds for the values of monomials and of indicator rows (`intDigits_rowVal`,
   `intDigits_chi`), and `2 (N^2 + N + 4) C < R` (`two_diffBound_lt`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

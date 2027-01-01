@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductIntegralModel
-import SchubertCounting.Paper.CountingFixedJoinProductXOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductIntegralModel
+public import SchubertCounting.Paper.CountingFixedJoinProductXOrder
 
 /-! # The common least Laurent order at the fixed product points -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

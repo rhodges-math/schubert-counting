@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateRefinement
-import SchubertCounting.FlagVarieties.Foundations.Flags.SplitModules
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateRefinement
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SplitModules
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Equal-rank affine free quotient epimorphisms
@@ -11,6 +13,8 @@ free sheaf is an isomorphism. The map on global sections is a
 surjective endomorphism of a finite free module over a commutative ring;
 affine quasicoherent descent reflects its inverse back to the sheaf.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPLeadingJoinCode
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingJoinCode
 
 /-!
 # Reading path rows and columns from a padded system
@@ -7,11 +9,14 @@ The state equations are left intact. Selecting a consecutive range of inputs or
 outputs simply selects the corresponding bordered columns or rows.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Complexity FPLinearAlgebra LinearProgramming LeadingCode
 
-private def coeffPathSelectIdx (states start i : ℕ) : ℕ :=
+/-- Keep the first `states` indices and shift the remaining indices by `start`. -/
+def coeffPathSelectIdx (states start i : ℕ) : ℕ :=
   if i < states then i else i + start
 
 private theorem coeffPathSelectIdx_unary {M O I : List Bool → ℕ}

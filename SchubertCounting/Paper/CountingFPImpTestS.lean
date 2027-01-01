@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingFPImpEntFP
-import SchubertCounting.Paper.CountingFPImpRows
+module
+
+public import SchubertCounting.Paper.CountingFPImpEntFP
+public import SchubertCounting.Paper.CountingFPImpRows
 
 /-!
 # The improving and retaining tests on codes
 
 A comparison of read dimensions is a comparison of two sums of chain ranks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

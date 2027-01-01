@@ -1,9 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientSheafPresentation
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientProjectiveLine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoverIndependence
-import Mathlib.RingTheory.LocalProperties.FinitePresentation
-import Mathlib.RingTheory.Flat.EquationalCriterion
-import Mathlib.RingTheory.Flat.Localization
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientSheafPresentation
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientProjectiveLine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoverIndependence
+public import Mathlib.RingTheory.LocalProperties.FinitePresentation
+public import Mathlib.RingTheory.Flat.EquationalCriterion
+public import Mathlib.RingTheory.Flat.Localization
 
 /-!
 # Finite projectivity from principal section frames
@@ -14,6 +16,8 @@ affine section module is finite projective of stalk rank one.
 The tensor/restriction comparison is proved in `AffineSheafSections`;
 no finite-projectivity or rank assertion is an input here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartRun
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartRun
 
 /-!
 # The computed scans and products on the input of a triple
@@ -11,6 +13,8 @@ On the input of a triple `(u, v; w)`, with `a = w₀u` (`k = 0`) or `a = w₀v` 
 * the computed products are the products of the selected letters
   (`Counting.PrimeChart.fwdSt_of`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanGenericValuation
-import SchubertCounting.Paper.CountingSpanChartValues
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericValuation
+public import SchubertCounting.Paper.CountingSpanChartValues
 
 /-! # The geometric generic points lie in the two open charts -/
+
+@[expose] public section
 
 namespace Counting
 

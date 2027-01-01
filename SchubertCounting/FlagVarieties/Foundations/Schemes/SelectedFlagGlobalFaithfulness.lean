@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismFaithfulness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismFaithfulness
 
 /-!
 # Quotient projections jointly detect morphisms from every scheme
@@ -7,6 +9,8 @@ No affineness or separation assumption is imposed on the source. The common
 base map follows from any one quotient projection. An affine open
 cover then reduces equality to the proved affine statement.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

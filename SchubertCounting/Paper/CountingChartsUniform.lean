@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingChartsInverse
-import SchubertCounting.Paper.CountingPerturbFactorMap
-import SchubertCounting.Paper.CountingIndependenceMap
+module
+
+public import SchubertCounting.Paper.CountingChartsInverse
+public import SchubertCounting.Paper.CountingPerturbFactorMap
+public import SchubertCounting.Paper.CountingIndependenceMap
 
 /-!
 # Recovery of the chart parameters with observations independent of the ring
@@ -12,6 +14,8 @@ family of observations reads the parameters of the chart for `(a, z)` over every
 universal list `q_i = [i]` in the group ring `ℤ[F_ℕ]` of the free group on `ℕ`
 (`univHom_param`), so the data of the parameter recovery over `ℤ[F_ℕ]` serve over every ring.
 -/
+
+@[expose] public section
 
 universe u
 

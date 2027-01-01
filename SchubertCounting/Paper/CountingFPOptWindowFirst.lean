@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOptWindowBasis
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowBasis
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Selecting the first pivot in each window coordinate
@@ -8,6 +10,8 @@ import SchubertCounting.LinearProgramming.Vectors.Search
 In a reduced column basis ordered by row, the first selected row belonging to a coordinate
 gives the echelon lift. The row is read by a bounded unary search.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

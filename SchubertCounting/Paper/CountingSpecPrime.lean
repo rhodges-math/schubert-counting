@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecPrimeCriteria
-import SchubertCounting.Paper.CountingSpecConstantOutput
+module
+
+public import SchubertCounting.Paper.CountingSpecPrimeCriteria
+public import SchubertCounting.Paper.CountingSpecConstantOutput
 
 /-! # Consistency does not depend on the ground field
 
@@ -12,6 +14,8 @@ are read off the same path `𝐝(τ)`: consistency over `𝔽_l` is `𝐝(τ) = 
 * `rat_iff_zmod`: a label is consistent over `ℚ` exactly when it is over `𝔽_l`.
 * `prime_label`: **Lemma 5.22**.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

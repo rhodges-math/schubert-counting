@@ -1,6 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedTripleOverlapCoordinates
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapDiagonal
-import Mathlib.AlgebraicGeometry.Pullbacks
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedTripleOverlapCoordinates
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapDiagonal
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
 
 /-!
 # Scheme maps on triple chart intersections
@@ -10,6 +13,8 @@ Its affine tensor-product presentation carries the proved regular map
 into the second/third overlap. Both chart-comparison squares commute as
 scheme morphisms, not merely on field-valued points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

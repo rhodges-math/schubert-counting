@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankSevenTrace
-import SchubertCounting.Paper.CountingRankSevenChart
-import SchubertCounting.Paper.CountingBlockPerm
-import SchubertCounting.SchubertIntersections.PolynomialCoefficients
+module
+
+public import SchubertCounting.Paper.CountingRankSevenTrace
+public import SchubertCounting.Paper.CountingRankSevenChart
+public import SchubertCounting.Paper.CountingBlockPerm
+public import SchubertCounting.SchubertIntersections.PolynomialCoefficients
 
 /-!
 # The Schubert coefficient of the rank-seven triple of Remark 5.26
@@ -9,6 +11,8 @@ import SchubertCounting.SchubertIntersections.PolynomialCoefficients
 Padding by the identity of rank seven does not change the finitary permutations, so the
 rank-fourteen Monk recurrence computes `c_{u,v}^w = 3`.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

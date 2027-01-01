@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartParameterRecovery
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEvaluation
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartParameterRecovery
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEvaluation
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
 
 /-!
 # Exact selected-chart parameters of an existing ring-valued flag
@@ -9,6 +11,8 @@ A chosen quotient basis at every step determines one joint parameter map.
 Its incidence equations follow from the original flag inclusions, rather
 than being an additional assumption on the flag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

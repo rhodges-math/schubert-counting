@@ -1,6 +1,9 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RelativeChart
-import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
-import SchubertCounting.SchubertGeometry.Deodhar.ProductAction
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RelativeChart
+public import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
+public import SchubertCounting.SchubertGeometry.Deodhar.ProductAction
+
 /-! # Multiplication in relative cell charts
 
 The Borel comparison factor changes the additive coordinate so that the resulting relative
@@ -10,6 +13,8 @@ chart multiplies the prescribed regular group lift by the chosen simple-cell fla
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2, diagram (5.3).
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups
 open CartesianMonoidalCategory MonoidalCategory

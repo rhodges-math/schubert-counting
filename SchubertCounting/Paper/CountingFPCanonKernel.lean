@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWord
-import SchubertCounting.FPLinearAlgebra.GaussJordanRank
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
+public import SchubertCounting.FPLinearAlgebra.GaussJordanRank
 
 /-!
 # The suffix span by Gauss–Jordan elimination
@@ -13,6 +15,8 @@ the stack to reduced echelon form (`FPLinearAlgebra.gjRun`) and keeps its first 
 closure step of `K β` (`Counting.CanonFP.rowsKill_kRun`), so after `R` steps rows are compared
 by `a ↦ X a` exactly as derivatives (`Counting.CanonFP.ker_kMap`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

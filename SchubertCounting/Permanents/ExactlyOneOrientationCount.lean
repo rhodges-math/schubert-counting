@@ -1,13 +1,17 @@
-import SchubertCounting.Permanents.ExactlyOneAssignmentTargets
-import SchubertCounting.Permanents.DoubledTargetExtreme
-import SchubertCounting.Permanents.OrientationSubdivision
-import SchubertCounting.Permanents.ExactlyOneCNFCode
+module
+
+public import SchubertCounting.Permanents.ExactlyOneAssignmentTargets
+public import SchubertCounting.Permanents.DoubledTargetExtreme
+public import SchubertCounting.Permanents.OrientationSubdivision
+public import SchubertCounting.Permanents.ExactlyOneCNFCode
 
 /-! # Exactly-one assignments in the low bits of orientation counts
 
 Mixed doubled paths contribute a multiple of the required power of two. All remaining
 orientations are in bijection with satisfying assignments, and subdivision preserves the count.
 -/
+
+@[expose] public section
 
 noncomputable section
 

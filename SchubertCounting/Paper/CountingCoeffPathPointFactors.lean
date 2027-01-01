@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointCode
-import SchubertCounting.Paper.CountingCoeffPathWordProduct
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointCode
+public import SchubertCounting.Paper.CountingCoeffPathWordProduct
 
 /-!
 # Coding the factors of a second-group path
@@ -8,6 +10,8 @@ A last-group coefficient is the output of an upper triangular first-group system
 Each path factor joins an inverse copy block to such a coefficient. A terminal
 inverse block uses the same layout by taking the coefficient to be the identity.
 -/
+
+@[expose] public section
 
 namespace Counting
 

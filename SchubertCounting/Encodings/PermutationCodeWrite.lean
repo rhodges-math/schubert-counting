@@ -1,6 +1,10 @@
-import SchubertCounting.Encodings.PermutationCodeFP
+module
+
+public import SchubertCounting.Encodings.PermutationCodeFP
 
 /-! # Writing a rank and three indexed lists of permutation entries -/
+
+@[expose] public section
 
 namespace Encodings
 

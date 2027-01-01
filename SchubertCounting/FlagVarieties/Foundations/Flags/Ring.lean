@@ -1,5 +1,46 @@
-import Mathlib.RingTheory.Grassmannian
-import SchubertCounting.FlagVarieties.Foundations.Flags.Field
+module
+
+public import Mathlib.RingTheory.Grassmannian
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Field
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Module.LocalizedModule.Int
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Subring.Units
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.CategoryTheory.Limits.Over
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.LeftExact
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Finiteness.Projective
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.Localization.Free
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Flags with finite projective quotients over rings
@@ -13,6 +54,8 @@ classified by the flag scheme in
 `Schemes/FlagAffineRingClassification.lean`. Over a field the
 equivalence below recovers the complete flags `CompleteFlag`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunInit
-import SchubertCounting.Paper.CountingFixedJoinSignedCosts
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunInit
+public import SchubertCounting.Paper.CountingFixedJoinSignedCosts
 
 /-!
 # The digit schedule of the proof of Theorem 6.12
@@ -22,6 +24,8 @@ are those of `2^j + a_i` for negative `a_i`).
   ends with a table with `6b` coefficients of the same block of `A_a(S_X, S_Y)⁻¹`, and a run
   exists.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

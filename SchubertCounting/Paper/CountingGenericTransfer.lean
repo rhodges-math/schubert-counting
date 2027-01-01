@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenericCharts
+module
+
+public import SchubertCounting.Paper.CountingGenericCharts
 
 /-!
 # From `ℂ` to `𝔽` (the general count (2.31))
@@ -16,6 +18,8 @@ are ring conditions on representatives, so they are transported by every ring is
   part holds over `𝔽` directly (`pairSolution_mem_charts`), since the lower entries of a valued
   target are algebraically independent over `ℂ` (`IterPuiseux.algebraicIndependent_of_valVec`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -96,13 +100,13 @@ theorem solutionClasses_map {a a' z : Equiv.Perm (Fin n)} {T : Matrix (Fin n) (F
   refine ⟨fun i => ((sol i).1.map φ, (sol i).2.map φ), fun i => (hs i).map (φ : K →+* K'),
     fun i j hij => hd i j ?_, fun F G hFG => ?_⟩
   · have := hij.map (φ.symm : K' →+* K)
-    simpa only [RingEquiv.coe_toRingHom, map_symm_map] using this
+    simpa only [RingHom.coe_coe, map_symm_map] using this
   · have h' := hFG.map (φ.symm : K' →+* K)
-    simp only [RingEquiv.coe_toRingHom, map_symm_map] at h'
+    simp only [RingHom.coe_coe, map_symm_map] at h'
     obtain ⟨i, hi⟩ := hc _ _ h'
     refine ⟨i, ?_⟩
     have := hi.map (φ : K →+* K')
-    simpa only [RingEquiv.coe_toRingHom, map_map_symm] using this
+    simpa only [RingHom.coe_coe, map_map_symm] using this
 
 end Classes
 

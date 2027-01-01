@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Demazure.Order
+module
+
+public import SchubertCounting.BruhatIntervals.Demazure.Order
 
 /-!
 # The binary Demazure product
@@ -20,6 +22,8 @@ of the chosen expression and gives associativity.
 * S. V. Tsaranov, *Representation and classification of Coxeter monoids*, European Journal of
   Combinatorics 11 (1990), 189–204, Theorem 1.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

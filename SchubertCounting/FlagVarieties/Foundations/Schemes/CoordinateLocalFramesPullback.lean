@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalPullbackFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalPullbackFrames
 
 /-!
 # Pullback of coordinate local frames
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalPullb
 An arbitrary scheme morphism preserves fixed-rank coordinate frames on
 open subschemes. The relevant new open is the preimage of the original one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

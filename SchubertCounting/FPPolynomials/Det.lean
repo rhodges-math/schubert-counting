@@ -1,7 +1,9 @@
-import SchubertCounting.FPPolynomials.DetMath
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
-import SchubertCounting.FPPolynomials.CodesFP
+module
+
+public import SchubertCounting.FPPolynomials.DetMath
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+public import SchubertCounting.FPPolynomials.CodesFP
 
 /-!
 # The determinant over a coded field in polynomial time
@@ -17,6 +19,8 @@ keeps in front the code of the product of the factors `± p` of the pivots
 * `FPPolynomials.detRunS_matEnc`: **the run on codes computes `FPPolynomials.detRun`.**
 * `FPPolynomials.detRunS_FP`: it is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

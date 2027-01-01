@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCotangentScheme
-import SchubertCounting.Paper.CountingCotangentSmoothChart
+module
+
+public import SchubertCounting.Paper.CountingCotangentScheme
+public import SchubertCounting.Paper.CountingCotangentSmoothChart
 
 /-! # Exact affine coordinates on the cotangent scheme -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory KaehlerDifferential
 open Opposite

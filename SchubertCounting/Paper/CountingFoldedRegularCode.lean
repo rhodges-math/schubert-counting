@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedFieldTable
-import SchubertCounting.Paper.CountingLetterRankRegularCode
+module
+
+public import SchubertCounting.Paper.CountingFoldedFieldTable
+public import SchubertCounting.Paper.CountingLetterRankRegularCode
 
 /-! # Coding restriction of scalars for a tower of tables -/
+
+@[expose] public section
 
 namespace Counting
 

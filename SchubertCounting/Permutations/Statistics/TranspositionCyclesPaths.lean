@@ -1,10 +1,14 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
 
 /-! # Minimal transposition paths
 
 Each step lowers the cycle count by at most one. Attaining the lower bound forces every
 step to join two cycles; the old classes then remain inside the final cycle classes.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

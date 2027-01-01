@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Polynomial
 
 /-!
 # Rank One Cell Closure
@@ -8,6 +11,8 @@ import Mathlib.Algebra.MvPolynomial.Funext
 Rank-one closure: if every nonzero point `y(d)` of a Ga morphism
 lies in a double coset `B n B`, then the identity lies in the Zariski closure
 of `B n B` in the `K`-points. (In the flag space this is `B ⊆ closure(B s B)`.) -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

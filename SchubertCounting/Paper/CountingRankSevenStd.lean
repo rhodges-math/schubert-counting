@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSevenCheck
+module
+
+public import SchubertCounting.Paper.CountingRankSevenCheck
 
 /-!
 # Consistency of three rank-seven labels for the basis (6.18)
@@ -7,6 +9,8 @@ Certificates for the labels `L₁`, `L₂`, `L₃` of Remark 5.26 with respect t
 the label values `Q`, the residual values `R`, and the finite checks of
 `seven_consistent_of_checks`.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

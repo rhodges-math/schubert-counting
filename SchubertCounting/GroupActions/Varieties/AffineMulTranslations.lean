@@ -1,7 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.AffineMultiplication
-import SchubertCounting.GroupActions.Varieties.AffineTranslations
-import SchubertCounting.GroupActions.Varieties.PointDerivationSquares
-import Mathlib.RingTheory.FiniteStability
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMultiplication
+public import SchubertCounting.GroupActions.Varieties.AffineTranslations
+public import SchubertCounting.GroupActions.Varieties.PointDerivationSquares
+public import Mathlib.RingTheory.FiniteStability
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Translation
 
 /-!
 # Multiplication and translation coordinates
@@ -15,6 +18,8 @@ to every rational point of the affine product.
 * `GroupActions.affineMulMap_translation`: the commuting coordinate square.
 * `GroupActions.affineMulMap_deriv_bijective`: propagation of differential bijectivity.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 namespace GroupActions
@@ -45,11 +50,11 @@ variable {K H A B : Type u} [Field K] [IsAlgClosed K]
 theorem affineMulMap_translation (f : H →ₐc[K] A) (g : H →ₐc[K] B)
     (a : WithConv (A →ₐ[K] K)) (b : WithConv (B →ₐ[K] K)) :
     (Algebra.TensorProduct.map (leftTranslationAlgEquiv a).toAlgHom
-      (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b).toAlgHom).comp
+      (TauCeti.HopfAlgebra.rightTranslationAlgAut b).toAlgHom).comp
         (affineMulMap (f : H →ₐ[K] A) (g : H →ₐ[K] B)) =
       (affineMulMap (f : H →ₐ[K] A) (g : H →ₐ[K] B)).comp
         (((leftTranslationAlgEquiv (WithConv.toConv (a.ofConv.comp f))).trans
-          (TauCeti.HopfAlgebra.rightTranslationAlgEquiv
+          (TauCeti.HopfAlgebra.rightTranslationAlgAut
             (WithConv.toConv (b.ofConv.comp g)))).toAlgHom) := by
   let : Algebra.FiniteType K (A ⊗[K] B) :=
     Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType K A)
@@ -60,15 +65,15 @@ theorem affineMulMap_translation (f : H →ₐc[K] A) (g : H →ₐc[K] B)
   obtain ⟨p, rfl⟩ := (tensorAlgebraPointsEquiv K A B).symm.surjective q
   have hp : ((tensorAlgebraPointsEquiv K A B).symm p).comp
       ((Algebra.TensorProduct.map (leftTranslationAlgEquiv a).toAlgHom
-        (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b).toAlgHom).comp
+        (TauCeti.HopfAlgebra.rightTranslationAlgAut b).toAlgHom).comp
           (affineMulMap (f : H →ₐ[K] A) (g : H →ₐ[K] B))) =
       ((tensorAlgebraPointsEquiv K A B).symm p).comp
         ((affineMulMap (f : H →ₐ[K] A) (g : H →ₐ[K] B)).comp
           (((leftTranslationAlgEquiv (WithConv.toConv (a.ofConv.comp f))).trans
-            (TauCeti.HopfAlgebra.rightTranslationAlgEquiv
+            (TauCeti.HopfAlgebra.rightTranslationAlgAut
               (WithConv.toConv (b.ofConv.comp g)))).toAlgHom)) := by
     rw [← AlgHom.comp_assoc, tensorPoints_comp_map, affineMulMap_points,
-      leftTranslationAlgEquiv_toAlgHom, TauCeti.HopfAlgebra.rightTranslationAlgEquiv_toAlgHom]
+      leftTranslationAlgEquiv_toAlgHom, TauCeti.HopfAlgebra.rightTranslationAlgAut_toAlgHom]
     apply WithConv.toConv_injective
     change WithConv.toConv
         (((WithConv.toConv ((p.1.comp (ReductiveGroups.leftTranslationAlgHom a)).comp
@@ -105,9 +110,9 @@ theorem affineMulMap_deriv_bijective (f : H →ₐc[K] A) (g : H →ₐc[K] B)
   let a := WithConv.toConv p.1
   let b := WithConv.toConv p.2
   let eT := Algebra.TensorProduct.congr (leftTranslationAlgEquiv a)
-    (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b)
+    (TauCeti.HopfAlgebra.rightTranslationAlgAut b)
   let eS := (leftTranslationAlgEquiv (WithConv.toConv (a.ofConv.comp f.toAlgHom))).trans
-    (TauCeti.HopfAlgebra.rightTranslationAlgEquiv (WithConv.toConv (b.ofConv.comp g.toAlgHom)))
+    (TauCeti.HopfAlgebra.rightTranslationAlgAut (WithConv.toConv (b.ofConv.comp g.toAlgHom)))
   have hcomm : eT.toAlgHom.comp (affineMulMap f.toAlgHom g.toAlgHom) =
       (affineMulMap f.toAlgHom g.toAlgHom).comp eS.toAlgHom :=
     affineMulMap_translation f g a b
@@ -116,9 +121,9 @@ theorem affineMulMap_deriv_bijective (f : H →ₐc[K] A) (g : H →ₐc[K] B)
     change ((tensorAlgebraPointsEquiv K A B).symm
       (Bialgebra.counitAlgHom K A, Bialgebra.counitAlgHom K B)).comp
         (Algebra.TensorProduct.map (leftTranslationAlgEquiv a).toAlgHom
-          (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b).toAlgHom) = q
+          (TauCeti.HopfAlgebra.rightTranslationAlgAut b).toAlgHom) = q
     rw [tensorPoints_comp_map, leftTranslationAlgEquiv_toAlgHom,
-      TauCeti.HopfAlgebra.rightTranslationAlgEquiv_toAlgHom,
+      TauCeti.HopfAlgebra.rightTranslationAlgAut_toAlgHom,
       counit_comp_leftTranslation, TauCeti.HopfAlgebra.counitAlgHom_comp_rightTranslationAlgHom]
     exact (tensorAlgebraPointsEquiv K A B).symm_apply_apply q
   have htranslated := (bijective_pointPrecomp_equiv (affineMulMap f.toAlgHom g.toAlgHom)

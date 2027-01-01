@@ -1,7 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
-import SchubertCounting.GroupActions.Varieties.ClosedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
+public import SchubertCounting.GroupActions.Varieties.ClosedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-! # Borel subgroups as affine varieties
 
@@ -19,6 +22,8 @@ The quotient map of coordinate algebras gives its closed inclusion into the redu
 * `GroupActions.borelInclusion_isClosed`: the inclusion is a closed immersion.
 * `GroupActions.borelInclusion_isMonHom`: the inclusion preserves the group operation.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -50,8 +55,8 @@ def borelVariety : Variety K :=
 
 /-- The variety of the chosen Borel subgroup is connected. -/
 instance borelVarietyConnected : ConnectedSpace (borelVariety G).scheme :=
-  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace K
-    (CommHopfAlgCat.of K G.borelAlgebra) G.borel_geometricallyConnected
+  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace
+    (H := CommHopfAlgCat.of K G.borelAlgebra) G.borel_geometricallyConnected
 
 /-- The variety of the chosen Borel subgroup is integral. -/
 instance borelVarietyIntegral : IsIntegral (borelVariety G).scheme := by
@@ -74,7 +79,7 @@ instance borelVarietyGroup : GrpObj (borelVariety G).toOver := by
 /-- The chosen Borel subgroup includes into the reductive group by restriction of functions. -/
 def borelInclusion : (borelVariety G).toOver ⟶ (reductiveVariety G).toOver :=
   ((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.borelIdeal).op).hom.hom
 
 /-- The underlying Borel inclusion is the spectrum map of the coordinate quotient. -/
@@ -90,7 +95,7 @@ instance borelInclusion_isClosed : IsClosedImmersion (borelInclusion G).left := 
 /-- The chosen Borel inclusion preserves multiplication. -/
 instance borelInclusion_isMonHom : IsMonHom (borelInclusion G) := by
   change IsMonHom (((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.borelIdeal).op).hom.hom)
   infer_instance
 

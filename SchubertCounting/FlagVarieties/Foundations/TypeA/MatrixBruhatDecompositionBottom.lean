@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionPivot
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionPivot
 
 /-!
 # The first bottom-row pivot of an invertible matrix
@@ -7,6 +9,8 @@ Choosing the leftmost nonzero entry is compatible with right
 upper-triangular elimination: columns to its left are already zero,
 and the permitted transvections clear columns to its right.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

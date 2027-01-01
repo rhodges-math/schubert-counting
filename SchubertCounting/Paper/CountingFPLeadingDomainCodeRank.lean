@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFPLeadingDomainCodeRankSys
-import SchubertCounting.Paper.CountingFPNormRankCode
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
-import SchubertCounting.Paper.CountingFPCanonWord
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingDomainCodeRankSys
+public import SchubertCounting.Paper.CountingFPNormRankCode
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+public import SchubertCounting.Paper.CountingFPCanonWord
 
 /-! # The affine column-prefix rank system on codes -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 
@@ -107,7 +111,6 @@ private theorem domainRankEntS_eq_zero (i : (Fin n ⊕ Fin k) ⊕ Fin n)
       domainRankBlocks, Matrix.one_apply, Fin.ext_iff, F.zero_eq, F.one_eq, hRead, F.negC_enc]
   all_goals
     first
-    | rfl
     | (intros; omega)
     | (split_ifs <;> first | rfl | omega | simp only [neg_zero])
 

@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.Orientations
-import SchubertCounting.Permanents.OrientationSubdivision
+module
+
+public import SchubertCounting.Permanents.Orientations
+public import SchubertCounting.Permanents.OrientationSubdivision
 
 /-! # Incidence degrees of labelled graphs and their subdivisions
 
 The degree counts the two endpoint incidences of every labelled edge. Subdivision preserves
 the old degrees and gives each new edge vertex degree two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

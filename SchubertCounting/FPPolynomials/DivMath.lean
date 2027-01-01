@@ -1,5 +1,11 @@
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.Finsupp.Antidiagonal
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Long division of polynomials as a loop
@@ -16,6 +22,8 @@ clears its coefficient `j`, and `c X^(j - natDeg g)` is added to the quotient `Q
 * `FPPolynomials.div_mod_of_eq`: `f = Q g + R` with `deg R < deg g` determines `Q`, `R`.
 * `FPPolynomials.divRun_eq`: **long division computes the quotient and the remainder.**
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

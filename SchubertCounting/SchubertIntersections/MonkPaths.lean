@@ -1,12 +1,16 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
-import SchubertCounting.Permutations.Statistics.TranspositionCycles
-import SchubertCounting.Permutations.Statistics.TranspositionPrefixes
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+public import SchubertCounting.Permutations.Statistics.TranspositionCycles
+public import SchubertCounting.Permutations.Statistics.TranspositionPrefixes
 
 /-! # Cut-labeled saturated chains
 
 A chain stores only its ordered transpositions. Its intermediate permutations are
 computed by right multiplication, so the fields coincide with the bounded verifier data.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

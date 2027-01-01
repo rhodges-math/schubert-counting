@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankLabelCodes
-import SchubertCounting.Paper.CountingRankFirstRows
+module
+
+public import SchubertCounting.Paper.CountingRankLabelCodes
+public import SchubertCounting.Paper.CountingRankFirstRows
 
 /-! # The bounded roots and exponent rows of the first rank-fourteen label -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

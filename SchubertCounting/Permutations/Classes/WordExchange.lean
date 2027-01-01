@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Classes.WordInversions
-import SchubertCounting.Permutations.Statistics.ExchangeLength
+module
+
+public import SchubertCounting.Permutations.Classes.WordInversions
+public import SchubertCounting.Permutations.Statistics.ExchangeLength
 
 /-! # Covers and deletion in reduced adjacent words
 
@@ -8,6 +10,8 @@ import SchubertCounting.Permutations.Statistics.ExchangeLength
 An inversion-length cover obtained by a right transposition is the product of one
 and only one reduced single-letter deletion of a displayed reduced expression.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

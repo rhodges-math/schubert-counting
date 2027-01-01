@@ -1,8 +1,12 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
-import SchubertCounting.Paper.CountingTangentDual
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+public import SchubertCounting.Paper.CountingTangentDual
+public import Mathlib.Tactic.NoncommRing
 
 /-! # First-order matrices representing flag tangent vectors -/
+
+@[expose] public section
 
 namespace Counting
 

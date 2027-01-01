@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondLeast
+module
+
+public import SchubertCounting.Paper.CountingRankSecondLeast
 
 /-!
 # Subspaces under a homomorphism of division rings
@@ -15,6 +17,8 @@ is the right span of `φ(S)` in `R'ⁿ` (the extension of `S`). Ranks are preser
 * `le_of_extSub_le`: containment is reflected (the rank test for containment);
 * `imgSum_extSub`, `defect_extSub`: `C(L)` and `dim L - dim C(L)` are preserved.
 -/
+
+@[expose] public section
 
 namespace Counting
 

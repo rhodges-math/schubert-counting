@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinDetExtension
-import SchubertCounting.Paper.CountingOrderDigitDelete
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetExtension
+public import SchubertCounting.Paper.CountingOrderDigitDelete
 
 /-! # Correctness of accumulating determinant orders on nested squares -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

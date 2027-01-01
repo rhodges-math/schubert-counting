@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertHardness.SATCountingMetric
-import SchubertCounting.Permanents.SharpPThreeCNF
-import SchubertCounting.RelativizedClasses.MetricComposition
+module
+
+public import SchubertCounting.SchubertHardness.SATCountingMetric
+public import SchubertCounting.Permanents.SharpPThreeCNF
+public import SchubertCounting.RelativizedClasses.MetricComposition
 
 /-!
 # `#P`-hardness of `Schubert` on the encoding of [HY26] (§1.1)
@@ -12,6 +14,8 @@ satisfying assignments of 3-CNF formulas (the parsimonious Cook–Levin construc
 (`Sandwich.satCountingMetricReduction`). The transfer to the encoding of §6.4 is
 `Counting.schubertCat_metricHard`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

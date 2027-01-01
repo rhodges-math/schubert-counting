@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedOrbit
-import SchubertCounting.Paper.CountingFoldedPadded
-import SchubertCounting.Paper.CountingRankSecondLift
+module
+
+public import SchubertCounting.Paper.CountingFoldedOrbit
+public import SchubertCounting.Paper.CountingFoldedPadded
+public import SchubertCounting.Paper.CountingRankSecondLift
 
 /-! # The fixed homogeneous tuple over the central extension -/
+
+@[expose] public section
 
 namespace Counting
 

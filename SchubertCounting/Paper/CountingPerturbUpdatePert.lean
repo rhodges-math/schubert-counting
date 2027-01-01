@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbUpdateMatch
-import SchubertCounting.Paper.CountingPerturbUpdateDet
+module
+
+public import SchubertCounting.Paper.CountingPerturbUpdateMatch
+public import SchubertCounting.Paper.CountingPerturbUpdateDet
 
 /-!
 # Perturbed update squares and their block-perturbed determinants
@@ -17,6 +19,8 @@ block-perturbed square with a unique least matching is computed as follows:
   vanishes when the scalar inverse entry `(M⁻¹)_{o,j}` does, and otherwise becomes integral on
   division by it.
 -/
+
+@[expose] public section
 
 namespace Counting
 

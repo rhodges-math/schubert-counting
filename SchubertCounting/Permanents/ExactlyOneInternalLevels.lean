@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.ExactlyOnePathVertices
-import SchubertCounting.Permanents.OrientationHeads
-import SchubertCounting.Permanents.DoubledPathGrouping
+module
+
+public import SchubertCounting.Permanents.ExactlyOnePathVertices
+public import SchubertCounting.Permanents.OrientationHeads
+public import SchubertCounting.Permanents.DoubledPathGrouping
 
 /-! # Indegree equations at internal doubled-path levels
 
 An internal vertex receives the forward edges of the preceding segment and the backward edges
 of the following segment. Its target two equates the two forward counts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

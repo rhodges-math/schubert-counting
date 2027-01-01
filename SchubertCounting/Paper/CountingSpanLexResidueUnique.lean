@@ -1,8 +1,12 @@
-import SchubertCounting.SeriesFields.Main
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.RingTheory.Ideal.Operations
+module
+
+public import SchubertCounting.SeriesFields.Main
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.RingTheory.Ideal.Operations
 
 /-! # Simple residue roots are unique in the lexicographic valuation ring -/
+
+@[expose] public section
 
 namespace Counting
 

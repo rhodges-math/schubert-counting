@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelUnipotentTorusNormal
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
-import SchubertCounting.ReductiveGroups.Groups.Hopf.ReducedPointNormality
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelUnipotentTorusNormal
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
+public import SchubertCounting.ReductiveGroups.Groups.Hopf.ReducedPointNormality
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Borel Root Unipotent Normality
 
 Normality of the Ga-only generated subgroup inside the fixed Borel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -82,7 +87,9 @@ theorem BorelRootUnipotentNormality.conjugation_stable_of_vanishing_closure
     (CommHopfAlgCat.of K B) J (CommAlgCat.of K K) p).mp hp _ hF
   exact (conjugation_evaluation_regular p t.val b).symm.trans hpzero
 
-private def borelRootClosedPointSubgroup
+/-- The ordinary points of the closed subgroup cut out by the Borel root unipotent
+Hopf ideal. -/
+def borelRootClosedPointSubgroup
     [IsAlgClosed K] [CharZero K] [Algebra.FiniteType K B]
     (J : HopfIdeal K B) (π : B →ₐc[K] MonoidAlgebra K M)
     (hπ : Function.Surjective π) : Subgroup (WithConv (B →ₐ[K] K)) :=
@@ -96,20 +103,20 @@ theorem BorelRootClosedPointSubgroup.torus_normalizer
     (J : HopfIdeal K B) (π : B →ₐc[K] MonoidAlgebra K M)
     (hπ : Function.Surjective π)
     (g : WithConv (MonoidAlgebra K M →ₐ[K] K)) :
-    AlgHom.mapDomain π g ∈ Subgroup.normalizer (borelRootClosedPointSubgroup J π hπ) := by
+    BialgHom.mapDomain π g ∈ Subgroup.normalizer (borelRootClosedPointSubgroup J π hπ) := by
   let U := borelRootUnipotentHopfIdeal J π hπ
   rw [Subgroup.mem_normalizer_iff]
   intro x
   have hconj (t : WithConv (MonoidAlgebra K M →ₐ[K] K))
       (z : WithConv (B →ₐ[K] K))
       (hz : z ∈ borelRootClosedPointSubgroup J π hπ) :
-      AlgHom.mapDomain π t * z * (AlgHom.mapDomain π t)⁻¹ ∈
+      BialgHom.mapDomain π t * z * (BialgHom.mapDomain π t)⁻¹ ∈
         borelRootClosedPointSubgroup J π hπ := by
     apply (CommHopfAlgCat.mem_quotientPointsSubgroup_iff
       (CommHopfAlgCat.of K B) U (CommAlgCat.of K K) _).mpr
     intro b hb
     have hpoint := affineGroupConjugationAlgHom_point
-      (AlgHom.mapDomain π t) z
+      (BialgHom.mapDomain π t) z
     have hzero := (CommHopfAlgCat.mem_quotientPointsSubgroup_iff
       (CommHopfAlgCat.of K B) U (CommAlgCat.of K K) z).mp hz _
       (BorelRootUnipotentHopfIdeal.torus_point_conjugation J π hπ t b hb)
@@ -120,9 +127,9 @@ theorem BorelRootClosedPointSubgroup.torus_normalizer
     exact hconj g x hx
   · intro hx
     have hback := hconj g⁻¹
-      (AlgHom.mapDomain π g * x * (AlgHom.mapDomain π g)⁻¹) hx
-    have hmap : AlgHom.mapDomain π g⁻¹ = (AlgHom.mapDomain π g)⁻¹ :=
-      map_inv (AlgHom.mapDomain π) g
+      (BialgHom.mapDomain π g * x * (BialgHom.mapDomain π g)⁻¹) hx
+    have hmap : BialgHom.mapDomain π g⁻¹ = (BialgHom.mapDomain π g)⁻¹ :=
+      map_inv (BialgHom.mapDomain π) g
     rw [hmap] at hback
     simpa [mul_assoc] using hback
 
@@ -144,7 +151,7 @@ theorem BorelRootMixedGeneratedPointSubgroup.normalizes
   obtain ⟨j, p, rfl⟩ := Set.mem_iUnion.mp hx
   cases j with
   | none =>
-      change AlgHom.mapDomain π p ∈ _
+      change BialgHom.mapDomain π p ∈ _
       exact BorelRootClosedPointSubgroup.torus_normalizer J π hπ p
   | some r =>
       apply (borelRootClosedPointSubgroup J π hπ).le_normalizer
@@ -240,8 +247,7 @@ theorem borelRootUnipotentMap_quotient_isReduced
     have hm := Ideal.map_radical_of_surjective hq hker (I := U.toIdeal)
     rw [hrad.radical] at hm
     exact (Ideal.radical_eq_iff).mp hm.symm
-  rw [← Ideal.isRadical_iff_quotient_reduced]
-  change (Ideal.map (q : B →+* (B ⧸ J.toIdeal)) U.toIdeal).IsRadical
+  rw [← Ideal.isRadical_iff_quotient_reduced, HopfIdeal.map_toIdeal]
   exact hmaprad
 
 /-- The fixed-point coordinate conjugation commutes with a
@@ -249,25 +255,25 @@ surjective coordinate morphism, with the point pulled back contravariantly. -/
 theorem affineGroupConjugationBialgHom_natural
     {Q : Type u} [CommRing Q] [HopfAlgebra K Q]
     (q : B →ₐc[K] Q) (g : WithConv (Q →ₐ[K] K)) (b : B) :
-    q (affineGroupConjugationBialgHom (AlgHom.mapDomain q g) b) =
+    q (affineGroupConjugationBialgHom (BialgHom.mapDomain q g) b) =
       affineGroupConjugationBialgHom g (q b) := by
   change (q.toAlgHom.comp (affineGroupConjugationAlgHom
-    (AlgHom.mapDomain q g))) b =
+    (BialgHom.mapDomain q g))) b =
       ((affineGroupConjugationAlgHom g).comp q.toAlgHom) b
   apply congrArg (fun f : B →ₐ[K] Q => f b)
   apply WithConv.toConv_injective
   have hleft := affineGroupConjugationAlgHom_point
-    (AlgHom.mapDomain q g) (toConv q.toAlgHom)
+    (BialgHom.mapDomain q g) (toConv q.toAlgHom)
   have hright := affineGroupConjugationAlgHom_point g
     (toConv (AlgHom.id K Q))
   change toConv (q.toAlgHom.comp (affineGroupConjugationAlgHom
-    (AlgHom.mapDomain q g))) = _ at hleft
+    (BialgHom.mapDomain q g))) = _ at hleft
   change toConv (affineGroupConjugationAlgHom g) = _ at hright
   change toConv (q.toAlgHom.comp (affineGroupConjugationAlgHom
-    (AlgHom.mapDomain q g))) =
+    (BialgHom.mapDomain q g))) =
       toConv ((affineGroupConjugationAlgHom g).comp q.toAlgHom)
   rw [hleft]
-  have hm := congrArg (AlgHom.mapDomain q) hright
+  have hm := congrArg (BialgHom.mapDomain q) hright
   change toConv ((affineGroupConjugationAlgHom g).comp q.toAlgHom) = _ at hm
   simp only [map_mul, map_inv] at hm
   rw [hm]

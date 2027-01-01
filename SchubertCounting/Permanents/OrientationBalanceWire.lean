@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.OrientationSubdivisionWire
+module
+
+public import SchubertCounting.Permanents.OrientationSubdivisionWire
 
 /-! # Addresses after balancing the bipartition targets -/
+
+@[expose] public section
 
 namespace Permanents
 

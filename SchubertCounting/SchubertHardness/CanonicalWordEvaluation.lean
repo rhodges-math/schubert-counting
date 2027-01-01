@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.BoundedSortingQuery
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+module
+
+public import SchubertCounting.Encodings.BoundedSortingQuery
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
 
 /-!
 # Matching bounded sorting metadata with the canonical words
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
 The neutral bounded-vector algorithm removes the same least right descents as the canonical
 permutation producer. Its reverse-order queries therefore need no additional word input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

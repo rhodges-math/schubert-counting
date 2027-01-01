@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Polynomial.Lifts
-import SchubertCounting.Paper.CountingResidueHenselian
+module
+
+public import Mathlib.Algebra.Polynomial.Lifts
+public import SchubertCounting.Paper.CountingResidueHenselian
 
 /-! # The residue field of an algebraically closed valued field -/
+
+@[expose] public section
 
 namespace Counting
 

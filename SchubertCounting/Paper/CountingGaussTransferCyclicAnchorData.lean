@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicPathPolynomials
-import SchubertCounting.Paper.CountingGaussTransferIndependentAnchors
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicPathPolynomials
+public import SchubertCounting.Paper.CountingGaussTransferIndependentAnchors
 
 /-!
 # Separate coordinates of the cyclic anchors
@@ -8,6 +10,8 @@ The split anchor matrices use independent coordinates disjoint from the
 chart parameters. Their variables are retained at the zero-increment
 endpoint.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

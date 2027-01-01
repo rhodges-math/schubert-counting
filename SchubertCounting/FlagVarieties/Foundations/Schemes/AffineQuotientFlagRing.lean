@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitial
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyEndpoints
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafQuotient
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitial
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyEndpoints
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
 
 /-!
 # The ring flag of an affine quotient-sheaf flag
@@ -11,6 +13,8 @@ affine section kernel. Adjacent source-preserving sheaf factors
 induce inclusion of these kernels. The zero and full endpoints
 come from the previously derived sheaf endpoint theorems.
 -/
+
+@[expose] public section
 
 noncomputable section
 

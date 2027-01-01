@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDivisionRingDetIntegral
-import SchubertCounting.Paper.CountingDivisionRingPivotPrefix
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingDetIntegral
+public import SchubertCounting.Paper.CountingDivisionRingPivotPrefix
 
 /-! # Determinant orders (Lemma 7.25)
 
@@ -19,6 +21,8 @@ group `Γ`. The determinant order `orddet_μ M` (`divisionRingDetOrder`) of an i
 * `detOrder_map_eq`: a ring endomorphism `ψ` with `μ ∘ ψ = μ` preserves determinant orders,
   since it maps a Bruhat normal form of `M` to one of `ψ(M)` with pivots `ψ(B_ii)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

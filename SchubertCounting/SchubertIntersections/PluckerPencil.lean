@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerDivisors
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerDivisors
 
 /-! # A common pencil of two translated Plücker sections
 
@@ -6,6 +8,8 @@ Both sections are evaluated on the same frame of the flag. Right upper change
 of that frame multiplies both sections by the same initial diagonal product,
 so every pencil member has a frame-independent vanishing condition.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

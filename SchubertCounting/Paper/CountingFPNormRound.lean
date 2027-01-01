@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPRoundBridge
-import SchubertCounting.Paper.CountingFPRoundSpec
+module
+
+public import SchubertCounting.Paper.CountingFPRoundBridge
+public import SchubertCounting.Paper.CountingFPRoundSpec
 
 /-!
 # The coded rounding subroutine of the normalized-rank algorithm
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPRoundSpec
 The code produced by the tower algorithm descends to the working field, with an invertible
 square of the requested size.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

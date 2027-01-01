@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankChart
-import SchubertCounting.Paper.CountingIncidenceState
-import SchubertCounting.Paper.CountingRecoverIndex
+module
+
+public import SchubertCounting.Paper.CountingRankChart
+public import SchubertCounting.Paper.CountingIncidenceState
+public import SchubertCounting.Paper.CountingRecoverIndex
 
 /-!
 # The appendix update equations and the two choices of terms
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRecoverIndex
 A register records the most recent variable at each lower position. Only changes
 whose source register is already present introduce an equation or a new variable.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -24,21 +28,34 @@ structure ExampleUpdate where
   /-- The zero-based letter in the combined parameter list. -/
   letter : ℕ
 
-private def positionNumber (i j : Fin 14) : ℕ := i.val * (i.val + 1) / 2 + j.val
+/-- The row-order index `i(i+1)/2 + j` of the lower position `(i, j)`. -/
+def positionNumber (i j : Fin 14) : ℕ := i.val * (i.val + 1) / 2 + j.val
 
-private structure ExampleRegister where
+/-- The register state: the latest variable at each lower position, the next fresh variable, and
+the equations so far, most recent first. -/
+structure ExampleRegister where
+  /-- The latest variable at each lower position, if any. -/
   latest : Array (Option ℕ)
+  /-- The next fresh variable. -/
   next : ℕ
+  /-- The equations so far, most recent first. -/
   reverseUpdates : List ExampleUpdate
 
-private def sourceSlots (L : List ((Fin 14 × Fin 14) × ℕ)) : Array (Option ℕ) :=
+/-- The array of `105` register slots in which each listed position holds its listed variable and
+the other slots are empty. -/
+def sourceSlots (L : List ((Fin 14 × Fin 14) × ℕ)) : Array (Option ℕ) :=
   L.foldl (fun state ((i, j), k) => state.set! (positionNumber i j) (some k))
     (Array.replicate 105 none)
 
-private def initialRegister : ExampleRegister :=
+/-- The initial register: the source variables at their positions, numbered in order, and no
+equations. -/
+def initialRegister : ExampleRegister :=
   ⟨sourceSlots exampleSources.zipIdx, exampleSources.length, []⟩
 
-private def recordChange (state : ExampleRegister) (change : Incidence.Change 14) :
+/-- Record one change: if the source position holds a variable, a fresh variable at the target
+satisfies the update equation with the old target variable and the source; otherwise the state
+is unchanged. -/
+def recordChange (state : ExampleRegister) (change : Incidence.Change 14) :
     ExampleRegister :=
   let source := positionNumber change.source.row change.source.col
   let target := positionNumber change.target.row change.target.col
@@ -49,7 +66,8 @@ private def recordChange (state : ExampleRegister) (change : Incidence.Change 14
     let update := ⟨state.next, state.latest[target]?.join, src, letter⟩
     ⟨state.latest.set! target (some state.next), state.next + 1, update :: state.reverseUpdates⟩
 
-private def finalRegister : ExampleRegister := exampleSchedule.foldl recordChange initialRegister
+/-- The register after all changes of the example schedule. -/
+def finalRegister : ExampleRegister := exampleSchedule.foldl recordChange initialRegister
 
 /-- The generated equations, ordered by update time. -/
 def exampleUpdates : List ExampleUpdate := finalRegister.reverseUpdates.reverse
@@ -181,7 +199,8 @@ def ExampleUpdate.coefficientAt (u : ExampleUpdate) (x y : ℕ → R) : R :=
 def ExampleUpdate.Holds (u : ExampleUpdate) (x y : ℕ → R) (v : ℕ → R) : Prop :=
   v u.new = (u.old.map v).getD 0 + u.coefficientAt x y * v u.source
 
-private def registerRead (v : ℕ → R) (S : ExampleRegister) (e : LowerPos 14) : R :=
+/-- The value under `v` of the latest variable at a lower position, or zero if there is none. -/
+def registerRead (v : ℕ → R) (S : ExampleRegister) (e : LowerPos 14) : R :=
   ((S.latest[positionNumber e.row e.col]?.join).map v).getD 0
 
 private theorem recordChange_size (S : ExampleRegister) (c : Incidence.Change 14) :

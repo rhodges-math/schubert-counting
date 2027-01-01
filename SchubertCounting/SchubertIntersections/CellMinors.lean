@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.CellCoordinates
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
-import Mathlib.Data.Finset.Sort
+module
+
+public import SchubertCounting.SchubertIntersections.CellCoordinates
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Unit pivot minors of affine cell representatives
@@ -14,6 +16,8 @@ one obtains a southwest minor with determinant one.
 * `cellMatrix_pivot_minor_det` computes every such pivot minor.
 * `exists_cellMatrix_southwest_minor` selects a minor of any admissible size.
 -/
+
+@[expose] public section
 
 noncomputable section
 

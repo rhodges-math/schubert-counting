@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
 
 /-! # Source-preserving step comparisons automatically respect the flag chain -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts.QuotientFlagFamily

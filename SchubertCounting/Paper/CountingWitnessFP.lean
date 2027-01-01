@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWitnessVerifier
-import SchubertCounting.Paper.CountingMembershipFP
-import SchubertCounting.Encodings.NaturalBinaryOutput
+module
+
+public import SchubertCounting.Paper.CountingWitnessVerifier
+public import SchubertCounting.Paper.CountingMembershipFP
+public import SchubertCounting.Encodings.NaturalBinaryOutput
 
 /-!
 # The checks of the verifier of §6.4 are polynomial-time
@@ -13,6 +15,8 @@ polynomial-time test (`tripleChecks_fpPred`, `tokensOK_fpPred`, `blocksOK_fpPred
 statement is for an input `X z` and a witness `Y z` given by polynomial-time functions of a
 context `z`.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

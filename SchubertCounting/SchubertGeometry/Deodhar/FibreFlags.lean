@@ -1,8 +1,9 @@
-import SchubertCounting.SchubertGeometry.Deodhar.StepFlags
-import SchubertCounting.SchubertGeometry.Deodhar.NegativeProducts
-import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
-import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.StepFlags
+public import SchubertCounting.SchubertGeometry.Deodhar.NegativeProducts
+public import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
+public import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
 
 /-! # Opposite-cell conditions in a rank-one fibre
 
@@ -13,6 +14,8 @@ At a descent its entire additive fibre lies in the reflected opposite cell.
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2.
 -/
+
+@[expose] public section
 
 open BruhatIntervals ReductiveGroups SchubertGeometry
 namespace SchubertGeometry

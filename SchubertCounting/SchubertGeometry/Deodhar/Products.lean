@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RootMaps
-import Mathlib.Data.List.FinRange
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RootMaps
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Tactic.Group
 
 /-! # Ordered root products of subexpressions
 
 The ordered conjugated root parameters factor each signed prefix product.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry
@@ -15,7 +19,8 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K) {word : List G.rootBase.support}
   (expression : Subexpression word)
 
-private def selectedPosition (j : Fin word.length) : Option
+/-- The word position `j` as a selected position, if it is an equal or negative step. -/
+def selectedPosition (j : Fin word.length) : Option
     {position : Fin word.length //
       position ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
         negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression} := by

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeGenDet
-import SchubertCounting.Paper.CountingPrimeFV
-import SchubertCounting.Paper.CountingLatticeOptimizer
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenDet
+public import SchubertCounting.Paper.CountingPrimeFV
+public import SchubertCounting.Paper.CountingLatticeOptimizer
 
 /-!
 # The substitution `Y_f = 1` minimizes the normalized order
@@ -17,6 +19,8 @@ For the data `primeData` at one prime over `𝔽_{p₀}`, given the product boun
 * `Counting.eq_of_minFormula`: the maximum `d` of `vol R - vol V` over the lattice pairs with
   `A_f V ⊆ R` is `δ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairBlocksOrders
-import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
-import SchubertCounting.Paper.CountingGaussTransferOrdinaryFraction
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksOrders
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
+public import SchubertCounting.Paper.CountingGaussTransferOrdinaryFraction
 
 /-! # Lemma 8.29: splitting `E` carries `M(𝖷)` to `A_α(𝖷, 𝖸)` and `M(S_X)` to `A_α(S_X, 𝖸)`
 
@@ -18,6 +20,8 @@ Let `R : YAlgebra K m_F m_G h` be the division algebra `E ∋ Y_j` with splittin
   order of the block before splitting.
 -/
 
+@[expose] public section
+
 namespace Counting.ProbePair
 
 open Matrix SkewFields FixedJoin Preserve CentralMultivar BitStep GaussSeries
@@ -28,7 +32,9 @@ attribute [local instance] scalarCoordinateOrder scalarCoordinateWF
 
 variable (K : Type) [Field K]
 
-private theorem secondEmbed_injective (mF mG h : ℕ) :
+/-- The map `K[𝖸] → K(𝖷, 𝖸)` sending each entry of the generic second list to itself is
+injective. -/
+theorem secondEmbed_injective (mF mG h : ℕ) :
     Function.Injective ((algebraMap (MvPolynomial (TensorVars (Fin mF) (Fin mG) h h) K)
       (TensorGenField K (Fin mF) (Fin mG) h h)).comp
         (MvPolynomial.rename (R := K) (Sum.inr :

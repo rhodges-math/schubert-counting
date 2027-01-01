@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
-import SchubertCounting.Paper.CountingRankWalkCacheSound
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
+public import SchubertCounting.Paper.CountingRankWalkCacheSound
 
 /-! # From verified local scalar assignments to the exact projected register -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

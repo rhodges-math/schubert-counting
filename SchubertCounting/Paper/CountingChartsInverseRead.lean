@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseRecord
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseRecord
 
 /-!
 # Reading the parameters level by level (recovery of the chart parameters)
@@ -14,6 +16,8 @@ Both are the two cases of the proof of `levelProduct_recover`, stated for explic
 the same data serve the converse. We also collect the facts on lower and upper
 unitriangular matrices used in the converse.
 -/
+
+@[expose] public section
 
 namespace Counting
 

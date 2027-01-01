@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingChartsSolve
-import SchubertCounting.Paper.CountingPerturbCornerTau
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import SchubertCounting.Paper.CountingChartsSolve
+public import SchubertCounting.Paper.CountingPerturbCornerTau
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! # Determinants of observed blocks
 
@@ -18,6 +20,8 @@ the position of the pivot row, no sign occurs. The determinant of a block identi
 block row replaced is that of its diagonal block (`det_flatBlk_rowUpdate`, by
 `det(1 + AB) = det(1 + BA)`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

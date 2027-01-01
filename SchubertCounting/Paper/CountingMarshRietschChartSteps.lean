@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschBijection
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschBijection
 
 /-! # Lemma 4.38(ii)–(iii): the chart and the column exchanges
 
@@ -10,6 +12,8 @@ at the omitted positions, with `t₋ = (B_{j-1})_{i_j+1,i_j+1}(B_{j-1})_{i_j,i_j
 descent `t₊ = (B_{j-1})_{i_j,i_j+1}(B_{j-1})_{i_j+1,i_j+1}⁻¹ = c_j`, and at an increasing step
 `t₊ = 0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

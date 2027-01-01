@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicSplitDet
-import SchubertCounting.Paper.CountingCentralMultivarGauss
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import SchubertCounting.Paper.CountingOrderPriceTensorPolynomialSplit
+module
+
+public import SchubertCounting.Paper.CountingCyclicSplitDet
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import SchubertCounting.Paper.CountingOrderPriceTensorPolynomialSplit
 
 /-! # Realizing central fractions as matrices of ordinary rational functions -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -52,7 +56,8 @@ private theorem splitCentralPolynomial_series (φ : D →+* Matrix c c F) (w : C
   simp only [coeff_splitSeriesHom, MNSeries.coeff_single]
   split_ifs <;> simp
 
-private theorem splitCentralPolynomial_isUnit (φ : D →+* Matrix c c F)
+/-- The split image of a nonzero central polynomial is an invertible matrix. -/
+theorem splitCentralPolynomial_isUnit (φ : D →+* Matrix c c F)
     (p : Polys D ι) (hp : p ≠ 0) : IsUnit (splitCentralPolynomial φ p) := by
   let w : Cost := 0
   let y := fractionSeries w (ofPoly p)

@@ -1,11 +1,17 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ChartTransport
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
-import SchubertCounting.GroupActions.Actions.Points
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ChartTransport
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
+public import SchubertCounting.GroupActions.Actions.Points
+
 /-! # Maps on increasing prefix cells
 
 A regular group lift over a prefix cell gives the additive extension map in the next cell.
 Its projection and point action follow from the relative rank-one chart.
 -/
+
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups SchubertGeometry
 open GroupActions GroupActions.Variety
 open CartesianMonoidalCategory MonoidalCategory

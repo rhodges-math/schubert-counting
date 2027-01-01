@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarGroups
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarGroups
 
 /-! # The finite systems at a normalized scalar state -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

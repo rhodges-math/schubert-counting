@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathProductCode
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathProductCode
 
 /-!
 # Semantics of coded path products
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathProductCode
 The loop keeps a padded code of the product system. Each round appends one full
 affine factor, and the output is the ordered product of the matrix outputs.
 -/
+
+@[expose] public section
 
 namespace Counting
 

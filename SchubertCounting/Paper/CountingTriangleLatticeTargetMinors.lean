@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialCornerValues
-import SchubertCounting.Paper.CountingFullDifferentialLeadingPivots
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialCornerValues
+public import SchubertCounting.Paper.CountingFullDifferentialLeadingPivots
 
 /-! # The leading minors of a row-reordered Monge target -/
+
+@[expose] public section
 
 namespace Counting
 

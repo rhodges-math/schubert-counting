@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
-import Mathlib.Analysis.Calculus.FDeriv.Comp
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
 
 /-! # The transverse affine parametrization is a closed smooth embedding
 
 Both the parametrization and its polynomial coordinate reader are complex smooth.
 Their left-inverse identity gives a closed embedding and an injective differential.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGenericCountScheme
-import SchubertCounting.Paper.CountingGenericCountOrbits
-import SchubertCounting.Paper.CountingPerturbConjRich
-import SchubertCounting.SchubertIntersections.CellNormalForm
+module
+
+public import SchubertCounting.Paper.CountingGenericCountScheme
+public import SchubertCounting.Paper.CountingGenericCountOrbits
+public import SchubertCounting.Paper.CountingPerturbConjRich
+public import SchubertCounting.SchubertIntersections.CellNormalForm
 
 /-! # Flags of the normalized pair locus -/
+
+@[expose] public section
 
 namespace Counting
 

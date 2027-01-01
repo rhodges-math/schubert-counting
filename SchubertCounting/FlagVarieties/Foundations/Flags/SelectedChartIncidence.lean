@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationNaturality
 
 /-!
 # Exact incidence equations for two selected quotient charts
@@ -8,6 +10,8 @@ between the two original quotient maps. The selected section of the first
 map determines the only possible factor map, so there is no existential
 choice or field hypothesis in the equations.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

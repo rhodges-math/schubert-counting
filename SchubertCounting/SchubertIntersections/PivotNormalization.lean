@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.BigCellTopology
-import SchubertCounting.SchubertIntersections.CellCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.BigCellTopology
+public import SchubertCounting.SchubertIntersections.CellCoordinates
 
 /-!
 # Rational formulas for normalized pivot frames
@@ -8,6 +10,8 @@ Projection to an initial column span along a permutation tail is obtained by
 inverting the corresponding pivot block. These formulas identify the carried
 adapted frame and prove its analytic continuity on each pivot big cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -136,7 +140,7 @@ theorem continuous_bigCellMatrix {n : ℕ} (v : Equiv.Perm (Fin n)) :
   have hc : Continuous (fun g : π ⁻¹' S =>
       pivotNormalizedMatrix v (g.val : Matrix (Fin n) (Fin n) ℂ)) := by
     apply continuous_pivotNormalizedMatrix v _
-      (Units.continuous_val.comp continuous_subtype_val)
+      (Units.continuous_val.comp continuous_subtypeVal)
     intro g c
     exact (inBigCell_matrixFlag_iff v _ _).mp g.prop ⟨c.val + 1, by omega⟩
   apply hc.congr

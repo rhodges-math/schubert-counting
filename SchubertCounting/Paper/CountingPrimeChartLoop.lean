@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeChartScan
-import SchubertCounting.FPLinearAlgebra.ExtCodeStr
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartScan
+public import SchubertCounting.FPLinearAlgebra.ExtCodeStr
 
 /-!
 # Loops on tables of numbers
@@ -11,6 +13,8 @@ polynomial-time number in every polynomial-time context (`Counting.PrimeChart.ta
 and it computes the loop on tables while the entries stay at most `B` and each round only reads
 the first `ℓ` entries (`Counting.PrimeChart.cv_tabLoop`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

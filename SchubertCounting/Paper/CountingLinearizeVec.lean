@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorBlockCoeff
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockCoeff
 
 /-! # (6.8): the vectorized products
 
@@ -15,6 +17,8 @@ convention the two tensor factors of (6.8) are interchanged: `Zᵢ = Id_h ⊗ �
 * `xOp_eq_smul`, `yOp_eq_smul`: the letters are `xᵢ (Id_h ⊗ 𝐗ᵢ)` and `yⱼ (𝐘ⱼ ⊗ Id_h)`.
 * `vectorized_products`: **(6.8)**.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

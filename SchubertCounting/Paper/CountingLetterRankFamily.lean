@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankFullPoint
-import SchubertCounting.Paper.CountingLetterRankTensor
-import Mathlib.Algebra.Group.Pi.Units
+module
+
+public import SchubertCounting.Paper.CountingLetterRankFullPoint
+public import SchubertCounting.Paper.CountingLetterRankTensor
+public import Mathlib.Algebra.Group.Pi.Units
 
 /-! # Simultaneous full substitutions
 
@@ -8,6 +10,8 @@ Take the block diagonal sum of a finite family of full affine pencils. A full
 substitution in the sum is full in each block, and the size and field degree
 bounds depend on the total order of the family.
 -/
+
+@[expose] public section
 
 namespace Counting
 

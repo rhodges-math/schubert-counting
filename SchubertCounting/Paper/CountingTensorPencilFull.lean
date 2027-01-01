@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTensorPencilRank
-import SchubertCounting.Paper.CountingLetterRankFamily
+module
+
+public import SchubertCounting.Paper.CountingTensorPencilRank
+public import SchubertCounting.Paper.CountingLetterRankFamily
 
 /-! # Common generic points for finite families of affine pencils -/
+
+@[expose] public section
 
 namespace Counting
 

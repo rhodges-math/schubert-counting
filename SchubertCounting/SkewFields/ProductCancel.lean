@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductWalk
+module
+
+public import SchubertCounting.SkewFields.ProductWalk
 
 /-! # The cancellation matrix
 
@@ -17,6 +19,8 @@ satisfies `C = β c + ∑_ℓ M_ℓ C N_{ℓ⁻¹}`; expanding gives `C = ∑_h 
 Cost: `r₁ r₂` iterations, each with `2 |𝒜|` products of an `r₁ × r₁`, an `r₁ × r₂` and an
 `r₂ × r₂` matrix.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeData
-import SchubertCounting.Paper.CountingPrimeThetaZero
-import SchubertCounting.Paper.CountingLatticeNatural
-import SchubertCounting.Paper.CountingRecoverRankHom
+module
+
+public import SchubertCounting.Paper.CountingPrimeData
+public import SchubertCounting.Paper.CountingPrimeThetaZero
+public import SchubertCounting.Paper.CountingLatticeNatural
+public import SchubertCounting.Paper.CountingRecoverRankHom
 
 /-!
 # The scalar square of the data at one prime
@@ -13,6 +15,8 @@ square system at `q_i ↦ π^{κ_i}` (`primeData_scalarSq`): the marked incidenc
 `diag(π^{-cost μ_e}) E` at `q_i ↦ π^{κ_i}` (`primeData_scalarObs`), and `Σ` is `diag(π^{g_j})`
 (`primeData_scalarSigma`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

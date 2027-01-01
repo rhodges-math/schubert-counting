@@ -1,8 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AlgebraicTangentJordanExistence
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerNormalizer
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCentralNilpotent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
-import SchubertCounting.ReductiveGroups.Lie.Roots.JordanCartanCriterion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AlgebraicTangentJordanExistence
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerNormalizer
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCentralNilpotent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
+public import SchubertCounting.ReductiveGroups.Lie.Roots.JordanCartanCriterion
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Torus Centralizer Jordan
@@ -12,6 +16,8 @@ torus centralizer. Equality with the torus tangent is proved under the
 geometric hypothesis that semisimple centralizing tangents are toral; for a
 maximal torus this hypothesis is `maximalTorus_semisimpleCentralizer_mem_tangent`
 (`Groups/MaximalTorusLieCartan.lean`). -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -30,7 +36,7 @@ abbrev torusCentralizerTangent
     (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ))) :
     LieSubalgebra K 𝔤 :=
   (TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
       (torusConjugationFixedHopfIdeal π)).hom).range
 
 /-- Matrix centralizer inheritance, reflected by the faithful differential,

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
-import SchubertCounting.Paper.CountingCoeffPathRows
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
+public import SchubertCounting.Paper.CountingCoeffPathRows
 
 /-! # Bruhat factorization under opposite transpose -/
+
+@[expose] public section
 
 namespace Counting
 

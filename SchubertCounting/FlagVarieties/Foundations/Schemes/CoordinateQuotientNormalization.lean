@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientPullbackSource
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientPullbackSource
 
 /-!
 # Normalization of the affine free-source comparison
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientPull
 The adjunction-derived affine tilde comparison agrees with the
 generator-labelled free-sheaf pullback comparison used by the quotient charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

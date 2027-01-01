@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankDown
-import SchubertCounting.Paper.CountingRankNormAlgo
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankDown
+public import SchubertCounting.Paper.CountingRankNormAlgo
 
 /-!
 # A certified rounding routine as a mathematical rank subroutine
@@ -8,6 +10,8 @@ When the encoded rounding routine supplies a substitution with sufficiently many
 whole blocks, the mathematical algorithm can use that substitution. The finite-field
 rounding theorem supplies witnesses outside the capacity of the code.
 -/
+
+@[expose] public section
 
 namespace Counting
 

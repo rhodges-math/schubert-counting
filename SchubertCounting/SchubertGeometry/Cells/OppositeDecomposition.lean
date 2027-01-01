@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.Decomposition
-import SchubertCounting.SchubertGeometry.Cells.Stability
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Decomposition
+public import SchubertCounting.SchubertGeometry.Cells.Stability
 
 /-! # The opposite Schubert decomposition
 
 Translation by the longest representative identifies opposite Borel orbits with Borel orbits.
 Constructibility extends rational-point coverage and disjointness to all scheme points.
 -/
+
+@[expose] public section
 
 open ReductiveGroups AlgebraicGeometry Topology
 namespace SchubertGeometry

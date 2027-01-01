@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanTensorRank
-import SchubertCounting.Paper.CountingSpanDimension
+module
+
+public import SchubertCounting.Paper.CountingSpanTensorRank
+public import SchubertCounting.Paper.CountingSpanDimension
 
 /-! # Recovering the two factor spaces of a tensor of full length -/
+
+@[expose] public section
 
 namespace Counting
 

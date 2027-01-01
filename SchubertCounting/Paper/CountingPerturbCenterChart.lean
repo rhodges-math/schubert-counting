@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbCenterResponse
-import SchubertCounting.Paper.CountingFormulaCoset
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.RingTheory.MvPowerSeries.Inverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterResponse
+public import SchubertCounting.Paper.CountingFormulaCoset
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 /-! # Relative variations of the charts and the formal anchor system
 
@@ -19,6 +21,8 @@ series over a field `K` without constant terms; `x_k ↦ x_k(I_ℓ + ξ_k)`, `y_
   maps `g_e = ∑_j t_j Φ_{ej}(ξ, η)[B_j]` of `CountingPerturbCenterResponse` are defined, for
   every `ℓ, h`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

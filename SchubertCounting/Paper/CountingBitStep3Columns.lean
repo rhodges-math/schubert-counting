@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepRows
+module
+
+public import SchubertCounting.Paper.CountingBitStepRows
 
 /-! # Lemma 8.19: integral right combinations of columns, with a basis of columns
 
@@ -13,6 +15,8 @@ Over `𝔅(π) = D((π))` for a division ring `D`:
 The set `J` is the set of pivot columns of the row reduction in the proof
 (`integral_columns_pivots`), with the invertible pivot submatrix `R_{I,J}`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

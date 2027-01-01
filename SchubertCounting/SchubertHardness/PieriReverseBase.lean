@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriForwardLength
-import SchubertCounting.Permutations.Statistics.CycleListCount
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLength
+public import SchubertCounting.Permutations.Statistics.CycleListCount
 
 /-! # Cycle restrictions on reverse Pieri chains
 
@@ -7,6 +9,8 @@ The relative target is one marked cycle and has minimal transposition length.
 Consequently the endpoints of every factor belong to that cycle. Beyond any
 appended cut, its only marked position is the head h.
 -/
+
+@[expose] public section
 
 noncomputable section
 

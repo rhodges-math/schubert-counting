@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import SchubertCounting.GroupActions.Varieties.Constructible
+module
+
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import SchubertCounting.GroupActions.Varieties.Constructible
 
 /-! # Open subsets of images
 
@@ -16,6 +18,8 @@ closure. Constructibility supplies the open subset.
 * M. Brion, *Introduction to actions of algebraic groups*, Luminy lecture notes (2009),
   Proposition 1.11.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

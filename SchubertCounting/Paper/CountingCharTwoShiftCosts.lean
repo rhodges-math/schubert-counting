@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCharTwoGraphTranslate
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGraphTranslate
 
 /-! # Fixed anchor costs and a varying translated parameter cost -/
+
+@[expose] public section
 
 namespace Counting
 

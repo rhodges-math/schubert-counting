@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneReflection
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectionConjug
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneReflection
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectionConjug
 
 /-!
 # Root Rank One Reflection Transport
@@ -21,6 +23,8 @@ between original nonidentity characters and roots of the center quotient and
 `n` carries the points of every `Ga` subgroup with tangent in the `β` space to
 the points of the `Ga` subgroup with tangent `Ad(n)(dz)`, parameter by
 parameter. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

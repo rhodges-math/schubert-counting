@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceCommutation
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceCommutation
+public import Mathlib.GroupTheory.Perm.Sign
 
 /-! # The adjacent divided-difference braid relation
 
@@ -7,6 +9,8 @@ The scaled three-letter operators both equal the six-term alternating
 polynomial. Cancelling their common nonzero Vandermonde factor proves
 the adjacent braid relation without localization.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

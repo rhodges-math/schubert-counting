@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptEchelonFP
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonFP
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-!
 # Selecting a basis from a rectangular column span
@@ -8,6 +10,8 @@ Reading the columns in order and testing prefix ranks selects the first independ
 columns. Their span equals that of the full matrix. The selected column count is
 the original rank, so the resulting matrix has full column rank.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -52,7 +56,9 @@ private theorem colPrefixRank_step (B : Matrix (Fin m) (Fin n) D) (i : Fin n) :
   unfold colPrefixRank
   omega
 
-private theorem colPivot_search (B : Matrix (Fin m) (Fin n) D) {t j : ℕ}
+/-- If `j` is below the rank of the first `t` columns, some column `i < t` raises the prefix rank
+from exactly `j`. -/
+theorem colPivot_search (B : Matrix (Fin m) (Fin n) D) {t j : ℕ}
     (ht : t ≤ n) (hj : j < colPrefixRank B t) :
     ∃ i < t, colPrefixRank B i = j ∧ j < colPrefixRank B (i + 1) := by
   induction t with

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschSubexpr
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschSubexpr
 
 /-! # Distinguished subexpressions and the Marsh–Rietsch factors
 
@@ -10,6 +12,8 @@ Construction 2.22, with ordinary permutation matrices: `P_{s_{i_j}}` at an incre
 `x_{i_j}(c_j)P_{s_{i_j}} = (I + c_jE_{i_j,i_j+1})P_{s_{i_j}}` at a descent. Their prefix products
 `G_j = g_1 ⋯ g_j` are prefixes of a Deodhar product (`marshRietschPrefix_eq_deodharProd`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

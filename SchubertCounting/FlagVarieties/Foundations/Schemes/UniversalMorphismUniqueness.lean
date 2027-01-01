@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineMorphismUniqueness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineMorphismUniqueness
 
 /-!
 # Uniqueness of arbitrary-scheme maps from the universal quotient
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineMorphis
 The source-preserving isomorphism is pulled to every affine open in
 the canonical affine cover. Affine uniqueness there implies global equality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

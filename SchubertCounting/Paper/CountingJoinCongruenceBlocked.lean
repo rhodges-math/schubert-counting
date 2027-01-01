@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
-import SchubertCounting.Paper.CountingLatticeFlat
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
+public import SchubertCounting.Paper.CountingLatticeFlat
 
 /-! # Solving coefficient systems with a passive matrix factor -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

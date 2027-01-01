@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
 
 /-! # Two-box column steps in a finite symmetric group
 
@@ -7,6 +9,8 @@ upward transpositions crossing the same cut, with different left endpoints.
 Its endpoint is counted once, independently of the possible orderings of
 the two transpositions.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

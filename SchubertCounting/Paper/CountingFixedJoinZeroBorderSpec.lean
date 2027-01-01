@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
 
 /-! # The affine packet code of a zero-cost row border -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

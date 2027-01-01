@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Words.Prefix
-import Mathlib.Data.List.Count
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Prefix
+public import Mathlib.Data.List.Count
 
 /-!
 # Counting retained and omitted positions
@@ -16,6 +18,8 @@ position in its original word.
 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Section 2.2.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 
@@ -61,13 +65,16 @@ private theorem existsUnique_false_of_count_one {choices : List Bool}
       · cases hk
       · exact congrArg Fin.succ (huniq p hp)
 
-private def omitRetainedChoice : List Bool → ℕ → List Bool
+/-- Turn the `r`-th retained position (counting from zero) of a choice list into an omitted one; the
+list is unchanged if fewer positions are retained. -/
+def omitRetainedChoice : List Bool → ℕ → List Bool
   | [], _ => []
   | false :: choices, r => false :: omitRetainedChoice choices r
   | true :: choices, 0 => false :: choices
   | true :: choices, r + 1 => true :: omitRetainedChoice choices r
 
-private theorem length_omitRetainedChoice (choices : List Bool) (r : ℕ) :
+/-- Omitting a retained position does not change the length of a choice list. -/
+theorem length_omitRetainedChoice (choices : List Bool) (r : ℕ) :
     (omitRetainedChoice choices r).length = choices.length := by
   induction choices generalizing r with
   | nil => rfl

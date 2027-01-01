@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootSpan
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootSpan
 
 /-!
 # Integral closure of parabolic positive roots
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootSpan
 The positive roots of a parabolic subsystem are precisely the positive roots in
 the span of its simple roots. This characterization proves integral root closure.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

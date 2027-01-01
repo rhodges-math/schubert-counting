@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialCodim
-import SchubertCounting.Paper.CountingSchubertTransversePartialClosure
-import SchubertCounting.Paper.CountingSchubertTransversePartialPoints
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialCodim
+public import SchubertCounting.Paper.CountingSchubertTransversePartialClosure
+public import SchubertCounting.Paper.CountingSchubertTransversePartialPoints
 
 /-! # Boundary avoidance for balanced intersections of partial Schubert closures -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -19,7 +23,8 @@ private theorem permBlock_basis {R : Type u} [CommRing R] (b : FinPermutation n)
     Matrix.toLin' (permBlock b : Mat R) ((Pi.basisFun R (Fin n)) k) =
       (Pi.basisFun R (Fin n)) (b k) := by
   ext i
-  rw [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one, Matrix.col_apply,
+  rw [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one,
+    Matrix.col_apply,
     permBlock_apply,
     Pi.basisFun_apply]
   by_cases h : i = b k
@@ -49,8 +54,10 @@ theorem matrixFlag_perm_retained {R : Type u} [CommRing R] {d : Fin s → Fin (n
     (hMb : IsUnit (M * permBlock b).det) (i : Fin s) :
     (matrixFlag (M * permBlock b) hMb).step (d i) = (matrixFlag M hM).step (d i) := by
   apply Module.Grassmannian.ext
-  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_mul, Submodule.map_comp,
+  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_apply' (M * permBlock b),
+    Matrix.mulVecLin_mul, Submodule.map_comp, ← Matrix.toLin'_apply' (permBlock b),
     stdSpan_map_retained_perm hb]
+  rfl
 
 /-- A complete relative position may be sorted within the omitted blocks, at the
 cost of changing its complete refinement and keeping its retained steps. -/

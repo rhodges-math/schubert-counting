@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbUpdatePert
-import SchubertCounting.Paper.CountingShearsChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbUpdatePert
+public import SchubertCounting.Paper.CountingShearsChart
 
 /-! # The product of shears of a chart as an update system
 
@@ -9,6 +11,8 @@ shear product `X(q)` of a chart is the product, in order, of the shears
 input from right to left, step `t` of the update square is the shear `m - 1 - t`
 (`UpdSystem.ofPairs`, `prodTo_ofPairs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

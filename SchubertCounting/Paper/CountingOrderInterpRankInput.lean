@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingLetterRankTabTwoGroup
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabTwoGroup
 
 /-! # Converting packed positive-letter systems to two-group rank inputs -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankLabelAnchorTables
-import SchubertCounting.Paper.CountingRankOutputProfiles
-import SchubertCounting.Paper.CountingRankWalkCacheData
+module
+
+public import SchubertCounting.Paper.CountingRankLabelAnchorTables
+public import SchubertCounting.Paper.CountingRankOutputProfiles
+public import SchubertCounting.Paper.CountingRankWalkCacheData
 
 /-! # Compare the displayed label roots with the certified traversal cache -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

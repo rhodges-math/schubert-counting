@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeGenSq
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenSq
 
 /-!
 # The generic values of `E_0` and `Σ`
@@ -8,6 +10,8 @@ For the data `primeData` at one prime and the rows `primeObs`, the generic value
 the product bounds at `U_i = X_i` (`Counting.obsBlock_primeData`), and on an anchor column the
 generic value of `Σ` is the corresponding block of `I_J diag(t_j)` (`Counting.sigmaBlock_anchor`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

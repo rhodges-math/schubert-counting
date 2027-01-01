@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Shrink
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Shrink
 
 /-! # The maximality step in the proof of Proposition 7.48
 
@@ -9,6 +11,8 @@ is singular, Lemma 7.43 gives a shrunk subspace `𝒰` of `L`, (7.51) gives
 `𝔅 ⊕ ∑_i L_i 𝒰` gives basis changes of (7.49) with `d_c` replaced by `d_c + 1`
 (`outBasis_succ`).
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

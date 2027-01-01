@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
-import SchubertCounting.Paper.CountingTriangleLatticeLiftBridge
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
+public import SchubertCounting.Paper.CountingTriangleLatticeLiftBridge
 
 /-! # The reversal-order bridge for the valued pivot tensor -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanRealLabelEquations
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabelEquations
 
 /-! # Evaluation of the real label equations in extension fields -/
+
+@[expose] public section
 
 namespace Counting
 

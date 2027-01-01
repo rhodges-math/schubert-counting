@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafClassification
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafClassification
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
 
 /-!
 # The classifying morphism of an affine locally free quotient
@@ -9,6 +11,8 @@ rank-d target. Its original coordinate kernel defines a morphism to the
 glued Grassmannian chart scheme. Source-preserving isomorphisms of
 the target leave this morphism unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCyclicFactors
+module
+
+public import SchubertCounting.Paper.CountingCyclicFactors
 
 /-! # Three changes of reference flags -/
+
+@[expose] public section
 
 namespace Counting
 

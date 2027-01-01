@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingAdmissible
-import SchubertCounting.Paper.CountingChartsRecoverMain
-import SchubertCounting.Paper.CountingThirdFlag
-import SchubertCounting.Paper.CountingWeights
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import SchubertCounting.Paper.CountingChartsRecoverMain
+public import SchubertCounting.Paper.CountingThirdFlag
+public import SchubertCounting.Paper.CountingWeights
+public import SchubertCounting.SeriesFields.Main
 
 /-!
 # The intersection (2.7) at a valued target, and its points in the charts
@@ -23,6 +25,8 @@ The target `g` of the paper is the Lean variable `T`; the open Richardson variet
   at a valued target) and `ParamIndependence` (the linear independence over `ℚ` of the values of
   the parameters `q = (x, y)` at every solution).
 -/
+
+@[expose] public section
 
 namespace Counting
 

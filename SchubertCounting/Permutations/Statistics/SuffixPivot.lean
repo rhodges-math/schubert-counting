@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.SuffixRecords
+module
+
+public import SchubertCounting.Permutations.Statistics.SuffixRecords
 
 /-! # Suffix counts at a pivot of an increasing tail
 
@@ -17,6 +19,8 @@ Every suffix starting later has zero count, before and after the exchange.
 The pivot conditions describe values and positions directly. Right multiplication by a
 transposition exchanges the values at its two positive positions.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

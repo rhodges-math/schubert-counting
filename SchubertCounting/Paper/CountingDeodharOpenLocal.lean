@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingDeodharRichardsonIntegral
-import SchubertCounting.Paper.CountingDeodharAffinePoints
-import SchubertCounting.Paper.CountingDeodharOpenPoints
-import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+module
+
+public import SchubertCounting.Paper.CountingDeodharRichardsonIntegral
+public import SchubertCounting.Paper.CountingDeodharAffinePoints
+public import SchubertCounting.Paper.CountingDeodharOpenPoints
+public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 
 /-! # The principal-open localization to which the insertion-word torus maps -/
+
+@[expose] public section
 
 namespace Counting
 

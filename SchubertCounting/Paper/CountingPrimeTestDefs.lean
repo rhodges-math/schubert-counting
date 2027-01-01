@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeOut
-import SchubertCounting.Paper.CountingPrimeDescShear
-import SchubertCounting.Paper.CountingPrimeComplete
-import SchubertCounting.Paper.CountingConsistencyTestFPBase
+module
+
+public import SchubertCounting.Paper.CountingPrimeOut
+public import SchubertCounting.Paper.CountingPrimeDescShear
+public import SchubertCounting.Paper.CountingPrimeComplete
+public import SchubertCounting.Paper.CountingConsistencyTestFPBase
 
 /-!
 # The test at one prime (statement of its parts)
@@ -21,6 +23,8 @@ prime, then reads the result at `θ = 0`:
   leading-data test passes and the reading passes; otherwise return `δ_{p₀}` (from the lattice
   optimizer) and the bits of the reading.
 -/
+
+@[expose] public section
 
 namespace Counting
 

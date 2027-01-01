@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.DyadicRun
-import SchubertCounting.Ellipsoid.WordSqrt
+module
+
+public import SchubertCounting.Ellipsoid.DyadicRun
+public import SchubertCounting.Ellipsoid.WordSqrt
 
 /-!
 # The dyadic step with word semantics
@@ -19,6 +21,8 @@ of the state are at most `2^E`, the cut direction and the objective at most `2^L
 
 * `Ellipsoid.wShift_eq`, `Ellipsoid.wNext_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

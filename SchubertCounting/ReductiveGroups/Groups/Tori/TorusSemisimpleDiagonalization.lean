@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalOvergrp
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.LinearAlgebra.Basis.Basic
-import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalOvergrp
+public import Mathlib.LinearAlgebra.Eigenspace.Pi
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+public import Mathlib.LinearAlgebra.Basis.Basic
+public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
 
 /-!
 # Torus Semisimple Diagonalization
 
 Simultaneous diagonalization needed for a split torus and one commuting
 semisimple tangent operator. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -108,7 +112,7 @@ private def standardGLComodule (K : Type*) [Field K] (n : ℕ) :
       TauCeti.GeneralLinear.coordinateHopfAlgebra_comul_X]
     simp_rw [TensorProduct.sum_tmul]
     simp only [map_sum]
-    simp only [LinearEquiv.coe_coe, TensorProduct.assoc_tmul]
+    simp only [LinearEquiv.coe_toLinearMap, TensorProduct.assoc_tmul]
     simp_rw [TensorProduct.tmul_sum]
     rw [Finset.sum_comm]
   lTensor_counit_comp_coact := by
@@ -161,7 +165,7 @@ private theorem comodulePointOperator_weight
   rw [comodulePointOperator, LinearMap.comp_apply, LinearMap.comp_apply,
     TauCeti.Comodule.mem_weightSpace.mp hv]
   simp only [TensorProduct.map_tmul, LinearMap.id_apply,
-    LinearEquiv.coe_coe,
+    LinearEquiv.coe_toLinearMap,
     AlgHom.toLinearMap_apply, TensorProduct.rid_tmul]
 
 private theorem semisimple_of_eigenspaces_span
@@ -272,7 +276,7 @@ private theorem StandardGLCorestrictedPointOperator.eq_matrix
   rw [standardGLCorestrictedCoact_basis K G n q j]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.id_apply,
     AlgHom.toLinearMap_apply, TensorProduct.rid_tmul,
-    Matrix.toLin'_apply, Pi.basisFun_apply]
+    Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply]
   ext i
   simp [Matrix.mulVec, dotProduct, Pi.single_apply]
 

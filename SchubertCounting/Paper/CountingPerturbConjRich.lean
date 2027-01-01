@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbConjDeriv
-import SchubertCounting.Paper.CountingPerturbTraceRich
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjDeriv
+public import SchubertCounting.Paper.CountingPerturbTraceRich
 
 /-! # The varied common flag lies on the new chart
 
@@ -11,6 +13,8 @@ orbits. Over any ring of blocks:
   `D P_π X(q B) P_{z₁}` with invertible relative parameters lies in `R_{w₀z₁, w₀a₁}` for
   `π = w₀` (reversal) and in `R_{a₁,z₁}` for `π = 1` (diagonal multiplication).
 -/
+
+@[expose] public section
 
 universe u
 

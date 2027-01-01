@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Blocks
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Blocks
 
 /-! # The deleted pencil and the maximality step ((7.51))
 
@@ -13,6 +15,8 @@ the first row and the last column. For `N̄` with `N̄(T)` invertible and a shru
 * `outBasis_succ`: if `L(T)` is singular for the pencil `N` of a basis change of (7.49), then the
   scaling (7.46) in these bases gives a basis change of (7.49) with `d_c` increased by one.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

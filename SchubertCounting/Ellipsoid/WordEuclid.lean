@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.EuclidSelect
-import SchubertCounting.Ellipsoid.WordStep
+module
+
+public import SchubertCounting.Ellipsoid.EuclidSelect
+public import SchubertCounting.Ellipsoid.WordStep
 
 /-!
 # Euclid's algorithm with word semantics
@@ -18,6 +20,8 @@ continuants at most `2^{(E + 1)k}` after `k` steps (`Ellipsoid.SelInv`); so for
 
 * `Ellipsoid.selRunW_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

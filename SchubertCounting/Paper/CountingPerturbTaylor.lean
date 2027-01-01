@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbGaussFrac
-import SchubertCounting.Paper.CountingPerturbMatchingInv
+module
+
+public import SchubertCounting.Paper.CountingPerturbGaussFrac
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
 
 /-! # Taylor coefficients and the Gauss valuation
 
@@ -14,6 +16,8 @@ unit (`gaussValFrac_eq_zero_of_taylor`): multiply each integral Taylor series by
 denominator `D_{ℓ,I}`; the resulting numerator is integral and has constant term one, so both
 polynomials are Gauss units.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Products
-import SchubertCounting.GroupActions.Varieties.AdditiveVariety
-import SchubertCounting.GroupActions.Varieties.AffineMorphisms
-import SchubertCounting.GroupActions.Actions.Points
-import SchubertCounting.SchubertGeometry.FlagVariety.Variety
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Products
+public import SchubertCounting.GroupActions.Varieties.AdditiveVariety
+public import SchubertCounting.GroupActions.Varieties.AffineMorphisms
+public import SchubertCounting.GroupActions.Actions.Points
+public import SchubertCounting.SchubertGeometry.FlagVariety.Variety
 
 /-! # Morphisms from selected-root coordinates
 
@@ -21,6 +23,9 @@ and projection to the flag variety give a flag-valued morphism with the same poi
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Section 5.
 -/
+
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -29,7 +34,8 @@ namespace SchubertGeometry
 open GroupActions GroupActions.Variety ReductiveGroups TauCeti SchubertGeometry BruhatIntervals
 universe u
 
-private def constantMorphism {K : Type u} [Field K] (X H : Variety K) (h : H.points) :
+/-- The constant morphism from `X` to `H` with value the rational point `h`. -/
+def constantMorphism {K : Type u} [Field K] (X H : Variety K) (h : H.points) :
     X.toOver ⟶ H.toOver := toUnit X.toOver ≫ H.pointsEquivOverHom h
 
 private theorem constantMorphism_points {K : Type u} [Field K] (X H : Variety K)
@@ -40,11 +46,14 @@ private theorem constantMorphism_points {K : Type u} [Field K] (X H : Variety K)
   have hu : toUnit (Over.mk (𝟙 (Spec (CommRingCat.of K)))) = 𝟙 _ := toUnit_unique _ _
   rw [hu, Category.id_comp]
 
-private def coordinatePullback {K κ : Type u} [Field K] (j : κ) :
+/-- The algebra map from the coordinate ring of the additive line to polynomials sending the
+coordinate to the variable `X j`. -/
+def coordinatePullback {K κ : Type u} [Field K] (j : κ) :
     SymmetricAlgebra K K →ₐ[K] MvPolynomial κ K :=
   SymmetricAlgebra.lift (LinearMap.toSpanSingleton K _ (MvPolynomial.X j))
 
-private def coordinateMorphism {K κ : Type u} [Field K] [Finite κ] (j : κ) :
+/-- The `j`-th coordinate projection from affine space to the additive group. -/
+def coordinateMorphism {K κ : Type u} [Field K] [Finite κ] (j : κ) :
     (affineSpaceVariety K κ).toOver ⟶ (additiveVariety K).toOver :=
   affineMorphism (coordinatePullback j)
 
@@ -78,9 +87,11 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (expression : Subexpression word)
 
 local notation "Positions" => {position : Fin word.length //
-  position ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
+  position ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ⊔
     negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression}
-private def rootCoordinateMorphism (j : Positions) :
+/-- The group-valued map on affine space sending a point to the selected root-subgroup element
+at position `j` with parameter the `j`-th coordinate. -/
+def rootCoordinateMorphism (j : Positions) :
     (affineSpaceVariety K (ULift.{u} Positions)).toOver ⟶ (reductiveVariety G).toOver :=
   coordinateMorphism (ULift.up j : ULift.{u} Positions) ≫
     gaMorphism G (subwordRootMap G expression j)
@@ -96,12 +107,6 @@ private theorem rootCoordinateMorphism_points (j : Positions)
       ((congrArg (mapPoints (gaMorphism G (subwordRootMap G expression j)))
         (coordinateMorphism_points (ULift.up j : ULift.{u} Positions) x)).trans
           (gaMorphism_points G (subwordRootMap G expression j) _))
-
-private def selectedPosition (j : Fin word.length) : Option Positions := by
-  classical
-  exact if h : j ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
-      negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression then
-    some ⟨j, h⟩ else none
 
 /-- The ordered selected-root product is a morphism from its affine coordinate space. -/
 def subwordProductMorphism (n : ℕ) :

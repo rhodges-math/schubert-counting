@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLinearizeAnchor
-import SchubertCounting.Paper.CountingOpCoeffAnchors
+module
+
+public import SchubertCounting.Paper.CountingLinearizeAnchor
+public import SchubertCounting.Paper.CountingOpCoeffAnchors
 
 /-! # Lemma 6.10 and (6.11) for the pencil of `Lin(Σ)`
 
@@ -14,6 +16,8 @@ For `𝔄 = Mat_h(K(𝐗, 𝐘)(q))` and the ordered factorizations of `L_F^#`, 
 * `lin_anchor_input`: **(6.11)**.
 * `lin_anchor_pencil`: **Lemma 6.10**.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

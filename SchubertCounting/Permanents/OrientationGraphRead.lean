@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.OrientationPathRead
-import SchubertCounting.Permanents.OrientationIncidenceRead
-import SchubertCounting.Permanents.OrientationSubdivisionWire
+module
+
+public import SchubertCounting.Permanents.OrientationPathRead
+public import SchubertCounting.Permanents.OrientationIncidenceRead
+public import SchubertCounting.Permanents.OrientationSubdivisionWire
 
 /-! # Finite graph correspondence for the orientation wire
 
@@ -8,6 +10,8 @@ Consecutive numberings identify the raw vertex and edge ranges with the labelled
 Every endpoint and target is preserved, and the doubled subdivision addresses keep their edge
 ordinal and endpoint-selector bit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

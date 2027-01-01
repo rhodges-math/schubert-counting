@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharInsertionOpen
-import SchubertCounting.Paper.CountingDeodharWordOpenAlg
+module
+
+public import SchubertCounting.Paper.CountingDeodharInsertionOpen
+public import SchubertCounting.Paper.CountingDeodharWordOpenAlg
 
 /-! # The positive Deodhar component for an arbitrary reduced word is an open dense torus -/
+
+@[expose] public section
 
 namespace Counting
 

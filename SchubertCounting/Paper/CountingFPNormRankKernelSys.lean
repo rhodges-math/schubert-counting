@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankKernel
-import SchubertCounting.Paper.CountingFPOptEchelonNorm
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankKernel
+public import SchubertCounting.Paper.CountingFPOptEchelonNorm
 
 /-!
 # The affine system of a kernel projector
@@ -8,6 +10,8 @@ Adjoin the pivot unknowns and an identity equation for the input vector. Solving
 selected output equations sets the pivot correction. The resulting output is the input
 plus that correction in the pivot columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 

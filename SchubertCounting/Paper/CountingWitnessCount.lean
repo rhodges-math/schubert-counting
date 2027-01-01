@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWitnessEncode
-import SchubertCounting.Paper.CountingMembershipCount
-import SchubertCounting.Paper.CountingMembershipVanish
+module
+
+public import SchubertCounting.Paper.CountingWitnessEncode
+public import SchubertCounting.Paper.CountingMembershipCount
+public import SchubertCounting.Paper.CountingMembershipVanish
 
 /-!
 # Counting the accepted witnesses (§6.4)
@@ -16,6 +18,8 @@ import SchubertCounting.Paper.CountingMembershipVanish
   contributes `|det 𝓔|` accepted strings, and their total number is `c^w_{u,v}` by
   Theorem 1.5; on all other inputs both sides vanish, by grading or by Proposition 2.6.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

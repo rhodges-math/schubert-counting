@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWitnessVerifier
+module
+
+public import SchubertCounting.Paper.CountingWitnessVerifier
 
 /-!
 # Decoding an accepted witness (§6.4)
@@ -9,6 +11,8 @@ is balanced with `u ≤ w` and `v ≤ w`, and `ℓ(w)` is the number of paramete
 label `readLabel η` and an integer `1 ≤ j ≤ |det 𝓔|`, and `η` is the witness string of this pair
 (`eq_witnessString`).
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

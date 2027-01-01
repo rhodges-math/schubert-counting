@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ComponentCover
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ComponentCover
 
 /-! # Deodhar covers of open Richardson strata
 
@@ -7,6 +9,8 @@ those with final product `v` cover exactly the open Richardson stratum.
 
 See R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups SchubertGeometry GroupActions
 open BruhatIntervals Topology

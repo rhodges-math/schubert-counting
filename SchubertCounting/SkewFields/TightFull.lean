@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightSystem
+module
+
+public import SchubertCounting.SkewFields.TightSystem
 
 /-! # Primary coefficients of a series in full canonical form
 
@@ -14,6 +16,8 @@ Let `f ∈ k((F))` have full canonical representation `(p, α, M, β)` for `≺`
   the starts of zero loss and `β⁰` the terminal entries of value `d₀`. It is the output of the
   linear system `SkewFields.tightPencil` of size `n (1 + |ι|)`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

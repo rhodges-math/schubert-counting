@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationFibreReads
-import SchubertCounting.Permanents.OrientationPairIndex
+module
+
+public import SchubertCounting.Permanents.OrientationFibreReads
+public import SchubertCounting.Permanents.OrientationPairIndex
 
 /-! # Finite meaning of padded fibre prefix sums
 
 The bounded natural scan sums exactly the finite variable-fibre sizes. Each padded block is
 nonempty, so its two prefix endpoints identify its variable uniquely.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

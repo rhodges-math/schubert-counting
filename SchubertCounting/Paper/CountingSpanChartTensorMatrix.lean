@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartTensor
+module
+
+public import SchubertCounting.Paper.CountingSpanChartTensor
 
 /-! # The integer matrix of a triangular chart tensor -/
+
+@[expose] public section
 
 namespace Counting
 

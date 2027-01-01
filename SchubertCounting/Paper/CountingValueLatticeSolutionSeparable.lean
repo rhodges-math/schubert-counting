@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionEmbeddings
-import SchubertCounting.Paper.CountingResidueScalarRigidity
-import SchubertCounting.Paper.CountingGenericCountAllFields
-import Mathlib.RingTheory.Unramified.Field
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionEmbeddings
+public import SchubertCounting.Paper.CountingResidueScalarRigidity
+public import SchubertCounting.Paper.CountingGenericCountAllFields
+public import Mathlib.RingTheory.Unramified.Field
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-! # Separability of the solution field -/
+
+@[expose] public section
 
 namespace Counting
 

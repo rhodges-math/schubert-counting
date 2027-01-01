@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWitnessFP
-import SchubertCounting.Paper.CountingMembershipFPCheck
+module
+
+public import SchubertCounting.Paper.CountingWitnessFP
+public import SchubertCounting.Paper.CountingMembershipFPCheck
 
 /-!
 # The verifier of §6.4 runs in polynomial time
@@ -12,6 +14,8 @@ The determinant is computed exactly by fraction-free elimination on the Gram mat
 of Theorem 6.16 in polynomial time (`labelQuery_mem_FP`). Hence the verifier is in `P` when the
 procedure of Theorem 6.16 is (`verifier_mem_P`).
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

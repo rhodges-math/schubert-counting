@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Divided.Multiplication
-import SchubertCounting.SchubertPolynomials.Stability.Staircase
-import SchubertCounting.Permutations.Finitary.Relative
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Multiplication
+public import SchubertCounting.SchubertPolynomials.Stability.Staircase
+public import SchubertCounting.Permutations.Finitary.Relative
 
 /-! # The divided-difference construction of Schubert polynomials
 
@@ -24,6 +26,8 @@ compose in displayed reduced-word order. Coefficient rings are arbitrary CommRin
 
 L. Manivel, *Symmetric functions, Schubert polynomials and degeneracy loci*, Sections 2.3--2.5.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingVectorPacking
-import SchubertCounting.Paper.CountingGaussValueComparison
-import Mathlib.Algebra.MvPolynomial.Supported
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import SchubertCounting.Paper.CountingVectorPacking
+public import SchubertCounting.Paper.CountingGaussValueComparison
+public import Mathlib.Algebra.MvPolynomial.Supported
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Monomial valuations of bounded polynomials (Corollary 6.13)
@@ -18,6 +20,8 @@ comparisons among these monomials for `T = 2BR` and `β = 2T + 1`.
 * `gaussValue_small`: the Gauss value of a nonzero small polynomial is a vector `c` with
   `Dc ∈ [-BR, BR]^N`, and its value at the integer costs `a = λ ∘ W` is `λ(c)`.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

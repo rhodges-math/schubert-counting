@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.AffineIncidence
+module
+
+public import SchubertCounting.SchubertIntersections.AffineIncidence
 
 /-!
 # The affine open chart of matrix-pair parameters
@@ -7,6 +9,8 @@ Matrix entries identify a pair of square matrices with a finite complex
 coordinate space. Invertibility of both determinants cuts out a nonempty open
 set, homeomorphic to the general-linear parameter pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -101,10 +105,10 @@ def generalLinearPairCoordinatesHomeomorph (n : ℕ) :
   continuous_invFun := by
     have h₁ : Continuous (fun x : invertiblePairEntryDomain n =>
         (matrixPairFromEntries x.val).1) :=
-      (matrixPairEntriesHomeomorph ℂ n).symm.continuous.fst.comp continuous_subtype_val
+      (matrixPairEntriesHomeomorph ℂ n).symm.continuous.fst.comp continuous_subtypeVal
     have h₂ : Continuous (fun x : invertiblePairEntryDomain n =>
         (matrixPairFromEntries x.val).2) :=
-      (matrixPairEntriesHomeomorph ℂ n).symm.continuous.snd.comp continuous_subtype_val
+      (matrixPairEntriesHomeomorph ℂ n).symm.continuous.snd.comp continuous_subtypeVal
     exact (continuous_matrixUnits_of_continuous _ h₁
       (fun x : invertiblePairEntryDomain n => isUnit_iff_ne_zero.mpr x.prop.1)).prodMk
       (continuous_matrixUnits_of_continuous _ h₂

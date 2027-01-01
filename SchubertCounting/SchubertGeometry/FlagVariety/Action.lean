@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ActionMorphism
-import SchubertCounting.GroupActions.Actions.FromPoints
-import SchubertCounting.GroupActions.Actions.OrbitMap
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ActionMorphism
+public import SchubertCounting.GroupActions.Actions.FromPoints
+public import SchubertCounting.GroupActions.Actions.OrbitMap
 
 /-! # The algebraic action on the flag variety
 
 The glued multiplication morphism satisfies the unit and associativity laws.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
@@ -16,7 +20,9 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-@[instance_reducible] private def cosetPointAction :
+/-- The action of the points of the reductive group on the points of its flag variety, by left
+multiplication on Borel cosets. -/
+@[instance_reducible] def cosetPointAction :
     MulAction (GroupActions.reductiveVariety G).points
     (flagVariety G).points := by
   let : MulAction (GroupActions.reductiveVariety G).points (flagPoints G) :=

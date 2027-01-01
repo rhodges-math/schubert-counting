@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Finitary.Finite
-import Mathlib.Data.Fin.Rev
+module
+
+public import SchubertCounting.Permutations.Finitary.Finite
+public import Mathlib.Data.Fin.Rev
 
 /-! # One-line notation and reversal
 
@@ -14,6 +16,8 @@ import Mathlib.Data.Fin.Rev
 Reversal is Mathlib's involution on `Fin n`, extended by the identity. Conjugation
 therefore reverses both positions and values without changing the ambient support bound.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

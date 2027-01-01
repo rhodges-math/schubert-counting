@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCoeffPathWordSelectSpec
-import SchubertCounting.Paper.CountingDetOrder
-import SchubertCounting.Paper.CountingRankLeadingTest
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordSelectSpec
+public import SchubertCounting.Paper.CountingDetOrder
+public import SchubertCounting.Paper.CountingRankLeadingTest
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-! # Coordinates from a full-rank minor -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -63,7 +67,7 @@ omit [Fintype m] [DecidableEq m] in
 theorem mul_rowPick_transpose (Q : Matrix m n R) (J : r → n) :
     Q * (rowPick J).transpose = Q.submatrix id J := by
   refine Matrix.ext fun i j => ?_
-  simp [rowPick, Matrix.mul_apply, Matrix.transpose_apply, mul_ite]
+  simp [rowPick, Matrix.mul_apply, mul_ite]
 
 variable {k : ℕ}
 

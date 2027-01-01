@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.FixSpace
-import SchubertCounting.FPFields.PolyCode
+module
+
+public import SchubertCounting.FPFields.FixSpace
+public import SchubertCounting.FPFields.PolyCode
 
 /-!
 # The irreducible factor algorithm on codes
@@ -17,6 +19,8 @@ monic `f` of degree `n`:
   `f` by this gcd (`FPFields.facCand`).
 `FPFields.facRun` runs `N` steps. Everything is polynomial-time (`FPFields.facRun_FP`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

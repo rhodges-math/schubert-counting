@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankTabSystems
-import SchubertCounting.Paper.CountingFPNormRound
-import SchubertCounting.Paper.CountingFPRoundTowerField
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabSystems
+public import SchubertCounting.Paper.CountingFPNormRound
+public import SchubertCounting.Paper.CountingFPRoundTowerField
 
 /-! # Coded cyclic rounding over a tabular working field
 
@@ -8,6 +10,8 @@ Adjoin an extension of the current substitution size, using the
 working table as the base. The trials and returned scalar entries are transferred
 by the recorded coordinate embedding.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank.TabRankShape
 
@@ -17,35 +21,45 @@ noncomputable section
 
 variable (Q : TabRankShape)
 
-private abbrev roundHeight (q : List Bool) : ℕ := (pairSnd q).length
-private abbrev roundDegree (q : List Bool) : ℕ := max 1 (roundHeight q)
+/-- The substitution size recorded in the second component of a query. -/
+abbrev roundHeight (q : List Bool) : ℕ := (pairSnd q).length
+/-- The degree of the adjoined extension: the substitution size, and at least one. -/
+abbrev roundDegree (q : List Bool) : ℕ := max 1 (roundHeight q)
 
 private theorem roundDegree_unary : UnaryFn roundDegree := (UnaryFn.const 1).max UnaryFn.idx
 
-private def roundField : FieldCode :=
+/-- The extension of the working field by the tower of the round degree. -/
+def roundField : FieldCode :=
   towerField rankPrime (Q.workDim ∘ pairFst) roundHeight (Q.workTable ∘ pairFst)
     (UnaryFn.const 2) (fun q => Q.workDim_pos (pairFst q)) (Q.workDim_unary.comp pairFst_mem_FP)
     UnaryFn.idx (mem_FP_comp pairFst_mem_FP Q.workTable_FP)
 
-private def roundOps : CanonOps Q.roundField (Q.g ∘ pairFst) (Q.width ∘ pairFst) :=
+/-- Canonical arithmetic in the Magnus order over the extended field. -/
+def roundOps : CanonOps Q.roundField (Q.g ∘ pairFst) (Q.width ∘ pairFst) :=
   CanonFP.magnusCanonOps _ (Q.g_unary.comp pairFst_mem_FP) (Q.width_unary.comp pairFst_mem_FP)
 
-private def up (q a : List Bool) : List Bool :=
+/-- Embed a working field element in the extended field by appending zero coordinates. -/
+def up (q a : List Bool) : List Bool :=
   liftCoords (rankPrime q) (Q.workDim (pairFst q)) (roundDegree q * Q.workDim (pairFst q)) a
 
-private def down (q a : List Bool) : List Bool := a.take (Q.workDim (pairFst q) * rankPrime q)
+/-- Truncate an extended field element to its working field coordinates. -/
+def down (q a : List Bool) : List Bool := a.take (Q.workDim (pairFst q) * rankPrime q)
 
-private def roundTrial (q : List Bool) (i : ℕ) : List Bool :=
+/-- The trial scalar of index `i` of the working field, in the extended field. -/
+def roundTrial (q : List Bool) (i : ℕ) : List Bool :=
   Q.up q (trialS (rankPrime q) (Q.workDim (pairFst q)) i)
 
-private abbrev roundBasis := towerBasisS rankPrime (Q.workDim ∘ pairFst) roundHeight
+/-- The basis vectors of the extended field over the working field, in tower coordinates. -/
+abbrev roundBasis := towerBasisS rankPrime (Q.workDim ∘ pairFst) roundHeight
 
-private def roundFrob :=
+/-- The Frobenius of the extended field over the working field, on codes. -/
+def roundFrob :=
   towerFrobS rankPrime (Q.workDim ∘ pairFst) roundHeight (Q.workTable ∘ pairFst)
     (UnaryFn.const 2) (fun q => Q.workDim_pos (pairFst q)) (Q.workDim_unary.comp pairFst_mem_FP)
     UnaryFn.idx
 
-private def roundAtS (σ : List Bool → List Bool) (q ys : List Bool) (t : ℕ) : List Bool :=
+/-- The rounding callback at a query, computed over the extended field. -/
+def roundAtS (σ : List Bool → List Bool) (q ys : List Bool) (t : ℕ) : List Bool :=
   let z := pairFst q
   normRoundS Q.working Q.roundOps z q (σ z) ys
     (Q.e z) (Q.m z) (Q.n z) (roundDegree q) t (Q.trialBound z + 1)

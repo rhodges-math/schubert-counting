@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.ClauseBatches
+module
+
+public import SchubertCounting.Permanents.ClauseBatches
 
 /-! # Canonical decoding of a bounded CNF wire -/
+
+@[expose] public section
 
 namespace Permanents
 

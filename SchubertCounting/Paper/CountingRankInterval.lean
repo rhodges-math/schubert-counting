@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankMonk
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwapLength
+module
+
+public import SchubertCounting.Paper.CountingRankMonk
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwapLength
 
 /-!
 # Inversions internal to a consecutive interval
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwapLength
 The usual adjacent-pair involution is compatible with restricting both positions
 to a consecutive interval. Thus an internal descent removes one internal inversion.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

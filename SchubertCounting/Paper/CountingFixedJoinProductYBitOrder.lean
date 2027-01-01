@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
-import SchubertCounting.Paper.CountingFixedJoinProductYFull
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
+public import SchubertCounting.Paper.CountingFixedJoinProductYFull
 
 /-! # Order variation in the second-list step -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -13,7 +17,9 @@ variable {E : Type} [Field E] {ι κ : Type}
 
 local notation "G" => MNSeries (CostGroup κ 0) E
 
-private def baseOutputSection (O : ProductLaurentTables ι κ E hX hY) (a c : Fin hX) :
+/-- The `hY × hY` block of the output at the base pair, in first-factor row `a` and
+first-factor column `c`. -/
+def baseOutputSection (O : ProductLaurentTables ι κ E hX hY) (a c : Fin hX) :
     Matrix (Fin hY) (Fin hY) (Laur E) :=
   (O (.base, .base)).submatrix (fun i => (a, i)) (fun j => (c, j))
 

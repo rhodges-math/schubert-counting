@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.MonkEndpointCounts
-import SchubertCounting.SchubertIntersections.PluckerPencilProper
+module
+
+public import SchubertCounting.SchubertIntersections.MonkEndpointCounts
+public import SchubertCounting.SchubertIntersections.PluckerPencilProper
 
 /-! # The common pencil on a one-dimensional Schubert slice
 
@@ -8,13 +10,15 @@ Reversing these two conditions and their matrices gives the reciprocal affine
 chart of the same pencil.
 -/
 
+@[expose] public section
+
 namespace SchubertIntersections
 
 open FlagVarieties
 open Schubert.FinPermutation
 
 /-- The common pencil member on the Schubert slice defining the cut-convolution relation. -/
-def monkPencilMember {n : ℕ} (cut : Fin (n - 1)) (u v w : Equiv.Perm (Fin n))
+noncomputable def monkPencilMember {n : ℕ} (cut : Fin (n - 1)) (u v w : Equiv.Perm (Fin n))
     (gh : Matrix.GeneralLinearGroup (Fin n) ℂ × Matrix.GeneralLinearGroup (Fin n) ℂ)
     (t : ℂ) : Set (CoordinateFlag ℂ n) :=
   schubertIntersectionSet (u.trans Fin.revPerm) (v.trans Fin.revPerm) w gh ∩

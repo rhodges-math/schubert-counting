@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.LogarithmCoordinateMap
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.LogarithmCoordinateMap
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
 
 /-!
 # Borel Root Product Logarithm
 
 The original ordered Ga product followed by a linear logarithm
 coordinate is a polynomial in the original Ga parameters. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -21,12 +25,6 @@ variable (J : HopfIdeal K B)
   (hJ : HopfIdeal.IsBorel K (CommHopfAlgCat.of K B) J)
   (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
   (hπ : Function.Surjective π)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- Pull back an original logarithm coordinate along the ordered
 Ga product. This is a polynomial, not an arbitrary pointwise function. -/

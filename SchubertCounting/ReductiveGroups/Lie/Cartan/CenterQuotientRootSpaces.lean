@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootSpaceCenterQuotient
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
-import Mathlib.Algebra.Lie.Weights.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootSpaceCenterQuotient
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
+public import Mathlib.Algebra.Lie.Weights.Basic
 
 /-!
 # Center Quotient Root Spaces
 
 Generalized root spaces under the quotient by the center. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -69,7 +73,9 @@ instance centerQuotientCartan_isNilpotent :
     LieRing.IsNilpotent (centerQuotientCartan H) :=
   (centerQuotientCartanMap_surjective H).lieAlgebra_isNilpotent
 
-private def centerQuotientAsCartanModuleHom :
+/-- The quotient by the center as a map of Lie modules over the Cartan subalgebra, which acts on
+the quotient through its image. -/
+def centerQuotientAsCartanModuleHom :
     letI := LieRingModule.compLieHom (L ⧸ LieAlgebra.center K L)
       (centerQuotientCartanMap H)
     letI := LieModule.compLieHom (L ⧸ LieAlgebra.center K L)
@@ -89,7 +95,9 @@ private def centerQuotientAsCartanModuleHom :
       exact LieHom.map_lie _ _ _ }
 
 omit [IsAlgClosed K] [FiniteDimensional K L] in
-private theorem centerQuotient_weight_mem_iff
+/-- In the center quotient, the weight space of `H` for `χ` read through the image equals the root
+space of the image Cartan subalgebra for `χ`. -/
+theorem centerQuotient_weight_mem_iff
     (χ : centerQuotientCartan H → K)
     (x : L ⧸ LieAlgebra.center K L) :
     letI := LieRingModule.compLieHom (L ⧸ LieAlgebra.center K L)

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep3ExampleRead
+module
+
+public import SchubertCounting.Paper.CountingBitStep3ExampleRead
 
 /-! # Example 8.26: a singular congruence that determines the updated block
 
@@ -15,6 +17,8 @@ and `b = 2`, at a tuple `T = (T_1)` with `T_1` invertible (`V = T_1⁻¹`), the 
 * `probeExS_solution`: `x = π (T_1 e ⊗ W)` is an integral solution;
 * `probeExS_every`: every integral solution gives `π^2 (e^T V ⊗ Id_p) x ≡ π^3 W (mod π^k)`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

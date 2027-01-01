@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.SATPieriQuery
-import SchubertCounting.Encodings.UnaryEncoding
-import SchubertCounting.Permanents.BoundedCNFRead
-import SchubertCounting.Permanents.CountingCookLevinPadding
-import SchubertCounting.RelativizedClasses.CountAnswerResidue
-import SchubertCounting.RelativizedClasses.Metric
+module
+
+public import SchubertCounting.SchubertHardness.SATPieriQuery
+public import SchubertCounting.Encodings.UnaryEncoding
+public import SchubertCounting.Permanents.BoundedCNFRead
+public import SchubertCounting.Permanents.CountingCookLevinPadding
+public import SchubertCounting.RelativizedClasses.CountAnswerResidue
+public import SchubertCounting.RelativizedClasses.Metric
 
 /-! # Recovering the assignment count with one Pieri query -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,8 @@ attribute [local irreducible] satPieriQuery
 private theorem falseFormula_valid : CNFInWidth 0 [[]] ∧ CNFThree [[]] := by
   simp [CNFInWidth, CNFThree]
 
-private def falseFormulaQuery : List Bool :=
+/-- The Pieri query of the unsatisfiable formula with one empty clause, at precision one. -/
+def falseFormulaQuery : List Bool :=
   satPieriQuery (pair (boundedCNFCode 0 [[]]) (unaryList 1))
 
 private theorem falseFormulaQuery_spec :
@@ -52,19 +57,26 @@ theorem guardedSATPieriQuery_restricted {digits : List Bool → ℕ} (hdigits : 
   · rw [guardedSATPieriQuery, ite_eq_right h]
     exact falseFormulaQuery_spec.1
 
-private def satCountDigits (input : List Bool) : ℕ := (pairFst input).length + 1
+/-- The requested binary precision: one more than the length of the first paired component. -/
+def satCountDigits (input : List Bool) : ℕ := (pairFst input).length + 1
 
-private theorem satCountDigits_unary : UnaryFn satCountDigits :=
+/-- The precision `satCountDigits` is a polynomial-time unary function. -/
+theorem satCountDigits_unary : UnaryFn satCountDigits :=
   (UnaryFn.length pairFst_mem_FP).add (UnaryFn.const 1)
 
-private def satCountFinish (wire : List Bool) : List Bool :=
+/-- Read the count from the query answer on valid formula codes, and return the empty string
+otherwise. -/
+def satCountFinish (wire : List Bool) : List Bool :=
   if ValidThreeCNFCode (pairFst wire) then residueCountAnswer satCountDigits wire else []
 
-private theorem satCountFinish_mem_FP : satCountFinish ∈ FP :=
+/-- The finishing map is computable in polynomial time. -/
+theorem satCountFinish_mem_FP : satCountFinish ∈ FP :=
   FPPred.ite_mem_FP (validThreeCNFCode_fpPred.comp pairFst_mem_FP)
     (residueCountAnswer_mem_FP satCountDigits_unary) (constFn_mem_FP [])
 
-private theorem satCountFinish_correct (wire : List Bool) :
+/-- From a source string and the binary Schubert answer to its query, the finishing map returns
+the binary count of satisfying assignments of the encoded formula. -/
+theorem satCountFinish_correct (wire : List Bool) :
     satCountFinish
       (pair wire (binaryCountCode (schubert (guardedSATPieriQuery satCountDigits wire)))) =
       binaryCountCode (threeCNFCount wire) := by
@@ -94,7 +106,7 @@ def satCountingMetricReduction : MetricReduction threeCNFCount schubert where
 
 /-- Every exact counting query is a single-cycle Pieri input. -/
 theorem satCountingMetricReduction_restricted :
-    satCountingMetricReduction.QueryIn SingleCyclePieriCode :=
+    satCountingMetricReduction.QueryIn {code | SingleCyclePieriCode code} :=
   guardedSATPieriQuery_restricted (fun _ => Nat.succ_pos _)
 
 end Sandwich

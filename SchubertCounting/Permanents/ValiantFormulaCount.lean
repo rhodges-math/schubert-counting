@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.ValiantFormulaIncidence
-import SchubertCounting.Permanents.CountingCookLevinPadding
+module
+
+public import SchubertCounting.Permanents.ValiantFormulaIncidence
+public import SchubertCounting.Permanents.CountingCookLevinPadding
 
 /-!
 # The assignment count of the clause-incidence system
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinPadding
 The occurrence stream and the typed formula evaluate the same literals in each clause. Their
 finite satisfying assignments therefore coincide, including unused declared variables.
 -/
+
+@[expose] public section
 
 noncomputable section
 

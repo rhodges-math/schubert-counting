@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Basis.Global
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.Global
 
 /-!
 # Artin membership and Schubert coordinate support
@@ -15,6 +17,8 @@ import SchubertCounting.SchubertPolynomials.Basis.Global
 The criterion holds for every commutative coefficient ring and every ambient size,
 including size zero. No nontriviality assumption on the coefficient ring is needed.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

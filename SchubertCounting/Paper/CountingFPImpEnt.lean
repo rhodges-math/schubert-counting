@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPImpCode
-import SchubertCounting.Paper.CountingFPNormRankCode
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPImpCode
+public import SchubertCounting.Paper.CountingFPNormRankCode
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Entries of chain substitutions on codes
@@ -8,6 +10,8 @@ import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 A coefficient entry of the chain matrix is copied from the current substitution or read
 from a signed matrix unit. Its code is therefore a field entry, zero, one, or minus one.
 -/
+
+@[expose] public section
 
 namespace Counting
 

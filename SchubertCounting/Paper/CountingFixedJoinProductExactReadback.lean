@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductYSpec
-import SchubertCounting.Paper.CountingFixedJoinProductXSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductYSpec
+public import SchubertCounting.Paper.CountingFixedJoinProductXSpec
 
 /-! # Exact product updates from local order profiles and specialized witnesses -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

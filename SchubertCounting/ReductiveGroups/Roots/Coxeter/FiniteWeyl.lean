@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.CoxeterPresentation
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.CoxeterPresentation
 
 /-!
 # Faithfulness on roots and finiteness of the Weyl group
@@ -10,6 +12,8 @@ give a finite Weyl group, even when the ambient module has extra
 directions. The associated Coxeter matrix consequently has no zero entries.
 This does not prove injectivity of the Coxeter presentation map.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

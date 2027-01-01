@@ -1,7 +1,12 @@
-import SchubertCounting.Paper.CountingCotangentBaseChange
-import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange
+module
+
+public import SchubertCounting.Paper.CountingCotangentBaseChange
+public import TauCeti.Algebra.Bialgebra.SymmetricAlgebra.BaseChange
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 /-! # Base change of the affine cotangent ring -/
+
+@[expose] public section
 
 open KaehlerDifferential
 open scoped TensorProduct
@@ -82,7 +87,8 @@ theorem affineCotangentMap_trans :
   · intro u
     simp only [RingHom.comp_apply, affineCotangentMap_ι, cotangentDualMap_trans]
 
-private def symmetricAlgebraCongr {R M N : Type*} [CommRing R]
+/-- A linear equivalence of modules induces an algebra equivalence of their symmetric algebras. -/
+def symmetricAlgebraCongr {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) :
     SymmetricAlgebra R M ≃ₐ[R] SymmetricAlgebra R N :=
   AlgEquiv.ofAlgHom
@@ -100,13 +106,13 @@ private def symmetricAlgebraCongr {R M N : Type*} [CommRing R]
 private theorem symmetricAlgebraCongr_ι {R M N : Type*} [CommRing R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) (u : M) :
     symmetricAlgebraCongr e (SymmetricAlgebra.ι R M u) = SymmetricAlgebra.ι R N (e u) := by
-  exact SymmetricAlgebra.lift_ι_apply _ u
+  exact SymmetricAlgebra.lift_ι_apply (SymmetricAlgebra.ι R N ∘ₗ e.toLinearMap) u
 
 /-- The affine cotangent ring of the target is the scalar extension of the
 cotangent ring of the source. -/
 def affineCotangentBaseChangeEquiv [Algebra.Smooth k A] :
     B ⊗[A] AffineCotangentRing k A ≃ₐ[B] AffineCotangentRing k B :=
-  TauCeti.SymmetricAlgebra.scalarTensorBialgEquiv.toAlgEquiv.trans
+  SymmetricAlgebra.scalarTensorBialgEquiv.toAlgEquiv.trans
     (symmetricAlgebraCongr (cotangentDualExtension k A B))
 
 /-- The base change isomorphism on the elements of the target ring. -/
@@ -132,9 +138,9 @@ theorem cotangentBaseChangeEquiv_includeRight [Algebra.Smooth k A] :
     rw [h, affineCotangentBaseChangeEquiv_tmul_one, affineCotangentMap_algebraMap]
   · intro u
     change symmetricAlgebraCongr (cotangentDualExtension k A B)
-      (TauCeti.SymmetricAlgebra.scalarTensorBialgEquiv
+      (SymmetricAlgebra.scalarTensorBialgEquiv
         (1 ⊗ₜ[A] SymmetricAlgebra.ι A _ u)) = _
-    rw [TauCeti.SymmetricAlgebra.scalarTensorBialgEquiv_tmul_ι, symmetricAlgebraCongr_ι,
+    rw [SymmetricAlgebra.scalarTensorBialgEquiv_tmul_ι, symmetricAlgebraCongr_ι,
       cotangentDualExtension_one_tmul, affineCotangentMap_ι]
 
 end

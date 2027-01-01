@@ -1,8 +1,19 @@
-import Mathlib.Algebra.Module.Lattice
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import SchubertCounting.Paper.CountingLabelCostSpan
+module
+
+public import Mathlib.Algebra.Module.Lattice.Basic
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import SchubertCounting.Paper.CountingLabelCostSpan
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Data.Int.Associated
+public import Mathlib.Data.Int.NatAbs
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # Anchor and parameter lattices of a label -/
+
+@[expose] public section
 
 namespace Counting
 

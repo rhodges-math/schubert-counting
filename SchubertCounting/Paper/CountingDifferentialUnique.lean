@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialSystem
+module
+
+public import SchubertCounting.Paper.CountingDifferentialSystem
 
 /-!
 # Uniqueness and linearity of the differential (the differential identity)
@@ -10,6 +12,8 @@ diagonal and a strictly lower matrix with zero sum), then the tangent isomorphis
 chart coordinates gives `ξ_x = ξ_y = 0`, and its upper analogue gives `ξ_ζ = 0`. Hence `D` is well
 defined and linear.
 -/
+
+@[expose] public section
 
 namespace Counting
 

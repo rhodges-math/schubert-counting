@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.OrbitMap
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitMap
 
 /-! # The algebraic action morphism
 
@@ -9,6 +11,8 @@ is surjective on the underlying scheme, and therefore dominant.
 
 * `GroupActions.Variety.action_surjective`: the action morphism is scheme-surjective.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj

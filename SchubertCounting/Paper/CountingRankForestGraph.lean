@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForestReduction
+module
+
+public import SchubertCounting.Paper.CountingRankForestReduction
 
 /-! # Recovering the incidence graph from an anchored forest reduction -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ForestReduction
 

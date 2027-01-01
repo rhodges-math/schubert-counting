@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeTranspose
-import SchubertCounting.Paper.CountingTriangleLatticeSquare
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeTranspose
+public import SchubertCounting.Paper.CountingTriangleLatticeSquare
 
 /-! # Adjacent row exchanges of the intrinsic pivots -/
+
+@[expose] public section
 
 namespace Counting
 

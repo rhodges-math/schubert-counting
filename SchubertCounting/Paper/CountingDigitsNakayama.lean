@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsLatticeSum
+module
+
+public import SchubertCounting.Paper.CountingDigitsLatticeSum
 
 /-!
 # Optimal pairs: sums, intersections, `π`-multiples and Nakayama
@@ -12,6 +14,8 @@ The steps of the minimality argument for optimal pairs of lattices:
 * `subset_of_subset_latSum`: if `V_*` contains lifts of a basis of `V/πV`, these lifts generate
   `V` (Nakayama: `V₂ ⊆ V`, `V ⊆ V₂ + πV` give `V ⊆ V₂`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

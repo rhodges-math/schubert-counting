@@ -1,6 +1,8 @@
-import SchubertCounting.Permutations.Finitary.Longest
-import SchubertCounting.Permutations.Statistics.Inversions
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+module
+
+public import SchubertCounting.Permutations.Finitary.Longest
+public import SchubertCounting.Permutations.Statistics.Inversions
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
 
 /-! # Relative inversion lengths at longest elements
 
@@ -15,6 +17,8 @@ ambient size factors that relative product with additive lengths.
 All permutations in the statements act on positive positions. The finite inversion
 partition supplies the complementary-length proof, including ambient size zero.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

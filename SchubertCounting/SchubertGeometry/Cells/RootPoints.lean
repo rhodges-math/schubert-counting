@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.RootFactors
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootConjugation
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RootFactors
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootConjugation
 
 /-! # Unique root coordinates of rational Schubert points
 
 Inversion-root points give exactly the flags of their Schubert cell, without repetitions.
 -/
+
+@[expose] public section
 
 open ReductiveGroups
 

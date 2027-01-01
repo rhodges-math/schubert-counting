@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceForm
-import SchubertCounting.Paper.CountingFormsTrace
+module
+
+public import SchubertCounting.Paper.CountingIndependenceForm
+public import SchubertCounting.Paper.CountingFormsTrace
 
 /-!
 # Lists at blocks of size `1`
@@ -13,6 +15,8 @@ import SchubertCounting.Paper.CountingFormsTrace
 * `val_pos_of_sum_euler`: a rational combination of Euler quotients `(∂_s f) / f` whose residue
   `∑ c_i (ν f_i)_s` vanishes has positive value.
 -/
+
+@[expose] public section
 
 namespace Counting
 

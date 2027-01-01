@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicPathRigidity
-import SchubertCounting.Paper.CountingGaussTransferTensorSupport
-import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicPathRigidity
+public import SchubertCounting.Paper.CountingGaussTransferTensorSupport
+public import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
 
 /-!
 # Polynomial models for the cyclic incidence path
@@ -9,6 +11,8 @@ The symbolic split incidence and anchors are polynomial. Their retained
 coordinate field keeps the scalar chart parameters and the independent
 anchor coordinates while setting all increments to zero.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -29,16 +33,21 @@ local notation "RF" => FractionRing (MvPolynomial Vars F)
 local notation "Rows" => (LowerPos n × BIdx)
 local notation "Cols" => (AllowedPos z × BIdx)
 
-private noncomputable def cyclicPathBlockPoly (φ : D →+* Matrix c c F) (b : BIdx → D)
+/-- The symbolic split block for a parameter or anchor, with polynomial entries. -/
+noncomputable def cyclicPathBlockPoly (φ : D →+* Matrix c c F) (b : BIdx → D)
     (a₀ : D) (i : Idx) : Matrix c c P :=
   Matrix.scalar c (MvPolynomial.X (Sum.inl i)) *
     coordinateBlockPolynomial φ (fun k => Sum.inr (i, k)) b a₀
 
-private noncomputable def cyclicPathXPoly (φ : D →+* Matrix c c F) (b : BIdx → D) :
+/-- The first chart factor `shearX a z` at the symbolic split blocks of the first
+parameters, with polynomial entries. -/
+noncomputable def cyclicPathXPoly (φ : D →+* Matrix c c F) (b : BIdx → D) :
     Matrix (Fin n) (Fin n) (Matrix c c P) :=
   shearX a z (extendParams fun i => cyclicPathBlockPoly φ b 1 (Sum.inl i : Idx))
 
-private noncomputable def cyclicPathYPoly (φ : D →+* Matrix c c F) (b : BIdx → D) :
+/-- The second chart factor `shearXInv a′ z` at the symbolic split blocks of the second
+parameters, with polynomial entries. -/
+noncomputable def cyclicPathYPoly (φ : D →+* Matrix c c F) (b : BIdx → D) :
     Matrix (Fin n) (Fin n) (Matrix c c P) :=
   shearXInv a′ z (extendParams fun i => cyclicPathBlockPoly φ b 1 (Sum.inr (Sum.inl i) : Idx))
 

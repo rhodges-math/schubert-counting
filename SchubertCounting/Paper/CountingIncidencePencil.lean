@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidenceLetters
-import SchubertCounting.SkewFields.DivisionPencil
+module
+
+public import SchubertCounting.Paper.CountingIncidenceLetters
+public import SchubertCounting.SkewFields.DivisionPencil
 
 /-!
 # The affine pencil of a row square
@@ -8,6 +10,8 @@ The initial variables are the allowed entries of the source matrix and the
 additional variables are the versions of its changed coordinates. The last
 equations read the chosen rows.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

@@ -1,11 +1,15 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalPullbackCoherence
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalPullbackCoherence
 
 /-!
 # Pullback naturality of constant-matrix sheaf maps
 
 Pullback along a scheme morphism commutes with the constant-matrix action on the free sheaf.
 -/
+
+@[expose] public section
 
 noncomputable section
 

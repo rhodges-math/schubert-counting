@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.UpperCoordinates
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
+module
+
+public import SchubertCounting.SchubertIntersections.UpperCoordinates
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
 
 /-!
 # Dimensions of the cell incidence coordinates
@@ -8,6 +10,8 @@ Upper triangular entries consist of a longest-permutation inversion set and
 a diagonal. Thus a balanced triple of cell dimensions, together with the two
 Borel factors, has exactly the dimension of the pair of matrix parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryChart
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryChart
 
 /-! # Inverse coordinates for the transverse chart
 
@@ -6,6 +8,8 @@ On the overlap of the two pivot charts, normalize in the starting chart and read
 the original inversion entries and the transverse entry. This is a smooth left
 inverse of the transverse parametrization at every nonzero parameter.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

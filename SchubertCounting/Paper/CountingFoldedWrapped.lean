@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedConjugate
+module
+
+public import SchubertCounting.Paper.CountingFoldedConjugate
 
 /-! # Affine wrap substitution and its Frobenius covariance -/
+
+@[expose] public section
 
 namespace Counting
 

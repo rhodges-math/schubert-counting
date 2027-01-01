@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairCodeRun
-import SchubertCounting.Paper.CountingProbePairCodeStepFP
-import SchubertCounting.Paper.CountingProbePairCodeInitFP
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeRun
+public import SchubertCounting.Paper.CountingProbePairCodeStepFP
+public import SchubertCounting.Paper.CountingProbePairCodeInitFP
 
 /-!
 # The run for one block on codes is computed in polynomial time
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingProbePairCodeInitFP
 * `runS_FP`: **the `W + 1` iterations for one block are computed in polynomial time** (a loop of
   polynomially many iterations on states of fixed polynomial length).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.ExtTabStr
+module
+
+public import SchubertCounting.FPFields.ExtTabStr
 
 /-!
 # Fixed spaces of iterated `p`-th power maps by linear algebra over `𝔽_p`
@@ -14,6 +16,8 @@ by `x ↦ x^{p^k}` (`FPFields.rowsKill_iff_fixed`).
 index `≥ B₀`: either it gives a fixed element with such a coordinate (`FPFields.pickRow_lt`), or
 every fixed element vanishes at all indices `≥ B₀` (`FPFields.pickRow_eq`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

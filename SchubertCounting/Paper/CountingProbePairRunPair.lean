@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateUni
-import SchubertCounting.Paper.CountingProbePairRunAnswer
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateUni
+public import SchubertCounting.Paper.CountingProbePairRunAnswer
 
 /-!
 # The answers at the tuples of Construction 7.36 (proof of Theorem 6.12)
@@ -12,6 +14,8 @@ give all answers.
 
 * `pair_answers`: the answers of Theorem 6.12 at `(S_X, S_Y)`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

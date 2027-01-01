@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairBlocksOrders
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksOrders
 
 /-!
 # The hypotheses of §7.3 over a finite field (proof of Theorem 6.12)
@@ -11,6 +13,8 @@ For the second list the algebra `𝔅` of §7.3 is the finite field `K` itself, 
 * `center_finiteDimensional_field`: a field is finite-dimensional over its center.
 * `squareFit_field`: the hypotheses of §7.3 over `K` at the tuple of Construction 7.36.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

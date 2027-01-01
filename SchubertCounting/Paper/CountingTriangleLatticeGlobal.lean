@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeLocal
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeLocal
 
 /-! # The change of the exchange tensor under a column swap -/
+
+@[expose] public section
 
 namespace Counting
 

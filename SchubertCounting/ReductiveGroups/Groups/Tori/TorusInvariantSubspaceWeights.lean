@@ -1,15 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
-import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
+public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Weight
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-!
 # Torus Invariant Subspace Weights
 
 Tangent operators of a split diagonalizable-group comodule,
 computed on its algebraic character weight spaces. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

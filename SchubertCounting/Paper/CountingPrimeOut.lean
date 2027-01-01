@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeRead
-import SchubertCounting.Paper.CountingPrimeSpec
+module
+
+public import SchubertCounting.Paper.CountingPrimeRead
+public import SchubertCounting.Paper.CountingPrimeSpec
 
 /-!
 # Reading the leading data at `θ = 0`
@@ -23,6 +25,8 @@ Two facts used for part (ii):
 * `Counting.scaledNum_anchor`: on the row of an anchor `e`, the numerator in the column of `e`
   is `Δ` (the anchor identities persist as well).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -68,7 +72,7 @@ theorem theta_reg (H : Matrix ιs ιs (LaurentSeries K[X]))
   have htχ : χn.natTrailingDegree = χd.natTrailingDegree := by
     refine le_antisymm (natTrailingDegree_le_of_ne_zero hχ0) ?_
     by_contra hlt
-    exact (trailingCoeff_nonzero_iff_nonzero.2 hχn0) (hχn _ (lt_of_not_ge hlt))
+    exact (trailingCoeff_ne_zero.2 hχn0) (hχn _ (lt_of_not_ge hlt))
   intro i hi
   by_cases hcn : cn = 0
   · rw [hcn, coeff_zero]

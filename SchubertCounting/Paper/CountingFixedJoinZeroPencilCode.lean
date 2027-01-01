@@ -1,7 +1,11 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductSolveCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductSolveCode
 
 /-! # Zero-cost pencils and initial inverse-output windows -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

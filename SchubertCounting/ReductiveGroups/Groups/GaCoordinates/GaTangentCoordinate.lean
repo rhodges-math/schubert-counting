@@ -1,11 +1,26 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
-import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import TauCeti.Algebra.DualNumber.Convolution
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.LinearAlgebra.Submodule.Quotient
+public import TauCeti.RingTheory.Ideal.Extended
+public import TauCeti.RingTheory.Ideal.Operations
+public import TauCeti.RingTheory.Ideal.Span.Pair
+public import TauCeti.RingTheory.Regular.Pair
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Ga Tangent Coordinate
 
 The coordinate derivative at zero is the counit-valued tangent
 derivation of the additive group, and is coefficient extraction at degree one. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -61,10 +76,10 @@ TauCeti.Bialgebra.CounitAlgebra.algEquivSelf K (SymmetricAlgebra K K) K
       (gaOriginDerivation K a) = (gaPolynomialEquiv K a).coeff 1
 ```
 -/
-@[simp]
 theorem gaOriginDerivation_apply (a : SymmetricAlgebra K K) :
     TauCeti.Bialgebra.CounitAlgebra.algEquivSelf K (SymmetricAlgebra K K) K
-      (gaOriginDerivation K a) = (gaPolynomialEquiv K a).coeff 1 := rfl
+      (gaOriginDerivation K a) = (gaPolynomialEquiv K a).coeff 1 :=
+  (TauCeti.Bialgebra.CounitAlgebra.algEquivSelf_apply K (SymmetricAlgebra K K) K _).trans rfl
 
 /-- The equality is
 

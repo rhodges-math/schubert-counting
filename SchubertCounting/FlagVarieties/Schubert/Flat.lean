@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Charts.OrbitMap
-import Mathlib.AlgebraicGeometry.Morphisms.Flat
-import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+module
+
+public import SchubertCounting.FlagVarieties.Charts.OrbitMap
+public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
 /-!
 # The orbit map is flat; images commute with flat base change
@@ -12,6 +14,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 * `FlagVarieties.comap_ker_eq_ker`: for flat `π` and quasi-compact `h`, the pullback along `π` of
   the scheme-theoretic image of `h` is the scheme-theoretic image of the base change of `h`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

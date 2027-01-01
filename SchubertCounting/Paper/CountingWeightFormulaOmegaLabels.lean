@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingSpecGraphbounds
-import SchubertCounting.Paper.CountingSpecPrime
-import SchubertCounting.Paper.CountingSpecRatConsistency
-import SchubertCounting.Paper.CountingResidueIndependentCount
-import SchubertCounting.Paper.CountingResidueLabelRealization
+module
+
+public import SchubertCounting.Paper.CountingSpecGraphbounds
+public import SchubertCounting.Paper.CountingSpecPrime
+public import SchubertCounting.Paper.CountingSpecRatConsistency
+public import SchubertCounting.Paper.CountingResidueIndependentCount
+public import SchubertCounting.Paper.CountingResidueLabelRealization
 
 /-! # The labels consistent for a lexicographic valuation `ν_ω`
 
@@ -13,6 +15,8 @@ entries and `ν_ω(g_p) = ω_p` for a strictly Monge basis `ω`. The labels cons
 identifies consistency at `ν_ω` with consistency over `𝕜`, Lemma 5.22 passes to `ℚ`, and
 consistency over `ℚ` is `IsConsistent`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

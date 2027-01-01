@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceSheafFamily
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineChart
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceSheafFamily
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineChart
 
 /-!
 # Universal Grassmannian quotients on a full flag incidence chart
@@ -9,6 +11,8 @@ the step morphism to the normalized matrix quotient sheaf
 on the full incidence chart. The comparison preserves the labelled
 rank-`n` source map exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockChartProduct
+module
+
+public import SchubertCounting.Paper.CountingBlockChartProduct
 
 /-! # Moving the component chart matrices into their value blocks -/
+
+@[expose] public section
 
 namespace Counting
 

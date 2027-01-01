@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeOpenTensor
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeOpenTensor
 
 /-!
 # A projective morphism from an affine rank-one quotient
@@ -9,6 +11,8 @@ cover and its frames are constructed from the associated sheaf.
 No cover, frame, coprime coordinate pair, or overlap unit is an input.
 This does not assert a universal property for arbitrary quotient sheaves.
 -/
+
+@[expose] public section
 
 noncomputable section
 

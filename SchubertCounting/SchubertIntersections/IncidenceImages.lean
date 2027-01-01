@@ -1,6 +1,43 @@
-import SchubertCounting.SchubertIntersections.IncidencePoints
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import SchubertCounting.SchubertIntersections.IncidencePoints
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Algebra.TransferInstance
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Oscillation
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+public import Mathlib.GroupTheory.Complement
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.AffineSpace.Ordered
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+public import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Order.Filter.AtTopBot.Floor
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.SetTheory.Cardinal.ENNReal
+public import Mathlib.Topology.Algebra.Group.Compact
+public import Mathlib.Topology.Algebra.IsUniformGroup.Order
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.MetricSpace.CantorScheme
+public import Mathlib.Topology.MetricSpace.CauSeqFilter
+public import Mathlib.Topology.Order.ExtendFrom
+public import Mathlib.Topology.Order.Rolle
+public import Mathlib.Topology.Separation.CountableSeparatingOn
 
 /-!
 # Complex fibers of the algebraic incidence projection
@@ -14,6 +51,8 @@ to nonemptiness of the corresponding analytic intersection.
 * `ambientPoint_mem_incidenceIdeal_support` identifies the incidence support.
 * `pairPoint_mem_range_projection_iff` identifies its parameter image on complex points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

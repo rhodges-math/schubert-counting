@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharTorusMap
-import SchubertCounting.Paper.CountingDeodharReadOpen
+module
+
+public import SchubertCounting.Paper.CountingDeodharTorusMap
+public import SchubertCounting.Paper.CountingDeodharReadOpen
 
 /-! # The torus map and polynomial readback on algebra points -/
+
+@[expose] public section
 
 namespace Counting
 

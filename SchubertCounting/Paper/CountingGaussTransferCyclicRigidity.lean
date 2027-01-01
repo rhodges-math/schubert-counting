@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import SchubertCounting.Paper.CountingGaussTransferCyclicSplitGeometry
-import SchubertCounting.Paper.CountingGaussTransferSplitProjection
-import SchubertCounting.Paper.CountingGaussTransferReal
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import SchubertCounting.Paper.CountingGaussTransferCyclicSplitGeometry
+public import SchubertCounting.Paper.CountingGaussTransferSplitProjection
+public import SchubertCounting.Paper.CountingGaussTransferReal
 
 /-!
 # The common-cost rigidity of the cyclic tensor graph
@@ -11,6 +13,8 @@ The cyclic anchor solve provides a chart incidence with those
 same target values. The flag span theorem then supplies the span premise
 of block Gauss rigidity.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

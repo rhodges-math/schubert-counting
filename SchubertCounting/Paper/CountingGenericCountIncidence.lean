@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingGenericCountSchemeCells
+module
+
+public import SchubertCounting.Paper.CountingGenericCountSchemeCells
 
 /-! # Affine equations for distinct normalized intersection flags -/
+
+@[expose] public section
 
 namespace Counting
 

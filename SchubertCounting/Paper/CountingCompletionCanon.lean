@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionPartial
-import SchubertCounting.Paper.CountingCompletionRule
+module
+
+public import SchubertCounting.Paper.CountingCompletionPartial
+public import SchubertCounting.Paper.CountingCompletionRule
 
 /-!
 # The canonical completion
@@ -16,6 +18,8 @@ rows (`Counting.canonCoef`, `Counting.isExpr_canonCoef`).
   and the ordered old basis.
 * `Counting.canonCompletion_eq`: it has the prescribed coefficients `f(w)` for `ρ(w) < δ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

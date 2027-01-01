@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingIncidenceUniversalPair
-import SchubertCounting.Paper.CountingIncidencePairFrame
+module
+
+public import SchubertCounting.Paper.CountingIncidenceUniversalPair
+public import SchubertCounting.Paper.CountingIncidencePairFrame
 
 /-! # The incidence fibre morphism to the normalized Richardson pair scheme -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 
@@ -12,7 +16,9 @@ noncomputable section
 
 variable {n : ℕ} {K : Type} [Field K]
 
-private abbrev chartIncidenceFactorPoint (u v w : Equiv.Perm (Fin n)) (T : Matrix (Fin n) (Fin n) K)
+/-- The first chart flag of the universal incidence pair factors through the normalized
+Richardson pair scheme. -/
+abbrev chartIncidenceFactorPoint (u v w : Equiv.Perm (Fin n)) (T : Matrix (Fin n) (Fin n) K)
     (hT : IsLowerTri T) (hU : IsUnit T)
     (hz : (permutationCoxeterSystem n).BruhatLE (Fin.revPerm * w) (Fin.revPerm * u))
     (hz' : (permutationCoxeterSystem n).BruhatLE (Fin.revPerm * w) (Fin.revPerm * v)) :=

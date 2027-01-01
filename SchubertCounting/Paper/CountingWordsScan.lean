@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWordsCoxeter
-import SchubertCounting.BruhatIntervals.Words.Positive
+module
+
+public import SchubertCounting.Paper.CountingWordsCoxeter
+public import SchubertCounting.BruhatIntervals.Words.Positive
 
 /-!
 # The backwards scan
@@ -14,6 +16,8 @@ Marsh and Rietsch for `z` [MR04, Lemma 3.5] (`scanSubexpr_eq`): the scan ends at
 (`isReduced_scan_selectedWord`, `wordProd_scan_selectedWord`), and there are `ℓ(a) - ℓ(z)`
 omissions (`count_false_scan`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

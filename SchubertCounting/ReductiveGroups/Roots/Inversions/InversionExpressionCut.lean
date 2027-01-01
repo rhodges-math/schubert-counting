@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.MinimalIrreducibleExpression
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.MinimalIrreducibleExpression
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
 
 /-!
 # Inversion signs at a two-component root expression cut
@@ -8,6 +10,8 @@ The complement of the left inversion set is closed under positive-root
 addition. This supplies the inversion-side premise at an expression cut
 using the original Weyl action and root signs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.CanonicalOrder
-import SchubertCounting.SkewFields.CanonicalTestComplete
-import SchubertCounting.SkewFields.CanonicalComputeSpec
+module
+
+public import SchubertCounting.SkewFields.CanonicalOrder
+public import SchubertCounting.SkewFields.CanonicalTestComplete
+public import SchubertCounting.SkewFields.CanonicalComputeSpec
 
 /-! # Supports and canonical forms for the order `≺`
 
@@ -13,6 +15,8 @@ With the order `≺ = SkewFields.wordLt φ lt` on words:
   nonzero derivative (`SkewFields.wellFounded_rep_of_isPWO`), so its full canonical form is
   computed by `SkewFields.canonForm` (`SkewFields.canonForm_isFullCanon_of_isPWO`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

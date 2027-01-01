@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.PositiveRootHeightBracket
-import SchubertCounting.ReductiveGroups.Lie.Roots.FinitePositiveGradingSolvable
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.PositiveRootHeightBracket
+public import SchubertCounting.ReductiveGroups.Lie.Roots.FinitePositiveGradingSolvable
 
 /-!
 # Positive Root Hull Solvable
 
 The positive root-space Lie algebra is solvable. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -16,7 +20,8 @@ variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra] [IsTriangularizable K H L]
   (b : (rootSystem H).Base)
 
-private def positiveRootLieSubmodule : LieSubmodule K H L :=
+/-- The sum of the root spaces of the positive roots for the base `b`. -/
+def positiveRootLieSubmodule : LieSubmodule K H L :=
   ⨆ (α : H.root) (_ : b.IsPos α), rootSpace H α.val
 
 private theorem positiveRootLieSubmodule_lie_mem

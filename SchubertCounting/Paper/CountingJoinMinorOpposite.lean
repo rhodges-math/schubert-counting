@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCoeffPathRows
-import SchubertCounting.Paper.CountingDetOrder
-import SchubertCounting.SkewFields.LetterRankOuter
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathRows
+public import SchubertCounting.Paper.CountingDetOrder
+public import SchubertCounting.SkewFields.LetterRankOuter
 
 /-! # Opposite coefficients and opposite transposition over Laurent fields -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

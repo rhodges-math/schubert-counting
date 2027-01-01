@@ -1,3 +1,6 @@
+-- Modified for the schubert-counting release (2027): proof-only edits for Lean 4.37.0 and
+-- Mathlib v4.37.0. Upstream: SamuelSchlesinger/complexitylib at 1d31cd7. The
+-- upstream hash and the exact diff are recorded in vendor/complexitylib/UPSTREAM_SOURCES.json.
 /-
 Copyright (c) 2025 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -2115,7 +2118,7 @@ private theorem satEvalOnInputTM_tokenize_none_reject (α : Assignment) :
         c'.output.cells 1 = Γ.zero := by
   intro suffix
   induction hlen : suffix.length using Nat.strong_induction_on generalizing suffix with
-  | h n ih =>
+  | ind n ih =>
     intro mode var c htok hstate hinput hcells hhead hout
     cases suffix with
     | nil =>
@@ -5029,7 +5032,7 @@ private theorem verifyPairSplit_scan_reject :
         c'.output.cells 1 = Γ.zero := by
   intro suffix
   induction hlen : suffix.length using Nat.strong_induction_on generalizing suffix with
-  | h n ih =>
+  | ind n ih =>
     intro c hst hnone hsuf hwst hout
     have hoh : c.output.head ≥ 1 := by rw [hout]; simp [Tape.move, Tape.init]
     have hons : ∀ j, j ≥ 1 → c.output.cells j ≠ Γ.start := by

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Flag.Action
-import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Action
+public import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
 
 /-!
 # The stabilizer of the standard flag
@@ -9,6 +11,8 @@ under the orbit map iff `g⁻¹ h` is upper triangular (`orbitMap_point_eq_iff`)
 stabilizer of the standard flag is the upper triangular subgroup `B`, and the orbit map is
 constant on right `B`-cosets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

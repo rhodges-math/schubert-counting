@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusInvariantSubspaceWeights
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusInvariantSubspaceWeights
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
 
 /-!
 # Torus Invariant Subspace Decomposition
 
 Invariant subspaces of a split-torus comodule: tangent weights
 and point weights agree on a finite-dimensional representation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -92,7 +96,7 @@ theorem torusPointOperator_weight (g : T →ₐ[K] K) (α : M)
   rw [torusPointOperator, LinearMap.comp_apply, LinearMap.comp_apply,
     Comodule.mem_weightSpace.mp hv]
   simp only [TensorProduct.map_tmul, LinearMap.id_apply,
-    LinearEquiv.coe_coe, TensorProduct.rid_tmul, AlgHom.toLinearMap_apply]
+    LinearEquiv.coe_toLinearMap, TensorProduct.rid_tmul, AlgHom.toLinearMap_apply]
 
 /-- A subspace preserved by every tangent operator of a split torus is
 preserved by every rational point of that torus. -/

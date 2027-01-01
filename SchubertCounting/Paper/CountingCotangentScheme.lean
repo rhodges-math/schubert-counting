@@ -1,8 +1,49 @@
-import SchubertCounting.Paper.CountingCotangentMorphism
-import Mathlib.AlgebraicGeometry.RelativeGluing
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
+module
+
+public import SchubertCounting.Paper.CountingCotangentMorphism
+public import Mathlib.AlgebraicGeometry.RelativeGluing
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Category.Ring.Epi
+public import Mathlib.Algebra.Category.Ring.LinearAlgebra
+public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Module.LocalizedModule.Int
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Finset
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.CategoryTheory.Discrete.StructuredArrow
+public import Mathlib.CategoryTheory.Limits.Final.Connected
+public import Mathlib.CategoryTheory.Products.Associator
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.SModEq.Pointwise
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Extension.Cotangent.Free
+public import Mathlib.RingTheory.Extension.Presentation.Core
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.Localization.Free
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.RingHom.EssFiniteType
+public import Mathlib.RingTheory.RingHom.FinitePresentation
+public import Mathlib.RingTheory.Smooth.AdicCompletion
+public import Mathlib.RingTheory.Smooth.Local
+public import Mathlib.RingTheory.Smooth.Pi
+public import Mathlib.RingTheory.Unramified.Pi
 
 /-! # The cotangent scheme of a smooth scheme -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
@@ -14,15 +55,18 @@ universe u
 
 variable {k : Type u} [CommRing k] {X : Scheme.{u}}
 
-private abbrev baseCover (X : Scheme.{u}) := X.directedAffineCover
+/-- The directed affine open cover of the scheme `X`. -/
+abbrev baseCover (X : Scheme.{u}) := X.directedAffineCover
 
-private instance baseCoverAffine (i : (baseCover X).I₀) : IsAffine ((baseCover X).X i) :=
+/-- Every open of the directed affine cover is affine. -/
+instance baseCoverAffine (i : (baseCover X).I₀) : IsAffine ((baseCover X).X i) :=
   (show X.affineOpens from i).property
 
 /-- The ring of an affine open in the directed affine cover. -/
 abbrev cotangentOpenRing (i : (baseCover X).I₀) : CommRingCat.{u} := Γ((baseCover X).X i, ⊤)
 
-private def baseStructure (f : X ⟶ Spec (.of k)) (i : (baseCover X).I₀) :
+/-- The structure map from `k` to the ring of an affine open of the cover. -/
+def baseStructure (f : X ⟶ Spec (.of k)) (i : (baseCover X).I₀) :
     CommRingCat.of k ⟶ cotangentOpenRing i :=
   (Scheme.ΓSpecIso (.of k)).inv ≫ ((baseCover X).f i ≫ f).appTop
 
@@ -43,18 +87,21 @@ theorem cotangentOpenAlgebra_smooth (f : X ⟶ Spec (.of k)) [Smooth f] (i : (ba
     (HasRingHomProperty.isLocal_ringHomProperty @Smooth).respectsIso.cancel_left_isIso]
   exact hs
 
-private def baseTransition {i j : (baseCover X).I₀} (h : i ⟶ j) :
+/-- The restriction map from the ring of a larger affine open of the cover to a smaller one. -/
+def baseTransition {i j : (baseCover X).I₀} (h : i ⟶ j) :
     cotangentOpenRing j ⟶ cotangentOpenRing i :=
   ((baseCover X).trans h).appTop
 
-private theorem baseTransition_base (f : X ⟶ Spec (.of k))
+/-- Restriction between affine opens of the cover is compatible with the structure maps from `k`. -/
+theorem baseTransition_base (f : X ⟶ Spec (.of k))
     {i j : (baseCover X).I₀} (h : i ⟶ j) :
     (baseTransition h).hom.comp (baseStructure f j).hom = (baseStructure f i).hom := by
   rw [← CommRingCat.hom_comp, baseStructure, Category.assoc, baseTransition,
     ← Scheme.Hom.comp_appTop, ← Category.assoc, Scheme.Cover.trans_map]
   rfl
 
-private theorem baseTransition_etale {i j : (baseCover X).I₀} (h : i ⟶ j) :
+/-- Restriction between affine opens of the cover is formally étale. -/
+theorem baseTransition_etale {i j : (baseCover X).I₀} (h : i ⟶ j) :
     (baseTransition h).hom.FormallyEtale := by
   have he : RingHom.Etale (baseTransition h).hom :=
     HasRingHomProperty.appTop (P := @Etale) ((baseCover X).trans h) inferInstance
@@ -69,7 +116,8 @@ abbrev cotangentChartRing (f : X ⟶ Spec (.of k)) (i : (baseCover X).I₀) : Ty
   letI := cotangentOpenAlgebra f i
   AffineCotangentRing k (cotangentOpenRing i)
 
-private def cotangentRingTransition (f : X ⟶ Spec (.of k))
+/-- The map of affine cotangent rings induced by restriction between affine opens of the cover. -/
+def cotangentRingTransition (f : X ⟶ Spec (.of k))
     {i j : (baseCover X).I₀} (h : i ⟶ j) : cotangentChartRing f j →+* cotangentChartRing f i :=
   letI := cotangentOpenAlgebra f i
   letI := cotangentOpenAlgebra f j
@@ -107,7 +155,9 @@ private theorem cotangentRingTransition_comp (f : X ⟶ Spec (.of k))
   exact (affineCotangentMapOf_comp _ _ (baseTransition_base f h) (baseTransition_base f g)
     hb (baseTransition_etale h) (baseTransition_etale g) he).symm
 
-private def cotangentAffineFunctor (f : X ⟶ Spec (.of k)) : (baseCover X).I₀ ⥤ Scheme.{u} where
+/-- The functor sending each affine open of the cover to the spectrum of its affine cotangent
+ring. -/
+def cotangentAffineFunctor (f : X ⟶ Spec (.of k)) : (baseCover X).I₀ ⥤ Scheme.{u} where
   obj i := Spec (.of (cotangentChartRing f i))
   map h := Spec.map (CommRingCat.ofHom (cotangentRingTransition f h))
   map_id i := by rw [cotangentRingTransition_id]; exact Spec.map_id _
@@ -120,7 +170,9 @@ def cotangentAffineProjection (f : X ⟶ Spec (.of k)) (i : (baseCover X).I₀) 
   Spec.map (CommRingCat.ofHom (algebraMap (cotangentOpenRing i) (cotangentChartRing f i))) ≫
     ((baseCover X).X i).isoSpec.inv
 
-private theorem cotangentAffineTransition_isPullback (f : X ⟶ Spec (.of k)) [Smooth f]
+/-- For a smooth scheme, the affine cotangent bundle over a smaller open of the cover is the
+pullback of the one over a larger open. -/
+theorem cotangentAffineTransition_isPullback (f : X ⟶ Spec (.of k)) [Smooth f]
     {i j : (baseCover X).I₀} (h : i ⟶ j) :
     IsPullback (cotangentAffineProjection f i) ((cotangentAffineFunctor f).map h)
       ((baseCover X).trans h) (cotangentAffineProjection f j) := by
@@ -138,7 +190,8 @@ private theorem cotangentAffineTransition_isPullback (f : X ⟶ Spec (.of k)) [S
       𝟙 (Spec (.of (cotangentChartRing f j))) ≫ cotangentAffineProjection f j
     exact (Category.id_comp _).symm
 
-private def cotangentGluing (f : X ⟶ Spec (.of k)) [Smooth f] :
+/-- The relative gluing data of the affine cotangent bundles over the directed affine cover. -/
+def cotangentGluing (f : X ⟶ Spec (.of k)) [Smooth f] :
     (baseCover X).RelativeGluingData where
   functor := cotangentAffineFunctor f
   natTrans :=

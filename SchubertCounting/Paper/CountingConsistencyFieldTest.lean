@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeLexGraph
-import SchubertCounting.Paper.CountingCharTwoGraph
-import SchubertCounting.Paper.CountingAdmissible
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.Paper.CountingPrimeLexGraph
+public import SchubertCounting.Paper.CountingCharTwoGraph
+public import SchubertCounting.Paper.CountingAdmissible
+public import Mathlib.Algebra.Field.ZMod
 
 /-! # The anchor valuation test over a field of constants
 
@@ -15,6 +17,8 @@ in `𝕜`.
   divides.
 * `IsConsistentOver`: consistency of a label over `𝕜`.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

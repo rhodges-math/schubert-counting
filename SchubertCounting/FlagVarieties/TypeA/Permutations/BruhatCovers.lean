@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
 
 /-!
 # Strict Bruhat comparison and covers
@@ -9,6 +11,8 @@ lemmas isolate the exact order-theoretic fact used in the proof for essential
 permutations: every proper lower neighbor of an essential permutation belongs
 to the principal interval below the ambient permutation.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

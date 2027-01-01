@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.RootExpressionForcedSummand
-import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.RootExpressionForcedSummand
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
 
 /-!
 # Double-bond atomic partitions
 
 Partitions of positive-root multisets on a double Cartan bond.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

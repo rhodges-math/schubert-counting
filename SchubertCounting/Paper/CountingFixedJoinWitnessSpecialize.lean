@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessProduct
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessProduct
 
 /-! # Specializing integral witnesses and their compositions from a split model -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

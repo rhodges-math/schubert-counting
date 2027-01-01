@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.WordSem
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.Ellipsoid.WordSem
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Loops on stored integer vectors
@@ -15,6 +17,8 @@ themselves (`Ellipsoid.vecStep_enc`).
 
 * `Ellipsoid.vecLoop_mem_FP`, `Ellipsoid.vecStep_enc`, `Ellipsoid.loopN_const`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

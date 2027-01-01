@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinWitnessStart
-import SchubertCounting.Permanents.CountingCookLevinTraceAssignment
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinWitnessStart
+public import SchubertCounting.Permanents.CountingCookLevinTraceAssignment
 
 /-!
 # Canonical extensions of fixed accepting witnesses
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinTraceAssignment
 A fixed witness tableau also satisfies the free start family. Its explicit finite trace vector
 satisfies the same padding, giving a concrete satisfying assignment for each accepting witness.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

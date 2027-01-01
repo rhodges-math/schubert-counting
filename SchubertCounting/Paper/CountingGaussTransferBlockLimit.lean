@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferMatrixLimit
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferMatrixLimit
 
 /-!
 # Endpoint transfer of least block values
@@ -7,6 +9,8 @@ An anchor solve at a fixed endpoint has the same finite block minima as
 the interpolated solve for large auxiliary cost. Along the entire path,
 constancy of the target and a uniform inverse bound recover the endpoint.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.RootAdjointExponential
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
-import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRootNilpotence
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.RootAdjointExponential
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRootNilpotence
 
 /-!
 # Root Adjoint Representation
 
 Compatibility of the constructed root-adjoint automorphism with
 conjugation after a Lie representation in an associative algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

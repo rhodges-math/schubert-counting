@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelGeometricProperties
-import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelGeometricProperties
+public import TauCeti.Algebra.AlgebraicGroup.Torus.SmoothConnected
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
+import all TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
 
 /-!
 # Coordinate algebras of the chosen subgroups
@@ -14,6 +18,8 @@ quotient is geometrically connected and is smooth over an algebraically closed f
 * `ReductiveGroups.ReductiveGroupData.torusAlgebra`: the maximal torus coordinate algebra.
 * `ReductiveGroups.ReductiveGroupData.borelAlgebra`: the Borel coordinate algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 

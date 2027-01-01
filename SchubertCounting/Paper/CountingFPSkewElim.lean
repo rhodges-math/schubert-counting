@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSkewSystems
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Paper.CountingSkewSystems
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Elimination over `k((F))` with pivots in a given order
@@ -17,6 +19,8 @@ does not change.
   square, the two phases (pivots inside `Q`, then inside the output block) on the bordered matrix
   `[[Q, -B], [C, 0]]` end with as many output pivots as the rank of the output `C Q⁻¹ B`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

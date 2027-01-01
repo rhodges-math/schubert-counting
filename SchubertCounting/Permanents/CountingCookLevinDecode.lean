@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinWitness
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinWitness
 
 /-!
 # Decoding a satisfying tableau into its fixed witness input
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinWitness
 Only the start family changes when the witness bits are read. Every other emitted family uses
 the same time and position bounds, and the explicit canonical padding units remain satisfied.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

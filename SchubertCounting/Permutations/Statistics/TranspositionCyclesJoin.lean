@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCycles
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCycles
 
 /-! # Joining two cycle classes
 
@@ -6,11 +8,14 @@ The new quotient is the old quotient with the second endpoint class removed; its
 representatives are sent to the first endpoint class. This gives the exact drop by one.
 -/
 
+@[expose] public section
+
 namespace SchubertIntersections
 
 open Equiv Equiv.Perm
 
-private noncomputable def cycleCollapse {α : Type*} (f : Perm α) (x y a : α) :
+/-- The cycle of `f` containing a point, with the cycle of `y` replaced by the cycle of `x`. -/
+noncomputable def cycleCollapse {α : Type*} (f : Perm α) (x y a : α) :
     Quotient (SameCycle.setoid f) := by
   classical
   exact if Quotient.mk (SameCycle.setoid f) a = Quotient.mk (SameCycle.setoid f) y then
@@ -38,7 +43,8 @@ private theorem cycleCollapse_step {α : Type*} [DecidableEq α]
     simp [cycleCollapse]
   rw [swap_apply_of_ne_of_ne hz hy]
 
-private theorem cycleCollapse_orbit {α : Type*} [Finite α] [DecidableEq α]
+/-- Points in the same cycle of `f * swap x y` have the same collapsed cycle class. -/
+theorem cycleCollapse_orbit {α : Type*} [Finite α] [DecidableEq α]
     (f : Perm α) (x y : α) {a b : α} (hab : SameCycle (f * swap x y) a b) :
     cycleCollapse f x y a = cycleCollapse f x y b := by
   obtain ⟨k, rfl⟩ := hab.exists_nat_pow_eq
@@ -50,7 +56,9 @@ private theorem cycleCollapse_orbit {α : Type*} [Finite α] [DecidableEq α]
     | succ k ih => rw [pow_succ', mul_apply, cycleCollapse_step, ih]
   exact (hpow k).symm
 
-private theorem cycleCollapse_eq_iff {α : Type*} [Finite α] [DecidableEq α]
+/-- When `x` and `y` lie in different cycles of `f`, two points have the same collapsed class
+exactly when they lie in the same cycle of `f * swap x y`. -/
+theorem cycleCollapse_eq_iff {α : Type*} [Finite α] [DecidableEq α]
     (f : Perm α) (x y : α) (hxy : ¬ SameCycle f x y) (a b : α) :
     cycleCollapse f x y a = cycleCollapse f x y b ↔ SameCycle (f * swap x y) a b := by
   classical

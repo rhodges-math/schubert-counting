@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenRealExtension
-import SchubertCounting.Paper.CountingSquareTestDeform
+module
+
+public import SchubertCounting.Paper.CountingGenRealExtension
+public import SchubertCounting.Paper.CountingSquareTestDeform
 
 /-! # The division algebra of Proposition 5.31 under changes of the constants
 
@@ -14,6 +16,8 @@ Proposition 5.31, `h = m + 1`. This module provides what §7.3 asks of `𝔅 = D
   `b`, every element of `D_{k'}` is uniquely `∑_j realMap(v_j) b_j` with `v_j ∈ D_k`, since
   `D_k ⊗_k k' ≅ D_{k'}` (`extension_text_equiv`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

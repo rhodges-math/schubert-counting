@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRectDivOutput
-import SchubertCounting.Paper.CountingRectDivVanishing
-import SchubertCounting.Paper.CountingRectSubstitution
+module
+
+public import SchubertCounting.Paper.CountingRectDivOutput
+public import SchubertCounting.Paper.CountingRectDivVanishing
+public import SchubertCounting.Paper.CountingRectSubstitution
 
 /-! # The rectangular test
 
@@ -16,6 +18,8 @@ The forward implication is Lemma 7.2. For the converse, a nonzero kernel matrix 
 space `V` of the proof; (7.19), (7.20), (7.22) and (7.23) contradict Lemma 7.8 applied to `V`
 with `d = bc + br`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

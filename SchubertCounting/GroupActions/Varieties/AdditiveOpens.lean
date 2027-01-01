@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.CoordinateCharts
-import SchubertCounting.GroupActions.Varieties.OpenPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.CoordinateCharts
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
 
 /-! # Rational points of the punctured additive group
 
 The canonical additive parameter evaluates the generator of the symmetric algebra.
 Its nonvanishing therefore describes the rational image of the punctured additive group.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 namespace GroupActions
@@ -20,7 +24,7 @@ theorem affineBasic_mem {A : Type u} [CommRing A] [Algebra K A]
       affineVarietyPointsEquiv K A x a ≠ 0 := by
   obtain ⟨p, rfl⟩ := affinePointsEquiv.surjective x
   rw [show (affineVariety K A).pointMap (affinePointsEquiv p) =
-      (⟨RingHom.ker p, RingHom.ker_isPrime p⟩ : PrimeSpectrum A) from
+      (⟨RingHom.ker (RingHomClass.toRingHom p), RingHom.ker_isPrime _⟩ : PrimeSpectrum A) from
         affinePointsEquiv_prime p]
   change p a ≠ 0 ↔ (affinePointsEquiv.symm (affinePointsEquiv p)) a ≠ 0
   rw [Equiv.symm_apply_apply]

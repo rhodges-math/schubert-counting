@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Words.Basic
+module
+
+public import SchubertCounting.LinearProgramming.Words.Basic
 
 /-!
 # Addition, negation and comparison of words
@@ -23,6 +25,8 @@ and these do need the difference to fit its word.
 * `LinearProgramming.FPPred.lt_of_wordFn`, `LinearProgramming.FPPred.le_of_wordFn`,
   `LinearProgramming.FPPred.eq_of_wordFn`: comparisons of integers whose difference fits.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

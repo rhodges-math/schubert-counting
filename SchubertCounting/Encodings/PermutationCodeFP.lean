@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.PermutationCode
+module
+
+public import SchubertCounting.Encodings.PermutationCode
 
 /-!
 # Polynomial-time external permutation translation
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.PermutationCode
 The parser caps every unary value by the input length or rank. Token iteration, canonical
 serialization and permutation validation therefore give one polynomial-time total translation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

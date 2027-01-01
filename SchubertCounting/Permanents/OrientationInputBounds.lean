@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationCode
-import SchubertCounting.Permanents.OrientationGraphRead
-import SchubertCounting.Permanents.ExactlyOneOrientationCount
-import SchubertCounting.Permanents.ExactlyOneSubdivisionBounds
-import SchubertCounting.Permanents.ExactlyOnePathVertices
+module
+
+public import SchubertCounting.Permanents.OrientationCode
+public import SchubertCounting.Permanents.OrientationGraphRead
+public import SchubertCounting.Permanents.ExactlyOneOrientationCount
+public import SchubertCounting.Permanents.ExactlyOneSubdivisionBounds
+public import SchubertCounting.Permanents.ExactlyOnePathVertices
 
 /-! # Address and target bounds for the encoded orientation graph -/
+
+@[expose] public section
 
 noncomputable section
 

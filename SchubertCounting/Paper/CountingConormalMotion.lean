@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Derivation.Basic
-import SchubertCounting.Paper.CountingConormalTrace
-import SchubertCounting.SchubertIntersections.CellDecomposition
+module
+
+public import Mathlib.RingTheory.Derivation.Basic
+public import SchubertCounting.Paper.CountingConormalTrace
+public import SchubertCounting.SchubertIntersections.CellDecomposition
 
 /-! # Differentiating a pair of complete flags in Bruhat position -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -80,7 +84,7 @@ private theorem upper_map_stdSpan_le (B : Mat) (hB : B.IsUpperTriangular) (j : �
   rintro _ ⟨v, hv, rfl⟩
   apply mem_stdSpan_iff.mpr
   intro i hi
-  rw [Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct]
   refine Finset.sum_eq_zero fun k _ => ?_
   by_cases hk : j ≤ k.val
   · rw [mem_stdSpan_iff.mp hv k hk, mul_zero]
@@ -94,7 +98,8 @@ private theorem conj_mem_flagStabilizer (A B : Mat) (hA : IsUnit A) (hB : B.IsUp
   rw [conormalFrameFlag_step, ← Submodule.map_comp]
   have hcomp : (Matrix.toLin' (A * B * A⁻¹)).comp (Matrix.toLin' A) =
       (Matrix.toLin' A).comp (Matrix.toLin' B) := by
-    rw [← Matrix.toLin'_mul, ← Matrix.toLin'_mul, Matrix.nonsing_inv_mul_cancel_right A _ hdet]
+    simp only [Matrix.toLin'_apply', ← Matrix.mulVecLin_mul]
+    rw [Matrix.nonsing_inv_mul_cancel_right A _ hdet]
   rw [hcomp, Submodule.map_comp]
   exact Submodule.map_mono (upper_map_stdSpan_le B hB j.val)
 

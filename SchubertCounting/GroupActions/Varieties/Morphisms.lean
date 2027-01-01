@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.Basic
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.GroupActions.Varieties.Basic
+public import Batteries.Linter
 
 /-! # Morphisms and rational points of varieties
 
@@ -16,6 +18,8 @@ varieties induces a homeomorphism on their rational points.
 * `GroupActions.Variety.mapPoints_comp`: compatibility with composition.
 * `GroupActions.Variety.continuous_mapPoints`: morphisms are continuous on rational points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

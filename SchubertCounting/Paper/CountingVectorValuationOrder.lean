@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorValuationPencil
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationPencil
 
 /-!
 # Orders of `u L(π^a Z)⁻¹ v` as Gauss values (Corollary 6.13)
@@ -11,6 +13,8 @@ corresponding entry of `u L(qZ)⁻¹ v`.
 * `qOutput u v P`: the product `u P v` for a matrix `P` of `h² × h²` blocks over `F(q)`.
 * `ordL_scalarTensorOutput`: the entry orders of `u L(π^a Z)⁻¹ v`.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

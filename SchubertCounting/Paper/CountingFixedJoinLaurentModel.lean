@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingLetterRankTwoOrder
-import Mathlib.RingTheory.HahnSeries.Valuation
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTwoOrder
+public import Mathlib.RingTheory.HahnSeries.Valuation
 
 /-! # Comparing the two Laurent series models for ordinary split determinants -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -9,14 +13,17 @@ open Finset HahnSeries Matrix SkewFields
 
 variable {k : Type*} [Field k]
 
-private def laurHahnSeries (x : Laur k) : LaurentSeries k where
+/-- A series of `Laur k` as a Laurent series in the Hahn-series model, with the same
+coefficients. -/
+def laurHahnSeries (x : Laur k) : LaurentSeries k where
   coeff := coeffL x
   isPWO_support' := by
     have hs := x.isPWO_support.image_of_monotoneOn (f := Multiplicative.toAdd)
       (fun _ _ _ _ h => h)
     exact hs.mono (fun i hi => ⟨Multiplicative.ofAdd i, hi, rfl⟩)
 
-private theorem laurHahnSeries_mul (x y : Laur k) :
+/-- The passage to the Hahn-series model of Laurent series is multiplicative. -/
+theorem laurHahnSeries_mul (x y : Laur k) :
     laurHahnSeries (x * y) = laurHahnSeries x * laurHahnSeries y := by
   classical
   apply HahnSeries.ext

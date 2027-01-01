@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
 
 /-! # Naturality and joint applicability of regular chart transitions -/
+
+@[expose] public section
 
 noncomputable section
 

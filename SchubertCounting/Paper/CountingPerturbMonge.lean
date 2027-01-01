@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbMatchingInv
+module
+
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
 
 /-!
 # Least matchings in squares of the lower target
@@ -15,6 +17,8 @@ and their cofactors (`cofUnique_square`), as the block matching rule requires:
 * `swap_lt`: exchanging an inverted pair lowers the cost (2.46), keeping availability;
 * `eq_of_strictMonoOn`: two assignments that agree off `S` and increase on `S` are equal.
 -/
+
+@[expose] public section
 
 namespace Counting
 

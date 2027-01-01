@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriCycleTarget
-import SchubertCounting.SchubertIntersections.TranspositionValues
+module
+
+public import SchubertCounting.SchubertHardness.PieriCycleTarget
+public import SchubertCounting.SchubertIntersections.TranspositionValues
 
 /-! # The forward Pieri transposition word
 
 The job swaps may be read in any permutation order. They are followed by the
 G,H and B,H pairs in descending job order, giving a total of three swaps per job.
 -/
+
+@[expose] public section
 
 noncomputable section
 

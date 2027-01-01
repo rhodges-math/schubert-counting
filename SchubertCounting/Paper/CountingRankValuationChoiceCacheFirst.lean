@@ -1,10 +1,15 @@
-import SchubertCounting.Paper.CountingRankValuationChoiceCacheCore
+module
+
+public import SchubertCounting.Paper.CountingRankValuationChoiceCacheCore
 
 /-! # The decoded term choices for the first rank-fourteen valuation path -/
 
+@[expose] public section
+
 namespace Counting.RankExample.PathValuation
 
-private def firstChoiceWords : List ℕ :=
+/-- The packed term choices of the first path, in chronological equation order. -/
+def firstChoiceWords : List ℕ :=
   [
     0xfffff826802d, 0xfffff62c802e, 0xfffff405802f, 0xfffff4168030, 0xf21e00168031, 0xfffff22d8032,
     0xf026002d8033, 0xfffff02e8034, 0xffffee088035, 0x8036ee180031, 0x8037ee200032, 0xec1e00188038,

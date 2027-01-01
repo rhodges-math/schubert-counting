@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialRange
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialRange
 
 /-!
 # The lattice iteration in trial coordinates
@@ -12,6 +14,8 @@ Over `𝔻_K` these are RANK's `pairR`, `pairV` (`pairR_eq_genPairR`).
 * `image_rSpan_eq`: images of right `𝒪`-spans; `genSlice_conj`: `K_{ij}` after the changes of
   basis to trial coordinates (used in `genPair_conj`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

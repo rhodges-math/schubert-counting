@@ -1,5 +1,9 @@
-import SchubertCounting.BruhatIntervals.Words.ParabolicOrder
-import SchubertCounting.BruhatIntervals.Words.ParabolicDescents
+module
+
+public import SchubertCounting.BruhatIntervals.Words.ParabolicOrder
+public import SchubertCounting.BruhatIntervals.Words.ParabolicDescents
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+import all TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 
 /-! # Bruhat order on right parabolic cosets
 
@@ -11,6 +15,8 @@ of the cosets whose minimal representatives lie below the given minimal represen
 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Section 2.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 universe u v

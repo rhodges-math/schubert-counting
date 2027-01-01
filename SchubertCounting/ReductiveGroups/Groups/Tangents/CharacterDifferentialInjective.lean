@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
 
 /-!
 # Character Differential Injective
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCha
 Distinct free-lattice characters have distinct differentials in
 characteristic zero, also after identifying a closed diagonalizable
 subgroup with its tangent image. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

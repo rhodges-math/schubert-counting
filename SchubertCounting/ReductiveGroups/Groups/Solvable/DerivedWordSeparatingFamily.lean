@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordIdentity
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordIdentity
 
 /-!
 # Derived Word Separating Family
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordIdentity
 A balanced group-word identity on any algebraically separating family of
 rational points extends to points in every commutative value algebra. No
 topological density or reducedness premise is substituted for separation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -59,11 +63,11 @@ theorem UniversalDerivedGroupWord.eq_one_of_separating_family
   intro x
   have hh := universalDerivedGroupWord_eval n (fun i => p (x i))
   rw [h x] at hh
-  have hunit := (TauCeti.AlgHom.mapValue (H := B)
+  have hunit := (AlgHom.mapValue (H := B)
     (derivedWordTupleEvaluation n (fun i => p (x i)))).map_one
   have heq := congrArg (fun z : WithConv (B →ₐ[K] K) => z.ofConv b)
     (hh.trans hunit.symm)
-  simpa only [map_sub, TauCeti.AlgHom.mapValue_apply, toConv_ofConv,
+  simpa only [map_sub, AlgHom.mapValue_apply, toConv_ofConv,
     AlgHom.comp_apply, sub_eq_zero] using heq
 
 /-- The equality is
@@ -82,9 +86,9 @@ theorem DerivedGroupWord.eq_one_of_separating_family
     derivedGroupWord n x = 1 := by
   let φ := derivedWordTupleMap n (fun i => (x i).ofConv)
   have hgeneric := UniversalDerivedGroupWord.eq_one_of_separating_family p hp n h
-  have hmap := congrArg (TauCeti.AlgHom.mapValue (H := B) φ) hgeneric
+  have hmap := congrArg (AlgHom.mapValue (H := B) φ) hgeneric
   rw [derivedGroupWord_map, map_one] at hmap
-  have htuple : ∀ i, TauCeti.AlgHom.mapValue φ (universalDerivedWordTuple n i) = x i := by
+  have htuple : ∀ i, AlgHom.mapValue φ (universalDerivedWordTuple n i) = x i := by
     intro i
     simpa only [toConv_ofConv] using
       universalDerivedWordTuple_map n (fun j => (x j).ofConv) i

@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriNaturalCuts
-import SchubertCounting.SchubertHardness.PieriColumnSupport
+module
+
+public import SchubertCounting.SchubertHardness.PieriNaturalCuts
+public import SchubertCounting.SchubertHardness.PieriColumnSupport
 
 /-! # Correctness of the executable separated-column product
 
 The first active cut is the only column factor moving a position. Disjoint support identifies
 the product there with that factor; a position outside all factors is fixed by the product.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -50,7 +54,7 @@ theorem pieriNaturalColumn_eq (row : Fin (pieriRank m)) :
       apply List.mem_map.mpr
       refine ⟨cut, ?_, rfl⟩
       exact List.mem_ofFn.mpr ⟨index, rfl⟩
-    have hproduct := Equiv.Perm.eq_on_support_mem_disjoint hmem
+    have hproduct := Equiv.Perm.eq_on_supportFinset_mem_disjoint hmem
       (pieriColumnFactors_pairwise a) row hmove
     change pieriNaturalColumn m left right row.val = _
     rw [pieriNaturalColumn, show pieriNaturalFactorAt m left right row.val = found from rfl,
@@ -59,10 +63,10 @@ theorem pieriNaturalColumn_eq (row : Fin (pieriRank m)) :
     rw [← hproduct, columnPieriFactor_apply_val cut hpos]
     split_ifs <;> omega
   · have hfixed : pieriColumnPermutation a row = row := by
-      apply Equiv.Perm.notMem_support.mp
+      apply Equiv.Perm.notMem_supportFinset_iff.mp
       intro hmove
       obtain ⟨factor, hfactor, hfactorMove⟩ :=
-        Equiv.Perm.exists_mem_support_of_mem_support_prod hmove
+        Equiv.Perm.exists_mem_supportFinset_of_mem_supportFinset_prod hmove
       obtain ⟨cut, hcutMem, rfl⟩ := List.mem_map.mp hfactor
       obtain ⟨index, hindex⟩ := List.mem_ofFn.mp hcutMem
       subst cut

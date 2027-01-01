@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCotangentScheme
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+module
+
+public import SchubertCounting.Paper.CountingCotangentScheme
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
 /-! # Finite type of the cotangent projection -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory KaehlerDifferential
 

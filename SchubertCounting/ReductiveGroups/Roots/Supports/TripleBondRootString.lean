@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondPositiveRoots
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondPositiveRoots
 
 /-!
 # Triple Bond Root String
 
 Positive root indices along the short-simple-root string
 through the long simple root of a triple bond. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

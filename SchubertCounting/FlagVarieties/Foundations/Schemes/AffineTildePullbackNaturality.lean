@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildePullbackAdjunction
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildePullbackAdjunction
 
 /-!
 # Source compatibility of affine associated-sheaf pullback
@@ -7,6 +9,8 @@ The affine base-change isomorphism is natural for every module morphism.
 In particular it carries the sheaf map of an original module quotient
 to the associated sheaf map of its tensor-extended quotient morphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

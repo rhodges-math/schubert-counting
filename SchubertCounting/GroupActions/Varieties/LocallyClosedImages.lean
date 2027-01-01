@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Dimension
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.Dimension
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
 
 /-! # Local closedness of morphism images
 
@@ -13,6 +15,8 @@ Jacobson property make it enough to compare closed points.
 * `GroupActions.Variety.isLocallyClosed_range`: rational-point local closedness detects local
   closedness of a variety morphism's image.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

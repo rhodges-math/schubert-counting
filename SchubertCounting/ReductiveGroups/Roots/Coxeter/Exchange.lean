@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.SimpleGeneration
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.SimpleGeneration
 
 /-!
 # Exchange from a simple-root sign crossing
@@ -10,6 +12,8 @@ crossing the current root is the simple root of the crossing reflection;
 the reflection intertwining identity then cancels that letter.
 
 -/
+
+@[expose] public section
 
 noncomputable section
 

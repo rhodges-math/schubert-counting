@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialHoldsSys
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialHoldsSys
 
 /-!
 # Constants, letters, sums and products of system outputs
@@ -14,6 +16,8 @@ of the factors only, so the same construction serves every cost list.
 * `IsSysOutAt.mul`: for `x = C₁Q₁⁻¹B₁` and `y = C₂Q₂⁻¹B₂` the unknowns are `w`, `t`, `v` with
   `Q₂v = B₂`, `t = C₂v`, `Q₁w = B₁t`, and the output is `C₁w = xy`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

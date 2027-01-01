@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricIdeal
-import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
-import SchubertCounting.SchubertPolynomials.Stability.Duality
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricIdeal
+public import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
+public import SchubertCounting.SchubertPolynomials.Stability.Duality
 
 /-! # Divided-difference functionals on the symmetric ideal
 
@@ -12,6 +14,8 @@ zero, its multiples have zero supported Schubert coordinates.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

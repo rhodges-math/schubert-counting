@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.Hankel
-import SchubertCounting.SkewFields.WordsCoeff
+module
+
+public import SchubertCounting.SkewFields.Hankel
+public import SchubertCounting.SkewFields.WordsCoeff
 
 /-! # Walks in a linear representation and the cycle property
 
@@ -19,6 +21,8 @@ to `v` in the labelled graph `E`.
   closed walks (`SkewFields.LinRep.pairEdge_acyclic`), since a closed walk would give closed walks
   of products `g` and `g⁻¹`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

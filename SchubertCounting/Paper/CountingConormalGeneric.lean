@@ -1,9 +1,21 @@
-import Mathlib.FieldTheory.FinTrdeg
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
-import SchubertCounting.Paper.CountingConormalFrameBound
-import SchubertCounting.Paper.CountingConormalFrameEquations
+module
+
+public import Mathlib.FieldTheory.FinTrdeg
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
+public import SchubertCounting.Paper.CountingConormalFrameBound
+public import SchubertCounting.Paper.CountingConormalFrameEquations
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
+public import Mathlib.Algebra.Order.Group.Subgroup
+public import Mathlib.Algebra.Order.Hom.Units
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
 
 /-! # Generic invertible frames admit only the zero conormal tuple -/
+
+@[expose] public section
 
 namespace Counting
 

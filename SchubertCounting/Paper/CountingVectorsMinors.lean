@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingAdmissible
-import SchubertCounting.Paper.CountingVectorsLead
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Algebra.Order.Module.Synonym
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import SchubertCounting.Paper.CountingVectorsLead
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Algebra.Order.Module.Synonym
 
 /-!
 # The minors of the chart matrix
@@ -16,6 +18,8 @@ import Mathlib.Algebra.Order.Module.Synonym
 * `pointVal W ω (k, χ) = kW − χω` in `ℚ^N`, and `hullVal W ω`, the same linear form on real
   points, with values in the lexicographically ordered `ℝ^N` (`hullVal_toReal`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

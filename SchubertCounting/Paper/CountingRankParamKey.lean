@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankParamSer
+module
+
+public import SchubertCounting.Paper.CountingRankParamSer
 
 /-!
 # Values of rational expressions in series with restricted coefficients
@@ -14,6 +16,8 @@ are series with coefficients in `S`, then so is `x`, and `e` has the value `x` a
 `serSub S`. A coefficientwise homomorphism (`Counting.serHom`) then carries the whole computation
 to the specialized coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting
 

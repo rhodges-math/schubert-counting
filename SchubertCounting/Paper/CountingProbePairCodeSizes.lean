@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeProbe
-import SchubertCounting.Paper.CountingUniSquare2Code
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeProbe
+public import SchubertCounting.Paper.CountingUniSquare2Code
 
 /-!
 # The tuples and sizes of the proof of Theorem 6.12 (8.27)
@@ -19,6 +21,8 @@ bound `s = N z`, all in unary):
 All of them are computed in polynomial time (`*_unary`, `*_FP`), and on every valid input the
 codes encode the probe tuples of data of Construction 7.36 (`codeSX_spec`, `codeSY_spec`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

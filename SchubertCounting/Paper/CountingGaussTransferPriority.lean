@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferReal
-import Mathlib.Order.PiLex
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferReal
+public import Mathlib.Order.PiLex
+public import Mathlib.Tactic.Ring
 
 /-!
 # Preserving finite lexicographic comparisons
@@ -10,6 +12,8 @@ comparison because the first differing coordinate gives the constant term
 after removing the leading power. A finite family of comparisons therefore
 admits a simultaneous transcendental real priority.
 -/
+
+@[expose] public section
 
 namespace Counting
 

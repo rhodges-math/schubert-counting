@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicReadChart
-import SchubertCounting.Paper.CountingPerturbConjDiag
+module
+
+public import SchubertCounting.Paper.CountingCyclicReadChart
+public import SchubertCounting.Paper.CountingPerturbConjDiag
 
 /-! # Diagonal conjugation in the two scalar charts -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanThreeFlags
-import SchubertCounting.Paper.CountingTriangleLatticeChart
+module
+
+public import SchubertCounting.Paper.CountingSpanThreeFlags
+public import SchubertCounting.Paper.CountingTriangleLatticeChart
 
 /-! # Representatives of the three flags with a common middle normalization -/
+
+@[expose] public section
 
 namespace Counting
 

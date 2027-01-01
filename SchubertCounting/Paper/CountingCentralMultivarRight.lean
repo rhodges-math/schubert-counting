@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
-import Mathlib.Algebra.MonoidAlgebra.Opposite
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
+public import Mathlib.Algebra.MonoidAlgebra.Opposite
 
 /-! # Right as well as left fractions of central polynomials -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingConormalPivotBound
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+module
+
+public import SchubertCounting.Paper.CountingConormalPivotBound
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
 
 /-! # The conormal locus in pivot coordinates -/
+
+@[expose] public section
 
 namespace Counting
 

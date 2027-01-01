@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingGenericDeodharCover
+module
+
+public import SchubertCounting.Paper.CountingGenericDeodharCover
 
 /-! # Upper triangular factors along every prefix of a distinguished word -/
+
+@[expose] public section
 
 namespace Counting
 

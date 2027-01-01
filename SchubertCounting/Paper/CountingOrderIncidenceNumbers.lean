@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOrderIncidenceHolderSpec
-import SchubertCounting.Paper.CountingOrderIncidenceCoeffCode
-import SchubertCounting.Paper.CountingPrimeChartVarEq
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceHolderSpec
+public import SchubertCounting.Paper.CountingOrderIncidenceCoeffCode
+public import SchubertCounting.Paper.CountingPrimeChartVarEq
 
 /-!
 # Numbering the two kinds of incidence pencil
@@ -9,6 +11,8 @@ The original coordinates are listed in the update order and then the
 allowed-position order. The fresh variables come last. Their letters are
 listed by observation row and extra column.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

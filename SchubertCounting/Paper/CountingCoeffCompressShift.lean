@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffCompressSpecialize
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressSpecialize
 
 /-!
 # Specializing coefficients with arbitrary Laurent ends
@@ -7,6 +9,8 @@ Two finite Laurent endpoint maps can be shifted into the valuation ring without 
 the coefficient identity. The finite truncation for the resulting identity can be longer
 than the input representation. It is only a witness for the comparison at a full point.
 -/
+
+@[expose] public section
 
 namespace Counting
 

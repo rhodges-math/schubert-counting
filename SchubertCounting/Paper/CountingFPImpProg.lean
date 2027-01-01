@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpSearch
+module
+
+public import SchubertCounting.Paper.CountingFPImpSearch
 
 /-!
 # The spans of the search as kernels of block matrices
@@ -14,6 +16,8 @@ reading `P x_l` off each chain. Its dimension is then a difference of two ranks:
 * `Counting.FPNormRank.rightRank_progMat`: **`rank (with the reading row) = rank (without it) +
   dim Σ_i P_i(V_{js_i})`**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

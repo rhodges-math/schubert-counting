@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Classes.DescentDiamonds
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
+
+public import SchubertCounting.Permutations.Classes.DescentDiamonds
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! # Monoid evaluation of reduced sorting words
 
@@ -18,6 +20,8 @@ sorting a given permutation to identity.
 The proof is by inversion-length induction using the two descent diamonds.
 No cancellation, invertibility or square relation is required in the target monoid.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 
@@ -105,7 +109,7 @@ theorem sortingWord_eval_eq (f : AdjacentPosition n → M) (hf : SatisfiesAdjace
       applyRightAdjacentWord v w = Equiv.refl (Fin n) → (u.map f).prod = (v.map f).prod := by
   generalize hm : w.length = m
   induction m using Nat.strong_induction_on generalizing w with
-  | h m ih =>
+  | ind m ih =>
     intro u v hu hv hsu hsv
     have hind (g : FinPermutation n) (hg : g.length < w.length) :=
       ih g.length (by omega) g rfl

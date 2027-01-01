@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarRun
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarRun
 
 /-! # The exact typed signed scalar orders for a full shared square -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

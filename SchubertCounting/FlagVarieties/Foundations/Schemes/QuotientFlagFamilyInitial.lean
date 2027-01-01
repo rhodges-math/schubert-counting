@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitialAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitialAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
 
 /-!
 # The equal-rank first quotient of a sheaf flag
@@ -12,6 +14,8 @@ finite projective module of rank `n`, hence has zero kernel. Local
 isomorphisms detect global monicity, and the original epi completes the
 argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 

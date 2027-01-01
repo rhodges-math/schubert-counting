@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankParamPoint
-import SchubertCounting.Paper.CountingRankEvalDomain
+module
+
+public import SchubertCounting.Paper.CountingRankParamPoint
+public import SchubertCounting.Paper.CountingRankEvalDomain
 
 /-!
 # Specializing an invertible pencil with parameters (the common domain with parameters)
@@ -17,6 +19,8 @@ expressions and the coefficients of the square. For `O` the functions defined at
 homomorphism. It carries the square and its inverse to a square over `K'` and its inverse
 (`Counting.isUnit_specPencil`, `Counting.exists_spec_point`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

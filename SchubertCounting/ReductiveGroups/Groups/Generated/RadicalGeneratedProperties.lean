@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedConnected
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSmooth
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedConnected
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSmooth
 
 /-!
 # Radical Generated Properties
 
 Connectedness and smoothness of the original radical-generated subgroup,
 stated using its fixed ideal rather than a separately chosen family. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,7 +23,7 @@ variable (K B : Type u) [Field K] [CharZero K] [IsAlgClosed K]
 is geometrically connected. -/
 theorem RadicalGeneratedQuotient.geometrically_connected :
     TauCeti.geometricallyConnectedCommHopfAlgProperty K
-      (TauCeti.CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
         (radicalGeneratedHopfIdeal K B)) := by
   unfold radicalGeneratedHopfIdeal
   exact GaGeneratedQuotient.geometrically_connected _
@@ -27,7 +31,7 @@ theorem RadicalGeneratedQuotient.geometrically_connected :
 /-- The same original radical-generated closed subgroup is smooth. -/
 theorem radicalGeneratedQuotient_smooth :
     TauCeti.smoothCommHopfAlgProperty K
-      (TauCeti.CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
         (radicalGeneratedHopfIdeal K B)) := by
   unfold radicalGeneratedHopfIdeal
   exact gaGeneratedQuotient_smooth _

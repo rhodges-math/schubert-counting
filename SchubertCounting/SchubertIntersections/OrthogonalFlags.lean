@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.AdaptedFlags
-import SchubertCounting.SchubertIntersections.ForMathlib.GramSchmidt
+module
+
+public import SchubertCounting.SchubertIntersections.AdaptedFlags
+public import SchubertCounting.SchubertIntersections.ForMathlib.GramSchmidt
 
 /-!
 # Orthonormal bases with prescribed initial spans
@@ -12,6 +14,8 @@ It therefore produces orthonormal frames for complete flags.
 * `exists_orthonormalBasis_flag` produces an orthonormal basis with the same flag
   as a given basis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Vertices
+module
+
+public import SchubertCounting.Ellipsoid.Vertices
 
 /-!
 # Making the optimal vertex unique
@@ -23,6 +25,8 @@ The arithmetic fact behind it: integers `βⱼ` with `|βⱼ| ≤ B < T` have
 
 * `Ellipsoid.exists_unique_lex_max`: the unique optimal vertex of `c'`, optimal for `c`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -214,6 +218,6 @@ theorem exists_unique_lex_max {C : Fin m → Fin d → ℤ} {b : Fin m → ℤ} 
       have := mul_le_mul_of_nonneg_left hz hr
       have h3 : s * cvec c ⬝ᵥ v + r * cvec c ⬝ᵥ v = cvec c ⬝ᵥ v := by rw [← add_mul, hsr, one_mul]
       linarith
-    exact convexHull_min hvert hconv hx
+    exact convexHull_min (t := {x : Fin d → ℝ | cvec c ⬝ᵥ x ≤ cvec c ⬝ᵥ v}) hvert hconv hx
 
 end Ellipsoid

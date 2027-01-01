@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantConj
-import Mathlib.RingTheory.HahnSeries.Summable
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantConj
+public import Mathlib.RingTheory.HahnSeries.Summable
 
 /-! # Evaluation in the cyclic algebra and the Kummer twists
 
@@ -14,6 +16,8 @@ clock or the shift, so on evaluations they act as simultaneous conjugation of th
 (`Counting.twist_comp_evFrac`). The scalars `r^{1/h}, s^{1/h}` cancel in these conjugations,
 so only constant matrices occur.
 -/
+
+@[expose] public section
 
 namespace Counting
 

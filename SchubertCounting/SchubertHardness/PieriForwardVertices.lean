@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertHardness.PieriForwardLastEndpoint
-import SchubertCounting.SchubertHardness.PieriForwardLastCovers
-import SchubertCounting.SchubertHardness.PieriForwardJobCovers
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLastEndpoint
+public import SchubertCounting.SchubertHardness.PieriForwardLastCovers
+public import SchubertCounting.SchubertHardness.PieriForwardJobCovers
 
 /-! # Prefixes of the complete Pieri word
 
@@ -8,6 +10,8 @@ The first prefixes are exactly the disjoint job prefixes. After the job phase,
 the remaining prefixes are the descending G,B star prefixes with the computed
 job endpoint as their initial permutation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

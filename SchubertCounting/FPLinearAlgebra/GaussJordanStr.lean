@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.FPLinearAlgebra.GaussJordan
+module
+
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordan
 
 /-!
 # Gauss–Jordan elimination on codes
@@ -20,6 +22,8 @@ next matrix (`FieldCode.gjColS_matEnc`), so the string run computes the code of 
 
 * `FPLinearAlgebra.FieldCode.gjRunS_matEnc`: the string run computes the code of the run.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.SchubertEvaluation
-import SchubertCounting.SchubertIntersections.CellMinors
-import SchubertCounting.SchubertIntersections.RankBounds
+module
+
+public import SchubertCounting.SchubertIntersections.SchubertEvaluation
+public import SchubertCounting.SchubertIntersections.CellMinors
+public import SchubertCounting.SchubertIntersections.RankBounds
 
 /-!
 # Schubert orbit closures satisfy their rank bounds
@@ -15,6 +17,8 @@ therefore force the cell's rank matrix below that of the Schubert permutation.
 * `schubertSet_subset_rankBoundSet` applies it to every Schubert point.
 * `cellFlag_mem_schubertSet` includes the open affine cell in its orbit closure.
 -/
+
+@[expose] public section
 
 noncomputable section
 

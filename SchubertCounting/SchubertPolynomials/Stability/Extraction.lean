@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Stability.Ambient
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Ambient
 
 /-! # Extraction of Schubert polynomials by permutation operators
 
@@ -13,6 +15,8 @@ over every nontrivial commutative coefficient ring.
 The proof uses ambient stability and complementary relative lengths. It does not
 use a Schubert basis or positivity theorem.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

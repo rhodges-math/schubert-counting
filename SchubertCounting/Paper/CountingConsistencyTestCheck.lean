@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMembershipEncode
+module
+
+public import SchubertCounting.Paper.CountingMembershipEncode
 
 /-!
 # The conditions of Definition 2.38 on the code of a label
@@ -10,6 +12,8 @@ string `checkWord x D = 0^H D` (the integer `h = 0`). For the code of `(j, 𝓔)
 * `ancRead_check`, `magRead_check`: the anchors and the magnitudes (capped at `m + 1`) read back;
 * `anchorsOK_check_iff`: `AnchorsOK` is the count of the classes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

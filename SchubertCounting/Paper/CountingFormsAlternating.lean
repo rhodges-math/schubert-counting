@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormsTarget
+module
+
+public import SchubertCounting.Paper.CountingFormsTarget
 
 /-!
 # The entry form of the alternating tensor
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFormsTarget
 `altForm_apply` is the entry form of the alternating tensor `π_g η = r₀(g η) g - g r₀(η g)`:
 `(π_g η)_{ij} = ∑_{k,l} (sgn(k - i) + sgn(l - j)) g_{il} η_{lk} g_{kj}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -31,7 +35,7 @@ theorem sgnDiff_of_gt {i k : Fin n} (h : k < i) : sgnDiff i k = -1 :=
 /-- The entries of `r₀(M)`: `r₀(M)_{ik} = sgn(k - i) M_{ik}`. -/
 theorem rzero_apply (M : Matrix (Fin n) (Fin n) α) (i k : Fin n) :
     rzero M i k = sgnDiff i k • M i k := by
-  rw [rzero, sub_apply, projGt_apply, projLt_apply]
+  rw [rzero, Matrix.sub_apply, projGt_apply, projLt_apply]
   rcases lt_trichotomy i k with h | rfl | h
   · simp [h, not_lt.mpr h.le, sgnDiff_of_lt h]
   · simp [sgnDiff]
@@ -42,8 +46,8 @@ theorem rzero_apply (M : Matrix (Fin n) (Fin n) α) (i k : Fin n) :
 theorem altForm_apply (g η : Matrix (Fin n) (Fin n) α) (i j : Fin n) :
     altForm g η i j =
       ∑ k, ∑ l, (sgnDiff i k + sgnDiff j l) • (g i l * η l k * g k j) := by
-  rw [altForm, sub_apply, mul_apply, mul_apply]
-  simp only [rzero_apply, mul_apply, Finset.smul_sum, Finset.sum_mul, Finset.mul_sum,
+  rw [altForm, Matrix.sub_apply, Matrix.mul_apply, Matrix.mul_apply]
+  simp only [rzero_apply, Matrix.mul_apply, Finset.smul_sum, Finset.sum_mul, Finset.mul_sum,
     smul_mul_assoc, mul_smul_comm]
   rw [Finset.sum_comm (f := fun l k => sgnDiff l j • (g i l * (η l k * g k j))),
     ← Finset.sum_sub_distrib]

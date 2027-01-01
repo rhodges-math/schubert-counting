@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChart
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChart
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # The normalized matrix chart of the Grassmannian
@@ -9,6 +11,8 @@ Mathlib's quotient-convention Grassmannian on which the selected coordinate
 images form a basis. The quotient is finite projective of the required
 stalk rank. No open immersion or chart-cover assertion is assumed here.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

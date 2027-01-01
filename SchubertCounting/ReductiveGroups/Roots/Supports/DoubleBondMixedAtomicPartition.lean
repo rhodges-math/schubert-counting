@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.DoubleBondAtomicPartition
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.DoubleBondAtomicPartition
 
 /-!
 # Double Bond Mixed Atomic Partition
 
 Occurrence compression in the two-distinct-tail-root case. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

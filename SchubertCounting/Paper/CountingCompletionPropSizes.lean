@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionSizeColumn
-import SchubertCounting.Paper.CountingCompletionNormalUnique
+module
+
+public import SchubertCounting.Paper.CountingCompletionSizeColumn
+public import SchubertCounting.Paper.CountingCompletionNormalUnique
 
 /-!
 # The size bounds of the least pair
@@ -20,6 +22,8 @@ The polynomial `P₁` (size of the systems of the auxiliary inverse) and the pre
 the generators of the least maximizing pair and the generic matrix substitution (`PrefixSumBound`);
 they are hypotheses here.
 -/
+
+@[expose] public section
 
 namespace Counting
 

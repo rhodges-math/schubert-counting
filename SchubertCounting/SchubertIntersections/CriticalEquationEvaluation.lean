@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.CellChartEvaluation
+module
+
+public import SchubertCounting.SchubertIntersections.CellChartEvaluation
 
 /-!
 # The regular critical equation evaluates to the polynomial Jacobian
@@ -7,6 +9,8 @@ At an cell-incidence point, regular cell entries and relative Borel
 entries recover the complete affine coordinate vector. Hence the global
 critical section evaluates to precisely the proved polynomial Jacobian.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankThreePivots
+module
+
+public import SchubertCounting.Paper.CountingRankThreePivots
 
 /-! # The increments of the rank-three pivot example -/
+
+@[expose] public section
 
 namespace Counting
 

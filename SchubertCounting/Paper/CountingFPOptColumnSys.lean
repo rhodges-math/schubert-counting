@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptRectRead
-import SchubertCounting.Paper.CountingFPOptColumnBasis
+module
+
+public import SchubertCounting.Paper.CountingFPOptRectRead
+public import SchubertCounting.Paper.CountingFPOptColumnBasis
 
 /-!
 # Selecting the input columns of a linear system
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptColumnBasis
 Only the input block changes when columns are retained, permuted, or replaced by zeros.
 The square and output blocks are reused verbatim.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

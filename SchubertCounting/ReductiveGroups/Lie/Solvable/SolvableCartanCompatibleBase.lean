@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanRootDecomposition
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootSumSeparator
-import SchubertCounting.ReductiveGroups.Roots.Inversions.BasePositiveClosure
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanRootDecomposition
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootSumSeparator
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.BasePositiveClosure
 
 /-!
 # Solvable Cartan Compatible Base
 
 The root support of a solvable Cartan-containing subalgebra
 selects a compatible base. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

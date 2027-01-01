@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedTowerDegrees
-import SchubertCounting.Paper.CountingFoldedSquareData
+module
+
+public import SchubertCounting.Paper.CountingFoldedTowerDegrees
+public import SchubertCounting.Paper.CountingFoldedSquareData
 
 /-! # Applying the folded proof to the generators chosen by the table algorithm -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

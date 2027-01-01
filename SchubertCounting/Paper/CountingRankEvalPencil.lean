@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankEvalBlocks
-import SchubertCounting.Paper.CountingRankStatements
-import Mathlib.Algebra.Group.Pi.Units
+module
+
+public import SchubertCounting.Paper.CountingRankEvalBlocks
+public import SchubertCounting.Paper.CountingRankStatements
+public import Mathlib.Algebra.Group.Pi.Units
 
 /-!
 # The common domain: a common invertible evaluation of affine pencils
@@ -18,6 +20,8 @@ the maximum normalized rank is `t = N + 1`, attained at a size `h ≤ N + 2`. Th
 `Y₀` to be invertible, and right multiplication by `I ⊗ Y₀⁻¹` gives the affine evaluation at
 `Zᵢ = Yᵢ Y₀⁻¹` (`dehomogenize`); each summand is a diagonal block of it.
 -/
+
+@[expose] public section
 
 namespace Counting
 

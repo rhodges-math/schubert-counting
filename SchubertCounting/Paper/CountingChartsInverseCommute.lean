@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseFactor
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseFactor
 
 /-!
 # Moving the upper factor of a lower representative (recovery of the chart parameters)
@@ -11,6 +13,8 @@ starting permutation (`upper_mul_factorProd_scan`). At a selected letter the ent
 vanishes because the scan omits exactly at an ascent. This lets the induction of the recovery of the
 chart parameters replace the shorter flag by the shorter product of the chart.
 -/
+
+@[expose] public section
 
 namespace Counting
 

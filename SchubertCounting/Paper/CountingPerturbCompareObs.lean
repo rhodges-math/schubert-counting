@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCompareShear
-import SchubertCounting.Paper.CountingChartsSolve
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareShear
+public import SchubertCounting.Paper.CountingChartsSolve
 
 /-! # Prefix solves of a rotated chart in the update square
 
@@ -10,6 +12,8 @@ observation `O` the update system `obsSys a z π O` has the shears of the chart 
 inputs in rows `z(0), …, z(l - 1)`, the pivot rows `π⁻¹(R)` and the observed row `π⁻¹(row)`, and
 **`observation_rot`** expresses the observation through it.
 -/
+
+@[expose] public section
 
 namespace Counting
 

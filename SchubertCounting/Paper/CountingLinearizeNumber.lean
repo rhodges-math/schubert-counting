@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLinearizeChart
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingLinearizeChart
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-! # Numbering the unknowns and the equations of `Lin(Σ)`
 
@@ -13,6 +15,8 @@ update.
 * `eqnOf`: the equations, as the lower positions and the updates.
 * `eqnNum`, `eqnFin`: the number of an equation.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

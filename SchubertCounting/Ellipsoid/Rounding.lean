@@ -1,8 +1,12 @@
-import SchubertCounting.Ellipsoid.Basic
-import SchubertCounting.LinearProgramming.Matrix.HadamardBound
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Algebra.Order.Star.Real
+module
+
+public import SchubertCounting.Ellipsoid.Basic
+public import SchubertCounting.LinearProgramming.Matrix.HadamardBound
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Algebra.Order.Monovary
+public import Mathlib.Data.Multiset.Fintype
 
 /-!
 # Rounding the ellipsoid
@@ -26,6 +30,8 @@ Let `B` be symmetric with `λ ‖u‖² ≤ uᵀ B u` for all `u`, `λ > 0`, and
 
 * `Ellipsoid.form_add_ge`, `Ellipsoid.det_add_le`, `Ellipsoid.mem_ellipsoid_of_round`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

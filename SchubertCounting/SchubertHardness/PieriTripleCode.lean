@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriNaturalKeyFP
-import SchubertCounting.Encodings.PermutationCodeWrite
+module
+
+public import SchubertCounting.SchubertHardness.PieriNaturalKeyFP
+public import SchubertCounting.Encodings.PermutationCodeWrite
 
 /-! # The external code of the Pieri triple
 
 Adding one to the three natural readers gives the external positive-entry encoding.
 -/
+
+@[expose] public section
 
 noncomputable section
 

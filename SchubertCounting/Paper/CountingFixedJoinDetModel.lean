@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinDetWeighted
-import SchubertCounting.Paper.CountingFixedJoinDetScalarEntry
-import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetWeighted
+public import SchubertCounting.Paper.CountingFixedJoinDetScalarEntry
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
 
 /-! # Applying signed scalar correctness to every determinant prefix -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

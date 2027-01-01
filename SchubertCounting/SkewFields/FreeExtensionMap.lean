@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.FreeExtension
-import SchubertCounting.SkewFields.Constants
+module
+
+public import SchubertCounting.SkewFields.FreeExtension
+public import SchubertCounting.SkewFields.Constants
 
 /-!
 # Extending coefficients in successive free groups
@@ -8,6 +10,8 @@ A homomorphism of coefficient division rings acts coefficientwise on the
 series and preserves the rational division subring. In the two-group field it
 maps both families of letters to the corresponding families of letters.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -42,7 +46,9 @@ namespace FreeExtension
 variable {E F ι : Type*} [DivisionRing E] [DivisionRing F]
   [LinearOrder ι] [WellFoundedLT ι]
 
-private theorem map_mem (φ : E →+* F) {x : MNSeries (CostGroup ι 0) E}
+/-- Mapping coefficients by `φ` sends the free extension over `E` into the free extension
+over `F`. -/
+theorem map_mem (φ : E →+* F) {x : MNSeries (CostGroup ι 0) E}
     (hx : x ∈ freeExtension E ι) : MNSeries.mapCoeffHom φ x ∈ freeExtension F ι := by
   suffices freeExtension E ι ≤ (freeExtension F ι).comap (MNSeries.mapCoeffHom φ) from this hx
   apply Subfield.closure_le.mpr

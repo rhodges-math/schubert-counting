@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
-import Mathlib.LinearAlgebra.Basis.Defs
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
+public import Mathlib.LinearAlgebra.Basis.Defs
 
 /-!
 # A monomial basis of the Artin span
@@ -21,6 +23,8 @@ It is defined over any commutative semiring, without a nontriviality assumption.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

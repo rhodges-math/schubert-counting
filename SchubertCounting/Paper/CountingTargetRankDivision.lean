@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingTargetBasesDivision
-import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
-import SchubertCounting.Paper.CountingValueLatticeFamilies
+module
+
+public import SchubertCounting.Paper.CountingTargetBasesDivision
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
+public import SchubertCounting.Paper.CountingValueLatticeFamilies
 
 /-! # Lemma 4.21 over a valued division ring
 
@@ -9,6 +11,8 @@ two lists of tensor factors of `Θ = Θ_ex(g) + ∑ δ_i ⊗ δ_i` in (4.18) are
 `Θ` has rank `N`. The rank follows as in the paper: the two lists are rationally independent
 and generate the same lattice, so the matrix of `Θ` in one of them is unimodular.
 -/
+
+@[expose] public section
 
 namespace Counting
 

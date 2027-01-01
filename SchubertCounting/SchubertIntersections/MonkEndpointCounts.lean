@@ -1,7 +1,11 @@
-import Mathlib.Data.Set.Card.Arithmetic
-import SchubertCounting.SchubertIntersections.MonkEndpointParameters
+module
+
+public import Mathlib.Data.Set.Card.Arithmetic
+public import SchubertCounting.SchubertIntersections.MonkEndpointParameters
 
 /-! # Disjoint Schubert intersections at the two pencil endpoints -/
+
+@[expose] public section
 
 noncomputable section
 

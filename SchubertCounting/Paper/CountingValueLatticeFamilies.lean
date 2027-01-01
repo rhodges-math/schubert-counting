@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeTensor
-import SchubertCounting.Paper.CountingValueLatticeLabel
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeTensor
+public import SchubertCounting.Paper.CountingValueLatticeLabel
 
 /-! # Index comparison for two tensor presentations in a common subspace -/
+
+@[expose] public section
 
 namespace Counting
 

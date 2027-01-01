@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeSquareDet
-import SchubertCounting.Paper.CountingLabelSpace
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareDet
+public import SchubertCounting.Paper.CountingLabelSpace
 
 /-!
 # The square system of the two charts
@@ -15,6 +17,8 @@ the shears of `Y(y)⁻¹` processed in product order, the reverse of the chart o
   `S` times the first `t` steps.
 * `chartCols a' z`: the column system of the second chart; `chartY q`: the parameters `y_g`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

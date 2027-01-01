@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyLength
-import Mathlib.Data.List.Chain
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyLength
+public import Mathlib.Data.List.Chain
 
 /-!
 # Contextual braid moves between simple words
@@ -8,6 +10,8 @@ A move replaces a full alternating braid word in a specified prefix and
 suffix. Its reflexive transitive closure records a finite sequence of such
 replacements; neither relation is defined by equality of products.
 -/
+
+@[expose] public section
 
 noncomputable section
 

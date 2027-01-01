@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingDiagramMoves
-import SchubertCounting.Paper.CountingTargetBasesDivision
-import SchubertCounting.Paper.CountingValueLatticeFamilies
-import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
-import SchubertCounting.Paper.CountingTensorFactorSpans
-import SchubertCounting.Paper.CountingFormulaDimension
+module
+
+public import SchubertCounting.Paper.CountingDiagramMoves
+public import SchubertCounting.Paper.CountingTargetBasesDivision
+public import SchubertCounting.Paper.CountingValueLatticeFamilies
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
+public import SchubertCounting.Paper.CountingTensorFactorSpans
+public import SchubertCounting.Paper.CountingFormulaDimension
 
 /-! # Corollary 4.46 by the unitriangular change of basis
 
@@ -15,6 +17,8 @@ with the `α`. Modulo the parameter lattice the reflections only permute entries
 be replaced by the `ν(Λ_ii)`. Comparing determinants with the first line of (4.45), whose two
 lists are `ℤ`-bases of `Γ₀` by Lemma 4.21, gives the equal indices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

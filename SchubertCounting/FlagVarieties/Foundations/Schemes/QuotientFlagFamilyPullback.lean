@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
 
 /-!
 # Pullback of quotient-sheaf flags
@@ -8,6 +10,8 @@ along an arbitrary scheme morphism. Pointwise fixed-rank frames pull back
 to inverse-image opens; no flatness or generic kernel-exactness premise is
 used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

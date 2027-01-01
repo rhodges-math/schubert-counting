@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
 
 /-! # Unique selected polynomial parameters of a quotient -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

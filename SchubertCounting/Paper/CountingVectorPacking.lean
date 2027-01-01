@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorsRadix
+module
+
+public import SchubertCounting.Paper.CountingVectorsRadix
 
 /-!
 # The packing of Corollary 6.13
@@ -14,6 +16,8 @@ lexicographic order on this range, and `γ` is read back from these `N` digits.
 * `pack_eq_digitVal`, `shift_eq_digitVal`: `λ(γ) + (β^N - 1)/2` is read from the shifted digits.
 * `unpack`, `unpack_pack`: decoding.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

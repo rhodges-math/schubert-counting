@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveFractionScaling
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveFractionScaling
 
 /-!
 # Full scheme-morphism invariance under a common unit
@@ -9,6 +11,8 @@ and equality on the source open cover yields equality of scheme morphisms.
 Global coprimality is an explicit hypothesis of the ordered-pair
 construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

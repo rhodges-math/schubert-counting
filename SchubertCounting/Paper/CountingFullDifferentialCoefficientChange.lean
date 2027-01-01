@@ -1,7 +1,17 @@
-import SchubertCounting.Paper.CountingFullDifferentialTriangularTensor
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialTriangularTensor
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /-! # Reindexing and integral changes of the differential tensor -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

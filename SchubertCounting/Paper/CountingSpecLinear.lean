@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferTensor
-import SchubertCounting.Paper.CountingSpecDefs
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferTensor
+public import SchubertCounting.Paper.CountingSpecDefs
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 
 /-! # Gauss valuations of linear forms in the anchor coordinates
 
@@ -14,6 +16,8 @@ with `ν(q) = W` and `ν(t_a) = T_a`:
   `ν(∑_a c_a t_a) = min_a {ν(c_a) + T_a}`.
 -/
 
+@[expose] public section
+
 namespace Counting.Spec
 
 open MvPolynomial Finset GaussSeries
@@ -22,7 +26,8 @@ noncomputable section
 
 variable (K : Type*) [Field K] (σ A : Type*)
 
-private theorem inl_injective :
+/-- The map `K[q] → K(q,t)` induced by `q ↦ q` is injective. -/
+theorem inl_injective :
     Function.Injective ((algebraMap (MvPolynomial (σ ⊕ A) K)
       (FractionRing (MvPolynomial (σ ⊕ A) K))).comp
         (rename (R := K) (Sum.inl : σ → σ ⊕ A)).toRingHom) := by

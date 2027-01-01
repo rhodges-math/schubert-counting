@@ -1,9 +1,22 @@
-import SchubertCounting.Paper.CountingConormalAffineOver
-import Mathlib.AlgebraicGeometry.Limits
-import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import SchubertCounting.Paper.CountingConormalAffineOver
+public import Mathlib.AlgebraicGeometry.Limits
+public import Mathlib.CategoryTheory.Limits.Constructions.Over.Basic
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.CategoryTheory.Discrete.StructuredArrow
+public import Mathlib.CategoryTheory.Limits.Final.Connected
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
+public import Mathlib.CategoryTheory.Products.Associator
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Topology.UniformSpace.Compact
 
 /-! # Products of affine spaces using disjoint polynomial variables -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -27,7 +40,9 @@ def affineSpaceOverProjection (j : J) :
 def affineSpaceOverFan : Fan (affineSpaceOverFamily k d) :=
   Fan.mk (affineSchemeOver k (MvPolynomial (Σ j, d j) k)) (affineSpaceOverProjection k d)
 
-private def affineSpaceOverFanLift (s : Fan (affineSpaceOverFamily k d)) :
+/-- The morphism to the affine space on all variables whose coordinates are read off the legs of a
+fan. -/
+def affineSpaceOverFanLift (s : Fan (affineSpaceOverFamily k d)) :
     s.pt ⟶ affineSchemeOver k (MvPolynomial (Σ j, d j) k) :=
   let _ := overGlobalAlgebra k s.pt
   affineOverFromGlobal k (MvPolynomial.aeval fun p : Σ j, d j =>

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
 
 /-!
 # Base change of the principal presentation cover
@@ -7,6 +9,8 @@ The principal elements and matrices extend along the given scalar tower.
 The resulting cover presents the scalar-extended quotient, without
 flatness. This is the cover used to compare the full scheme morphisms.
 -/
+
+@[expose] public section
 
 noncomputable section
 

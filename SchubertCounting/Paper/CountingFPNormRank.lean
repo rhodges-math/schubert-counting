@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-!
 # The rank queries of the normalized-rank algorithm and of the leading-data test
@@ -22,6 +24,8 @@ for the maximum normalized rank. The same rank decides invertibility of a square
   covers;
 * `Counting.FPNormRank.normInvS_iff`, `Counting.FPNormRank.normInvS_FP`: the invertibility test.
 -/
+
+@[expose] public section
 
 namespace Counting
 

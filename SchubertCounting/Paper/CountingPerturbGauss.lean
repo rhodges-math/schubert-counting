@@ -1,7 +1,15 @@
-import SchubertCounting.Paper.CountingPerturbValued
-import Mathlib.Data.Finsupp.MonomialOrder
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Basic
+module
+
+public import SchubertCounting.Paper.CountingPerturbValued
+public import Mathlib.Data.Finsupp.MonomialOrder
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # The Gauss valuation
@@ -13,6 +21,8 @@ of a polynomial (`⊤` at `0`). It is a valuation (`gaussVal`): the value of a p
 of the values (Gauss's lemma), proved through the extreme least terms in a monomial order
 (`gaussFun_mul`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

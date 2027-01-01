@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialLift
-import SchubertCounting.FlagVarieties.Charts.Cover
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialLift
+public import SchubertCounting.FlagVarieties.Charts.Cover
 
 /-! # Faithfulness of retained quotient points -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorValuationClear
-import SchubertCounting.Paper.CountingScalarBlocks
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationClear
+public import SchubertCounting.Paper.CountingScalarBlocks
 
 /-!
 # The claims (6.14) and (6.15) in the proof of Corollary 6.13
@@ -16,6 +18,8 @@ substitutions `Z_i ↦ q_i Z_i` and `Z_i ↦ π^{a_i} Z_i` preserve invertibilit
 * `monomial_valuation_bound`, `monomial_valuation_difference`: **(6.15)**.
 * `isUnit_qSquare_iff_initial`, `isUnit_substitutions`: invertibility is preserved.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

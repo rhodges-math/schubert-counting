@@ -1,8 +1,40 @@
-import SchubertCounting.Paper.CountingConormalDifferentialRank
-import SchubertCounting.Paper.CountingConormalOneForm
-import TauCeti.RingTheory.KrullDimension.FiniteType
+module
+
+public import SchubertCounting.Paper.CountingConormalDifferentialRank
+public import SchubertCounting.Paper.CountingConormalOneForm
+public import TauCeti.RingTheory.KrullDimension.FiniteType
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Ideal
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.Tactic.MoveAdd
+public import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+public import TauCeti.RingTheory.Catenary
+public import TauCeti.RingTheory.Congruence.Ring
+public import TauCeti.RingTheory.Ideal.Height
+public import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
+public import TauCeti.RingTheory.Ideal.Quotient.Operations
+public import TauCeti.RingTheory.KrullDimension.Basic
+public import TauCeti.Topology.Homeomorph.SetCongr
+public import TauCeti.Topology.KrullDimension.ClosedCover
 
 /-! # Dimension of irreducible subvarieties in cotangent charts -/
+
+@[expose] public section
 
 open KaehlerDifferential
 

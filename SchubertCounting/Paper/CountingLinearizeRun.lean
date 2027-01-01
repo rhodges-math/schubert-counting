@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeDef
+module
+
+public import SchubertCounting.Paper.CountingLinearizeDef
 
 /-! # The update equations of `Lin(Σ)` determine the auxiliary unknowns
 
@@ -14,6 +16,8 @@ introduced: each update replaces the value in its position `r_tgt` by `r_tgt - x
 * `UpdEqs`, `eq_run_of_updEqs`: every solution of the update equations is `run U g` for its
   values `g` of the `g_ab`.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

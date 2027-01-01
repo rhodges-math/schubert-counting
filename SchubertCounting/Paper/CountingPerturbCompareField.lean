@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbConjChart
-import SchubertCounting.Paper.CountingPerturbCenter
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjChart
+public import SchubertCounting.Paper.CountingPerturbCenter
 
 /-! # The coefficient field of the chart formulas
 
@@ -14,6 +16,8 @@ the field `ℂ(q)`.
 * `anchor_eq_of_sub_mem_span`: two anchors whose values differ by an element of the span of the
   parameter values `W` (2.37) coincide (the anchor values are independent modulo `span W`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

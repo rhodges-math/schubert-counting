@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankTabField
-import SchubertCounting.Paper.CountingLetterRankFullBase
-import SchubertCounting.FPFields.TowerCoordinateBlocks
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabField
+public import SchubertCounting.Paper.CountingLetterRankFullBase
+public import SchubertCounting.FPFields.TowerCoordinateBlocks
 
 /-! # Executable descent of a working-field substitution to the base field
 
@@ -8,6 +10,8 @@ An entry of the descended tuple is one relative coordinate of an original
 entry times a basis vector. Multiplication is the coded working-field
 operation and the relative coordinate is a block of its output.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank.TabRankShape
 
@@ -78,7 +82,9 @@ theorem regularSubstitutionS_code (b : Module.Basis (Fin S) (Q.base.K z) (Q.work
   have hj₂ : j % S < S := mod_lt_of_lt_mul' hj
   change Q.regularSubstitutionEntryS z (subCode Q.working z e h Y) h f i j =
     Q.base.enc z (yAt (fun l => regularSubMatrix b (Y l)) f i j)
-  rw [regularSubstitutionEntryS, ryS_subCode Y hf hi₁ hj₁]
+  rw [regularSubstitutionEntryS]
+  dsimp only
+  rw [ryS_subCode Y hf hi₁ hj₁]
   rw [yAt, dite_eq_left ⟨hf, hi₁, hj₁⟩, hBasis ⟨j % S, hj₂⟩,
     Q.working.mul_enc, hCoeff _ ⟨i % S, hi₂⟩,
     yAt, dite_eq_left ⟨hf, hi, hj⟩]

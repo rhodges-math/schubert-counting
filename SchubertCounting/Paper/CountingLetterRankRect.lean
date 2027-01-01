@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankTensor
-import SchubertCounting.Paper.CountingRankRoundMain
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTensor
+public import SchubertCounting.Paper.CountingRankRoundMain
 
 /-! # Rank bounds for rectangular tensor substitutions
 
@@ -7,6 +9,8 @@ Embed a rectangular pencil as the only populated block of a square pencil.
 Padding does not change its generic rank, and its tensor substitution appears
 as a submatrix of the substituted square.
 -/
+
+@[expose] public section
 
 namespace Counting
 

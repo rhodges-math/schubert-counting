@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionBound
-import SchubertCounting.SkewFields.TightClosure
+module
+
+public import SchubertCounting.Paper.CountingCompletionBound
+public import SchubertCounting.SkewFields.TightClosure
 
 /-!
 # Rank of a partially specified Hankel matrix
@@ -19,6 +21,8 @@ most `r`.
 The primary value of a word is `Counting.wordRho a w = ρ_a([w])`. The lemma holds for any field
 extension `K` of `𝕜`, finite or not, and any `V` closed under derivatives.
 -/
+
+@[expose] public section
 
 namespace Counting
 

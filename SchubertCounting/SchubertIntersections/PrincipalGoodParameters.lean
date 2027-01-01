@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.IntersectionFibers
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
-import SchubertCounting.PolynomialSystems.NonzeroLocus
+module
+
+public import SchubertCounting.SchubertIntersections.IntersectionFibers
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+public import SchubertCounting.PolynomialSystems.NonzeroLocus
 
 /-!
 # Connected principal opens of good matrix parameters
@@ -9,6 +11,8 @@ A nonzero polynomial in the matrix entries defines a nonempty path-connected
 open of general-linear pairs. If that open avoids the exceptional locus, the
 finite Schubert-intersection cardinality is constant throughout it.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +72,7 @@ theorem schubertIntersectionCard_eq_on_open {n : ℕ}
       Nat.card (schubertIntersectionSet u v w kl) := by
   let inclusion : polynomialParameterOpen p →
       ↥((exceptionalParameters u v w hbalanced)ᶜ) := fun x => ⟨x.val, hgood x.prop⟩
-  have hc : Continuous inclusion := continuous_subtype_val.subtype_mk _
+  have hc : Continuous inclusion := continuous_subtypeVal.subtype_mk _
   have hlocal := (schubertIntersectionCard.locallyConstant u v w hbalanced).comp_continuous hc
   have : PathConnectedSpace (polynomialParameterOpen p) :=
     isPathConnected_iff_pathConnectedSpace.mp (isPathConnected_polynomialParameterOpen hp)

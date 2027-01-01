@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionElementary
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionElementary
 
 /-!
 # One-step upper-triangular pivot elimination
@@ -8,6 +10,8 @@ a chosen entry to its right in row `r`.  An upper-triangular row operation
 clears a chosen entry above it in column `c`.  The lemmas record the
 unchanged columns and rows needed to iterate these steps.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

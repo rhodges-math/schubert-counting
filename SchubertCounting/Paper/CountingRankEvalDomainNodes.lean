@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankEvalIdent
+module
+
+public import SchubertCounting.Paper.CountingRankEvalIdent
 
 /-!
 # Inverse nodes and definedness at matrices (for the common domain)
@@ -15,6 +17,8 @@ inverses are invertible. Here:
   is invertible at the generic matrices of size `ℓ` (its determinant is a polynomial in the
   entries, nonzero at `Z`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

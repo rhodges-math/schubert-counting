@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCompletionRep
-import SchubertCounting.Paper.CountingCompletionCanon
-import SchubertCounting.SkewFields.InverseCollect
-import SchubertCounting.SkewFields.CanonicalCompute
+module
+
+public import SchubertCounting.Paper.CountingCompletionRep
+public import SchubertCounting.Paper.CountingCompletionCanon
+public import SchubertCounting.SkewFields.InverseCollect
+public import SchubertCounting.SkewFields.CanonicalCompute
 
 /-!
 # The canonical completion as a group series
@@ -19,6 +21,8 @@ of the block `i` (`Counting.oldStart`).
   well-defined group series, and `Counting.wordCoeff_canonSeries`: its coefficient function is the
   canonical completion `Counting.canonCompletion` (the reduction filter of the representation).
 -/
+
+@[expose] public section
 
 namespace Counting
 

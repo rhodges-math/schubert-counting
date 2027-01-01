@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsSolve
+module
+
+public import SchubertCounting.Paper.CountingChartsSolve
 
 /-!
 # Observations at pivots, and adjoining a row (recovery of the chart parameters)
@@ -17,6 +19,8 @@ invertible block in row `ρ`, then solving `[A | U]` with the row `ρ` adjoined 
 rows gives the solve of `A` in the old columns (`solveCols_snocCol`). This is the step "a prefix
 solve there is a full prefix solve with the last row adjoined".
 -/
+
+@[expose] public section
 
 namespace Counting
 

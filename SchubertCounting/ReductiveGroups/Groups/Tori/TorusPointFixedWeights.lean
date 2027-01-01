@@ -1,13 +1,21 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
-import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
-import TauCeti.Algebra.Coalgebra.Comodule.PointAction
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
+public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
+public import TauCeti.Algebra.Coalgebra.Comodule.PointAction
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.CounitPoints
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Representation
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Torus Point Fixed Weights
 
 The identity-character space of a split-torus action is its
 pointwise fixed tangent subspace. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -27,7 +35,7 @@ theorem TorusPointFixedWeights.mem_one_iff_fixed_points
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     d ∈ affineGroupCharacterWeightSpace π 1 ↔
       ∀ g : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K),
-        affineGroupAdjointRepresentation (TauCeti.AlgHom.mapDomain π g) d = d := by
+        affineGroupAdjointRepresentation (BialgHom.mapDomain π g) d = d := by
   constructor
   · intro hd g
     rw [AffineGroupAdjoint.eq_character_of_mem_weight π 1 g d hd]
@@ -47,8 +55,8 @@ theorem TorusPointFixedWeights.mem_one_iff_fixed_points
       let pg : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K) :=
         WithConv.toConv g
       have hconj := Derivation.tangentScalarExtensionEquiv_adjointComodule_endOfPoint
-        (CommAlgCat.of K K) (TauCeti.AlgHom.mapDomain π pg) (1 ⊗ₜ[K] f)
-      rw [show (TauCeti.AlgHom.mapDomain π pg).ofConv =
+        (CommAlgCat.of K K) (BialgHom.mapDomain π pg) (1 ⊗ₜ[K] f)
+      rw [show (BialgHom.mapDomain π pg).ofConv =
         g.comp π.toAlgHom by rfl] at hconj
       apply (Derivation.tangentScalarExtensionEquiv (R := K) (A := B) (B := K)).injective
       rw [hconj]
@@ -72,7 +80,7 @@ theorem TorusPointFixedWeights.mem_one_iff_fixed_points
       (TauCeti.Comodule.coact_eq_tmul_one_iff_forall_endOfPoint_tmul_eq f).mpr hpoint
     change f ∈ Derivation.adjointWeightSpace π 1
     rw [Derivation.mem_adjointWeightSpace]
-    change (TensorProduct.map LinearMap.id (π : B →ₗc[K] _).toLinearMap
+    change (TensorProduct.map LinearMap.id π.toCoalgHom.toLinearMap
       (TauCeti.Comodule.coact (R := K) (C := B) (M :=
         Module.Dual K (TauCeti.Bialgebra.CotangentSpace K B)) f)) =
       f ⊗ₜ[K] (1 : MonoidAlgebra K (Multiplicative (ι →₀ ℤ))) at hcoact

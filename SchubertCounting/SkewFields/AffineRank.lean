@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.Pencil
-import SchubertCounting.SkewFields.Closure
-import SchubertCounting.SkewFields.Deletion
+module
+
+public import SchubertCounting.SkewFields.Pencil
+public import SchubertCounting.SkewFields.Closure
+public import SchubertCounting.SkewFields.Deletion
 
 /-! # The rank of an affine pencil over the free skew field
 
@@ -13,6 +15,8 @@ kernel columns: the kernel lies in `L 𝒩` (`SkewFields.mem_spanCol_of_coeffVec
 to `A f = 0` gives `A J f = -Bᵢ f(ε)` (`SkewFields.delCol_mulVec`), and the constant term gives
 `B₀ L ⊆ ∑ᵢ Bᵢ L` (`SkewFields.coeffVec_mulVec`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

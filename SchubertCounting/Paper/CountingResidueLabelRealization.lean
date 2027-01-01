@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # Realizing the valuation vector of a label -/
+
+@[expose] public section
 
 namespace Counting
 

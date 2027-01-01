@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipEncode
-import SchubertCounting.Encodings.TokenReconstruction
+module
+
+public import SchubertCounting.Paper.CountingMembershipEncode
+public import SchubertCounting.Encodings.TokenReconstruction
 
 /-!
 # The witness code of §6.4
@@ -20,6 +22,8 @@ and the code is padded with zeros to a fixed length.
   exactly one encoding.
 * `length_labelBits_le`: the code of a pair has at most `3 (N + 1)^5` bits.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

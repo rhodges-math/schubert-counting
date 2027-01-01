@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
 
 /-! # Integral roots and torus characters
 
@@ -16,6 +18,8 @@ lattice into the character lattice and preserves the ranks of selected root span
 * `rootCharacterMap_root`: the root-lattice map sends each root to its character.
 * `rootCharacterMap_injective`: the root-lattice map is injective.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

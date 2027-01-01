@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedTupleData
-import SchubertCounting.Paper.CountingFoldedScalar
-import SchubertCounting.Paper.CountingUniversalTupleReflect
+module
+
+public import SchubertCounting.Paper.CountingFoldedTupleData
+public import SchubertCounting.Paper.CountingFoldedScalar
+public import SchubertCounting.Paper.CountingUniversalTupleReflect
 
 /-! # The computed binary tuple has the uniform fixed-substitution guarantee -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

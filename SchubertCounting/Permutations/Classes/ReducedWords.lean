@@ -1,6 +1,8 @@
-import SchubertCounting.Permutations.Statistics.Inversions
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
+
+public import SchubertCounting.Permutations.Statistics.Inversions
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! # Adjacent words and reduced expressions
 
@@ -19,6 +21,8 @@ import Mathlib.Algebra.BigOperators.Group.List.Basic
 Multiplication composes functions. Letters are positive integers, and right multiplication
 exchanges positions. A reduced word has length equal to the inversion count.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

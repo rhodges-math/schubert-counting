@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentChart
-import SchubertCounting.Paper.CountingShearsChart
+module
+
+public import SchubertCounting.Paper.CountingTangentChart
+public import SchubertCounting.Paper.CountingShearsChart
 
 /-!
 # The diagonal action on the charts
@@ -16,6 +18,8 @@ the infinitesimal form of this statement.
   `diag(L) X(q) = X(q') diag(L)` with `q'_j = L_{c_j} q_j L_{p_j}⁻¹` at the root of the `j`th
   shear.
 -/
+
+@[expose] public section
 
 namespace Counting
 

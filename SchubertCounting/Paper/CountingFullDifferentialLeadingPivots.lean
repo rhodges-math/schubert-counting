@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotValues
-import SchubertCounting.Paper.CountingChartsSolve
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotValues
+public import SchubertCounting.Paper.CountingChartsSolve
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-! # Intrinsic logarithmic pivots from consecutive leading determinants -/
+
+@[expose] public section
 
 namespace Counting
 

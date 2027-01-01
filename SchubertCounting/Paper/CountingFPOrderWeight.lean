@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPMagnusCost
-import SchubertCounting.Paper.CountingSkewLayers
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusCost
+public import SchubertCounting.Paper.CountingSkewLayers
 
 /-!
 # Primary values of canonical states
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingSkewLayers
 State words and terminal entries are read from the canonical code. The primary value of
 the first state with a nonzero terminal entry gives the least value of the series.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -56,7 +60,9 @@ theorem letterWeightS_code {W g l : ℕ} (a : Fin g → ℤ) (hl : l < 2 * g) :
     letterWeightS W (vecStr W (padVec a) g) l =
       word W (rho a (FreeGroup.mk [letOf l hl])) := by
   have hi : l / 2 < g := by omega
-  rw [letterWeightS, blockOf_vecStr hi, padVec, dite_eq_left hi, rho_mk_eq_costSum]
+  rw [letterWeightS]
+  dsimp only
+  rw [blockOf_vecStr hi, padVec, dite_eq_left hi, rho_mk_eq_costSum]
   by_cases h : l % 2 = 0 <;> simp [h, costSum, letOf, wneg_word]
 
 /-- Reading the primary value of a signed letter is polynomial-time. -/

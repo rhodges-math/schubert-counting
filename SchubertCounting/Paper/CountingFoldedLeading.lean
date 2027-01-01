@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFoldedInterpolation
+module
+
+public import SchubertCounting.Paper.CountingFoldedInterpolation
 
 /-! # Leading degrees of folded products
 
@@ -6,6 +8,8 @@ Multiplication by the folded polynomial matrix is injective when its row degrees
 give distinct powers of the folding scalar. The leading coefficient of its action
 on a bounded polynomial column is controlled by a Vandermonde matrix.
 -/
+
+@[expose] public section
 
 namespace Counting
 

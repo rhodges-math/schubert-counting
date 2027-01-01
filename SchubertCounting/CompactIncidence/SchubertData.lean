@@ -1,14 +1,18 @@
-import SchubertCounting.CompactIncidence.IncidenceMap
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
-import Mathlib.Data.Matrix.PEquiv
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.CompactIncidence.IncidenceMap
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
+public import Mathlib.Data.Matrix.PEquiv
+public import Mathlib.Tactic.Ring
 
 /-! # The canonical Schubert word data
 
 The first two words represent `w₀u` and `w₀v`; the third represents `w`.
 The permutation frame sends the standard column `e_j` to `e_(σ j)`.
 -/
+
+@[expose] public section
 
 namespace CompactIncidence
 

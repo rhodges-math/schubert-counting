@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialExistLift
+module
+
+public import SchubertCounting.Paper.CountingDifferentialExistLift
 
 /-!
 # Triangular algebra for the first-order solution (the differential identity)
@@ -10,6 +12,8 @@ Two facts used to solve the linearized system of the three charts in every lower
 * conjugation by `P_{w₀}` exchanges upper and lower matrices (`isLowerTri_rev_conj_upper`,
   `isStrictUpper_rev_conj`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

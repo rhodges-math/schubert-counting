@@ -1,5 +1,10 @@
-import SchubertCounting.Paper.CountingNewtonCorrection
-import Mathlib.Topology.MetricSpace.Contracting
+module
+
+public import SchubertCounting.Paper.CountingNewtonCorrection
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Dynamics.FixedPoints.Topology
 
 /-!
 # Multivariate Newton lifting over a complete real-valued field
@@ -8,6 +13,8 @@ The fixed-Jacobian Newton map preserves a closed sup-norm ball inside the
 open unit ball and is a contraction there. The same estimate proves
 uniqueness throughout the open unit ball around the initial point.
 -/
+
+@[expose] public section
 
 namespace Counting.RealHensel
 

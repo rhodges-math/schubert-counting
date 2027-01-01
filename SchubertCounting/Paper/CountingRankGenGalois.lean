@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankGenField
-import SchubertCounting.Paper.CountingDigitsTrialOpt
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import SchubertCounting.Paper.CountingRankGenField
+public import SchubertCounting.Paper.CountingDigitsTrialOpt
+public import Mathlib.FieldTheory.Finite.GaloisField
 
 /-!
 # Leastness after extending constants (for the least maximizing pair)
@@ -21,6 +23,8 @@ descends (`subset_extendSet_desc`) to a pair over `𝔻` attaining `d`, which co
 * `extendSet_subset_K`: **leastness over `K`**.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open SkewFields Matrix
@@ -28,7 +32,8 @@ open SkewFields Matrix
 variable {k : Type} [Field k] {r s : ℕ} {K : Type} [Field K] [Algebra k K]
 
 /-- The conjugate `τ(V)` of a set of columns over `𝔻_K`. -/
-def galImg (τ : K ≃ₐ[k] K) (V : Set (Fin s → Laur (SkewD K r))) : Set (Fin s → Laur (SkewD K r)) :=
+noncomputable def galImg (τ : K ≃ₐ[k] K) (V : Set (Fin s → Laur (SkewD K r))) :
+    Set (Fin s → Laur (SkewD K r)) :=
   galVec τ '' V
 
 /-- `τ τ⁻¹ = 1` on columns. -/

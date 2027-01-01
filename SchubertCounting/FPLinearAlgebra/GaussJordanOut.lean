@@ -1,6 +1,8 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanStr
-import SchubertCounting.FPLinearAlgebra.GaussJordanRank
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolve
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanStr
+public import SchubertCounting.FPLinearAlgebra.GaussJordanRank
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolve
 
 /-!
 # Rank, kernel basis and solutions on codes
@@ -17,6 +19,8 @@ The mathematical statements in terms of the input matrix are `FPLinearAlgebra.ro
 `FPLinearAlgebra.eq_sum_kerMat`, `FPLinearAlgebra.solves_of_free` and
 `FPLinearAlgebra.not_solves_of_piv`.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

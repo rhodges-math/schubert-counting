@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Pivot
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Pivot
 
 /-! # The output basis (7.49)
 
@@ -9,6 +11,8 @@ the basis changes `P`, `Q` of Lemma 7.45 can be chosen with `η_r Q = π^{d_r} e
 `exists_intUnit_row`, `exists_intUnit_col` are integral with integral inverses, so they keep
 `P A Q` integral and `\overline{P A Q}(T)` invertible.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

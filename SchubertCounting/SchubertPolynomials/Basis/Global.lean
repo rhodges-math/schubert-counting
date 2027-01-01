@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Basis.Finite
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.Finite
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 /-!
 # The global Schubert basis
@@ -19,6 +21,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 Every polynomial lies in one finite Artin span. The finite basis theorem therefore
 gives global spanning.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

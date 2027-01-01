@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForest
+module
+
+public import SchubertCounting.Paper.CountingRankForest
 
 /-! # Completeness turns certified local scalar cache equations into a register equality -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

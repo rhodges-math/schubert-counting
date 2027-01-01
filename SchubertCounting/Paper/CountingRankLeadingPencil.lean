@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankLeadingTheta
-import SchubertCounting.Paper.CountingRankFiniteDet
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankLeadingTheta
+public import SchubertCounting.Paper.CountingRankFiniteDet
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # `H_ℓ(θ)`, `E_{0,ℓ}(θ)` and `Σ_ℓ` as evaluations (for the leading-data test)
@@ -10,6 +12,8 @@ the `U_i(θ)`, the matrices `H_ℓ(θ)`, `E_{0,ℓ}(θ)`, `Σ_ℓ` of the leadin
 entrywise evaluations of `H`, `E_0`, `Σ`: the evaluation is a ring map on coefficients, so it
 commutes with the evaluation of the noncommutative polynomials `B_f` and with the powers of `π`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

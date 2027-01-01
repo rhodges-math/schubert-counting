@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
-import SchubertCounting.FPLinearAlgebra.ZModCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
+public import SchubertCounting.FPLinearAlgebra.ZModCode
 
 /-! # Packed row and column prefixes for the determinant algorithm -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -18,7 +22,8 @@ def productPrefixStoreS (s j : ℕ) (table : List Bool) (p : ℕ) : List Bool :=
   (List.range s).flatMap fun i =>
     if i = j then ucode s (min p s) else blockOf s table i
 
-private def productPrefixNextIndexS (s j : ℕ) (table : List Bool) (p i : ℕ) : ℕ :=
+/-- The prefix index at position `i` after replacing the index at position `j` by `p`. -/
+def productPrefixNextIndexS (s j : ℕ) (table : List Bool) (p i : ℕ) : ℕ :=
   if i = j then p else productPrefixIndexS s table i
 
 /-- Keep the selected rows and columns, and append one row and column at the end. -/

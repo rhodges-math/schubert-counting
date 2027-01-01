@@ -1,4 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.AffineMulTangents
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMulTangents
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Complementary tangent images
@@ -11,6 +14,8 @@ differential is bijective.
 
 * `GroupActions.affineMulTangent_bijective_of_isCompl`: the complementary-image criterion.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

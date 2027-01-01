@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionGenSysOps
-import SchubertCounting.Paper.CountingRankAlgPair
-import SchubertCounting.Paper.CountingRankOrdSeries
+module
+
+public import SchubertCounting.Paper.CountingCompletionGenSysOps
+public import SchubertCounting.Paper.CountingRankAlgPair
+public import SchubertCounting.Paper.CountingRankOrdSeries
 
 /-!
 # Systems for the generators of the least pair
@@ -23,6 +25,8 @@ applications use separate unknowns for the intermediate outputs.
   realized with `1 + l Δ` unknowns after `l` steps, `Δ = genStep s h β` (`isRealized_rList`,
   `isRealized_vList`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ReducedSubwords
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ReducedSubwords
 
 /-! # A Bruhat step of length one is a transposition -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

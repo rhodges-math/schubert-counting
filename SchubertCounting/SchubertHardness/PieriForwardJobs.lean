@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriForwardPositions
-import Mathlib.Tactic.FinCases
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardPositions
+public import Mathlib.Tactic.FinCases
 
 /-! # Values during the disjoint job phase
 
@@ -7,6 +9,8 @@ The current job's two endpoints and every G mark are untouched by preceding jobs
 At the end each A,B pair is exchanged and all other events are fixed. These
 pointwise descriptions show that the complete first product is independent of order.
 -/
+
+@[expose] public section
 
 noncomputable section
 

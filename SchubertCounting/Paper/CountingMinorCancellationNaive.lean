@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMinorCancellationDelta
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationDelta
 
 /-! # Valuations in Example 5.1 and the termwise minimum
 
@@ -15,6 +17,8 @@ valuations `Val_ω(L)` of the label (as on `Fib_ω(L)`); `o_p = ω_p`.
   coefficients of the equation for `g_43` are overestimated by `ν(y_3) - ν(y_1)`, the true minimum
   in (C2) is `ω_43`, and the termwise one is `ω_43 + ν(y_3) - ν(y_1) > ω_43`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

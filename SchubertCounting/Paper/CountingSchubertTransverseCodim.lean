@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransversePair
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePair
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
 
 /-! # Normal coordinates of the complete Schubert cells -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -94,8 +98,10 @@ theorem mem_schubert_stabilizer_sum_iff (G B : Mat) (hG : IsUnit G)
   · rintro ⟨X, hX, Y, hY, hXY⟩ i j hij hw
     let U := LinearMap.toMatrix' X
     let V := LinearMap.toMatrix' Y
-    have hU : Matrix.toLin' U = X := Matrix.toLin'_toMatrix' _
-    have hV : Matrix.toLin' V = Y := Matrix.toLin'_toMatrix' _
+    have hU : Matrix.toLin' U = X :=
+      (Matrix.toLin'_apply' _).trans (LinearMap.mulVecLin_toMatrix' _)
+    have hV : Matrix.toLin' V = Y :=
+      (Matrix.toLin'_apply' _).trans (LinearMap.mulVecLin_toMatrix' _)
     have he : U + V = B := by
       apply Matrix.toLin'.injective
       rw [map_add, hU, hV, hXY]

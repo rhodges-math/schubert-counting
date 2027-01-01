@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
 
 /-! # Automorphisms on the center quotient of a Lie algebra -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
 universe u v
 variable {K : Type u} [Field K] {L : Type v} [LieRing L] [LieAlgebra K L]
 
-private theorem center_map (e : L ≃ₗ⁅K⁆ L) :
+/-- A Lie algebra automorphism maps the center onto itself. -/
+theorem center_map (e : L ≃ₗ⁅K⁆ L) :
     (LieAlgebra.center K L).toSubmodule.map e.toLinearEquiv.toLinearMap =
       (LieAlgebra.center K L).toSubmodule := by
   ext x
@@ -35,7 +40,7 @@ def centerQuotientEquiv (e : L ≃ₗ⁅K⁆ L) :
     (LieAlgebra.center K L).toSubmodule e.toLinearEquiv (center_map e)
   map_lie' := by
     intro x y
-    induction x, y using Quotient.inductionOn₂' with
+    induction x, y using Quotient.inductionOn₂ with
     | _ a b =>
       change Submodule.Quotient.mk (e ⁅a, b⁆) = Submodule.Quotient.mk ⁅e a, e b⁆
       rw [e.map_lie]

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingRankTraceData
+module
+
+public import SchubertCounting.Paper.CountingRankTraceData
 
 /-!
 # A checked span of the rank-fourteen recurrence
 
 The following kernel checks cover consecutive rows of the packed recurrence.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 

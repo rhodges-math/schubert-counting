@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Step
+module
+
+public import SchubertCounting.Ellipsoid.Step
 
 /-!
 # Runs of the sliding-objective ellipsoid method
@@ -32,6 +34,8 @@ Optimization*, §3.2 and §6.4).
 
 * `Ellipsoid.run_inv`, `Ellipsoid.run_contains`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

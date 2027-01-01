@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarComputed
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarComputed
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # The bordered pencil (8.32)
@@ -16,6 +18,8 @@ inversion gives `(N₃⁻¹)_{2,1} = (ρ_I N₀⁻¹ κ_J)⁻¹ ρ_I N₀⁻¹` 
 * `tensMat_borderPencil`: at a constant tuple the bordered pencil evaluates to the border of the
   evaluation of `N₀`.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

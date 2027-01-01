@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonCancel
-import SchubertCounting.Paper.CountingFPCanonFilter
+module
+
+public import SchubertCounting.Paper.CountingFPCanonCancel
+public import SchubertCounting.Paper.CountingFPCanonFilter
 
 /-!
 # The cut representation on codes
@@ -8,6 +10,8 @@ The cut representation has the two state spaces as its diagonal blocks. Its off-
 and the start row of the second block are computed using the cancellation matrix. Applying the
 reduction filter gives a representation of the product.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -118,7 +122,9 @@ include hP hQ in
 theorem cutRepS_code :
     cutRepS F z (repCode F z g Rx P) (repCode F z g Ry Q) g Rx Ry =
       repCode F z g (Rx + Ry) ((P.cutRep Q (P.cancelMat Q)).reindex finSumFinEquiv) := by
-  rw [cutRepS, uval_repCode P hP, uval_repCode Q hQ, cancelRunS_code P Q hP hQ]
+  rw [cutRepS, uval_repCode P hP, uval_repCode Q hQ]
+  dsimp only
+  rw [cancelRunS_code P Q hP hQ]
   apply repFromEntries_eq
   · intro i _
     by_cases hi : i < m + n

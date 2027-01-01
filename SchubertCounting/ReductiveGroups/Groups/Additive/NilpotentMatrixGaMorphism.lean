@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentOneParameterSubgroup
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentOneParameterSubgroup
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Nilpotent Matrix Ga Morphism
@@ -8,13 +10,16 @@ import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 The finite exponential of a nilpotent matrix gives an additive-group
 coordinate morphism into the general linear group. -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups
 open scoped TensorProduct
 
 variable {K : Type*} [Field K] [CharZero K] {n : ℕ}
 
-private def exponentialMatrix {A : Type*} [CommRing A] [Algebra K A]
+/-- The exponential of `a • X`, for a matrix `X` over `K` and an element `a` of a `K`-algebra. -/
+def exponentialMatrix {A : Type*} [CommRing A] [Algebra K A]
     (X : Matrix (Fin n) (Fin n) K) (a : A) : Matrix (Fin n) (Fin n) A :=
   associativeExponential (K := K) (a • X.map (algebraMap K A))
 
@@ -58,7 +63,8 @@ private theorem exponentialMatrix_zero {A : Type*} [CommRing A] [Algebra K A]
     (X : Matrix (Fin n) (Fin n) K) : exponentialMatrix X (0 : A) = 1 := by
   simp [exponentialMatrix, associativeExponential]
 
-private def exponentialMatrixUnit {A : Type*} [CommRing A] [Algebra K A]
+/-- For nilpotent `X`, the exponential of `a • X` as an invertible matrix. -/
+def exponentialMatrixUnit {A : Type*} [CommRing A] [Algebra K A]
     (X : Matrix (Fin n) (Fin n) K) (hX : IsNilpotent X) (a : A) :
     Matrix.GeneralLinearGroup (Fin n) A :=
   Matrix.GeneralLinearGroup.mk'' (exponentialMatrix X a) (by
@@ -68,7 +74,9 @@ private def exponentialMatrixUnit {A : Type*} [CommRing A] [Algebra K A]
     exact (Matrix.isUnit_iff_isUnit_det _).mp
       (IsNilpotent.isUnit_exp (exponentialMatrix_nilpotent hX a)))
 
-private def nilpotentMatrixGaAlgHom (X : Matrix (Fin n) (Fin n) K)
+/-- For nilpotent `X`, the coordinate map of the morphism `t ↦ exp (t X)` from the additive group
+to `GLₙ`. -/
+def nilpotentMatrixGaAlgHom (X : Matrix (Fin n) (Fin n) K)
     (hX : IsNilpotent X) :
     TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] SymmetricAlgebra K K :=
   (TauCeti.GeneralLinear.generalLinearToPoint (R := K) n
@@ -82,7 +90,8 @@ private theorem nilpotentMatrixGaAlgHom_X (X : Matrix (Fin n) (Fin n) K)
   simp [nilpotentMatrixGaAlgHom, TauCeti.GeneralLinear.genericMatrix_apply,
     exponentialMatrixUnit]
 
-private theorem nilpotentMatrixGaAlgHom_counit
+/-- The coordinate map of `t ↦ exp (t X)` preserves the counit. -/
+theorem nilpotentMatrixGaAlgHom_counit
     (X : Matrix (Fin n) (Fin n) K) (hX : IsNilpotent X) :
     (Bialgebra.counitAlgHom K (SymmetricAlgebra K K)).comp
         (nilpotentMatrixGaAlgHom X hX) =
@@ -104,7 +113,8 @@ private theorem nilpotentMatrixGaAlgHom_counit
     TauCeti.GeneralLinear.coordinateHopfAlgebra_counit_X,
     Matrix.map_apply, Matrix.one_apply] using hij
 
-private theorem nilpotentMatrixGaAlgHom_comul
+/-- The coordinate map of `t ↦ exp (t X)` preserves the comultiplication. -/
+theorem nilpotentMatrixGaAlgHom_comul
     (X : Matrix (Fin n) (Fin n) K) (hX : IsNilpotent X) :
     (Algebra.TensorProduct.map (nilpotentMatrixGaAlgHom X hX)
       (nilpotentMatrixGaAlgHom X hX)).comp
@@ -195,7 +205,7 @@ theorem nilpotentMatrixGaMorphism_points
       exponentialMatrix X (SymmetricAlgebra.ι K K 1) i j := by
     simpa only [TauCeti.GeneralLinear.genericMatrix_apply] using
       nilpotentMatrixGaMorphism_X X hX i j
-  simpa [gaMatrixPoints, q, Function.comp_def, TauCeti.AlgHom.mapDomain_apply,
+  simpa [gaMatrixPoints, q, Function.comp_def, BialgHom.mapDomain_apply,
     TauCeti.GeneralLinear.pointsMulEquiv_apply,
     TauCeti.GeneralLinear.pointToGeneralLinear_apply, hφ, Matrix.map_apply] using
     congrArg (fun M : Matrix (Fin n) (Fin n) K => M i j) hmap

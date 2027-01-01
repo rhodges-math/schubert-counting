@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriPermutations
+module
+
+public import SchubertCounting.SchubertHardness.PieriPermutations
 
 /-! # Disjoint supports of the separated column factors
 
 A positive column factor moves exactly the predecessor, cut and successor positions.
 Cuts separated by at least three therefore yield disjoint commuting factors.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 
@@ -13,9 +17,9 @@ open Permanents Schubert.FinPermutation
 /-- The support of a positive two-box column factor is precisely its three positions. -/
 theorem columnPieriFactor_support_iff {n : ℕ} (cut : Fin (n - 1)) (hcut : 0 < cut.val)
     (row : Fin n) :
-    row ∈ (columnPieriFactor cut).support ↔
+    row ∈ (columnPieriFactor cut).supportFinset ↔
       row.val + 1 = cut.val ∨ row.val = cut.val ∨ row.val = cut.val + 1 := by
-  simp only [Equiv.Perm.mem_support, ne_eq, Fin.ext_iff]
+  simp only [Equiv.Perm.mem_supportFinset_iff, ne_eq, Fin.ext_iff]
   rw [columnPieriFactor_apply_val cut hcut]
   split_ifs <;> omega
 
@@ -24,15 +28,15 @@ theorem columnPieriFactor_disjoint {n : ℕ} (left right : Fin (n - 1))
     (hleft : 0 < left.val) (hright : 0 < right.val) (hsep : left.val + 3 ≤ right.val) :
     Equiv.Perm.Disjoint (columnPieriFactor left) (columnPieriFactor right) := by
   intro row
-  by_cases hmove : row ∈ (columnPieriFactor left).support
+  by_cases hmove : row ∈ (columnPieriFactor left).supportFinset
   · right
-    apply Equiv.Perm.notMem_support.mp
+    apply Equiv.Perm.notMem_supportFinset_iff.mp
     intro hrightMove
     have hl := (columnPieriFactor_support_iff left hleft row).mp hmove
     have hr := (columnPieriFactor_support_iff right hright row).mp hrightMove
     omega
   · left
-    exact Equiv.Perm.notMem_support.mp hmove
+    exact Equiv.Perm.notMem_supportFinset_iff.mp hmove
 
 /-- The factors in the prescribed site-and-tail order have pairwise disjoint supports. -/
 theorem pieriColumnFactors_pairwise {m : ℕ} (a : AllocationIntervals m) :

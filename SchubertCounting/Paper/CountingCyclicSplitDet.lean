@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferSplitSeries
-import SchubertCounting.Paper.CountingTensorGaussLeading
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSplitSeries
+public import SchubertCounting.Paper.CountingTensorGaussLeading
 
 /-! # Entry and determinant valuations in the split representation of a division ring -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

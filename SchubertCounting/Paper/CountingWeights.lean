@@ -1,7 +1,53 @@
-import SchubertCounting.Paper.CountingLabelPositions
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.Order.PiLex
+module
+
+public import SchubertCounting.Paper.CountingLabelPositions
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Order.PiLex
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.CompletionName
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Lean.Meta.Transform
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # The weights: the strict Monge condition (2.46) and the choice (6.18)
@@ -18,6 +64,8 @@ The values `ω_{ij} ∈ ℚ^N` of the lower positions are compared lexicographic
 * `linearIndependent_stdWeight`, `isStrictMonge_stdWeight`: the choice (6.18) is a strictly
   Monge basis (Construction 6.17).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -105,7 +153,7 @@ theorem det_stdWeightMatrix : (stdWeightMatrix n).det = 1 := by
 down the columns recover the basis. -/
 theorem linearIndependent_stdWeight : LinearIndependent ℚ (stdWeight (n := n)) := by
   have hA : LinearIndependent ℚ (stdWeightMatrix n).row :=
-    Matrix.linearIndependent_rows_iff_isUnit.2
+    Matrix.linearIndependent_row_iff_isUnit.2
       ((Matrix.isUnit_iff_isUnit_det _).2 (by rw [det_stdWeightMatrix]; exact isUnit_one))
   have h := hA.map' (LinearEquiv.funCongrLeft ℚ ℚ (coordIso n).toEquiv).toLinearMap
     (LinearEquiv.ker _)

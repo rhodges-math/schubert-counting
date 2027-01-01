@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
 
 /-!
 # Families of quotient-sheaf flags
@@ -9,6 +11,8 @@ free target of its prescribed quotient rank. Adjacent factor maps preserve
 the original source and therefore impose the required direction of kernel
 incidence without using points or reducedness.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

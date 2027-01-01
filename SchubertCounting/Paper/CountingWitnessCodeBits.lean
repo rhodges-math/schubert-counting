@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWitnessCode
+module
+
+public import SchubertCounting.Paper.CountingWitnessCode
 
 /-!
 # The code of a pair has `O(n⁴ log(n+1))` bits
@@ -12,6 +14,8 @@ padding.
 * `numLower_le_mul_self`: `N ≤ n²`.
 * `length_labelBits_le_log`: for `n ≥ 1`, the code of a pair has at most `40 n⁴ log₂(n+1)` bits.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

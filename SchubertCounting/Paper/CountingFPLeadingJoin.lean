@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-! # Joining two signed systems along a matrix product
 
@@ -6,6 +8,8 @@ The first system receives the output of the second. The connecting unknowns copy
 output. Its square is block triangular, and its output is the product of the two original
 outputs.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 
@@ -100,7 +104,9 @@ theorem joinSys_value (S' : Matrix m m (SeriesField k (Fin g) a))
       (S.outMat a * (S' * fromCols D E)) = fromCols (S.outMat a * (S' * D))
         (S.outMat a * (S' * E)) := by
     ext i (j | j) <;> simp [Matrix.mul_apply]
-  rw [joinSys_outMat, joinSys_inMat, joinInv, hfirst, hout, hsecond]
+  rw [joinSys_outMat, joinSys_inMat, joinInv]
+  dsimp only
+  rw [hfirst, hout, hsecond]
   have he : fromCols (S.outMat a * S') (fromCols (S.outMat a * (S' * S.inMat a))
       (S.outMat a * (S' * (S.inMat a * (T.outMat a * T'))))) *
       fromRows 0 (fromRows 0 (T.inMat a)) =

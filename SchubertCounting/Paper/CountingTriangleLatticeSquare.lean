@@ -1,8 +1,12 @@
-import Mathlib.Tactic.Module
-import SchubertCounting.Paper.CountingSpanValue
-import SchubertCounting.Paper.CountingSpanChartTensor
+module
+
+public import Mathlib.Tactic.Module
+public import SchubertCounting.Paper.CountingSpanValue
+public import SchubertCounting.Paper.CountingSpanChartTensor
 
 /-! # The local tensor identity for compatible row and column exchanges -/
+
+@[expose] public section
 
 namespace Counting
 

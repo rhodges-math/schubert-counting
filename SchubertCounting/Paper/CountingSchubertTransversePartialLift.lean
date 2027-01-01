@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialProjection
-import SchubertCounting.Paper.CountingSchubertTransversePartialAdapted
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialProjection
+public import SchubertCounting.Paper.CountingSchubertTransversePartialAdapted
 
 /-! # Lifting the projection on partial flag pivot charts -/
+
+@[expose] public section
 
 namespace Counting
 

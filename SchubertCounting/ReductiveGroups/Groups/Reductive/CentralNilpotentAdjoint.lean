@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralNilpotentIdeal
-import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralNilpotentIdeal
+public import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
 
 /-!
 # Central Nilpotent Adjoint
 
 The whole family of central matrix-nilpotent tangents is preserved by
 every point adjoint of the original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceRelations
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceRelations
 
 /-! # Descent diamonds for finite permutations
 
@@ -18,6 +20,8 @@ separated, or consecutive in one of the two orientations.
 
 Finite positions and permutation multiplication use the type-A finite library.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

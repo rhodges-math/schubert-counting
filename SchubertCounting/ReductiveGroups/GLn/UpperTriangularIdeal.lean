@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.GLn.Basic
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.Basic
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # The Hopf ideal of the upper-triangular subgroup of `GL_n`
@@ -28,6 +30,8 @@ contained in the ideal of the diagonal torus.
 * J. E. Humphreys, *Linear Algebraic Groups* (1975), §7.4.
 * J. S. Milne, *Algebraic Groups* (2017), §1.c and Example 17.3.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.GLn
@@ -109,28 +113,28 @@ theorem inv_genericMatrix_mem_span {i j : Fin n} (h : j < i) :
 ```lean
 ∀ x ∈ lowerEntries R n,
     Coalgebra.comul (R := R) x ∈
-      HopfIdeal.leftTensorIdeal (R := R) (H := coordinateHopfAlgebra R n)
+      Ideal.leftTensorIdeal R (coordinateHopfAlgebra R n)
           (Ideal.span (lowerEntries R n)) ⊔
-        HopfIdeal.rightTensorIdeal (R := R) (H := coordinateHopfAlgebra R n)
+        Ideal.rightTensorIdeal R (coordinateHopfAlgebra R n)
           (Ideal.span (lowerEntries R n))
 ```
 -/
 theorem lowerEntries_comul_mem : ∀ x ∈ lowerEntries R n,
     Coalgebra.comul (R := R) x ∈
-      HopfIdeal.leftTensorIdeal (R := R) (H := coordinateHopfAlgebra R n)
+      Ideal.leftTensorIdeal R (coordinateHopfAlgebra R n)
           (Ideal.span (lowerEntries R n)) ⊔
-        HopfIdeal.rightTensorIdeal (R := R) (H := coordinateHopfAlgebra R n)
+        Ideal.rightTensorIdeal R (coordinateHopfAlgebra R n)
           (Ideal.span (lowerEntries R n)) := by
   rintro x ⟨i, j, hij, rfl⟩
   rw [comul_genericMatrix]
   refine Ideal.sum_mem _ fun k _ => ?_
   by_cases hk : k < i
-  · exact Ideal.mem_sup_left (HopfIdeal.tmul_mem_leftTensorIdeal (R := R)
-      (H := coordinateHopfAlgebra R n)
+  · exact Ideal.mem_sup_left (Ideal.tmul_mem_leftTensorIdeal (R := R)
+      (A := coordinateHopfAlgebra R n) (B := coordinateHopfAlgebra R n)
       (Ideal.subset_span (genericMatrix_mem_lowerEntries hk)) _)
   · have hjk : j < k := lt_of_lt_of_le hij (not_lt.mp hk)
-    exact Ideal.mem_sup_right (HopfIdeal.tmul_mem_rightTensorIdeal (R := R)
-      (H := coordinateHopfAlgebra R n) _
+    exact Ideal.mem_sup_right (Ideal.tmul_mem_rightTensorIdeal (R := R)
+      (A := coordinateHopfAlgebra R n) (B := coordinateHopfAlgebra R n) _
       (Ideal.subset_span (genericMatrix_mem_lowerEntries hjk)))
 
 /-- The equality is
@@ -197,7 +201,7 @@ theorem upperTriangularIdeal_le_ker_iff {A : Type w} [CommRing A] [Algebra R A]
     exact hf _ (genericMatrix_mem_upperTriangularIdeal hij)
   · intro hf x hx
     rw [← HopfIdeal.mem_toIdeal, upperTriangularIdeal_toIdeal] at hx
-    have hle : Ideal.span (lowerEntries R n) ≤ RingHom.ker f := by
+    have hle : Ideal.span (lowerEntries R n) ≤ RingHom.ker f.toRingHom := by
       rw [Ideal.span_le]
       rintro y ⟨i, j, hij, rfl⟩
       exact hf i j hij

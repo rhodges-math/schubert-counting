@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankGenIter
+module
+
+public import SchubertCounting.Paper.CountingRankGenIter
 
 /-!
 # The least maximizing pair: generating both lattices
@@ -21,6 +23,8 @@ contains `(Ṽ, R̃)` by leastness over `K` and `T_l = R̃`. The volumes of the 
 * `isMaxPairK_extend`: the extension of a maximizing pair attains `d` over `K`;
 * `extendSet_eq_pair`: the iteration clause of the least maximizing pair.
 -/
+
+@[expose] public section
 
 namespace Counting
 

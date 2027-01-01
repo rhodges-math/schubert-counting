@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriNatural
+module
+
+public import SchubertCounting.SchubertHardness.PieriNatural
 
 /-! # Polynomial-time Pieri position keys and ranks
 
 All scan-block arithmetic is unary polynomial-time arithmetic. Prefix counting and first-index
 search use fixed polynomial bounds, so position queries have one uniform FP implementation.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

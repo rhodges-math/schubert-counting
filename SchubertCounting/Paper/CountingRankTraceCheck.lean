@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankTraceTerms
-import SchubertCounting.Paper.CountingRankPruning
+module
+
+public import SchubertCounting.Paper.CountingRankTraceTerms
+public import SchubertCounting.Paper.CountingRankPruning
 
 /-!
 # Checking a compact rank-fourteen Monk recurrence trace
@@ -8,6 +10,8 @@ A link either supplies an interval forcing its coefficient to zero or names
 a smaller checked row. The integer attached to a row is checked against the
 signed sum of all links, and the checks can be split into contiguous spans.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 
@@ -40,7 +44,10 @@ def Table.row (t : Table) (i : ℕ) : Row :=
     data / 16777216 % 16, data / 268435456 % 16,
     (data / 4294967296 % 16 : ℕ), data / 68719476736⟩
 
-private def linkValue (t : Table) (w index : ℕ) (term : SignedTerm ℕ) (code : ℕ) :
+/-- The value of one link of a recurrence term: a code below `256` names an interval whose
+inversion counts force the coefficient to vanish, and a larger code names an earlier row with
+the same two factors, whose value is taken. -/
+def linkValue (t : Table) (w index : ℕ) (term : SignedTerm ℕ) (code : ℕ) :
     Option ℤ :=
   if code < 256 then
     let a := code / 16
@@ -52,7 +59,9 @@ private def linkValue (t : Table) (w index : ℕ) (term : SignedTerm ℕ) (code 
     let child := t.row j
     if j < index ∧ child.left = term.left ∧ child.right = term.right then some child.value else none
 
-private def sumLinks (read : SignedTerm ℕ → ℕ → Option ℤ) : List (SignedTerm ℕ) → ℕ → Option ℤ
+/-- The signed sum of the link values of a list of terms, reading one fourteen-bit link per term;
+this fails unless the links are used up exactly. -/
+def sumLinks (read : SignedTerm ℕ → ℕ → Option ℤ) : List (SignedTerm ℕ) → ℕ → Option ℤ
   | [], code => if code = 0 then some 0 else none
   | term :: terms, code => do
     let value ← read term (code % 16384)
@@ -189,7 +198,7 @@ theorem CheckedSpan.append {t : Table} {w lo a b : ℕ}
 theorem rowSound_of_span {t : Table} {w : Permutation 14} {count i : ℕ}
     (h : CheckedSpan t (permWord w) 0 count) (hi : i < count) : RowSound t w i := by
   induction i using Nat.strong_induction_on with
-  | h i ih =>
+  | ind i ih =>
     exact rowSound_of_check t w (fun j hj => ih j hj (hj.trans hi))
       (h i (Nat.zero_le _) (by simpa only [Nat.zero_add] using hi))
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingIncidenceOperator
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.Data.Matrix.Composition
+module
+
+public import SchubertCounting.Paper.CountingIncidenceOperator
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.Data.Matrix.Composition
 
 /-!
 # The polynomial inverse on the tensor support
@@ -9,6 +11,8 @@ The two tensor factors can be regarded as coefficients in a single
 ordinary matrix ring. The support restriction is still unitriangular, so
 the same polynomial inverse proves the uniform bound.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -29,11 +33,14 @@ def tensorIncidence (z : Equiv.Perm (Fin n))
     Matrix (LowerPos n × BIdx) (AllowedPos z × BIdx) R :=
   fun p q => (X p.1.row q.1.1.row ⊗ₖ (Y q.1.1.col p.1.col)ᵀ) p.2 q.2
 
-private def leftTensor (X : Matrix (Fin n) (Fin n) (Matrix c c R)) :
+/-- The block matrix whose block `(i, j)` is `X i j` tensored with the identity. -/
+def leftTensor (X : Matrix (Fin n) (Fin n) (Matrix c c R)) :
     Matrix (Fin n) (Fin n) (Matrix BIdx BIdx R) :=
   fun i j => X i j ⊗ₖ (1 : Matrix c c R)
 
-private def rightTensor (Y : Matrix (Fin n) (Fin n) (Matrix c c R)) :
+/-- The block matrix whose block `(i, j)` is the identity tensored with the transpose of
+`Y i j`. -/
+def rightTensor (Y : Matrix (Fin n) (Fin n) (Matrix c c R)) :
     Matrix (Fin n) (Fin n) (Matrix BIdx BIdx R) :=
   fun i j => (1 : Matrix c c R) ⊗ₖ (Y i j)ᵀ
 

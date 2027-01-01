@@ -1,11 +1,15 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-! # Value orientation of crossing covers
 
 Swapping decreasing entries at increasing positions decreases every southwest rank.
 Monotonicity of inversion length therefore forces a Monk step to swap increasing values.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

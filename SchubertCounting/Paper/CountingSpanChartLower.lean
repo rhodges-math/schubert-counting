@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartWord
+module
+
+public import SchubertCounting.Paper.CountingSpanChartWord
 
 /-! # The lower factorization of the lifted chart word -/
+
+@[expose] public section
 
 namespace Counting
 

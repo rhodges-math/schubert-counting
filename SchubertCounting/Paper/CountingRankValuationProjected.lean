@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankValuations
-import SchubertCounting.Paper.CountingRankValuationProjection
+module
+
+public import SchubertCounting.Paper.CountingRankValuations
+public import SchubertCounting.Paper.CountingRankValuationProjection
 
 /-! # Numerical valuation replay on compact scalar profiles -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 
@@ -23,7 +27,9 @@ theorem pathScalarProfiles_eq (second : Bool) :
     (readExampleProfile_atRoot (cachedParameterReadings second))
     (readExampleProfile_extend (cachedParameterReadings second))
 
-private def checkProjectedOrder (second : Bool) (profiles : Array (Option ExampleProfileReading))
+/-- Check the order equation at the vertex `v` of output `i`: its reading is accepted and its
+exponent reading is the scaled difference of the Monge readings of `i` and of its root. -/
+def checkProjectedOrder (second : Bool) (profiles : Array (Option ExampleProfileReading))
     (v i : ℕ) : Bool :=
   match profiles[v]?.join with
   | none => false
@@ -31,13 +37,17 @@ private def checkProjectedOrder (second : Bool) (profiles : Array (Option Exampl
     p.accepted && decide (p.exponentRead =
       scale second * (cachedMongeReadings[i]?.getD 0 - cachedMongeReadings[p.root]?.getD 0))
 
-private def projectedTerm (second : Bool) (profiles : Array (Option ExampleProfileReading))
+/-- The scalar reading of a term: the scaled Monge reading of the root of its vertex plus the
+exponent reading and the letter reading, provided the vertex reading is accepted. -/
+def projectedTerm (second : Bool) (profiles : Array (Option ExampleProfileReading))
     (term : ExampleTerm) : Option ℤ := do
   let p ← profiles[term.vertex]?.join
   if p.accepted then some (scale second * cachedMongeReadings[p.root]?.getD 0 + p.exponentRead +
     readProfileLetter (cachedParameterReadings second) term.letter) else none
 
-private def checkTerms (value : ExampleTerm → Option ℤ) (choice : ExampleChoice) : Bool :=
+/-- Check a choice for a valuation of terms: the two retained terms have equal values, and the
+omitted term, when present, has a strictly larger value. -/
+def checkTerms (value : ExampleTerm → Option ℤ) (choice : ExampleChoice) : Bool :=
   match value choice.first, value choice.second with
   | some a, some b =>
     decide (a = b) && match choice.omitted with

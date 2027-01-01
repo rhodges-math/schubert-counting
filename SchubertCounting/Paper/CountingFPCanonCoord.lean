@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonSpan
-import SchubertCounting.Paper.CountingFPCanonSolve
+module
+
+public import SchubertCounting.Paper.CountingFPCanonSpan
+public import SchubertCounting.Paper.CountingFPCanonSolve
 
 /-!
 # Coordinates in the canonical basis
@@ -11,6 +13,8 @@ canonical words and whose right side is the vector of the word (`Counting.CanonF
 vectors have the linear relations of derivatives, the solution gives the coordinates
 (`Counting.CanonFP.coordW_spec`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

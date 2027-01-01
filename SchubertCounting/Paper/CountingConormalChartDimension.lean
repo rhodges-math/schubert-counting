@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalChartIdeal
-import SchubertCounting.Paper.CountingCotangentChartDimension
-import TauCeti.RingTheory.KrullDimension.Quotient
+module
+
+public import SchubertCounting.Paper.CountingConormalChartIdeal
+public import SchubertCounting.Paper.CountingCotangentChartDimension
+public import TauCeti.RingTheory.KrullDimension.Quotient
 
 /-! # Dimension and the failure criterion for the conormal locus -/
+
+@[expose] public section
 
 namespace Counting
 

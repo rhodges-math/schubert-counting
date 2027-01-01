@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingShearsUpper
-import SchubertCounting.Paper.CountingWordsShears
+module
+
+public import SchubertCounting.Paper.CountingShearsUpper
+public import SchubertCounting.Paper.CountingWordsShears
 
 /-!
 # The shear charts `X(q)` and the open Richardson varieties `R_{a,z}`
@@ -19,6 +21,8 @@ matrix `g`, up to `g ↦ g b` with `b ∈ B⁺`.
 * `chartMatrix a z q`: the factor product. `chartMatrix_eq` shows it equals `X(q) P_z`, and
   `inRichardson_chartMatrix` gives the lower and upper orbit conditions for every block size.
 -/
+
+@[expose] public section
 
 namespace Counting
 

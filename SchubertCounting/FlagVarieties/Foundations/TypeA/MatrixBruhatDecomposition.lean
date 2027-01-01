@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatBlockAssembly
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatBlockAssembly
 
 /-!
 # Type-A Bruhat decomposition by upper-triangular elimination
@@ -9,6 +11,8 @@ permutation matrix.  It proceeds by isolating a nonzero bottom pivot,
 deleting its row and column, recursively factoring the invertible minor,
 and re-inserting the pivot.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

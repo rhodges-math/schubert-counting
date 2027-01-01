@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.ExactlyOneGateStage
+module
+
+public import SchubertCounting.Permanents.ExactlyOneGateStage
 
 /-! # Parsimonious reduction to ternary exactly-one constraints -/
+
+@[expose] public section
 
 namespace Permanents
 

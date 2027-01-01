@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankSecondTens
-import Mathlib.Data.Matrix.Block
+module
+
+public import SchubertCounting.Paper.CountingRankSecondTens
+public import Mathlib.Data.Matrix.Block
 
 /-! # Inverses and outputs at constant joins -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

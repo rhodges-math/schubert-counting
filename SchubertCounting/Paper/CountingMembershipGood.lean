@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingMembershipTriple
-import SchubertCounting.Paper.CountingMembershipRead
-import SchubertCounting.Paper.CountingFormulaMain
-import SchubertCounting.Paper.CountingFormulaDimension
+module
+
+public import SchubertCounting.Paper.CountingMembershipTriple
+public import SchubertCounting.Paper.CountingMembershipRead
+public import SchubertCounting.Paper.CountingFormulaMain
+public import SchubertCounting.Paper.CountingFormulaDimension
 
 /-!
 # Inputs passing the triple checks (§6.4)
@@ -13,6 +15,8 @@ number of parameters (`TripleOK.dimP_eq`), `m` is the number of classes
 (`TripleOK.card_allowedPos`), and the query of the verifier is the test of Theorem 6.16 on the
 code of the data (`TripleOK.query_iff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

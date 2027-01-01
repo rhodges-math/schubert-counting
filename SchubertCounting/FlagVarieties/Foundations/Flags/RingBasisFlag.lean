@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
 
 /-!
 # Ring-valued flags from ordered bases
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
 The steps are the initial spans of the given basis. Their quotients
 are free by the tail-coordinate map, including both endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 

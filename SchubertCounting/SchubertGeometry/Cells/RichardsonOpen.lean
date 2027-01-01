@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Open Richardson strata in their closed varieties
 
 Each cell is open in its closure. Intersecting the two ambient open loci identifies the reduced
 open Richardson stratum with an open subvariety of the closed Richardson variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace GroupActions ReductiveGroups
 namespace SchubertGeometry
@@ -36,16 +40,20 @@ private theorem opposite_locallyClosed (w : G.weylGroup) :
   rw [GroupActions.orbitInclusion_range]
   exact orbitImage_locallyClosed _ _ _
 
-private def intersectionOpen (u v : G.weylGroup) : (flagVariety G).scheme.Opens :=
+/-- The intersection of the chosen open loci in which the two cells are closed. -/
+@[no_expose] def intersectionOpen (u v : G.weylGroup) : (flagVariety G).scheme.Opens :=
   ambientOpen (cell_locallyClosed G v) ⊓ ambientOpen (opposite_locallyClosed G u)
 
-private def richardsonOpen (u v : G.weylGroup) : (richardsonVariety G u v).scheme.Opens :=
+/-- The preimage of the open intersection locus in the closed Richardson variety. -/
+def richardsonOpen (u v : G.weylGroup) : (richardsonVariety G u v).scheme.Opens :=
   (richardsonInclusion G u v).left ⁻¹ᵁ intersectionOpen G u v
 
-private def openSource (u v : G.weylGroup) : Variety K :=
+/-- The open subvariety of the closed Richardson variety cut out by `richardsonOpen`. -/
+def openSource (u v : G.weylGroup) : Variety K :=
   (richardsonVariety G u v).openSubvariety (richardsonOpen G u v)
 
-private def openFlagMap (u v : G.weylGroup) :
+/-- The inclusion of the open Richardson subvariety into the flag variety. -/
+def openFlagMap (u v : G.weylGroup) :
     (openSource G u v).toOver ⟶ (flagVariety G).toOver :=
   (richardsonVariety G u v).openInclusion (richardsonOpen G u v) ≫
     richardsonInclusion G u v
@@ -69,18 +77,21 @@ private theorem openFlagMap_range (u v : G.weylGroup) :
       (ambientOpen_inter (cell_locallyClosed G v)).symm
       (ambientOpen_inter (opposite_locallyClosed G u)).symm)
 
-private theorem openFlagMap_points (u v : G.weylGroup) :
+/-- The open Richardson subvariety and the Richardson cell have the same rational points. -/
+theorem openFlagMap_points (u v : G.weylGroup) :
     Set.range (Variety.mapPoints (richardsonCellInclusion G u v)) =
       Set.range (Variety.mapPoints (openFlagMap G u v)) := by
   rw [Variety.range_mapPoints, Variety.range_mapPoints, openFlagMap_range]
 
-private instance openFlagMap_preimmersion (u v : G.weylGroup) :
+/-- The open Richardson subvariety includes into the flag variety by a preimmersion. -/
+instance openFlagMap_preimmersion (u v : G.weylGroup) :
     IsPreimmersion (openFlagMap G u v).left :=
   inferInstanceAs (IsPreimmersion
     (((richardsonVariety G u v).openInclusion (richardsonOpen G u v)).left ≫
       (richardsonInclusion G u v).left))
 
-private def openIso (u v : G.weylGroup) :
+/-- The Richardson cell is isomorphic to the open Richardson subvariety. -/
+def openIso (u v : G.weylGroup) :
     (richardsonCell G u v).toOver ≅ (openSource G u v).toOver :=
   Variety.pointImageIso (richardsonCellInclusion G u v) (openFlagMap G u v)
     (openFlagMap_points G u v)

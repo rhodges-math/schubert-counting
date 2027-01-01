@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
-import SchubertCounting.FlagVarieties.Charts.FieldCover
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+public import SchubertCounting.FlagVarieties.Charts.FieldCover
 
 /-!
 # The big cells cover the flag scheme
@@ -10,6 +12,8 @@ import SchubertCounting.FlagVarieties.Charts.FieldCover
   into the big cell of `v` iff `f_v ∉ p`; i.e. `π⁻¹(bigCell v) = D(f_v)`.
 * `FlagVarieties.exists_mem_bigCell`: every point of `Flₙ` lies in some big cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 

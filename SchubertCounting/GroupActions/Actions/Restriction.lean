@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.Points
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
 
 /-! # Restriction of algebraic actions
 
@@ -10,6 +12,8 @@ of a module object along a monoid morphism gives the corresponding restricted po
 * `GroupActions.Variety.restricted_smul`: restricted algebraic actions induce restricted point
   actions.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj

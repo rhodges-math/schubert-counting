@@ -1,20 +1,29 @@
-import SchubertCounting.Paper.CountingFixedJoinDetOrderCode
-import SchubertCounting.Paper.CountingFixedJoinComputedPair
-import SchubertCounting.Paper.CountingOrderDigitRankPort
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetOrderCode
+public import SchubertCounting.Paper.CountingFixedJoinComputedPair
+public import SchubertCounting.Paper.CountingOrderDigitRankPort
 
 /-! # The fixed-product determinant algorithm on the binary input port -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
 open Complexity FPLinearAlgebra LinearProgramming OrderDigitPort
 
-private theorem detPortSize_unary : UnaryFn OrderDigitPort.size :=
+/-- The matrix size read from the binary port is a unary polynomial-time number. -/
+theorem detPortSize_unary : UnaryFn OrderDigitPort.size :=
   UnaryFn.length (mem_FP_comp pairFst_mem_FP pairFst_mem_FP)
 
-private theorem detPortFirst_unary : UnaryFn firstLetters :=
+/-- The number of first-group letters read from the binary port is a unary polynomial-time
+number. -/
+theorem detPortFirst_unary : UnaryFn firstLetters :=
   UnaryFn.length (mem_FP_comp (mem_FP_comp pairFst_mem_FP pairSnd_mem_FP) pairFst_mem_FP)
 
-private theorem detPortSecond_unary : UnaryFn secondLetters :=
+/-- The number of second-group letters read from the binary port is a unary polynomial-time
+number. -/
+theorem detPortSecond_unary : UnaryFn secondLetters :=
   UnaryFn.length (mem_FP_comp
     (mem_FP_comp (mem_FP_comp pairFst_mem_FP pairSnd_mem_FP) pairSnd_mem_FP) pairFst_mem_FP)
 

@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Words.Div
+module
+
+public import SchubertCounting.LinearProgramming.Words.Div
 
 /-!
 # Vectors of words
@@ -25,6 +27,8 @@ polynomial-time (`LinearProgramming.blockOf_mem_FP`).
 * `LinearProgramming.blockOf_mem_FP`, `LinearProgramming.flatMap_range_mem_FP'`,
   `LinearProgramming.vecStr_mem_FP`.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

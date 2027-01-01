@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialPoint
-import SchubertCounting.Paper.CountingLabelSpace
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPoint
+public import SchubertCounting.Paper.CountingLabelSpace
 
 /-!
 # Points of the three charts under ring homomorphisms
@@ -12,6 +14,8 @@ such as `f ↦ f + ε ∂ f` for a derivation `∂`, the image of a point is a t
 blocks of the list `Q` are `(∂ Q) Q⁻¹`. Thus the homomorphism `f ↦ f + ε ∂_i f` fixes `ℂ`, so the
 resulting variations satisfy the linearized incidence and chart equations.
 -/
+
+@[expose] public section
 
 namespace Counting
 

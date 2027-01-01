@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.FramedIntersections
+module
+
+public import SchubertCounting.SchubertIntersections.FramedIntersections
 
 /-! # The diagonal and product Schubert incidence maps
 
@@ -7,6 +9,8 @@ translates in a fiber product in the square of the flag variety. Taking its
 common translated flag identifies that fiber with the ordinary triple
 intersection for every parameter pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 

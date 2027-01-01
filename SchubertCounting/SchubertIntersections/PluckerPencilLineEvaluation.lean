@@ -1,6 +1,10 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilLine
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilLine
 
 /-! # Complex evaluation of the fixed translating-pair line -/
+
+@[expose] public section
 
 noncomputable section
 

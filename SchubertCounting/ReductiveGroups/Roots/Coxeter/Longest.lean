@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.FiniteWeyl
-import Mathlib.Data.Fintype.Lattice
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.FiniteWeyl
+public import Mathlib.Data.Fintype.Lattice
 
 /-!
 # The longest element of a finite Weyl group
@@ -18,6 +20,8 @@ element uniquely and makes its square the identity.
 * `ReductiveGroups.longestWeylElement_isPos_iff`: reversal of root signs.
 * `ReductiveGroups.longestWeylElement_sq`: the longest element is an involution.
 -/
+
+@[expose] public section
 
 noncomputable section
 

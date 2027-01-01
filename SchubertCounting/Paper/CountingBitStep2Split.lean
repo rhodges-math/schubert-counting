@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingBitStepSetup
-import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
-import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
-import SchubertCounting.Paper.CountingPreserveOutput
+module
+
+public import SchubertCounting.Paper.CountingBitStepSetup
+public import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
+public import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
+public import SchubertCounting.Paper.CountingPreserveOutput
 
 /-! # Splitting `𝔅` at the generic tuple: the determinants in the proof of Lemma 8.3
 
@@ -18,6 +20,8 @@ determinants of `A(𝖦)` and of the bordered matrix `[[A(𝖦), Id ⊗ η_c], [
 * `isOrdDet_flat_of_init`: a matrix with invertible initial matrix and minimum entry order `δ`
   splits to a matrix of determinant order `δ` times its size.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

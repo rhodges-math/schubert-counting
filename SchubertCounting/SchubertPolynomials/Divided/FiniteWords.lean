@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.Words
-import SchubertCounting.Permutations.Classes.SortingEvaluation
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Words
+public import SchubertCounting.Permutations.Classes.SortingEvaluation
 
 /-! # Finite reduced-word divided differences
 
@@ -17,6 +19,8 @@ commutative ring. Finite variable embeddings intertwine the associated word oper
 The proof specializes monoid-valued sorting independence to linear endomorphisms.
 Finite letter zero corresponds to positive variable index one.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

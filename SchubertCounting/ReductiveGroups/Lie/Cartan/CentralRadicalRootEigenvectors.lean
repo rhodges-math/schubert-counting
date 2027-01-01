@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootSl2
-import SchubertCounting.ReductiveGroups.Lie.Roots.Sl2AdjointReflection
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootSl2
+public import SchubertCounting.ReductiveGroups.Lie.Roots.Sl2AdjointReflection
 
 /-!
 # Central Radical Root Eigenvectors
 
 Exact eigenvector brackets for nonzero roots in a reductive Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

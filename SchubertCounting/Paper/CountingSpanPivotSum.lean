@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingSpanPair
-import Mathlib.Data.List.Perm.Basic
+module
+
+public import SchubertCounting.Paper.CountingSpanPair
+public import Mathlib.Data.List.Perm.Basic
 
 /-! # Pivot sums of row sets
 
 The pivot sum obtained by clearing a list of independent rows depends on the set of rows.
 It suffices to interchange two consecutive rows using the symmetric two-row correction.
 -/
+
+@[expose] public section
 
 namespace Counting
 

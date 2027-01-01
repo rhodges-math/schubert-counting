@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorValuationOrder
-import SchubertCounting.Paper.CountingVectorValuationGauss
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationOrder
+public import SchubertCounting.Paper.CountingVectorValuationGauss
 
 /-!
 # The adjugate formula for `u L(qZ)⁻¹ v` (Corollary 6.13)
@@ -12,6 +14,8 @@ degree at most `B = sh²`, and `Δ · u L(qZ)⁻¹ v = P`.
 * `qOutputPoly`: the polynomial matrix `u adj(L(qZ)) v`.
 * `det_mul_qOutput`: the adjugate formula.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

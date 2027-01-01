@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.ClosedFibreAlgebra
-import SchubertCounting.GroupActions.Varieties.AffineSchemeFibres
+module
+
+public import SchubertCounting.GroupActions.Varieties.ClosedFibreAlgebra
+public import SchubertCounting.GroupActions.Varieties.AffineSchemeFibres
 
 /-! # Closed-point fibre bounds on affine schemes
 
@@ -7,6 +9,8 @@ The global sections of affine schemes turn a closed source point into a maximal 
 The height bound for its algebraic fibre transfers through the canonical affine
 isomorphisms to a lower bound for the dimension of the scheme fibre.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

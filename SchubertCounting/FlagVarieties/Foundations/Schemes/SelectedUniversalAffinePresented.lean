@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineChart
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineChart
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
 
 /-!
 # Associated-quotient comparison for presented affine families
@@ -8,6 +10,8 @@ A selected presentation identifies its free target with the
 ambient module quotient. Applying tilde and the already-proved geometric
 pullback frame gives a source-preserving isomorphism of sheaves.
 -/
+
+@[expose] public section
 
 noncomputable section
 

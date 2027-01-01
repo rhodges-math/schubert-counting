@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueAnchorIndependence
+module
+
+public import SchubertCounting.Paper.CountingResidueAnchorIndependence
 
 /-! # Normalized coefficients of a weighted anchor expansion -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeTheta
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingPrimeTheta
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # The scalar square at θ = 0 (soundness of the test at one prime)
@@ -14,6 +16,8 @@ text).
 blocks of `𝒩_ℓ(0)` have no terms below `ℓδ` and coefficient `c₀ c` at `ℓδ`, then `Δ ≠ 0` has
 order `δ`, and `𝒩` has no terms below `δ` and coefficient `([π^δ] Δ) c` at `δ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

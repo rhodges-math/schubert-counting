@@ -1,6 +1,8 @@
-import SchubertCounting.BruhatIntervals.Realizations.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # The geometric representation of a Coxeter system
@@ -27,6 +29,8 @@ for even and odd Coxeter exponents follow from their sine evaluation formulas.
 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Chapter 4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

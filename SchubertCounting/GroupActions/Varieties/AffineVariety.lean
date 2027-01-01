@@ -1,7 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.Basic
-import SchubertCounting.GroupActions.Varieties.AffinePoints
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
-import Mathlib.Algebra.MvPolynomial.Nilpotent
+module
+
+public import SchubertCounting.GroupActions.Varieties.Basic
+public import SchubertCounting.GroupActions.Varieties.AffinePoints
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.Algebra.Ring.Associator
 
 /-! # Affine varieties and polynomial charts
 
@@ -18,6 +21,8 @@ Polynomial coordinate rings provide the affine spaces used in flag-variety chart
 * `GroupActions.affineVarietyPointsEquiv`: rational points as algebra homomorphisms.
 * `GroupActions.affineSpaceVarietyPointsEquiv`: rational points as coordinate tuples.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

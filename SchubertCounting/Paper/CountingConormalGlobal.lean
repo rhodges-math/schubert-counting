@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingConormalAmbientIncidence
-import SchubertCounting.Paper.CountingConormalAmbientSeparated
-import SchubertCounting.Paper.CountingConormalClosedPieces
-import SchubertCounting.Paper.CountingConormalSchemeDimension
+module
+
+public import SchubertCounting.Paper.CountingConormalAmbientIncidence
+public import SchubertCounting.Paper.CountingConormalAmbientSeparated
+public import SchubertCounting.Paper.CountingConormalClosedPieces
+public import SchubertCounting.Paper.CountingConormalSchemeDimension
 
 /-! # The closed conormal locus and its pivot cover -/
+
+@[expose] public section
 
 namespace Counting
 

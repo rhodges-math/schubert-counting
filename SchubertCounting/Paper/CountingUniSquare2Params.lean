@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFoldedSizes
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.Paper.CountingFoldedSizes
+public import Mathlib.Tactic.Ring
 
 /-! # The parameters of Construction 7.36
 
@@ -15,6 +17,8 @@ Construction 7.36 are:
 
 `uniParams_spec` records these characterizations.
 -/
+
+@[expose] public section
 
 namespace Counting
 

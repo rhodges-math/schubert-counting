@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
 
 /-!
 # Tower coherence for the coordinate Grassmannian quotient
@@ -9,6 +11,8 @@ Tensor-image scalar extension composes by the canonical tensor-tower map.
 The finite-coordinate comparison commutes with that map, so the resulting
 Grassmannian points are equal in the same ambient coordinate module.
 -/
+
+@[expose] public section
 
 noncomputable section
 

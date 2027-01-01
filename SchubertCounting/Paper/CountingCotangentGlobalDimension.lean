@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCotangentSchemeCoordinates
-import SchubertCounting.Paper.CountingCotangentFiniteType
-import Mathlib.RingTheory.Smooth.Field
+module
+
+public import SchubertCounting.Paper.CountingCotangentSchemeCoordinates
+public import SchubertCounting.Paper.CountingCotangentFiniteType
+public import Mathlib.RingTheory.Smooth.Field
 
 /-! # Dimension of an isotropic subvariety of the cotangent scheme -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory KaehlerDifferential GroupActions
 
@@ -65,7 +69,7 @@ def CotangentCanonicalFormVanishesOn (Z : Set (cotangentScheme f))
           (PrimeSpectrum.comap (Ideal.Quotient.mk I) q) ∈ U) →
         ∀ (p : Localization.Away s →ₐ[k] k)
           (d : @tangentSpaceOver k inferInstance (Spec (.of (Localization.Away s)))
-            (affineSpecOver k (Localization.Away s)) (TauCeti.AlgHom.kernelPoint p)),
+            (affineSpecOver k (Localization.Away s)) (AlgHom.kernelPoint p)),
           ∑ j, p (algebraMap (MvPolynomial (ULift.{u} (Fin m)) (cotangentOpenRing i))
             (Localization.Away s) (MvPolynomial.X j)) *
             PointAlgebra.algEquivSelf p

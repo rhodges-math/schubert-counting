@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingUniversalTupleCyclicAffine
-import SchubertCounting.Paper.CountingUniversalTupleSplitBasis
-import SchubertCounting.Paper.CountingUniversalTupleSplitTransport
-import SchubertCounting.Paper.CountingUniversalTupleSplitIff
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicAffine
+public import SchubertCounting.Paper.CountingUniversalTupleSplitBasis
+public import SchubertCounting.Paper.CountingUniversalTupleSplitTransport
+public import SchubertCounting.Paper.CountingUniversalTupleSplitIff
 
 /-! # The fixed tuple preserves fullness in the split cyclic model -/
+
+@[expose] public section
 
 namespace Counting
 

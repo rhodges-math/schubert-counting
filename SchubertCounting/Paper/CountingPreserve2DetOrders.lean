@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Normalize
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Normalize
 
 /-! # Preservation of determinant orders under substitution of a tuple
 
@@ -10,6 +12,8 @@ pencil `A` over `𝔅((π))` with `A(𝖦)` invertible, `A(T)` is invertible, an
 `orddet N(𝖦) = orddet N(T) = 0`, and the normalized order formula holds:
 `orddet A(S) / (size of S) = -orddet P - orddet Q` for `S = 𝖦, T`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

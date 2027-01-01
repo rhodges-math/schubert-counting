@@ -1,7 +1,11 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
 
 /-! # Uniform precision changes on the encoded product windows -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

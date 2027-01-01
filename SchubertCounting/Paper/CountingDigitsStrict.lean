@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDigitsLatticeSum
-import SchubertCounting.Paper.CountingOptimizer
+module
+
+public import SchubertCounting.Paper.CountingDigitsLatticeSum
+public import SchubertCounting.Paper.CountingOptimizer
 
 /-!
 # Strictly normalized bases and the echelon lifts
@@ -19,6 +21,8 @@ terms of order less than `d_i - d_j` for `i > j` (`IsStrictBasis`).
   `π^{d_i}𝒪`, so the lattice determines each `d_i` (`IsStrictBasis.dd_eq`);
 * `IsStrictBasis.unique`: the strictly normalized basis is unique;
 -/
+
+@[expose] public section
 
 namespace Counting
 

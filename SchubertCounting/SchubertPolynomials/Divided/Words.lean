@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.Relations
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Relations
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! # Polynomial divided differences along words
 
@@ -18,6 +20,8 @@ give the zero operator. Coefficient maps commute with every word operator.
 The leftmost letter acts last on the polynomial, matching multiplication of
 endomorphisms by composition. Word letters are positive variable indices.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
 
 /-! # Constructing the signed scalar model from a split fixed-tuple certificate -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

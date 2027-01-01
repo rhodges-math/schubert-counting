@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductUpdateSpec
-import SchubertCounting.Paper.CountingFixedJoinReadbackEquiv
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUpdateSpec
+public import SchubertCounting.Paper.CountingFixedJoinReadbackEquiv
 
 /-! # Readback of the serialized product updates in the original join coordinates -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

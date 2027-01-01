@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncMapMatrix
+module
+
+public import SchubertCounting.Paper.CountingIncMapMatrix
 
 /-! # Lemmas 2.13 and 2.16: the incidence map in coordinates
 
@@ -7,6 +9,8 @@ Lemma 2.13 collects the injectivity of the incidence map `ι`, the invertibility
 the incidence matrix `Inc` in a basis `ℬ` of a finite-dimensional algebra, `det Inc_{I_w} = 1`,
 and the membership criterion (2.18).
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 

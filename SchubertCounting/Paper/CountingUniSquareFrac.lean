@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareCentral
-import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
+module
+
+public import SchubertCounting.Paper.CountingUniSquareCentral
+public import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
 
 /-! # Rational functions over a division algebra (the `𝔅(π)` clause of Proposition 7.40)
 
@@ -13,6 +15,8 @@ variables `ν`.
 * `frac_basis_bijective`: if `E₂ = ⊕_j u_j 𝔅` for central `u_j` (the identification of
   Lemma 7.35), then `E₂(ν) = ⊕_j u_j 𝔅(ν)`; localization commutes with extension of scalars.
 -/
+
+@[expose] public section
 
 namespace Counting.UniSquare
 

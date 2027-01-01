@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.CellTrivialization
-import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
-import SchubertCounting.SchubertGeometry.Deodhar.PartialFlagPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.CellTrivialization
+public import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
+public import SchubertCounting.SchubertGeometry.Deodhar.PartialFlagPoints
 
 /-! # Flags in additive-line cell charts
 
 The multiplication chart sends its additive coordinate to the chosen simple-root point
 followed by the inverse simple representative.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 namespace SchubertGeometry
@@ -31,7 +35,8 @@ abbrev rankOneProductPointsEquiv := GroupActions.rootProductPointsEquiv G
   (LeftRootInversionIndices.isPositiveRootClosed G.rootBase w)
   (rankOneRoot_closed G w i hw)
 
-private abbrev secondRootPoint (p : (GroupActions.rootSubsetVariety G
+/-- The group value of a rational point of the added rank-one root subgroup. -/
+abbrev secondRootPoint (p : (GroupActions.rootSubsetVariety G
     (rankOneRootSet G w i) (rankOneRoot_closed G w i hw)).points) : G.points :=
   GroupActions.rootSubsetPointsMulEquiv G _ (rankOneRoot_closed G w i hw) p
 

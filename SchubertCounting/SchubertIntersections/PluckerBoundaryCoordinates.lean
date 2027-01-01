@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerCoordinates
-import SchubertCounting.SchubertIntersections.MonkBruhat
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerCoordinates
+public import SchubertCounting.SchubertIntersections.MonkBruhat
 
 /-! # Affine coordinates transverse to a boundary cell
 
@@ -7,6 +9,8 @@ The lower triangular frame of a cell is multiplied by one lower transvection. At
 increasing pivot pair its new entry is exactly t, and multiplication by the inverse
 transvection recovers all the original cell coordinates.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

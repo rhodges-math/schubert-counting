@@ -1,9 +1,13 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
-import SchubertCounting.Paper.CountingGenericDeodharCover
-import SchubertCounting.Paper.CountingSpanChartWord
-import SchubertCounting.Paper.CountingTriangleLatticeFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
+public import SchubertCounting.Paper.CountingGenericDeodharCover
+public import SchubertCounting.Paper.CountingSpanChartWord
+public import SchubertCounting.Paper.CountingTriangleLatticeFrames
 
 /-! # Intrinsic pivot values of a matrix -/
+
+@[expose] public section
 
 namespace Counting
 

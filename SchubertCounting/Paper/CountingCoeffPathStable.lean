@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathReach
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathReach
 
 /-!
 # Persistence of the reachable subspaces
@@ -7,6 +9,8 @@ At a full substitution the pencil sends the copied reachable source isomorphical
 copied reachable target. A pair of equal-dimensional subspaces with this invariance traps the
 paths at every full point.
 -/
+
+@[expose] public section
 
 namespace Counting
 

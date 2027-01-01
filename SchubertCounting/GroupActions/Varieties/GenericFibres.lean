@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.AffineSchemeFibres
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineSchemeFibres
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
 
 /-! # Generic fibre dimension for varieties
 
@@ -7,6 +9,8 @@ Finitely many affine charts of the source admit a common nonempty open part of a
 base where their fibre dimension formulas hold. Their fibres cover the whole fibre, whose
 dimension is the largest chart dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

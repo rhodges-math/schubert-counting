@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMarshRietschChartSteps
-import SchubertCounting.Paper.CountingColumnExchangeForms
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschChartSteps
+public import SchubertCounting.Paper.CountingColumnExchangeForms
 
 /-! # Lemma 4.38(ii): the chart steps are the column exchanges of Lemma 4.23
 
@@ -11,6 +13,8 @@ Let `G_ℓ E• = A P_τ E•` with `A` invertible upper triangular. At step `j`
 `t₋ = q_j`; otherwise Lemma 4.23(ii) applies with `t₊ = c_j` at a descent and `t₊ = 0` at an
 increasing step. Positions `j` and letters are counted from `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

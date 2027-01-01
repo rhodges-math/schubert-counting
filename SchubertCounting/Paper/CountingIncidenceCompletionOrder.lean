@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidenceOrder
-import SchubertCounting.Paper.CountingIncidenceCompletionEval
+module
+
+public import SchubertCounting.Paper.CountingIncidenceOrder
+public import SchubertCounting.Paper.CountingIncidenceCompletionEval
 
 /-!
 # Determinant order of the completed pencil
@@ -8,6 +10,8 @@ The original columns give the incidence operator after elimination. The
 fresh columns are zero in the update equations, so elimination leaves
 their observation entries intact.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
-import SchubertCounting.Paper.CountingRankEvalDomainGeneric
-import SchubertCounting.Paper.CountingUniversalTupleSplit
-import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
-import SchubertCounting.Paper.CountingCyclicRationalCenter
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
+public import SchubertCounting.Paper.CountingRankEvalDomainGeneric
+public import SchubertCounting.Paper.CountingUniversalTupleSplit
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
+public import SchubertCounting.Paper.CountingCyclicRationalCenter
 
 /-! # Generic passive tuples from a split coefficient basis -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -21,12 +25,15 @@ local notation "V" => FoldedPassiveVar l h
 local notation "Poly" => MvPolynomial V F
 local notation "RF" => RationalVarField F V
 
-@[instance_reducible] private noncomputable def foldedPassiveVarOrder (l h : ℕ) :
+/-- The linear order on the passive coordinates transported from `Fin n` along an enumeration
+of the coordinates. -/
+@[instance_reducible] noncomputable def foldedPassiveVarOrder (l h : ℕ) :
     LinearOrder (FoldedPassiveVar l h) :=
   LinearOrder.lift' (Fintype.equivFin (FoldedPassiveVar l h))
     (Fintype.equivFin (FoldedPassiveVar l h)).injective
 
-private theorem foldedPassiveVarWF (l h : ℕ) :
+/-- The order on the finitely many passive coordinates is well founded. -/
+theorem foldedPassiveVarWF (l h : ℕ) :
     @WellFoundedLT (FoldedPassiveVar l h) (foldedPassiveVarOrder l h).toLT :=
   @Finite.to_wellFoundedLT _ inferInstance (foldedPassiveVarOrder l h).toPartialOrder.toPreorder
 

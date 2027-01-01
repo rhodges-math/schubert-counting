@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonMatrix
-import SchubertCounting.Paper.CountingFPNormRankBord
+module
+
+public import SchubertCounting.Paper.CountingFPCanonMatrix
+public import SchubertCounting.Paper.CountingFPNormRankBord
 
 /-!
 # Reading bordered entries of a rectangular linear system
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankBord
 The coefficient block followed by the row and column indices determines an entry of
 the system code. Matrix assembly uses this reader without changing the constituent codes.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

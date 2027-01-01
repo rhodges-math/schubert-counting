@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorBasisCode
-import SchubertCounting.Paper.CountingPrimeCostOrder
-import SchubertCounting.Paper.CountingAnchorPencilCode
+module
+
+public import SchubertCounting.Paper.CountingAnchorBasisCode
+public import SchubertCounting.Paper.CountingPrimeCostOrder
+public import SchubertCounting.Paper.CountingAnchorPencilCode
 
 /-!
 # Theorem 6.16 for a strictly Monge basis given in binary
@@ -14,6 +16,8 @@ length of `w`, `L` and `ω`.
   of the triple (`stdCode_eq`).
 * `consistencyInP_of_basis`: Theorem 6.16 for the basis (6.18) (`ConsistencyInP`) follows.
 -/
+
+@[expose] public section
 
 namespace Counting
 

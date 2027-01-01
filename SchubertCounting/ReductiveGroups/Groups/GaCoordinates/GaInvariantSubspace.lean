@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Lie.Exponential.InvariantSubspace
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.InvariantSubspace
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Ga Invariant Subspace
 
 Stability of an additive-group point from stability under its
 matrix differential. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -48,7 +52,7 @@ theorem GaAffineGroupMatrixPoint.preserves_of_tangent
     (t : K) (v : Fin n → K) (hv : v ∈ W) :
     Matrix.toLin'
       (↑(TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ
+        (BialgHom.mapDomain ρ
           (gaAffineGroupPoints x (Multiplicative.ofAdd t)))) :
             Matrix (Fin n) (Fin n) K) v ∈ W := by
   rw [GaAffineGroupPoints.matrix_eq_exponential n x ρ t]

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.Paper.CountingAdmissible
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.Paper.CountingAdmissible
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # The operator incidence matrix and `Ψ^(h)_𝒜` (§5.4)
 
@@ -25,6 +27,8 @@ columns by `(allowed position, matrix position)`.
   `S` whose anchor blocks are `T`; `vec_opPsi` is **(5.35)**, and `opPsi_anchor`,
   `opFree_unique` say that the anchor blocks are `T` and that `S` is unique.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

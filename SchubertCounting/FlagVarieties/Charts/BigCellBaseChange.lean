@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
 
 /-!
 # Base change of big-cell matrices and coordinate rings
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Charts.BigCellFunction
 Matrix flags and big-cell coordinate maps commute with change of coefficients. Invertibility and
 triangularity are preserved under the induced ring homomorphisms.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -47,7 +51,7 @@ theorem matrixFlag_map {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
   apply Set.image_congr
   intro i _
   funext r
-  simp [Matrix.toLin'_apply, Pi.basisFun_apply,
+  simp [Pi.basisFun_apply,
     TensorProduct.piScalarRight_apply, Algebra.smul_def]
 
 /-! ### Maps out of the chart ring of a big cell -/

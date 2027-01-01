@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCoeffPathTuple
-import SchubertCounting.Paper.CountingCoeffPathBases
-import SchubertCounting.Paper.CountingCoeffPathTensorBorder
-import SchubertCounting.Paper.CountingLetterRankTensorLaurent
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathTuple
+public import SchubertCounting.Paper.CountingCoeffPathBases
+public import SchubertCounting.Paper.CountingCoeffPathTensorBorder
+public import SchubertCounting.Paper.CountingLetterRankTensorLaurent
 
 /-!
 # Path tuples as central affine substitutions
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingLetterRankTensorLaurent
 The constant letter of a path tuple is invertible. Reindexing the copy space as a finite
 ordinal relates the path formula to the central tensor rank theorem.
 -/
+
+@[expose] public section
 
 namespace Counting
 

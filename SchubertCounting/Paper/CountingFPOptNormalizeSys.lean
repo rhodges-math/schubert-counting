@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOptNormalizeSysMath
-import SchubertCounting.Paper.CountingFPOptColumnSys
-import SchubertCounting.Paper.CountingFPOptEchelonNorm
+module
+
+public import SchubertCounting.Paper.CountingFPOptNormalizeSysMath
+public import SchubertCounting.Paper.CountingFPOptColumnSys
+public import SchubertCounting.Paper.CountingFPOptEchelonNorm
 
 /-!
 # Normalizing an arbitrary rectangular system
@@ -9,6 +11,8 @@ Select a basis of the output by restricting the input columns. Normalize that ba
 by adjoining its pivot equations. When the original output represents a matrix over
 a smaller division ring, the normalized output also represents a matrix over it.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

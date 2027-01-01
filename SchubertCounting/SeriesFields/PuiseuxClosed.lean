@@ -1,10 +1,37 @@
-import SchubertCounting.SeriesFields.RamifiedPowerSeries
-import SchubertCounting.SeriesFields.FactorLift
-import Mathlib.Algebra.Polynomial.Taylor
-import Mathlib.Algebra.Polynomial.Lifts
-import Mathlib.RingTheory.Polynomial.ScaleRoots
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.CharP.Algebra
+module
+
+public import SchubertCounting.SeriesFields.RamifiedPowerSeries
+public import SchubertCounting.SeriesFields.FactorLift
+public import Mathlib.Algebra.Polynomial.Taylor
+public import Mathlib.Algebra.Polynomial.Lifts
+public import Mathlib.RingTheory.Polynomial.ScaleRoots
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.CharP.Algebra
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # The Puiseux field over an algebraically closed field is algebraically closed
@@ -18,6 +45,8 @@ degree `l - 1` and a nonzero lower coefficient, so it is not a power of a linear
 splits into two coprime monic factors of positive degree, the factorization lifts, and induction on
 the degree gives a root.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

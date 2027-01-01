@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverSound
-import SchubertCounting.Ellipsoid.Vertices
+module
+
+public import SchubertCounting.Paper.CountingRecoverSound
+public import SchubertCounting.Ellipsoid.Vertices
 
 /-!
 # The linear program
@@ -11,6 +13,8 @@ polyhedron `Counting.lpPoly` of an integer system (`Ellipsoid.polyhedron`).
 
 * `Counting.mem_lpPoly_iff`: the rows read as the inequalities above.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPiForm
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPiForm
 
 /-!
 # Covectors on the pair (the differential identity)
@@ -10,6 +12,8 @@ zero on all these maps and then linearly to all matrices gives a representative 
 components of `ψ`: `dΦ_F*(b gB⁻¹ η) = ψ_x` and `dΦ_G*(gB⁻¹ η g) = -ψ_y`
 (`IsDiff.chartPull_pair`), by the pair directions of `IsDiff.pair_dirs`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

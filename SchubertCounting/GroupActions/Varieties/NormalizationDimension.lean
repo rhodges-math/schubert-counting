@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.NormalizationFibres
+module
+
+public import SchubertCounting.GroupActions.Varieties.NormalizationFibres
 
 /-! # Dimension in a relative polynomial normalization
 
@@ -6,6 +8,8 @@ Over a field, nonempty open parts of integral affine schemes retain their dimens
 An integral polynomial normalization after a base localization therefore computes the
 dimension of the source as the dimension of the base plus its number of parameters.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 
@@ -36,7 +40,7 @@ theorem ringKrullDim_eq_add_of_normalization (K R A : Type u) [Field K] [CommRin
   have : FaithfulSMul P A' := (faithfulSMul_iff_algebraMap_injective P A').mpr hj
   have har : algebraMap R A r ≠ 0 := fun h ↦ hr (hinj (h.trans (map_zero _).symm))
   calc
-    ringKrullDim A = ringKrullDim A' := (TauCeti.ringKrullDim_localization_away K har).symm
+    ringKrullDim A = ringKrullDim A' := (TauCeti.ringKrullDim_localization_away K har A').symm
     _ = ringKrullDim P := TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul
     _ = ringKrullDim R' + n := by
       rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite, Nat.card_fin]

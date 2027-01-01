@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingUniSquareData
+module
+
+public import SchubertCounting.Paper.CountingUniSquareData
 
 /-! # The size of the tuple of Construction 7.36 (Lemma 7.37)
 
@@ -11,6 +13,8 @@ With `m₀` letters, size bound `s ≥ 1` and `q = |K|`: `b_r ≤ 2 s e = 4 m₀
 
 (`uniSize_log_bound`, `UniSquareData.size_le_log`; `log₂` is `Nat.log 2`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

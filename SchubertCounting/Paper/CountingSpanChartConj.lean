@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanDiagLiftBasic
-import SchubertCounting.Paper.CountingValuedChartRoot
+module
+
+public import SchubertCounting.Paper.CountingSpanDiagLiftBasic
+public import SchubertCounting.Paper.CountingValuedChartRoot
 
 /-! # Changing the order of a triangular lift by a permutation -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.GeneralLinearPointNaturality
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.GeneralLinearPointNaturality
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
 
 /-!
 # Universal invertible matrix pairs in entry coordinates
@@ -8,6 +10,8 @@ Localizing the affine entry polynomial ring at the product determinant makes
 both generic matrices invertible. Evaluation at an invertible pair
 commutes with its classifying morphism into the matrix-pair parameter scheme.
 -/
+
+@[expose] public section
 
 noncomputable section
 

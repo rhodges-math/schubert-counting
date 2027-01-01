@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
-import SchubertCounting.ReductiveGroups.Groups.Hopf.SurjectiveBialgebraDescent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Hopf.SurjectiveBialgebraDescent
 
 /-!
 # Ga Morphism Descent
 
 Integrate a tangent factorization by descending the Ga morphism. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

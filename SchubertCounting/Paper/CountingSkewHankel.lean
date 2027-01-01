@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Main
+module
+
+public import SchubertCounting.SkewFields.Main
 
 /-!
 # The Hankel rank of the entries of an inverse
@@ -14,6 +16,8 @@ Here `Q = Q_ε + ∑_ℓ Q_ℓ [ℓ]` is a square of size `P` with coefficient m
 and two-sided inverse `Q⁻¹`, and every entry of `Q⁻¹` has Hankel rank at most `(1 + |𝒜|) P`
 over `K₀`, where `𝒜 = ι × Bool` is the alphabet.
 -/
+
+@[expose] public section
 
 namespace Counting
 

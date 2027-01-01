@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductLaurent
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductLaurent
 
 /-! # The second-list affine sections of the exact Laurent product output -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

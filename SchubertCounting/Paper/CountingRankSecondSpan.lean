@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-!
 # `𝔻_K` is spanned over `𝔻` by the constants
@@ -13,6 +15,8 @@ constants and the letters, so it is all of `𝔻_K`.
 This is used in the descent of the smallest maximizing subspace: in the group series embedding,
 each entry of its basis has coefficients fixed by the automorphisms.
 -/
+
+@[expose] public section
 
 namespace Counting
 

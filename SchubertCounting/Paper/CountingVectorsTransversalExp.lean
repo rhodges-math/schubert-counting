@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorsTransversal
+module
+
+public import SchubertCounting.Paper.CountingVectorsTransversal
 
 /-!
 # The transversal points of a consistent label
@@ -9,6 +11,8 @@ the factors `t_j` cancel and the remaining factor is `q^{−∑_{e ∈ I} α_e}`
 `(k_0 + ∑_{e ∈ I} α_e, 1_I)` (`transPoint`) are generating points of `𝓟`, and on the generating
 points the objective `kW − χω` takes its least value `k_0 W − 1_J ω` exactly at them
 (`pointVal_minorPoints`). -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineCover
 
 /-!
 # Source preservation through composite pullback comparisons
@@ -7,6 +9,8 @@ The comparison is the pullback composition isomorphism, followed by
 transport along an equality of scheme maps and a given source-preserving
 target comparison. The target sheaf is arbitrary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

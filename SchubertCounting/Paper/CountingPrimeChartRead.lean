@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeChartLoop
-import SchubertCounting.Paper.CountingPrimeReaderIdx
-import SchubertCounting.Paper.CountingMembershipFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartLoop
+public import SchubertCounting.Paper.CountingPrimeReaderIdx
+public import SchubertCounting.Paper.CountingMembershipFP
 
 /-!
 # Reading the permutations of the input, and the insertion words
@@ -15,6 +17,8 @@ they are the values of the permutations (`Counting.PrimeChart.pval_of`,
 `Counting.PrimeChart.pinv_of`) and the letters of the insertion words
 (`Counting.PrimeChart.cLetters_of`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

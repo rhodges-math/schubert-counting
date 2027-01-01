@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartOverlap
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartTransitionFormula
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartOverlap
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartTransitionFormula
 
 /-!
 # Scalar naturality of the selected chart blocks
@@ -10,6 +12,8 @@ selected and remaining blocks. These identities identify universal
 polynomial blocks with the quotient blocks at every algebra-valued
 point, including nonflat base changes.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 
@@ -51,7 +55,7 @@ theorem normalizedMatrix_map {c : ℕ} (C : Matrix (Fin d) (Fin c) R)
     normalizedMap (Matrix.toLin' (C.map f)) (f ∘ v.1, f ∘ v.2) =
       f ∘ normalizedMap (Matrix.toLin' C) v := by
   ext i
-  simp [normalizedMap_apply, Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+  simp [normalizedMap_apply, Matrix.mulVec, dotProduct,
     Function.comp_def, Matrix.map, map_sum]
 
 /-- The selected-block matrix commutes with entrywise ring homomorphisms. -/
@@ -72,7 +76,8 @@ theorem selectedBlock_toMatrix_map (a b : Fin d ↪ Fin n)
   have hz : f ∘ (0 : Fin (n - d) → R) = 0 := by ext t; simp
   rw [hs, hz] at h
   simpa only [LinearMap.toMatrix'_apply, selectedBlock, LinearMap.comp_apply,
-    LinearMap.inl_apply, Matrix.map_apply, Function.comp_apply, LinearEquiv.coe_coe] using h.symm
+    LinearMap.inl_apply, Matrix.map_apply, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap] using h.symm
 
 /-- The remaining-block matrix commutes with entrywise ring homomorphisms. -/
 theorem remainingBlock_toMatrix_map (a b : Fin d ↪ Fin n)
@@ -92,6 +97,7 @@ theorem remainingBlock_toMatrix_map (a b : Fin d ↪ Fin n)
   have hz : f ∘ (0 : Fin d → R) = 0 := by ext t; simp
   rw [hs, hz] at h
   simpa only [LinearMap.toMatrix'_apply, remainingBlock, LinearMap.comp_apply,
-    LinearMap.inr_apply, Matrix.map_apply, Function.comp_apply, LinearEquiv.coe_coe] using h.symm
+    LinearMap.inr_apply, Matrix.map_apply, Function.comp_apply,
+    LinearEquiv.coe_toLinearMap] using h.symm
 
 end FlagVarieties.Foundations.QuotientCharts

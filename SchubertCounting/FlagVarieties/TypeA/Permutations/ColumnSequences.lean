@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.Card
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Card
 
 /-! # Counting sequences of column endpoints
 
@@ -9,6 +11,8 @@ Removing the first cut records its next permutation and the remaining
 endpoint sequence. This decomposition gives the finite counting recurrence
 for products of the zero-one column multiplication matrices.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

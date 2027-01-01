@@ -1,5 +1,57 @@
-import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineAlgebra
+module
+
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineAlgebra
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Ring.Subring.Units
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.GradedAlgebra.Radical
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.WithTopology
 
 /-!
 # The projective line and morphisms from a framed quotient
@@ -18,6 +70,8 @@ invariance under a common unit is `Schemes/ProjectiveLineCompatibility.lean`,
 and the morphism attached to a quotient line sheaf, independent of the
 frame cover, is `Schemes/QuotientLineSheafGlobal.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

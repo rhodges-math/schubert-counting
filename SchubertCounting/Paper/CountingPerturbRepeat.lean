@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceRepeatDiff
-import SchubertCounting.Paper.CountingDifferentialMixed
+module
+
+public import SchubertCounting.Paper.CountingIndependenceRepeatDiff
+public import SchubertCounting.Paper.CountingDifferentialMixed
 
 /-!
 # The tangent isomorphisms at a repeated scalar solution
@@ -15,6 +17,8 @@ equation at `p` (`matEntry_mul_scalar`, `matEntry_scalar_mul`, `matEntry_chartDi
 Existence assembles the entrywise solutions (`blkOfEntries`, `matOfEntries`); uniqueness
 compares entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

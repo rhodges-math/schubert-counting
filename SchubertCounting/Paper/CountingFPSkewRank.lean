@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewSys
+module
+
+public import SchubertCounting.Paper.CountingFPSkewSys
 
 /-!
 # The rank of `C Q⁻¹ B` over `𝔻_K` in polynomial time
@@ -14,6 +16,8 @@ of output pivots give the rank of `C Q⁻¹ B` over `𝔻_K` at the given intege
 * `Counting.SkewFP.CanonOps.rankS_unary`: `rankS` is polynomial-time whenever the canonical
   arithmetic of `CanonOps` and the code width are.
 -/
+
+@[expose] public section
 
 namespace Counting
 

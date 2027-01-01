@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidence
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidence
 
 /-!
 # The two endpoint kernels of a full flag chart
@@ -7,6 +9,8 @@ The rank-n selected quotient has zero kernel and the rank-zero quotient
 has the whole ambient module as kernel. These assertions hold over every
 commutative coefficient algebra, including the zero ring and n=0.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

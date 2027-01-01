@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankSecondGalois
-import SchubertCounting.Paper.CountingRankGenLeast
+module
+
+public import SchubertCounting.Paper.CountingRankSecondGalois
+public import SchubertCounting.Paper.CountingRankGenLeast
 
 /-!
 # Descent of stable lattices (for the least maximizing pair)
@@ -18,6 +20,8 @@ need for a canonical triangular basis.
 * `laurCoord`, `sum_laurCoord`, `extendL_laurCoord`: the coordinates and Dedekind's formula;
 * `subset_extendSet_desc`: **descent** of stable right `𝒪_K`-closed sets.
 -/
+
+@[expose] public section
 
 namespace Counting
 

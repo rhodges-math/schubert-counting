@@ -1,12 +1,16 @@
-import SchubertCounting.Encodings.IntEncode
-import SchubertCounting.LinearProgramming.Words.Mul
-import SchubertCounting.LinearProgramming.Vectors.Blocks
+module
+
+public import SchubertCounting.Encodings.IntEncode
+public import SchubertCounting.LinearProgramming.Words.Mul
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
 
 /-! # Canonical binary outputs from fitting arithmetic words
 
 Taking the significant prefix of a binary word removes its zero padding. A negative
 signed result is clamped to zero, so fitting integer words give canonical natural outputs.
 -/
+
+@[expose] public section
 
 open Complexity Encodings LinearProgramming
 

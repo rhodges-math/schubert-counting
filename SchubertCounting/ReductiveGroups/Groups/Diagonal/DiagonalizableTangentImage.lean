@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
-import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
-import Mathlib.Algebra.Lie.Nilpotent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
+public import Mathlib.Algebra.Lie.Nilpotent
 
 /-!
 # Diagonalizable Tangent Image
 
 The image of a diagonalizable subgroup's tangent map, and its
 character differentials.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -49,7 +53,9 @@ def diagonalizableTangentEquivImage (π : B →ₐc[K] MonoidAlgebra K M)
       (TauCeti.Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K)) :
     (diagonalizableTangentEquivImage π hπ h :
       Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) =
-        TauCeti.derivationComp (B := K) π h := rfl
+        TauCeti.derivationComp (B := K) π h :=
+  (congrArg Subtype.val (LieHom.equivRangeOfInjective_apply _ _ h)).trans
+    (TauCeti.derivationCompLieHom_apply π h)
 
 /-- The differential of the same character on the embedded tangent image. -/
 def characterDifferentialOnImage (π : B →ₐc[K] MonoidAlgebra K M)

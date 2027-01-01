@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductSolve
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductSolve
 
 /-! # The zero-cost supports and coefficient tables of a signed scalar solve -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -21,7 +25,7 @@ theorem squareFull_eq_true {m : ℕ} (A : Matrix (Fin m) (Fin m) E) :
   have hr := rank_toMat_eq (padRect A) m m
   rw [ht] at hr
   have h := A.mulVecLin.finrank_range_add_finrank_ker
-  change A.rank + Module.finrank E (LinearMap.ker A.mulVecLin) = _ at h
+  rw [Matrix.finrank_range_mulVecLin] at h
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
   rw [squareFull, decide_eq_true_eq, ← hr, isUnit_iff_mulVec_eq_zero]
   constructor

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinEmit
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinEmit
 
 /-!
 # Effective initial tape symbols and free-cell clauses
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinEmit
 The template's initial symbol is determined by the tape, position and one input bit. The witness
 mask selects the binary disjunction; every remaining cell keeps its original initial-symbol unit.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

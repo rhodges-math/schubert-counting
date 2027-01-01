@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryCoordinates
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryCoordinates
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
 
 /-! # Uniform ordinary stabilization at the computed scalar size -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -12,7 +16,8 @@ noncomputable section
 attribute [local irreducible] cycS
 attribute [local instance] scalarCoordinateOrder scalarCoordinateWF
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance scalarOrdinaryCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

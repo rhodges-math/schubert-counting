@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanOppositeCrossing
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanOppositeCrossing
 
 /-!
 # Exact coefficient propagation across an occupied Boolean bond
@@ -7,6 +9,8 @@ An effective reflection at a newly occupied simple root has exactly
 one neighbor in the old connected support. Thus its new coefficient
 is the old neighboring coefficient times the Cartan weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

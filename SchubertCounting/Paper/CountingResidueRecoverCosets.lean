@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueAnchorIndependence
-import SchubertCounting.Paper.CountingSpanDimension
+module
+
+public import SchubertCounting.Paper.CountingResidueAnchorIndependence
+public import SchubertCounting.Paper.CountingSpanDimension
 
 /-! # Canonical representatives of the parameter-value cosets -/
+
+@[expose] public section
 
 namespace Counting
 

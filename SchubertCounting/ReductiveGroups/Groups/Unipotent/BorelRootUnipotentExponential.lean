@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
-import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Borel Root Unipotent Exponential
 
 Every tangent of the Borel's Ga-only subgroup has a
 unique Ga integration in the original group and stays in the subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -125,7 +130,7 @@ theorem borelRootUnipotentExponential_matrix
         (borelRootUnipotentHopfIdeal J π hπ)).hom).range)
     (n : ℕ) (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B) :
     (GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ (borelRootUnipotentExponential J hJ π hπ d)) :
+      (BialgHom.mapDomain ρ (borelRootUnipotentExponential J hJ π hπ d)) :
         Matrix (Fin n) (Fin n) K) =
       associativeExponential (K := K) (affineGroupMatrixDifferential n ρ d.val) := by
   simpa only [borelRootUnipotentExponential, borelRootUnipotentGa_tangent, one_smul] using

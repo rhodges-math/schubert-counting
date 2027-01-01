@@ -1,10 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerTangent
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerTangent
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
 
 /-!
 # The torus normalizer inside a Borel subgroup
@@ -14,6 +16,8 @@ Its tangent lies in both the zero torus weight and the unipotent tangent, so it
 vanishes. The torus-unipotent factorization then identifies the Borel normalizer
 intersection with the torus.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionExpressionCut
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionExpressionCut
 
 /-!
 # Root Expression Forced Summand
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionExpressionCut
 the forced distinguished-summand lemma for a positive-root
 partition. The multiset equality identifies an original occurrence, and
 does not impose multiplicity-free simple coordinates. -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

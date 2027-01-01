@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.ValiantClauseSystem
-import SchubertCounting.Permanents.ValiantFormulaFieldsRead
+module
+
+public import SchubertCounting.Permanents.ValiantClauseSystem
+public import SchubertCounting.Permanents.ValiantFormulaFieldsRead
 
 /-!
 # Literal occurrences of an encoded finite formula
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.ValiantFormulaFieldsRead
 Every flattened occurrence has an exact clause-and-literal prefix decomposition. The stream
 readers recover its variable, sign and containing clause from that decomposition.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

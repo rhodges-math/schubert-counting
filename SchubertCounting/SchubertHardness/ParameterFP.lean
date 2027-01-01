@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertHardness.ParameterBounds
-import SchubertCounting.Encodings.NaturalBits
-import SchubertCounting.LinearProgramming.Words.Mul
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.SchubertHardness.ParameterBounds
+public import SchubertCounting.Encodings.NaturalBits
+public import SchubertCounting.LinearProgramming.Words.Mul
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Polynomial-time concrete precisions, lengths and scalar words
@@ -9,6 +11,8 @@ import SchubertCounting.LinearProgramming.Vectors.Loop
 Polynomial natural size parameters are computed in unary. Exponentially large dyadic
 denominators and cleared scalar numerators are computed directly in binary working words.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

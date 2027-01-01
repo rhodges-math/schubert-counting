@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicRotateCharts
-import SchubertCounting.Paper.CountingCyclicLabelValues
-import SchubertCounting.Paper.CountingCyclicValuedFibre
-import SchubertCounting.Paper.CountingFormula
+module
+
+public import SchubertCounting.Paper.CountingCyclicRotateCharts
+public import SchubertCounting.Paper.CountingCyclicLabelValues
+public import SchubertCounting.Paper.CountingCyclicValuedFibre
+public import SchubertCounting.Paper.CountingFormula
 
 /-! # Rotation induces a well-defined map on consistent labels -/
+
+@[expose] public section
 
 namespace Counting
 

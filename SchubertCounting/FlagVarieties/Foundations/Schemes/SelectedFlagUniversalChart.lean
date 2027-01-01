@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedIncidenceUniversalStep
-import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedIncidenceUniversalStep
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
 
 /-!
 # Chart frames and adjacent factors of the global flag quotients
@@ -8,6 +10,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransp
 The global quotient targets pull back to the original normalized matrix
 targets. Their local adjacent maps preserve the same labelled source.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

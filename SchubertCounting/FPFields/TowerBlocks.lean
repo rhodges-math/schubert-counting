@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.KummerPowers
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SchubertCounting.FPFields.KummerPowers
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # Bases in blocks of tower coordinates
@@ -9,6 +11,8 @@ first vector of a block by the old basis vectors gives that block. The first vec
 then form a basis over the subfield. Quotient tables have the block property, and the
 property composes through a tower.
 -/
+
+@[expose] public section
 
 namespace FPFields.CoordEmbedding
 

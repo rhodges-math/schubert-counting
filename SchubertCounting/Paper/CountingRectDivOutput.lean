@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRectDivSpaces
+module
+
+public import SchubertCounting.Paper.CountingRectDivSpaces
 
 /-! # The output stretch in the rectangular test
 
@@ -11,6 +13,8 @@ equality of left row rank and right column rank the kernel of (7.21) has dimensi
 `dim 𝒰`, and (7.21) has rank at most `(m - 1) dim 𝒰`. With the bound on the private stretches
 this gives (7.22): `dim V_{𝒮_out} + ∑ᵢ dim V_{𝒮ᵢ} ≥ dim V + dim 𝒰`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

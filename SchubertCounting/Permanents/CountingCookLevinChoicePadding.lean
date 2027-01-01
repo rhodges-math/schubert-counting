@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.CountingCookLevinPadding
-import SchubertCounting.Permanents.CountingCookLevinFlat
-import SchubertCounting.Permanents.CountingCookLevinRename
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinPadding
+public import SchubertCounting.Permanents.CountingCookLevinFlat
+public import SchubertCounting.Permanents.CountingCookLevinRename
 
 /-!
 # The deterministic choice bits of canonical tableaux
@@ -8,6 +10,8 @@ import SchubertCounting.Permanents.CountingCookLevinRename
 Every choice variable lies in the full finite box and is inactive. Its negative unit therefore
 forces false, and exact renaming carries this constraint to the original tableau's choice stream.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductExactReadback
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductExactReadback
 
 /-! # Scalar assembly of the first-list contraction at a passive point -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

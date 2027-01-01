@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextVariables
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextVariables
 
 /-! # The fixed field of `σ` on `K(T)` is `F(T)`
 
@@ -10,6 +12,8 @@ For Lemma 5.28: the fixed field of `σ` on `K(T)` is the rational function field
 * `baseChangeHom_bijective`: a map `D₁ → D₂` carrying an `R`-basis to an `S`-basis gives
   `S ⊗_R D₁ ≅ D₂`.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -38,7 +42,7 @@ theorem baseChangeHom_bijective (g : D₁ →ₐ[R] D₂) (b₁ : Module.Basis �
   have h : (baseChangeHom (S := S) g).toLinearMap =
       ((Algebra.TensorProduct.basis S b₁).equiv b₂ (Equiv.refl ι)).toLinearMap := by
     refine (Algebra.TensorProduct.basis S b₁).ext fun r => ?_
-    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, Module.Basis.equiv_apply,
+    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply,
       Equiv.refl_apply, Algebra.TensorProduct.basis_apply, baseChangeHom_tmul, one_smul, hg]
   have h2 : ⇑(baseChangeHom (S := S) g) =
       ⇑((Algebra.TensorProduct.basis S b₁).equiv b₂ (Equiv.refl ι)) :=

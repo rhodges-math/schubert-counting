@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbFactorMap
+module
+
+public import SchubertCounting.Paper.CountingPerturbFactorMap
 
 /-! # The blocks of the third chart
 
@@ -10,6 +12,8 @@ constant term `I_h`, then so is the inverse of the first (`inv_blk_mem`), and th
 `ζ_j / ζ_j(0)` of the quotient, `ζ_j(0) = o₁⁻¹ o₂`, has integral Taylor coefficients
 (`ratio_rel_mem`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

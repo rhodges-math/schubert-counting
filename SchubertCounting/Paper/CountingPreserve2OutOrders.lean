@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Corner
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Corner
 
 /-! # Proposition 7.48 (preservation of output orders)
 
@@ -13,6 +15,8 @@ output is `π^{d_r+d_c}` times the bottom-left block of `N(·)⁻¹` (`corner_ev
 invertible (`outBasis_succ`), so the bottom-left blocks of `N̄(·)⁻¹` are invertible
 (`cornerBlock_isUnit`).
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

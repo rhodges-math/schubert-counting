@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentDual
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingTangentDual
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # The points of the three charts and their tangent vectors
@@ -18,6 +20,8 @@ tangent vector with target variation `δg` and right logarithmic variations `ξ`
 `IsTangentAt.pair_eps` is the linearized equation of the pair: `δg gB + g δgB = δgA b + gA δb`,
 where `δgA` is the chart differential `chartDiff` in the directions `ξ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

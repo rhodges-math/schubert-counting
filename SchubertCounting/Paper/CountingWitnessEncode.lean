@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWitnessDecode
+module
+
+public import SchubertCounting.Paper.CountingWitnessDecode
 
 /-!
 # Encoding a consistent label (§6.4)
@@ -9,6 +11,8 @@ integer `1 ≤ j ≤ |det 𝓔|` give a witness string of any fixed length `len 
 `eq_witnessString`, the accepted witnesses are exactly the witness strings of these pairs
 (`acceptsAt_iff`).
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

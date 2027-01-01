@@ -1,6 +1,10 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Parameters
-import SchubertCounting.BruhatIntervals.Words.StepCount
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Parameters
+public import SchubertCounting.BruhatIntervals.Words.StepCount
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups BruhatIntervals
 /-! # Dimensions of Deodhar parameter varieties

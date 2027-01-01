@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPreserve2Descent
-import SchubertCounting.Paper.CountingPreserveTransfer
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Descent
+public import SchubertCounting.Paper.CountingPreserveTransfer
 
 /-! # Integral normalization at `T` (Lemma 7.45, (7.47))
 
@@ -18,6 +20,8 @@ A pencil `A` over `𝔅((π))` with `A(T)` invertible is brought, by invertible 
 * `generic_normalization`, `isUnit_tuple_of_generic`: the same procedure at `𝖦`, which gives the
   invertibility of `A(T)` from that of `A(𝖦)` for pencils over `𝔅((π))`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 
@@ -87,7 +91,7 @@ theorem normalize_of_loss {X ι : Type*} [DivisionRing X] [Fintype ι] [Decidabl
         (∀ i, IsIntMat (P * C i * Q)) ∧ IsUnit (redMat (ev fun i => P * C i * Q)) := by
     intro d
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro C hC hd
       by_cases hr : IsUnit (redMat (ev C))
       · exact ⟨1, 1, isUnit_one, isUnit_one, by simpa using hC, by simpa using hr⟩

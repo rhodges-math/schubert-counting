@@ -1,8 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisFlag
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateBaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Basis
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisFlag
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateBaseChange
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 /-! # Scalar extension of a basis flag in its original coordinates -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeStep
-import SchubertCounting.Paper.CountingProbePairCodeSolveFP
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeStep
+public import SchubertCounting.Paper.CountingProbePairCodeSolveFP
 
 /-!
 # One iteration on codes is computed in polynomial time
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingProbePairCodeSolveFP
 * `tblNormS_FP`: the normalization.
 * `tblIterS_FP`: **one iteration of the proof of Theorem 6.12 is computed in polynomial time.**
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

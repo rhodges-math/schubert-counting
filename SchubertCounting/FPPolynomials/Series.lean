@@ -1,6 +1,12 @@
-import SchubertCounting.FPPolynomials.CodesFP
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
-import Mathlib.RingTheory.PowerSeries.Inverse
+module
+
+public import SchubertCounting.FPPolynomials.CodesFP
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
+public import Mathlib.Tactic.MoveAdd
 
 /-!
 # Truncated power series over a coded field
@@ -17,6 +23,8 @@ computes the coefficients one by one with the recursion
   codes.
 * `FPPolynomials.invEntS_FP`, `FPPolynomials.invStepS_FP`: they are polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

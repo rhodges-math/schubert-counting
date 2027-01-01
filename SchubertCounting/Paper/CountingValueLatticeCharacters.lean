@@ -1,9 +1,13 @@
-import Mathlib.Algebra.Group.AddChar
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import SchubertCounting.Paper.CountingTorusBinomialLength
-import SchubertCounting.Paper.CountingValueLatticeQuotient
+module
+
+public import Mathlib.Algebra.Group.AddChar
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import SchubertCounting.Paper.CountingTorusBinomialLength
+public import SchubertCounting.Paper.CountingValueLatticeQuotient
 
 /-! # Characters and the torsor of simple residue lifts -/
+
+@[expose] public section
 
 namespace Counting.Label
 
@@ -38,10 +42,12 @@ private theorem character_eval (χ : ExponentCharacters L k) (x : Fin d → ℤ)
       simp only [AddChar.map_zsmul_eq_zpow]
       rfl
 
-private noncomputable def torusAddChar (x : Fin d → kˣ) : AddChar (Fin d → ℤ) kˣ :=
+/-- The additive character of the integer exponent group defined by a torus point. -/
+noncomputable def torusAddChar (x : Fin d → kˣ) : AddChar (Fin d → ℤ) kˣ :=
   AddChar.toMonoidHomEquiv.symm (torusExponentChar x)
 
-private theorem torusAddChar_eq_one (x : ExponentKernel L k) :
+/-- The character of a point of the exponent kernel is trivial on the exponent relations. -/
+theorem torusAddChar_eq_one (x : ExponentKernel L k) :
     exponentRelations L ≤ (torusAddChar x.val).toAddMonoidHom.ker := by
   change (LinearMap.range L.exponentMatrix.vecMulLinear).toAddSubgroup ≤ _
   rw [range_vecMulLinear, Submodule.span_int_eq_addSubgroupClosure]

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationAllocationFields
+module
+
+public import SchubertCounting.Permanents.OrientationAllocationFields
 
 /-! # Consecutive labels of the forced singleton jobs
 
@@ -6,13 +8,17 @@ The capacity-one sites are exactly the first half of each vertex block. Their nu
 retains the vertex ordinal and the position in that half, including when the site family is empty.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace Permanents
 
 open scoped Classical
 
-private def firstHalfSiteEquiv (V s : ℕ) :
+/-- The sites of capacity one, those in the first half of a vertex block, correspond to pairs of
+a vertex and a first-half position. -/
+def firstHalfSiteEquiv (V s : ℕ) :
     {site : Fin (V * (2 * s)) // deadlineBlockCapacity V s site = 1} ≃ Fin V × Fin s where
   toFun site := ((finProdFinEquiv.symm site.val).1,
     ⟨(finProdFinEquiv.symm site.val).2.val, by

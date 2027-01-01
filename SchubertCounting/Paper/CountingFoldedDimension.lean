@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedEvaluation
+module
+
+public import SchubertCounting.Paper.CountingFoldedEvaluation
 
 /-! # The total rank defect at distinct folded windows -/
+
+@[expose] public section
 
 namespace Counting
 

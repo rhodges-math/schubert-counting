@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.OppositeClosure
-import SchubertCounting.SchubertGeometry.Cells.RichardsonOrder
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.OppositeClosure
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonOrder
 
 /-! # Richardson strata in closed Richardson varieties
 
 The two Schubert decompositions label every scheme point. Closure order and the
 nonempty stratum criterion place both labels in the prescribed Bruhat interval.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups Topology
 namespace SchubertGeometry

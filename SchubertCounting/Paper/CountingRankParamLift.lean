@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankParamChoose
-import Mathlib.FieldTheory.Finite.Basic
+module
+
+public import SchubertCounting.Paper.CountingRankParamChoose
+public import Mathlib.FieldTheory.Finite.Basic
 
 /-!
 # The determinant before specialization (the common domain with parameters)
@@ -15,6 +17,8 @@ nonzero (`Counting.isUnit_pencilAt_lift`). The entries of the `Z_i` generate a f
 `K₁` of `k` inside `L` (every element of the finite field `K` is a root of `X^q - X`), and the
 pencil is invertible at the `Z_i` over `K₁` (`Counting.exists_lift_pencil`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

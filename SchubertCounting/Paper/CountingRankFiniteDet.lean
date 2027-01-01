@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFiniteRank
-import SchubertCounting.Paper.CountingRankFiniteDiag
-import SchubertCounting.Paper.CountingRankOrdAdd
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteRank
+public import SchubertCounting.Paper.CountingRankFiniteDiag
+public import SchubertCounting.Paper.CountingRankOrdAdd
 
 /-!
 # Determinant orders at generic matrices (for evaluation at generic matrices)
@@ -12,6 +14,8 @@ generic matrices the flattened evaluations of `P`, `Q` have determinants of orde
 with integral inverses) and that of `diag(π^{μ_i})` has determinant `π^{ℓ ∑ μ_i}`, so the order of
 the determinant of the evaluation of `M` is `ℓ d`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

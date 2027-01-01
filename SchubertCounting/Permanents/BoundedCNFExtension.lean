@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinEmit
-import SchubertCounting.RelativizedClasses.WitnessCardinality
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinEmit
+public import SchubertCounting.RelativizedClasses.WitnessCardinality
 
 /-! # Enlarging a finite SAT domain without changing its count
 
@@ -8,11 +10,14 @@ Reading an assignment beyond its original width already returns false, so the or
 formula is evaluated identically, even if it mentions variables beyond that width.
 -/
 
+@[expose] public section
+
 namespace Permanents
 
 open Complexity Complexity.SAT RelativizedClasses
 
-private def variablePadding (width upper : ℕ) : CNF :=
+/-- One negative unit clause for each variable index from `width` up to `upper - 1`. -/
+def variablePadding (width upper : ℕ) : CNF :=
   (List.range (upper - width)).map fun j => [⟨false, width + j⟩]
 
 /-- Extend the formula by one negative unit for each newly declared variable. -/

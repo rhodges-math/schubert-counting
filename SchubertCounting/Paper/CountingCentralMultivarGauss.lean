@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
-import SchubertCounting.Paper.CountingTensorGaussCost
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
+public import SchubertCounting.Paper.CountingTensorGaussCost
 
 /-! # Gauss valuations on central multivariable fractions
 
@@ -7,6 +9,8 @@ Evaluate the central variables at refined exponents, using the full exponent
 vector to distinguish ties. The polynomial embedding extends to fractions.
 Projecting the resulting series valuation gives the given central costs.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

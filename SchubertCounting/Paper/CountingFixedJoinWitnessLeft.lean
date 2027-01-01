@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessDual
-import SchubertCounting.Paper.CountingJoinCongruenceCopies
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessDual
+public import SchubertCounting.Paper.CountingJoinCongruenceCopies
 
 /-! # The shared minimum minor for all left-witness blocks -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

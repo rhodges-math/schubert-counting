@@ -1,4 +1,6 @@
-import SchubertCounting.FPPolynomials.XgcdMath
+module
+
+public import SchubertCounting.FPPolynomials.XgcdMath
 
 /-!
 # The extended Euclidean algorithm on codes of polynomials
@@ -14,6 +16,8 @@ import SchubertCounting.FPPolynomials.XgcdMath
 * `FPPolynomials.xgcdRunS_eq`: the run on codes computes the run `FPPolynomials.xRun`.
 * `FPPolynomials.xgcdRunS_FP`: it is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

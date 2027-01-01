@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
 
 /-! # Polynomial certificates for central fraction operations
 
@@ -7,6 +9,8 @@ Addition and ordered multiplication use only left Ore multiples. This yields
 finite polynomial identities that can be transported through a tensor
 evaluation subring.
 -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-!
 # The bordered matrices of the system of `M(Y)`
@@ -14,6 +16,8 @@ times an entry of `Y_f` in the block of `B`, or `0`:
 * `Counting.FPNormRank.bordAt_tens_rl`: the block of `C` is `(C_f ⊗ I_h)_f`;
 * `Counting.FPNormRank.bordAt_tens_rr`: the last block is `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

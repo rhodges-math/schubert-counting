@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientSheafChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientSheafChange
 
 /-!
 # The original quotient source under affine sheaf pullback
@@ -9,6 +11,8 @@ square preserves the original quotient map `P.toSubmodule.mkQ`.
 The further identification with the canonical labelled free-sheaf pullback
 isomorphism is `Schemes/CoordinateQuotientNormalization.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

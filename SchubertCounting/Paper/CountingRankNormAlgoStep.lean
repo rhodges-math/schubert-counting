@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankNormAlgoChain
-import SchubertCounting.Paper.CountingRankNormAlgoCycle
-import SchubertCounting.Paper.CountingRankSecondReduce
+module
+
+public import SchubertCounting.Paper.CountingRankNormAlgoChain
+public import SchubertCounting.Paper.CountingRankNormAlgoCycle
+public import SchubertCounting.Paper.CountingRankSecondReduce
 
 /-!
 # One step of the algorithm for the maximum normalized rank
@@ -23,6 +25,8 @@ The step (`normRankStep`): with `ρ = rank M(Y)` and `t = ⌊ρ/h⌋`,
 * `normRankStep_some`, `normRankStep_none`: each step raises `⌊ρ/h⌋`; a stop has `ρ = th` and no
   improving product.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import SchubertCounting.Paper.CountingValueLatticeLabel
+module
+
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import SchubertCounting.Paper.CountingValueLatticeLabel
 
 /-! # The exponent presentation of the ramification quotient -/
+
+@[expose] public section
 
 namespace Counting.Label
 

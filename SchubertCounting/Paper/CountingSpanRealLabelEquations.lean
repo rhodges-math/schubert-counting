@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanRealLabelScaling
-import SchubertCounting.Paper.CountingFormulaLift
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabelScaling
+public import SchubertCounting.Paper.CountingFormulaLift
 
 /-! # Normalized anchor equations over the real-valued generic field -/
+
+@[expose] public section
 
 namespace Counting
 

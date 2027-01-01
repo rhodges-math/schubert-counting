@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedSquareData
-import SchubertCounting.Paper.CountingChartsUniform
-import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
+module
+
+public import SchubertCounting.Paper.CountingFoldedSquareData
+public import SchubertCounting.Paper.CountingChartsUniform
+public import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
 
 /-! # Extending the scalar field of the fixed homogeneous tuple -/
+
+@[expose] public section
 
 namespace Counting
 

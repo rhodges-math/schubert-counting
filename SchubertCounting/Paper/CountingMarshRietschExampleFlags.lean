@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschExamples
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschExamples
 
 /-! # The intermediate flags of Example 2.21
 
@@ -8,6 +10,8 @@ the line `E_2 ∩ F_2` is `D e_2` on the component of `s_1 1 s_1` and `D(e_1 + t
 `t ≠ 0` on the component of `1 1 1`. Indices are counted from `0`, so `e_1, e_2` are the
 columns `0, 1` of the identity.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderIncidenceVersionBits
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceVersionBits
 
 /-!
 # The coefficients of the original columns
@@ -7,6 +9,8 @@ The coded equations have the coefficients of the incidence pencil over
 characteristic two. This comparison uses the same expanded alphabet for a
 row square and a completed square.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

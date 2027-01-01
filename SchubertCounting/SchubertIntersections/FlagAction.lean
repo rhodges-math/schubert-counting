@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
-import SchubertCounting.FlagVarieties.Schubert.Preimage
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
+public import SchubertCounting.FlagVarieties.Schubert.Preimage
 
 /-!
 # Continuous matrix transport of analytic flags
@@ -11,6 +13,8 @@ descends from unitary representatives through the open flag quotient.
 
 * `continuous_flagTransport` gives joint continuity of invertible-matrix transport.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SchubertCounting.FPFields.TowerFrobenius
+module
+
+public import SchubertCounting.FPFields.TowerFrobenius
 
 /-! # Reading the relative coordinates of a coded field tower -/
+
+@[expose] public section
 
 namespace FPFields
 

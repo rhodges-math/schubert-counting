@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordPropertyBraid
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordPropertyBraid
 
 /-!
 # The Word Property for reduced Weyl words
@@ -9,6 +11,8 @@ a common suffix; the distinct-final-letter case uses the constructed
 common-descent braid diamond. Equality in the formal presentation is not
 used to infer the existence of a chain.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,7 +36,7 @@ theorem weylBraidChain_of_reduced (b : P.Base)
       simpleWeylWord b l = simpleWeylWord b k → WeylBraidChain b l k := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro l k hlen hl hk heq
       have same_last (p q : List b.support) (s : b.support)
           (hp_lt : p.length < n)

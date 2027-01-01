@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialThirdSol
+module
+
+public import SchubertCounting.Paper.CountingDifferentialThirdSol
 
 /-!
 # The `x`- and `ζ`-parts from the upper tangent isomorphism of the pair
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingDifferentialThirdSol
 isomorphism of the pair. `upperSol N` is this solution for every upper `N`; it is additive and
 linear in `N`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

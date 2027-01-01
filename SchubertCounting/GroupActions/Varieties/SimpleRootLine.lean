@@ -1,9 +1,13 @@
-import SchubertCounting.GroupActions.Varieties.RootLine
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTangent
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootLine
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTangent
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
 
 /-! # The specified additive coordinate on a simple root subgroup -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups TauCeti
 namespace SchubertGeometry
@@ -12,11 +16,14 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K) (i : G.rootBase.support)
 
-private theorem simpleClosed : IsPositiveRootClosed G.rootBase {(i : G.rootIndex)} := by
+/-- The singleton of a simple root is a closed set of positive roots. -/
+theorem simpleClosed : IsPositiveRootClosed G.rootBase {(i : G.rootIndex)} := by
   rw [← leftRootInversionIndices_simple G.rootBase i]
   exact LeftRootInversionIndices.isPositiveRootClosed G.rootBase _
 
-private theorem simpleKills : ∀ b ∈ G.rootSubsetIdeal {(i : G.rootIndex)} (simpleClosed G i),
+/-- The tangent of the simple root morphism of `i` vanishes on the ideal of the root subgroup of
+`i`. -/
+theorem simpleKills : ∀ b ∈ G.rootSubsetIdeal {(i : G.rootIndex)} (simpleClosed G i),
     gaAffineGroupTangent (G.simpleRootMap i) b = 0 := by
   apply (tangent_mem_hopfQuotient_iff _ _).mp
   change gaAffineGroupTangent (G.simpleRootMap i) ∈
@@ -24,7 +31,8 @@ private theorem simpleKills : ∀ b ∈ G.rootSubsetIdeal {(i : G.rootIndex)} (s
   rw [G.singletonRootTangent _ (G.rootBase.isPos_of_mem_support i.property)]
   exact G.simpleRootMap_tangent_mem i
 
-private def supportIso (R S : Set G.rootIndex)
+/-- Equal closed sets of positive roots give isomorphic root-subgroup varieties. -/
+def supportIso (R S : Set G.rootIndex)
     (hR : IsPositiveRootClosed G.rootBase R) (hS : IsPositiveRootClosed G.rootBase S)
     (h : R = S) : (GroupActions.rootSubsetVariety G R hR).toOver ≅
       (GroupActions.rootSubsetVariety G S hS).toOver := by

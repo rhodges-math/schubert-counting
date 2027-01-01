@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathWordDecode
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordDecode
 
 /-!
 # The code letters for specific joins
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathWordDecode
 The block offset records the coefficient. The remainder records the two inverse
 copy indices. The terminal block has no coefficient.
 -/
+
+@[expose] public section
 
 namespace Counting
 

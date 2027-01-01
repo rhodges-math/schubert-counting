@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapIso
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
-import Mathlib.AlgebraicGeometry.OpenImmersion
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapIso
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
+public import Mathlib.AlgebraicGeometry.OpenImmersion
 
 /-!
 # Scheme overlaps of full-flag incidence charts
@@ -9,6 +11,8 @@ The overlap is the determinant open in the incidence chart.
 Its coordinate transition is an isomorphism to the reverse overlap;
 both resulting chart maps are open immersions over the original base.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

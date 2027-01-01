@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormulaLabel
+module
+
+public import SchubertCounting.Paper.CountingFormulaLabel
 
 /-!
 # The label of a solution is unique (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ partition is possible." With the values `W` fixed, (2.37) then determines the ro
 * `existsUnique_labelAt`: each such chart solution determines a unique consistent label with
   parameter values `W`, over `IterPuiseux b` for any number `b` of variables.
 -/
+
+@[expose] public section
 
 namespace Counting
 

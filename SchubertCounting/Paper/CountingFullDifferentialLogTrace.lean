@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotFactors
-import SchubertCounting.Paper.CountingFullDifferentialLogGlobal
-import SchubertCounting.Paper.CountingTriangleLatticeTrace
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotFactors
+public import SchubertCounting.Paper.CountingFullDifferentialLogGlobal
+public import SchubertCounting.Paper.CountingTriangleLatticeTrace
 
 /-! # Logarithmic omission traces of column words -/
+
+@[expose] public section
 
 namespace Counting
 

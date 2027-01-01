@@ -1,6 +1,22 @@
-import SchubertCounting.FPFields.TabStr
-import SchubertCounting.FPLinearAlgebra.ExtCode
-import Mathlib.FieldTheory.Finite.GaloisField
+module
+
+public import SchubertCounting.FPFields.TabStr
+public import SchubertCounting.FPLinearAlgebra.ExtCode
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # Finite fields given by structure constants
@@ -17,6 +33,8 @@ operations. `FPFields.robCode` (next file) uses this to code the fields for ever
 Every field of the tower constructions (the working field and the cyclic extensions, towers of prime
 degree steps over `𝔽_p`) is given this way, with one code for towers of any height.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

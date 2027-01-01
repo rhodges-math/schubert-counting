@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
 
 /-!
 # Borel Finite Root Generators
 
 One nonzero root vector for each occurring Borel character suffices to
 generate the same closed subgroup as the exhaustive root-vector family. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

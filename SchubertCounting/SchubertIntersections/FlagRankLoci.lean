@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CompactFlags
-import SchubertCounting.SchubertIntersections.ForMathlib.MatrixRank
+module
+
+public import SchubertCounting.SchubertIntersections.CompactFlags
+public import SchubertCounting.SchubertIntersections.ForMathlib.MatrixRank
 
 /-!
 # Closed rank conditions on pairs of complex flags
@@ -16,6 +18,8 @@ therefore descend through the open quotient maps to closed loci of flags.
 
 * `isClosed_setOf_flag_sup_finrank_le` gives closed relative-position rank bounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -44,10 +48,12 @@ theorem span_initialColumns {K : Type u} [Field K] {n : ℕ} (i : Fin (n + 1))
   constructor
   · rintro ⟨a, rfl⟩
     refine ⟨Fin.castLE (Nat.le_of_lt_succ i.isLt) a, a.isLt, ?_⟩
-    simp only [Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one]
+    simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply,
+      Matrix.mulVec_single_one]
   · rintro ⟨a, ha, rfl⟩
     refine ⟨⟨a.val, ha⟩, ?_⟩
-    simp only [Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one]
+    simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply,
+      Matrix.mulVec_single_one]
     rfl
 
 /-- The joined-column rank is the dimension of the sum of the two initial column spans. -/
@@ -56,7 +62,7 @@ theorem joinedInitialColumns_rank {K : Type u} [Field K] {n : ℕ} (i j : Fin (n
     (joinedInitialColumns i j M N).rank = Module.finrank K
       ↥((stdSpan K n i.val).map (Matrix.toLin' M) ⊔
         (stdSpan K n j.val).map (Matrix.toLin' N)) := by
-  rw [Matrix.rank_eq_finrank_span_cols]
+  rw [← Matrix.finrank_span_range_col]
   have hrange : Set.range (joinedInitialColumns i j M N).col =
       Set.range (fun a : Fin i.val => M.col (Fin.castLE (Nat.le_of_lt_succ i.isLt) a)) ∪
       Set.range (fun b : Fin j.val => N.col (Fin.castLE (Nat.le_of_lt_succ j.isLt) b)) := by
@@ -93,8 +99,8 @@ theorem isClosed_setOf_flag_sup_finrank_le {n : ℕ} (i j : Fin (n + 1)) (k : �
     apply continuous_matrix
     intro r c
     cases c with
-    | inl a => exact (continuous_subtype_val.comp continuous_fst).matrix_elem r _
-    | inr b => exact (continuous_subtype_val.comp continuous_snd).matrix_elem r _
+    | inl a => exact (continuous_subtypeVal.comp continuous_fst).matrix_elem r _
+    | inr b => exact (continuous_subtypeVal.comp continuous_snd).matrix_elem r _
   have hc := (Matrix.isClosed_setOf_rank_le (𝕜 := ℂ) (m := Fin n)
     (n := Fin i.val ⊕ Fin j.val) k).preimage hmatrix
   simpa only [Set.preimage_ofPred_eq, joinedInitialColumns_rank_unitary] using hc

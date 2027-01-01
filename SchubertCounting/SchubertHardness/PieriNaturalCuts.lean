@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriNaturalRead
+module
+
+public import SchubertCounting.SchubertHardness.PieriNaturalRead
 
 /-! # The executable cut reader
 
 The first cuts come from the site dummy triples, followed by the appended job triples.
 Counting events before the middle dummy recovers precisely its finite position.
 -/
+
+@[expose] public section
 
 noncomputable section
 

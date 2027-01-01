@@ -1,7 +1,12 @@
-import SchubertCounting.Paper.CountingCompletionRetain
-import SchubertCounting.Paper.CountingRankOrdSeries
-import SchubertCounting.SkewFields.WordsGroup
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import SchubertCounting.Paper.CountingCompletionRetain
+public import SchubertCounting.Paper.CountingRankOrdSeries
+public import SchubertCounting.SkewFields.WordsGroup
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
 
 /-!
 # The bound on the retained prefixes
@@ -23,6 +28,8 @@ derivatives of dimension at most `r` modulo `K₀ V` and satisfies the weighted 
 Independence over `k` persists over `K` through a `k`-linear functional `π : K → k` with
 `π(1) = 1`, in place of an argument with finite minors.
 -/
+
+@[expose] public section
 
 namespace Counting
 

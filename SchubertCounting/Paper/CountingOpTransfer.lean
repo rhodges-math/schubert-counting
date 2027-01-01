@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferOutput
-import SchubertCounting.Paper.CountingSpecConstantOutput
+module
+
+public import SchubertCounting.Paper.CountingOpTransferOutput
+public import SchubertCounting.Paper.CountingSpecConstantOutput
 
 /-! # Proposition 5.36: the operator transfer criterion
 
@@ -16,6 +18,8 @@ Proposition 5.31, so Lemma 5.9 makes `𝐝` constant on `[0, ∞)`.
 
 * `transfer`: **Proposition 5.36**.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

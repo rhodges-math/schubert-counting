@@ -1,13 +1,17 @@
-import SchubertCounting.Permanents.ValiantClauseSystem
-import SchubertCounting.Permanents.ValiantOccurrenceRanks
-import SchubertCounting.Permanents.Orientations
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.Permanents.ValiantClauseSystem
+public import SchubertCounting.Permanents.ValiantOccurrenceRanks
+public import SchubertCounting.Permanents.Orientations
+public import Mathlib.Tactic
 
 /-! # The labelled orientation graph of an exactly-one system
 
 Every variable has one cyclic pair of endpoints per occurrence, or one pair when unused.
 Doubled paths join the paired endpoints, while constraint incidences encode the literal signs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptRetainScan
-import SchubertCounting.Paper.CountingFPOptCompletionCandidates
+module
+
+public import SchubertCounting.Paper.CountingFPOptRetainScan
+public import SchubertCounting.Paper.CountingFPOptCompletionCandidates
 
 /-!
 # A bounded coded search for path bases
@@ -8,11 +10,14 @@ Each round scans the current paths followed by their one-letter extensions. The 
 test retains the original path code whenever its column or row adds to the span.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Complexity FPLinearAlgebra LinearProgramming SkewFP CanonFP FPNormRank OptFP
 
-private def coeffPathBasisWidth (g d : ℕ) : ℕ := d + 1 + d * (d * (2 * g + 1))
+/-- The width `d + 1 + d * (d * (2 * g + 1))` of the packed list of retained paths. -/
+def coeffPathBasisWidth (g d : ℕ) : ℕ := d + 1 + d * (d * (2 * g + 1))
 
 /-- Read a retained path or its extension, without altering the factor codes. -/
 def coeffPathBasisCandidateS (g d : ℕ) (paths : List Bool) (i : ℕ) : List Bool :=

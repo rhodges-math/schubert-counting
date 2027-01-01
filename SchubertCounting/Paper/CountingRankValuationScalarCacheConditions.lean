@@ -1,13 +1,18 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheCore
-import SchubertCounting.Paper.CountingRankValuationParamCache
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheCore
+public import SchubertCounting.Paper.CountingRankValuationParamCache
 
 /-! # Verification of the local equations in a scalar profile cache -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 
 open ValuationDigits
 
-private def directedTerms (code : ℕ) (pair : ExampleChoice) : ExampleTerm × ExampleTerm :=
+/-- The two retained terms of a pair, in the direction given by the parity of the traversal code. -/
+def directedTerms (code : ℕ) (pair : ExampleChoice) : ExampleTerm × ExampleTerm :=
   if (code - 105) % 2 = 0 then (pair.first, pair.second) else (pair.second, pair.first)
 
 /-- The root assignment or directed retained-edge equation for one traversal code. -/
@@ -22,7 +27,8 @@ def CachedScalarCodeRule (parameters : Array ℤ) (outputs : Array ℕ) (choices
       ∃ parent, cache[a.vertex]?.join = some parent ∧
         cache[b.vertex]?.join = some (parent.extend parameters a.letter b.letter)
 
-private def checkCachedScalarCode (parameters : Array ℤ) (outputs : Array ℕ)
+/-- The Boolean test for `CachedScalarCodeRule`. -/
+def checkCachedScalarCode (parameters : Array ℤ) (outputs : Array ℕ)
     (choices : Array ExampleChoice) (cache : Array (Option ExampleProfileReading))
     (code : ℕ) : Bool :=
   if code < 105 then

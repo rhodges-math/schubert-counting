@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorsCosts
-import SchubertCounting.Paper.CountingVectorsRepsLabel
+module
+
+public import SchubertCounting.Paper.CountingVectorsCosts
+public import SchubertCounting.Paper.CountingVectorsRepsLabel
 
 /-!
 # The optimization problem
@@ -12,6 +14,8 @@ For a proposed cost column `a ∈ ℝ^{ℓ(w)}` and `z ∈ ℤ^{ℓ(w)}`:
 * `simplexPoint hL o`: the generating points of the vertices, of the row sets `J` and
   `I_e = J − j(e) + e` (`simplexPoint_mem`, `simplexPoint_fst`, `simplexPoint_some_fst`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

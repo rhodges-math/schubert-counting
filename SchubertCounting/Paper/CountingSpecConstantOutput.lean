@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSpecPiecewise
-import SchubertCounting.Paper.CountingChartOutputRigidity
-import SchubertCounting.Paper.CountingLabelCostSpan
+module
+
+public import SchubertCounting.Paper.CountingSpecPiecewise
+public import SchubertCounting.Paper.CountingChartOutputRigidity
+public import SchubertCounting.Paper.CountingLabelCostSpan
 
 /-! # Constant output of one solution under a family of valuations
 
@@ -10,6 +12,8 @@ on `D` varies with `τ` in an interval `I`.
 
 * `constant_output`: **Lemma 5.9** and (5.10).
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

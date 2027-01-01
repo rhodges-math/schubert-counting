@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.CanonicalSet
-import Mathlib.Data.Set.Finite.List
-import Mathlib.Order.WellFoundedSet
+module
+
+public import SchubertCounting.SkewFields.CanonicalSet
+public import Mathlib.Data.Set.Finite.List
+public import Mathlib.Order.WellFoundedSet
 
 /-! # Rounds of the canonical-form computation
 
@@ -19,6 +21,8 @@ words of length at most `k`:
 * (c) `SkewFields.canonUpTo_eq_canonSet`: once `k + 1` is at least the number of canonical
   words, the selection at bound `k` is the full set of canonical words.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -135,6 +139,9 @@ theorem canonUpTo_eq_canonSet (hR : ∀ u v w, r u v → r (u ++ w) (v ++ w))
     · exact absurd hqS hpS
     · exact ⟨hlenS q hqS, hq⟩
   · intro hp
-    exact ⟨hlenS p hp, fun hmem => hp (span_mono (Set.image_mono fun q hq => hq.2) hmem)⟩
+    have hp' : (fun s => f (p ++ s)) ∉ span K ((fun q s => f (q ++ s)) '' {q | r q p}) := hp
+    refine ⟨hlenS p hp, fun hmem => hp' (span_mono ?_ hmem)⟩
+    exact Set.image_mono (s := {q | q.length ≤ k ∧ r q p}) (t := {q | r q p})
+      fun q hq => hq.2
 
 end SkewFields

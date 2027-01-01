@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankState
-import SchubertCounting.Paper.CountingRankNormAlgoStep
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankState
+public import SchubertCounting.Paper.CountingRankNormAlgoStep
 
 /-!
 # Rounding and reducing the tensor size on codes
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingRankNormAlgoStep
 Above the target size, round and delete the last row and column. Once the size is at
 most the target plus one, round at that size.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -84,7 +88,9 @@ theorem roundDownS_eq {e n U : ℕ} {E : Type*} [DivisionRing E] [Algebra (F.K z
     · let Y' := fun i => (YR i).submatrix Fin.castSucc Fin.castSucc
       have hcor : roundCornerS F z R e U t (packSubS F z e U (h + 1) (subCode F z e (h + 1) Y)) =
           packSubS F z e U h (subCode F z e h Y') := by
-        rw [roundCornerS, subSizeS_pack F z e U (h + 1) _ hU, subDataS_pack F z hU Y,
+        rw [roundCornerS]
+        dsimp only
+        rw [subSizeS_pack F z e U (h + 1) _ hU, subDataS_pack F z hU Y,
           hround, Nat.add_sub_cancel, subCornerS_eq F z (Nat.le_succ h) YR]
         rfl
       have hB' := hB.round_spec (h + 1) Y t hpos hn hr

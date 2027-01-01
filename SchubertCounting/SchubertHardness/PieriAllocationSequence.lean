@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriAllocationOrder
+module
+
+public import SchubertCounting.SchubertHardness.PieriAllocationOrder
 
 /-! # Column endpoint sequences from allocations
 
@@ -6,6 +8,8 @@ The two jobs at each site give disjoint covers across its cut. Their unordered
 pair determines the next endpoint. The fixed descending G,B continuation
 provides all remaining column endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 

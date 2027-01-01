@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Elements
-import Mathlib.Data.List.FinRange
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Elements
+public import Mathlib.Data.List.FinRange
 
 /-! # Signed prefix representatives
 
@@ -15,6 +17,8 @@ spaces agrees with the Weyl action of the corresponding subexpression prefix.
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Section 5.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry
@@ -49,7 +53,7 @@ private theorem rootTransport_inv {g : G.points} {σ : Equiv.Perm G.rootIndex}
     apply LinearMap.ext
     intro d
     change affineGroupAdjointRepresentation g⁻¹ (affineGroupAdjointRepresentation g d) = d
-    rw [← Module.End.mul_apply, ← map_mul]
+    rw [← mul_apply_eq_comp, ← map_mul]
     simp
   have hinv := congrArg (fun S : Submodule K G.tangent => S.map
     ((affineGroupAdjointLieEquiv g⁻¹).toLinearEquiv.toLinearMap)) (h (σ⁻¹ r))

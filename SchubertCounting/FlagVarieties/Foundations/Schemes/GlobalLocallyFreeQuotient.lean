@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientGluing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientGluing
 
 /-!
 # Classifying locally free quotients on arbitrary schemes
@@ -10,6 +12,8 @@ Grassmannian scheme. Its universal pullback is isomorphic to the given
 quotient, preserving the original source map. All local maps, overlap
 equalities, and sheaf comparisons are derived.
 -/
+
+@[expose] public section
 
 noncomputable section
 

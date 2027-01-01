@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.Coefficient
+module
+
+public import SchubertCounting.SchubertIntersections.Coefficient
 
 /-!
 # Genuine Schubert coefficients in ranks zero and one
@@ -7,6 +9,8 @@ A complete flag in dimension at most one has only its prescribed endpoints.
 Every translated Schubert intersection consequently consists of that unique
 flag. The generic-intersection definition of the coefficient is therefore one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

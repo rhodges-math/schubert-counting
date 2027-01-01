@@ -1,12 +1,16 @@
-import SchubertCounting.Paper.CountingSchubertTransverseAvoidBoundary
-import SchubertCounting.Paper.CountingSchubertTransverseBigCell
-import SchubertCounting.Paper.CountingSchubertTransverseCellMotion
-import SchubertCounting.Paper.CountingSchubertTransverseClosedScheme
-import SchubertCounting.Paper.CountingSchubertTransverseDualFlag
-import SchubertCounting.Paper.CountingSchubertTransverseRingCell
-import SchubertCounting.Paper.CountingSchubertTransverseSchemeDual
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseAvoidBoundary
+public import SchubertCounting.Paper.CountingSchubertTransverseBigCell
+public import SchubertCounting.Paper.CountingSchubertTransverseCellMotion
+public import SchubertCounting.Paper.CountingSchubertTransverseClosedScheme
+public import SchubertCounting.Paper.CountingSchubertTransverseDualFlag
+public import SchubertCounting.Paper.CountingSchubertTransverseRingCell
+public import SchubertCounting.Paper.CountingSchubertTransverseSchemeDual
 
 /-! # Finite reduced balanced intersections of complete Schubert closures -/
+
+@[expose] public section
 
 namespace Counting
 

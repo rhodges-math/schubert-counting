@@ -1,10 +1,12 @@
-import SchubertCounting.Paper.CountingTwoListMiddleTables
-import SchubertCounting.Paper.CountingOrderMinCorrect
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
-import SchubertCounting.Paper.CountingOrderSignedMinimum
-import SchubertCounting.Paper.CountingFixedJoinDetGeneric
-import SchubertCounting.Paper.CountingFixedJoinDetSwap
-import SchubertCounting.Paper.CountingFixedJoinComputedModel
+module
+
+public import SchubertCounting.Paper.CountingTwoListMiddleTables
+public import SchubertCounting.Paper.CountingOrderMinCorrect
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
+public import SchubertCounting.Paper.CountingOrderSignedMinimum
+public import SchubertCounting.Paper.CountingFixedJoinDetGeneric
+public import SchubertCounting.Paper.CountingFixedJoinDetSwap
+public import SchubertCounting.Paper.CountingFixedJoinComputedModel
 
 /-!
 # Lemma 8.29 at the tables `A_α(S_X, S_Y)`, `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`
@@ -27,6 +29,8 @@ invertibility, and Proposition 7.48 the orders.
 * `tableOrders_of_model`: **Lemma 8.29** at the tables of a specialization model.
 -/
 
+@[expose] public section
+
 namespace Counting.OrderMin
 
 open Complexity FPLinearAlgebra LinearProgramming FixedJoin ScalarBlocks Matrix SkewFields
@@ -35,7 +39,8 @@ noncomputable section
 
 attribute [local irreducible] cycS
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance twoListTablesCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (CentralMultivar.Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

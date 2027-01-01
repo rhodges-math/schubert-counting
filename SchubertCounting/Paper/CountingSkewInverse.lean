@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSkewFull
-import SchubertCounting.SkewFields.InversePieces
+module
+
+public import SchubertCounting.Paper.CountingSkewFull
+public import SchubertCounting.SkewFields.InversePieces
 
 /-!
 # The inverse of a series in full canonical form
@@ -26,6 +28,8 @@ and the well-foundedness of `≺` on prefixes with nonzero
 derivative from the finite representations of `f`, `r` and `f⁻¹`
 (`SkewFields.wellFounded_wordCoeff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

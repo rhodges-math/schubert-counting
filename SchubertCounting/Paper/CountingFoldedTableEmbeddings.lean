@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedTowerDegrees
+module
+
+public import SchubertCounting.Paper.CountingFoldedTowerDegrees
 
 /-! # Consecutive embeddings of the coded field tower -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

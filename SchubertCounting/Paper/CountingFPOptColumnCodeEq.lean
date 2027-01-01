@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptColumnSys
+module
+
+public import SchubertCounting.Paper.CountingFPOptColumnSys
 
 /-!
 # Correctness of the selected-input system code
@@ -7,6 +9,8 @@ Masking an input column is implemented by a zero block, while selecting a column
 copies only its coefficients. This realizes both the prefix tests and the eventual
 basis selection.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

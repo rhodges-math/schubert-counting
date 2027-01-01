@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingImage
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingImage
 
 /-!
 # Overlap isomorphisms identify common-source kernels
@@ -8,6 +10,8 @@ with that open. Consequently transition isomorphisms commuting with a
 common source imply the kernel condition needed by the image construction.
 Intersections need not be affine.
 -/
+
+@[expose] public section
 
 noncomputable section
 

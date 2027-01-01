@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
 
 /-! # Specializing the equations of affine Laurent witnesses -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

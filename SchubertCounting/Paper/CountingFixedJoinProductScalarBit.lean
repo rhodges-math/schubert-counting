@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarGroups
-import SchubertCounting.Paper.CountingFixedJoinProductSignedCoeffs
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarGroups
+public import SchubertCounting.Paper.CountingFixedJoinProductSignedCoeffs
 
 /-! # Correctness of one signed product digit -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

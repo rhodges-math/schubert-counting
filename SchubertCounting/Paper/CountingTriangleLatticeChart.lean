@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeOmission
-import SchubertCounting.Paper.CountingValuedChartUnique
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeOmission
+public import SchubertCounting.Paper.CountingValuedChartUnique
 
 /-! # The exchange tensor of a given distinguished flag chart -/
+
+@[expose] public section
 
 namespace Counting
 

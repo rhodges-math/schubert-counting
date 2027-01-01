@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingSpecLinear
-import SchubertCounting.Paper.CountingSpecGauss
-import SchubertCounting.Paper.CountingConsistencyFieldTest
-import SchubertCounting.Paper.CountingCharTwoScalarMinGraph
+module
+
+public import SchubertCounting.Paper.CountingSpecLinear
+public import SchubertCounting.Paper.CountingSpecGauss
+public import SchubertCounting.Paper.CountingConsistencyFieldTest
+public import SchubertCounting.Paper.CountingCharTwoScalarMinGraph
 
 /-! # Consistency over an arbitrary field through the Gauss valuation
 
@@ -17,6 +19,8 @@ with `ν(q) = Val_ω(L)` and `ν(t_a) = ω_a`.
 * `isConsistentOver_iff_min`: the same with `ν(Ψ_𝒜(q,t)_p) = min_a {ν(Inc^(q)_{p,a}) + ω_a}`.
 * `isConsistentOver_congr_field`: **Proposition 5.5**, invariance under `K ⊆ F`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingExamples
-import SchubertCounting.Paper.CountingLabel
-import SchubertCounting.Paper.CountingLabelSpace
+module
+
+public import SchubertCounting.Paper.CountingExamples
+public import SchubertCounting.Paper.CountingLabel
+public import SchubertCounting.Paper.CountingLabelSpace
 
 /-! # The concrete label in the three-by-three example -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Charts.Trivialization
-import SchubertCounting.FlagVarieties.Charts.Cover
+module
+
+public import SchubertCounting.FlagVarieties.Charts.Trivialization
+public import SchubertCounting.FlagVarieties.Charts.Cover
 
 /-!
 # The orbit map over a big cell
@@ -9,6 +11,8 @@ import SchubertCounting.FlagVarieties.Charts.Cover
   `preimageChartComorphism R v : C_v → 𝒪(GLₙ)[1/f_v]`;
 * `FlagVarieties.preimageChart_opensRange`: `D(f_v) = π⁻¹(bigCell v)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

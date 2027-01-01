@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepExampleBlocks
+module
+
+public import SchubertCounting.Paper.CountingBitStepExampleBlocks
 
 /-! # Example 8.26: a singular congruence that still determines the answer
 
@@ -8,6 +10,8 @@ For `A(𝖦) = π^{2j} 𝖦_1`, `η_r = η_c = π^j` with `j ≥ k`, the data `A
 every integral solution gives `π (Id ⊗ r) x̃ ≡ π T_1⁻¹ = π^2 f'(T) (mod π^k)`, so the new minimum
 entry order is `-1`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

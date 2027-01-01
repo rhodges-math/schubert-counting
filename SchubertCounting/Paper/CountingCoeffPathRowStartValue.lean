@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathRowWriter
-import SchubertCounting.Paper.CountingCoeffPathBorderSlots
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathRowWriter
+public import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 
 /-!
 # The original output as the left path endpoint
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 The left endpoint starts with the original output row in its first output slot.
 The other rows are zero, and the state matrix and input map are identities.
 -/
+
+@[expose] public section
 
 namespace Counting
 

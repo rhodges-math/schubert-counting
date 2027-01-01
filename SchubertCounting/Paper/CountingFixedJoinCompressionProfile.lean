@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinCompression
-import SchubertCounting.Paper.CountingJoinCongruenceOrder
-import SchubertCounting.Paper.CountingRankOptExist
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinCompression
+public import SchubertCounting.Paper.CountingJoinCongruenceOrder
+public import SchubertCounting.Paper.CountingRankOptExist
 
 /-! # Zero outputs and output profiles under fixed substitutions -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

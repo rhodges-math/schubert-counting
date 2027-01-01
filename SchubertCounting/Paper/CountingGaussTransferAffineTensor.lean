@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Basic.Real.Basic
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Affine changes of the generic tensor coordinates
@@ -10,6 +12,8 @@ A constant basis change acting independently on each generic matrix,
 followed by translation by an identity matrix, preserves the Gauss
 valuation at cost zero for the generic coordinates.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

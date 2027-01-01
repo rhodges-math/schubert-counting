@@ -1,6 +1,10 @@
-import SchubertCounting.SchubertIntersections.OppositeCellTransport
+module
+
+public import SchubertCounting.SchubertIntersections.OppositeCellTransport
 
 /-! # Factorization of a frame in the opposite pivot open -/
+
+@[expose] public section
 
 noncomputable section
 

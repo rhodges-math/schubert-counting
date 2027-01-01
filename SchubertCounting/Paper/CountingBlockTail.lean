@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockPerm
-import SchubertCounting.SchubertPolynomials.Products.Constants
+module
+
+public import SchubertCounting.Paper.CountingBlockPerm
+public import SchubertCounting.SchubertPolynomials.Products.Constants
 
 /-! # Removing the fixed prefix in Schubert coefficient extraction -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -145,7 +149,7 @@ theorem dropBlockVariables_schubert (m : ℕ) (w : FinitaryPerm ℕ+) :
   have h (d : ℕ) : ∀ w : FinitaryPerm ℕ+, w.length = d →
       dropBlockVariables R m (schubert R (shiftBlockPerm m w)) = schubert R w := by
     induction d using Nat.strong_induction_on with
-    | h d ih =>
+    | ind d ih =>
       intro w hlen
       apply polynomial_eq_of_adjacent_and_constant
       · intro i

@@ -1,7 +1,11 @@
-import SchubertCounting.FPFields.KummerMath
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import SchubertCounting.FPFields.KummerMath
+public import Mathlib.FieldTheory.Finite.Extension
 
 /-! # A generator in the last quadratic step has a full Frobenius orbit -/
+
+@[expose] public section
 
 namespace Counting
 

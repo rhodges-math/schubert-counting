@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorGraphValueTest
-import SchubertCounting.Paper.CountingValueLatticePrescribedFiber
+module
+
+public import SchubertCounting.Paper.CountingAnchorGraphValueTest
+public import SchubertCounting.Paper.CountingValueLatticePrescribedFiber
 
 /-! # Consistent labels and the valuation fiber (Definition 2.38, Lemma 2.40)
 
@@ -16,6 +18,8 @@ parameter tuples with `[ν(q_i)]_i = Q_{ω,L}` is `PrescribedLabelFiber ν L g`,
 * `hatIncAt`: the matrix `Inc^(q) = Inc(q) Inc_𝒜(q)⁻¹`.
 * `label_valuation_fiber`: **Lemma 2.40**; `anchor_combination` is **(2.41)**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

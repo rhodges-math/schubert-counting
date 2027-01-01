@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankEvalRank
+module
+
+public import SchubertCounting.Paper.CountingRankEvalRank
 
 /-!
 # Evaluating noncommutative polynomials, and bordering by a unit corner
@@ -14,6 +16,8 @@ Tools for the rank bound behind the order bound of the label test.
 * `rank_bordSchur_add_le`: for blocks in `Mat_ℓ(K)`, flattened,
   `rank (bordSchur M) + ℓ ≤ rank M`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -181,7 +185,7 @@ theorem rank_bordSchur_add_le (M : Matrix (Option m) (Option n) (Matrix (Fin ℓ
   have h3 := LinearMap.finrank_range_add_finrank_ker (flatMat (bordSchur M)).mulVecLin
   simp only [Module.finrank_fintype_fun_eq_card, Fintype.card_prod, Fintype.card_option,
     Fintype.card_fin] at h2 h3
-  rw [Matrix.rank, Matrix.rank]
+  simp only [← Matrix.finrank_range_mulVecLin]
   nlinarith
 
 end Field

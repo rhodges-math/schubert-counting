@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantSubst
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantSubst
 
 /-! # Simultaneous conjugation of the arguments
 
@@ -9,6 +11,8 @@ matrices of independent commuting indeterminates, modelled by the variables `(j,
 to rational functions (`Counting.conjFrac`). A matrix `M(b)` of rational functions is
 *equivariant* under `u` when `M(u b u⁻¹) = u M(b) u⁻¹`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingFPRoundCyclic
-import SchubertCounting.Paper.CountingFPRoundMove
-import SchubertCounting.Paper.CountingFPRoundRestrict
-import SchubertCounting.Paper.CountingFPRoundSquareCode
+module
+
+public import SchubertCounting.Paper.CountingFPRoundCyclic
+public import SchubertCounting.Paper.CountingFPRoundMove
+public import SchubertCounting.Paper.CountingFPRoundRestrict
+public import SchubertCounting.Paper.CountingFPRoundSquareCode
 
 /-!
 # The three coded stages of rounding
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingFPRoundSquareCode
 Move the cyclic coefficients into the base field, select an invertible square by trial
 specializations, and move the entries of the specialized substitution into the base field.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

@@ -1,10 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.RootSubgroupVariety
-import SchubertCounting.GroupActions.Varieties.AffineGroup
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootSubgroupVariety
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational points of closed root subgroups
 
 The affine root variety has exactly the specified subgroup of reductive group points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

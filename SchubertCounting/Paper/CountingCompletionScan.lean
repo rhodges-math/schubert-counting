@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionCanon
-import SchubertCounting.SkewFields.CanonicalCompute
+module
+
+public import SchubertCounting.Paper.CountingCompletionCanon
+public import SchubertCounting.SkewFields.CanonicalCompute
 
 /-!
 # The retained prefixes by rounds
@@ -20,6 +22,8 @@ prescribed row is independent of `V` and the earlier members of `X` after restri
   the one-letter right extensions of the prefixes retained at bound `j`, in order;
   `Counting.retainRounds_spec` (the rule on the words of length at most `j`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

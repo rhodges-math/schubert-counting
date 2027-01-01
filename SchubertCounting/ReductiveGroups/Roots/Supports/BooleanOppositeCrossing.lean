@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanBondOrder
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanBondOrder
 
 /-!
 # Incompatible crossings of a multiple bond in one Boolean word
@@ -7,6 +9,8 @@ The prefix-root witness is extracted from the original inversion
 set. Subsequent order arguments refer to positions in the same
 distinct-letter word.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

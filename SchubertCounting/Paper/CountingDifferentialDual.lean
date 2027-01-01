@@ -1,7 +1,14 @@
-import SchubertCounting.Paper.CountingFormsBasic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Data.Matrix.Basis
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import SchubertCounting.Paper.CountingFormsBasic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.LinearAlgebra.Finsupp.SumProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
 
 /-!
 # Covectors as matrices
@@ -13,6 +20,8 @@ of the differential identity `D R_g D* = 𝒦` to choose a covector with prescri
 subspace (extend the covector by zero on a complementary subspace and then linearly to all
 matrices).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -59,7 +68,7 @@ theorem exists_btr_eq_comp {K : Type*} [Field K] {M : Type*} [AddCommGroup M] [M
         Submodule.Quotient.mk m := by
       rw [LinearEquiv.symm_apply_eq]
       rfl
-    simp only [f, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this,
+    simp only [f, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
       Submodule.liftQ_apply]
   obtain ⟨g, hg⟩ := LinearMap.exists_extend f
   obtain ⟨κ, hκ⟩ := exists_btr_eq_of_linear g

@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeProjections
-import SchubertCounting.FlagVarieties.Foundations.Flags.FlagOverlapEvaluationTransition
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeProjections
+public import SchubertCounting.FlagVarieties.Foundations.Flags.FlagOverlapEvaluationTransition
 
 /-! # Affine scheme maps from joint flag-chart parameters -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

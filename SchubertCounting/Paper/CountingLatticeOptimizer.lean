@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeProblem
+module
+
+public import SchubertCounting.Paper.CountingLatticeProblem
 
 /-!
 # The lattice optimizer (statement)
@@ -20,6 +22,8 @@ sizes of the matrices and their acyclic descriptions, the bit lengths of the cos
 `[𝕜 : 𝔽_{p₀}]` and `p₀`) concern encodings of these data and are stated with the polynomial-time
 layer.
 -/
+
+@[expose] public section
 
 namespace Counting
 

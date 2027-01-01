@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalRootWeightRealization
-import SchubertCounting.ReductiveGroups.Roots.Supports.DoubleBondMixedAtomicPartition
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalRootWeightRealization
+public import SchubertCounting.ReductiveGroups.Roots.Supports.DoubleBondMixedAtomicPartition
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
 
 /-!
 # Canonical Boolean Actors Commute
 
 Root vectors at Boolean inversion roots commute. This is a
 Lie bracket statement, not merely a statement about root-vector sums. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarBit
-import SchubertCounting.Paper.CountingFixedJoinProductScalarReadback
-import SchubertCounting.Paper.CountingFixedJoinProductTransportCode
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarBit
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarReadback
+public import SchubertCounting.Paper.CountingFixedJoinProductTransportCode
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
 
 /-! # Correctness of a packed signed digit of the scalar algorithm -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

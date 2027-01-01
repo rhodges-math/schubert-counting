@@ -1,6 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-! # Maximal tori as affine varieties
 
@@ -18,6 +21,8 @@ The quotient map of coordinate algebras gives its closed inclusion into the redu
 * `GroupActions.torusInclusion_isClosed`: the inclusion is a closed immersion.
 * `GroupActions.torusInclusion_isMonHom`: the inclusion preserves the group operation.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -44,8 +49,8 @@ def torusVariety : Variety K := affineVariety K G.torusAlgebra
 
 /-- The variety of the chosen maximal torus is connected. -/
 instance torusVarietyConnected : ConnectedSpace (torusVariety G).scheme :=
-  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace K
-    (CommHopfAlgCat.of K G.torusAlgebra) G.torus_geometricallyConnected
+  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace
+    (H := CommHopfAlgCat.of K G.torusAlgebra) G.torus_geometricallyConnected
 
 /-- The variety of the chosen maximal torus is integral. -/
 instance torusVarietyIntegral : IsIntegral (torusVariety G).scheme := by
@@ -72,7 +77,7 @@ instance torusVarietyCommGroup : CommGrpObj (torusVariety G).toOver := by
 /-- The chosen maximal torus includes into the reductive group by restriction of functions. -/
 def torusInclusion : (torusVariety G).toOver ⟶ (reductiveVariety G).toOver :=
   ((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.torusIdeal).op).hom.hom
 
 /-- The underlying Torus inclusion is the spectrum map of the coordinate quotient. -/
@@ -88,7 +93,7 @@ instance torusInclusion_isClosed : IsClosedImmersion (torusInclusion G).left := 
 /-- The chosen torus inclusion preserves multiplication. -/
 instance torusInclusion_isMonHom : IsMonHom (torusInclusion G) := by
   change IsMonHom (((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.torusIdeal).op).hom.hom)
   infer_instance
 

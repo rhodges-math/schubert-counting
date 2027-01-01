@@ -1,11 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSubgroup
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSubgroup
+public import Mathlib.Algebra.MvPolynomial.CommRing
+import all TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Ga Product Coordinates
 
 Ordered products of additive subgroups define polynomial maps
 into their generated closed subgroup. Products retain their order. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -20,7 +26,7 @@ variable {K B : Type u} [Field K] [CommRing B] [HopfAlgebra K B]
 in a commutative value algebra. -/
 def gaParameterPoint (x : B →ₐc[K] SymmetricAlgebra K K)
     {A : Type*} [CommRing A] [Algebra K A] (a : A) : WithConv (B →ₐ[K] A) :=
-  AlgHom.mapDomain x
+  BialgHom.mapDomain x
     ((AdditiveGroup.gaPointsMulEquiv (R := K) (A := A)).symm (Multiplicative.ofAdd a))
 
 /-- The equality is
@@ -35,7 +41,7 @@ theorem gaParameterPoint_mapValue
     (φ : A →ₐ[K] A') (a : A) :
     AlgHom.mapValue φ (gaParameterPoint x a) = gaParameterPoint x (φ a) := by
   unfold gaParameterPoint
-  have h := DFunLike.congr_fun (AlgHom.mapValue_mapDomain x φ)
+  have h := DFunLike.congr_fun (BialgHom.mapValue_mapDomain x φ)
     ((AdditiveGroup.gaPointsMulEquiv (R := K) (A := A)).symm (Multiplicative.ofAdd a))
   simp only [MonoidHom.comp_apply] at h
   rw [← h, AdditiveGroup.mapValue_gaPointsMulEquiv_symm_apply]
@@ -50,7 +56,7 @@ gaParameterPoint x (0 : A) = 1
 @[simp] theorem gaParameterPoint_zero
     (x : B →ₐc[K] SymmetricAlgebra K K)
     {A : Type*} [CommRing A] [Algebra K A] : gaParameterPoint x (0 : A) = 1 := by
-  change AlgHom.mapDomain x
+  change BialgHom.mapDomain x
     ((AdditiveGroup.gaPointsMulEquiv (R := K) (A := A)).symm 1) = 1
   rw [map_one, map_one]
 
@@ -83,12 +89,12 @@ theorem gaProductCoordinate_factors
         (gaGeneratedHopfIdeal x)).hom.toAlgHom = gaProductCoordinate x l := by
   let q := (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
     (gaGeneratedHopfIdeal x)).hom
-  have hf (i : ι) : AlgHom.mapDomain q
+  have hf (i : ι) : BialgHom.mapDomain q
       (gaParameterPoint (gaGeneratedLift x i) (MvPolynomial.X i : MvPolynomial ι K)) =
         gaParameterPoint (x i) (MvPolynomial.X i : MvPolynomial ι K) := by
     unfold gaParameterPoint
-    rw [← MonoidHom.comp_apply, ← AlgHom.mapDomain_comp, gaGeneratedLift_comp]
-  have h := map_list_prod (AlgHom.mapDomain (A := MvPolynomial ι K) q)
+    rw [← MonoidHom.comp_apply, ← BialgHom.mapDomain_comp, gaGeneratedLift_comp]
+  have h := map_list_prod (BialgHom.mapDomain (A := MvPolynomial ι K) q)
     (l.map (fun i => gaParameterPoint (gaGeneratedLift x i)
       (MvPolynomial.X i : MvPolynomial ι K)))
   simp only [List.map_map, Function.comp_def, hf] at h

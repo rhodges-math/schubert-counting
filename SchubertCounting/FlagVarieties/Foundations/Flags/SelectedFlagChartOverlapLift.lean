@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlap
-import SchubertCounting.FlagVarieties.Foundations.Flags.FlagChartTransitionNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlap
+public import SchubertCounting.FlagVarieties.Foundations.Flags.FlagChartTransitionNaturality
 
 /-! # Lifting the regular full-flag transition to both determinant opens -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

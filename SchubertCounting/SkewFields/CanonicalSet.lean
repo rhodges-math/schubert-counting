@@ -1,8 +1,28 @@
-import SchubertCounting.SkewFields.CanonicalGreedy
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.Data.Set.Card
+module
+
+public import SchubertCounting.SkewFields.CanonicalGreedy
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.Data.Set.Card
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.AlgebraTower
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-! # The canonical words of a word function
 
@@ -23,6 +43,8 @@ at all earlier words: the first independent derivatives in the order `r`.
   Hankel rank under well-foundedness, and every canonical word
   is shorter than their number (`SkewFields.length_lt_ncard_canonSet`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -169,7 +191,8 @@ theorem span_canonSet_eq (hwf : WellFounded fun p q => (fun s => f (p ++ s)) ≠
   · exact span_mono (Set.image_subset_range _ _)
   · rw [span_le]
     rintro _ ⟨q, rfl⟩
-    exact span_mono (Set.image_mono fun x hx => hx.1) (deriv_mem_span_canonSet hwf q)
+    exact span_mono (Set.image_mono (s := {p | p ∈ canonSet f r ∧ (p = q ∨ r p q)})
+      fun x hx => hx.1) (deriv_mem_span_canonSet hwf q)
 
 omit [IsStrictTotalOrder (List A) r] in
 /-- A prefix-closed finite set: every member is shorter than the number of members. -/

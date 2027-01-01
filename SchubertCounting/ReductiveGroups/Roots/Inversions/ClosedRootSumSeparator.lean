@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootReflectionClosure
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootRegularPerturbation
-import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootReflectionClosure
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootRegularPerturbation
+public import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
 
 /-!
 # Closed Root Sum Separator
 
 The sum of a closed asymmetric root subset supplies a rational
 strictly positive functional. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

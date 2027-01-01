@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.SchubertRankContainment
+module
+
+public import SchubertCounting.SchubertIntersections.SchubertRankContainment
 
 /-!
 # Closed Schubert boundary loci and smaller cells
@@ -14,6 +16,8 @@ leaves precisely the affine cell of the indexing permutation.
 * `exists_smaller_cellFlag_of_mem_boundary` gives its strict dimension bound.
 * `schubertSet_sdiff_boundary_eq_range` identifies the open cell exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

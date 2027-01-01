@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.DivisorEdges
-import SchubertCounting.SchubertPolynomials.Products.ElementaryQuadratic
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.DivisorEdges
+public import SchubertCounting.SchubertPolynomials.Products.ElementaryQuadratic
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # Divisor and variable matrices with signed root labels
 
@@ -9,6 +11,8 @@ of consecutive initial sums give the signed endpoint-root matrix for each
 variable. Squaring these matrices gives the two-step weights of the
 quadratic elementary operator.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -73,8 +77,10 @@ private theorem square_coordinate_of_expansion
       ∑ e, ∑ f, (coefficient s e * coefficient (step s e) f) *
         (if step (step s e) f = w then 1 else 0) := by
   rw [square_mul_of_expansion basis step coefficient op hmul s]
-  simp only [map_sum, Finsupp.finsetSum_apply, map_smul, Finsupp.smul_apply,
+  simp only [map_sum, sum_apply, map_smul, smul_apply,
     Module.Basis.repr_self, Finsupp.single_apply, smul_eq_mul]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+    congrArg _ (if_congr eq_comm rfl rfl)
 
 private theorem square_root_coordinates {n : ℕ}
     (weight : (Fin n × Fin n) → ℤ) (op : Coinvariant ℤ n)

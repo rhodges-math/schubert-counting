@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductSolve
-import SchubertCounting.Paper.CountingLatticeFlat
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductSolve
+public import SchubertCounting.Paper.CountingLatticeFlat
 
 /-! # Exact finite reads of Laurent matrices with a passive matrix factor -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -14,7 +18,9 @@ def passiveWindow (N : ℕ) (A : Matrix (m × γ) (n × γ) (Laur E)) :
     Matrix (m × Fin N) n (Matrix γ γ E) :=
   Matrix.of fun i j => Matrix.of fun a b => coeffL (A (i.1, a) (j, b)) i.2
 
-private def windowCopyIndex (m γ : Type*) (N : ℕ) :
+/-- The reindexing `(m × Fin N) × γ ≃ (m × γ) × Fin N` that exchanges the passive and degree
+indices. -/
+def windowCopyIndex (m γ : Type*) (N : ℕ) :
     (m × Fin N) × γ ≃ (m × γ) × Fin N where
   toFun i := ((i.1.1, i.2), i.1.2)
   invFun i := ((i.1.1, i.2), i.1.2)

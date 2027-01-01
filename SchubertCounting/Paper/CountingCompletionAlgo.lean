@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingCompletionSeries
-import SchubertCounting.Paper.CountingCompletionCols
-import SchubertCounting.Paper.CountingCompletionScan
-import SchubertCounting.Paper.CountingCompletionMask
-import SchubertCounting.SkewFields.CanonicalComputeSpec
+module
+
+public import SchubertCounting.Paper.CountingCompletionSeries
+public import SchubertCounting.Paper.CountingCompletionCols
+public import SchubertCounting.Paper.CountingCompletionScan
+public import SchubertCounting.Paper.CountingCompletionMask
+public import SchubertCounting.SkewFields.CanonicalComputeSpec
 
 /-!
 # The algorithm computing the completion
@@ -46,6 +48,8 @@ Let `n = dim F`, `d = ∑ dim Bᵢ`, `D = n + d`, `A = |𝒜|`, `m` the number o
   `O(A D⁶ + A n² (m + n) D⁵ + A⁷ D⁵)` field operations: polynomial in the sizes of the input
   representations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

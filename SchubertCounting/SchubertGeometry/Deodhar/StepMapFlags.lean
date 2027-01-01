@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterFrames
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
-import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
-import SchubertCounting.GroupActions.Varieties.CoordinateInversion
-import SchubertCounting.GroupActions.Varieties.AdditiveOpens
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterFrames
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
+public import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
+public import SchubertCounting.GroupActions.Varieties.CoordinateInversion
+public import SchubertCounting.GroupActions.Varieties.AdditiveOpens
 
 /-! # Flag morphisms for a parameter step -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry

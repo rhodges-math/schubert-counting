@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.EllStr
+module
+
+public import SchubertCounting.Ellipsoid.EllStr
 
 /-!
 # What the string round computes
@@ -17,6 +19,8 @@ off the answers of `sep` (`Ellipsoid.EllData.entry_encV`).
 
 * `Ellipsoid.EllData.entry_encV`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSpanSwapPivotSum
-import SchubertCounting.Paper.CountingSpanRowSwap
-import SchubertCounting.Paper.CountingValuedChartRoot
-import SchubertCounting.Paper.CountingGenericDeodharCover
+module
+
+public import SchubertCounting.Paper.CountingSpanSwapPivotSum
+public import SchubertCounting.Paper.CountingSpanRowSwap
+public import SchubertCounting.Paper.CountingValuedChartRoot
+public import SchubertCounting.Paper.CountingGenericDeodharCover
 
 /-! # The three leading row values in the unit root calculation -/
+
+@[expose] public section
 
 namespace Counting
 

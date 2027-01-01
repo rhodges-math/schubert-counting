@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussian
-import SchubertCounting.Paper.CountingTriangleLatticeClearingPivot
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussian
+public import SchubertCounting.Paper.CountingTriangleLatticeClearingPivot
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-! # Triangular covariance of pivot values over a division ring -/
+
+@[expose] public section
 
 namespace Counting
 

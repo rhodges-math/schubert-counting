@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriReverseStar
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseStar
 
 /-! # Increasing target values along reverse star choices
 
@@ -7,6 +9,8 @@ value is the head value immediately before its forward swap. Upward star covers
 strictly decrease the head value in forward time, hence the chosen target values
 strictly increase in reverse time.
 -/
+
+@[expose] public section
 
 noncomputable section
 

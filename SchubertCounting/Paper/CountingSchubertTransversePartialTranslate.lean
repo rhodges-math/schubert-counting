@@ -1,8 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixAction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixAction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
 
 /-! # Constant translations of affine Grassmannian quotient points -/
+
+@[expose] public section
 
 namespace Counting
 

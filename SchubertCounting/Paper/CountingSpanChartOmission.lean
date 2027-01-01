@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanChartTensor
-import SchubertCounting.Paper.CountingValuedRootLift
+module
+
+public import SchubertCounting.Paper.CountingSpanChartTensor
+public import SchubertCounting.Paper.CountingValuedRootLift
 
 /-! # The diagonal cost of appending one omission -/
+
+@[expose] public section
 
 namespace Counting
 

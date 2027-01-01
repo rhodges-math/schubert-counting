@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinSplitBorder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSplitBorder
 
 /-! # The intrinsic one-digit scalar order bound after ordinary splitting -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

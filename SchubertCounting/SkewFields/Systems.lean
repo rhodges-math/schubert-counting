@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.Pencil
-import SchubertCounting.SkewFields.Closure
-import Mathlib.Data.Matrix.Block
+module
+
+public import SchubertCounting.SkewFields.Pencil
+public import SchubertCounting.SkewFields.Closure
+public import Mathlib.Data.Matrix.Block
 
 /-! # Linear systems for rational expressions
 
@@ -17,6 +19,8 @@ defined exactly when the bordered systems of all its inverses are invertible
 (`SkewFields.RatExpr.exists_eval_iff_good`), and a defined expression vanishes exactly when its own
 bordered system is singular (`SkewFields.RatExpr.eval_eq_zero_iff`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

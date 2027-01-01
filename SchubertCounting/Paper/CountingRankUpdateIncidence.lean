@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankUpdates
-import SchubertCounting.Paper.CountingRankInterleavedSchedule
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingRankExhaustion
+module
+
+public import SchubertCounting.Paper.CountingRankUpdates
+public import SchubertCounting.Paper.CountingRankInterleavedSchedule
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingRankExhaustion
 
 /-! # Incidence outputs of the rank-fourteen recorded equations -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

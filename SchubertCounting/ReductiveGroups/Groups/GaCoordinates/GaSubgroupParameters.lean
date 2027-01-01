@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Ga Subgroup Parameters
 
 Tangent membership puts all parameters of a Ga morphism
 in the same original closed subgroup, over every coefficient algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

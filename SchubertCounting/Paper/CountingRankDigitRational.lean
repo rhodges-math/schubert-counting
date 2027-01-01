@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitFlat
-import SchubertCounting.Paper.CountingRankDigitBorder
+module
+
+public import SchubertCounting.Paper.CountingRankDigitFlat
+public import SchubertCounting.Paper.CountingRankDigitBorder
 
 /-!
 # The rational weight bound: the order of a rational value at nearby costs
@@ -17,6 +19,8 @@ weight bound
 (`rationalWeightBound_of_finiteValues`). The system stays defined at the new costs by
 `isSysOutL_transfer`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

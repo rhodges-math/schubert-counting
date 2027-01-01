@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
-import SchubertCounting.ReductiveGroups.Groups.Hopf.SurjectiveBialgebraDescent
-import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Hopf.SurjectiveBialgebraDescent
+public import TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 
 /-!
 # Ga Unit Point Descent
 
 A Ga morphism descends through a closed embedding when its
 parameter-one point is already a point of that subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -22,7 +26,7 @@ theorem GaUnitPointDescent.existsUnique_of_unitPoint_factor
     (φ : A →ₐc[K] SymmetricAlgebra K K)
     (g : WithConv (B →ₐ[K] K))
     (hpoint : gaAffineGroupPoints φ (Multiplicative.ofAdd (1 : K)) =
-      TauCeti.AlgHom.mapDomain ρ g) :
+      BialgHom.mapDomain ρ g) :
     ∃! x : B →ₐc[K] SymmetricAlgebra K K,
       x.comp ρ = φ ∧
       gaAffineGroupPoints x (Multiplicative.ofAdd (1 : K)) = g := by
@@ -53,10 +57,10 @@ theorem GaUnitPointDescent.existsUnique_of_unitPoint_factor
       have := congrArg (fun z : A →ₐc[K] SymmetricAlgebra K K => z a) hcomp
       simpa only [BialgHom.comp_apply] using this
     simp only [gaAffineGroupPoints, MonoidHom.comp_apply,
-      TauCeti.AlgHom.mapDomain_apply_apply] at h
+      BialgHom.mapDomain_apply_apply] at h
     rw [← hc] at h
     simpa only [gaAffineGroupPoints, MonoidHom.comp_apply,
-      TauCeti.AlgHom.mapDomain_apply_apply] using h
+      BialgHom.mapDomain_apply_apply] using h
   refine ⟨x, ⟨hcomp, hxpoint⟩, ?_⟩
   intro y hy
   exact surjectiveBialgebraDescend_unique ρ hρ φ hker y hy.1

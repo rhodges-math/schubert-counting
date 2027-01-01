@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOnePairs
+module
+
+public import SchubertCounting.Permanents.ExactlyOnePairs
 
 /-! # The cyclic order of each variable's endpoint pairs
 
 The linking edge sends each pair to the next rank of the same variable, wrapping to zero.
 Its inverse and its iterates recover all pairs of that variable.
 -/
+
+@[expose] public section
 
 namespace Permanents.ClauseSystem
 
@@ -16,7 +20,8 @@ def previousVariablePair (system : ClauseSystem variableCount clauseCount occurr
   ⟨pair.1, ⟨if pair.2.val = 0 then max (fibreCount system.var pair.1) 1 - 1 else pair.2.val - 1,
     by split_ifs <;> have := pair.2.isLt <;> omega⟩⟩
 
-private theorem next_previous (system : ClauseSystem variableCount clauseCount occurrenceCount)
+/-- The pair following the preceding pair in a variable's cyclic fibre is the original pair. -/
+theorem next_previous (system : ClauseSystem variableCount clauseCount occurrenceCount)
     (pair : system.VariablePair) :
     system.nextVariablePair (system.previousVariablePair pair) = pair := by
   rcases pair with ⟨var, rank⟩
@@ -33,7 +38,8 @@ private theorem next_previous (system : ClauseSystem variableCount clauseCount o
     · simp only [hzero, ↓reduceIte, Nat.sub_add_cancel (Nat.pos_of_ne_zero hzero),
         Nat.mod_eq_of_lt rank.isLt]
 
-private theorem previous_next (system : ClauseSystem variableCount clauseCount occurrenceCount)
+/-- The pair preceding the following pair in a variable's cyclic fibre is the original pair. -/
+theorem previous_next (system : ClauseSystem variableCount clauseCount occurrenceCount)
     (pair : system.VariablePair) :
     system.previousVariablePair (system.nextVariablePair pair) = pair := by
   rcases pair with ⟨var, rank⟩

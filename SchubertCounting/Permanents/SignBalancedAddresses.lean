@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.SignBalancedBounds
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SchubertCounting.Permanents.SignBalancedBounds
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Numbering the two graph parts and the added edges -/
+
+@[expose] public section
 
 namespace Permanents
 

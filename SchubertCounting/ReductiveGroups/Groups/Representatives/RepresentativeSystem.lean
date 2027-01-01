@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralLength
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.Exchange
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralLength
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.Exchange
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
 
 /-! # Root reflection data and abstract Weyl representative systems -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

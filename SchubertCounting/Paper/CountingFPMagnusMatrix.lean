@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWord
-import SchubertCounting.SkewFields.MagnusBounds
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
+public import SchubertCounting.SkewFields.MagnusBounds
 
 /-!
 # Integer matrix operations for the Magnus comparison
@@ -7,6 +9,8 @@ import SchubertCounting.SkewFields.MagnusBounds
 A transition entry is determined by one letter slot. Fixed-width integer products and bounded
 sums compute the action on a column, its transpose on a row, and the test of a row on a column.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

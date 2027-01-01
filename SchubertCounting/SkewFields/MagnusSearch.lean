@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.MagnusIndep
-import SchubertCounting.SkewFields.MagnusRuns
-import Mathlib.Data.Finset.Sort
+module
+
+public import SchubertCounting.SkewFields.MagnusIndep
+public import SchubertCounting.SkewFields.MagnusRuns
+public import Mathlib.Data.Finset.Sort
 
 /-! # The Magnus comparison with the identity
 
@@ -18,6 +20,8 @@ for the remaining length; this spells the first monomial with nonzero coefficien
 (`SkewFields.magnusDescend_spec`). The sign of that coefficient decides `1 < [x]` in the Magnus
 order (`SkewFields.magnusPos_iff`). All arithmetic is over `ℤ`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

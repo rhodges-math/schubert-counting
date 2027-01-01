@@ -1,15 +1,19 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonOpen
-import SchubertCounting.SchubertGeometry.Cells.SchubertActionOpen
-import SchubertCounting.GroupActions.Varieties.SmoothProducts
-import SchubertCounting.GroupActions.Varieties.ProductImmersions
-import SchubertCounting.GroupActions.Varieties.PointImageIso
-import Mathlib.Topology.LocalAtTarget
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonOpen
+public import SchubertCounting.SchubertGeometry.Cells.SchubertActionOpen
+public import SchubertCounting.GroupActions.Varieties.SmoothProducts
+public import SchubertCounting.GroupActions.Varieties.ProductImmersions
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
+public import Mathlib.Topology.LocalAtTarget
 
 /-! # Restriction of open maps to induced intersections
 
 The topology of a reduced closed intersection identifies the restricted action family
 with the inverse image of its target Schubert variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace GroupActions
 open CartesianMonoidalCategory MonoidalCategory
@@ -50,7 +54,8 @@ private theorem isOpenMap_induced_square
 section Intersections
 variable {K : Type u} [Field K]
 
-private def factorTo {A R X : Variety K} (i : A.toOver ⟶ X.toOver)
+/-- A morphism whose image lies in the image of a preimmersion factors through it. -/
+def factorTo {A R X : Variety K} (i : A.toOver ⟶ X.toOver)
     (r : R.toOver ⟶ X.toOver) [IsPreimmersion i.left]
     (h : Set.range r.left ⊆ Set.range i.left) : R.toOver ⟶ A.toOver := by
   let r₀ : R.scheme ⟶ X.scheme := r.left
@@ -87,10 +92,14 @@ variable (H X A Y R : Variety K) [GrpObj H.toOver]
   [IsModHom H.toOver i]
   (hr : Set.range r.left = Set.range i.left ∩ Set.range j.left)
 
-private def firstMap : R.toOver ⟶ A.toOver :=
+/-- The factorization through `i` of the closed subvariety `R` whose image is the intersection
+of the images of `i` and `j`. -/
+def firstMap : R.toOver ⟶ A.toOver :=
   factorTo i r (by rw [hr]; exact Set.inter_subset_left)
 
-private def secondMap : R.toOver ⟶ Y.toOver :=
+/-- The factorization through `j` of the closed subvariety `R` whose image is the intersection
+of the images of `i` and `j`. -/
+def secondMap : R.toOver ⟶ Y.toOver :=
   factorTo j r (by rw [hr]; exact Set.inter_subset_right)
 
 omit [IsClosedImmersion j.left] [IsClosedImmersion r.left] in
@@ -272,7 +281,7 @@ theorem borelRichardsonFamily_open (u v : G.weylGroup) :
     IsOpenMap (((borelVariety G).toOver ◁ richardsonToSchubert G u v) ≫
       γ[(borelVariety G).toOver, (schubertVariety G v).toOver]).left := by
   have : Smooth (borelVariety G).toSpec :=
-    TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced
+    AlgebraicGeometry.smooth_of_grpObj
       (borelVariety G).toSpec
   exact intersectionFamily_open (borelVariety G) (flagVariety G) (schubertVariety G v)
     (oppositeSchubertVariety G u) (richardsonVariety G u v)
@@ -285,7 +294,7 @@ theorem oppositeRichardsonFamily_open (u v : G.weylGroup) :
     IsOpenMap (((oppositeBorelVariety G).toOver ◁ richardsonToOpposite G u v) ≫
       γ[(oppositeBorelVariety G).toOver, (oppositeSchubertVariety G u).toOver]).left := by
   have : Smooth (oppositeBorelVariety G).toSpec :=
-    TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced
+    AlgebraicGeometry.smooth_of_grpObj
       (oppositeBorelVariety G).toSpec
   have hr : Set.range (richardsonInclusion G u v).left =
       Set.range (oppositeSchubertInclusion G u).left ∩

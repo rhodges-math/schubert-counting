@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeCharacters
-import SchubertCounting.Paper.CountingResidueLaurent
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeCharacters
+public import SchubertCounting.Paper.CountingResidueLaurent
 
 /-! # Tuples of homogeneous residue roots and exponent characters -/
+
+@[expose] public section
 
 namespace Counting
 

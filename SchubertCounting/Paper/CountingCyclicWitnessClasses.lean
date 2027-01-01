@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeQuotient
-import SchubertCounting.Paper.CountingVectorsRepsLabel
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeQuotient
+public import SchubertCounting.Paper.CountingVectorsRepsLabel
 
 /-! # Centering the witnesses in the exponent quotient -/
+
+@[expose] public section
 
 namespace Counting
 

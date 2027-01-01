@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaInvariantSubspace
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaInvariantSubspace
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Matrix Invariant Flags
@@ -8,6 +12,8 @@ import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaInvariantSubspace
 Upper triangularity means preservation of the basis prefix
 subspaces. This transfers simultaneous tangent triangularity to
 torus and additive-group point matrices in the same basis. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -60,7 +66,7 @@ variable [CharZero K]
 
 ```lean
 matrixUpperGap 0 (LinearMap.toMatrix b b (Matrix.toLin'
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain q g) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain q g) :
         Matrix (Fin n) (Fin n) K)))
 ```
 -/
@@ -75,13 +81,13 @@ theorem torusMatrixPoint_upper_of_tangents_upper
         (Matrix.toLin' (affineGroupMatrixDifferential n q h))))
     (g : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K)) :
     matrixUpperGap 0 (LinearMap.toMatrix b b (Matrix.toLin'
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain q g) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain q g) :
         Matrix (Fin n) (Fin n) K))) := by
   apply (ToMatrix.upperGap_iff_preserves_basisPrefixes b _).mpr
   intro j v hv
   have hmat : (TauCeti.GeneralLinear.genericMatrix K n).map
       (g.ofConv.comp (q : _ →ₐ[K] _)) =
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain q g) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain q g) :
         Matrix (Fin n) (Fin n) K) := by
     rw [TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear]
     rfl
@@ -94,7 +100,7 @@ theorem torusMatrixPoint_upper_of_tangents_upper
 
 ```lean
 matrixUpperGap 0 (LinearMap.toMatrix b b (Matrix.toLin'
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x (Multiplicative.ofAdd t))) :
           Matrix (Fin n) (Fin n) K)))
 ```
@@ -108,7 +114,7 @@ theorem GaAffineGroupMatrixPoint.upper_of_tangent_upper
       (Matrix.toLin' (affineGroupMatrixDifferential n ρ (gaAffineGroupTangent x)))))
     (t : K) :
     matrixUpperGap 0 (LinearMap.toMatrix b b (Matrix.toLin'
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x (Multiplicative.ofAdd t))) :
           Matrix (Fin n) (Fin n) K))) := by
   apply (ToMatrix.upperGap_iff_preserves_basisPrefixes b _).mpr

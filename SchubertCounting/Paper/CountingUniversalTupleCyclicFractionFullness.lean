@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAffine
-import SchubertCounting.Paper.CountingUniversalTupleSplitTransport
-import SchubertCounting.Paper.CountingUniversalTupleSplitBasis
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAffine
+public import SchubertCounting.Paper.CountingUniversalTupleSplitTransport
+public import SchubertCounting.Paper.CountingUniversalTupleSplitBasis
 
 /-! # The split fullness certificate with central rational variables -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -12,7 +16,8 @@ attribute [local irreducible] cycS
 
 noncomputable section
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance foldedCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

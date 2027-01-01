@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanInsert
-import SchubertCounting.Paper.CountingValuedChartRoot
+module
+
+public import SchubertCounting.Paper.CountingSpanInsert
+public import SchubertCounting.Paper.CountingValuedChartRoot
 
 /-! # The full descending insertion block and its bidiagonal inverse -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -18,7 +22,7 @@ def fullInsertionBlock (q : Fin n → K) :
       fullInsertionBlock q k (Nat.le_of_succ_le hk)
 
 /-- An elementary subdiagonal entry for the given insertion. -/
-private def insertionEntry (q : Fin n → K) (j : Fin n) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
+def insertionEntry (q : Fin n → K) (j : Fin n) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
   single j.succ j.castSucc (q j)
 
 /-- The inverse of a full descending insertion has only the negative subdiagonal parameters. -/

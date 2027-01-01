@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferPerturb
-import Mathlib.Order.Filter.Finite
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferPerturb
+public import Mathlib.Order.Filter.Finite
 
 /-!
 # Matrix solves along an auxiliary valuation path
@@ -9,6 +11,8 @@ inverse is bounded and the matrix error has arbitrarily large value.
 An invertible endpoint conversely gives eventual bounds and preserves
 the limiting values of the solved target.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

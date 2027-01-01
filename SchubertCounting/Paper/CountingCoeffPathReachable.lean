@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathRestrict
-import SchubertCounting.Paper.CountingCoeffPathIntertwine
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathRestrict
+public import SchubertCounting.Paper.CountingCoeffPathIntertwine
 
 /-!
 # Restricting to the reachable pair
@@ -8,6 +10,8 @@ The reachable source and target have equal dimension and contain the coefficient
 and the input. In coordinates the restricted pencil stays full, preserves the output and
 has full path-column span.
 -/
+
+@[expose] public section
 
 namespace Counting
 

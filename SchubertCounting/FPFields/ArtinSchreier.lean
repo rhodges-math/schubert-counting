@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.FactorMath
+module
+
+public import SchubertCounting.FPFields.FactorMath
 
 /-!
 # Extensions of degree `p₀`: the mathematics
@@ -10,6 +12,8 @@ than `|K|`); on the roots of `z^p - z - c` the `|K|`-th power map is translation
 every root has degree `p` over `K` and `z^p - z - c` is irreducible
 (`FPFields.asPoly_irreducible`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

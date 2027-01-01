@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointLetterSpec
-import SchubertCounting.Paper.CountingCoeffPathPointInverseValue
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointLetterSpec
+public import SchubertCounting.Paper.CountingCoeffPathPointInverseValue
 
 /-!
 # Values of the affine path factors
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathPointInverseValue
 The unitriangular coefficient system evaluates to the requested pencil
 coefficient. At the terminal index its output is the identity matrix.
 -/
+
+@[expose] public section
 
 namespace Counting
 

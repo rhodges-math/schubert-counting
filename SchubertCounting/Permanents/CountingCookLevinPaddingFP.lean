@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinEmit
-import SchubertCounting.Permanents.CountingCookLevinFlat
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinEmit
+public import SchubertCounting.Permanents.CountingCookLevinFlat
 
 /-!
 # Polynomial-time canonical padding clauses
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinFlat
 Successive quotient and remainder operations recover the flat slot's digits. The active-slot
 test selects precisely the indices requiring no unit; all other indices emit one negative unit.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingValueLatticeRamify
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeRamify
 
 /-! # The join of the target and triangle value lattices -/
+
+@[expose] public section
 
 namespace Counting
 

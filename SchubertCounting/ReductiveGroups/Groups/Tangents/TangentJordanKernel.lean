@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
-import SchubertCounting.ReductiveGroups.Lie.Roots.JordanInvariantSubmodule
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+public import SchubertCounting.ReductiveGroups.Lie.Roots.JordanInvariantSubmodule
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Tangent Jordan Kernel
@@ -8,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Lie.Roots.JordanInvariantSubmodule
 Transfer of finite-dimensional Jordan information to the tangent of the
 original closed subgroup. The finite-restriction hypotheses are explicit;
 they are verified for matrix Jordan parts in `Groups/AlgebraicTangentJordan.lean`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockLabelProduct
+module
+
+public import SchubertCounting.Paper.CountingBlockLabelProduct
 
 /-! # Descending a two-block chart product to its labels -/
+
+@[expose] public section
 
 namespace Counting
 

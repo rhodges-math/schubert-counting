@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankCode
-import SchubertCounting.Paper.CountingFPLeadingJoinCode
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankCode
+public import SchubertCounting.Paper.CountingFPLeadingJoinCode
 
 /-!
 # Coding a first-group inverse block at a last-group point
@@ -8,6 +10,8 @@ The square of the first-group system is the evaluated two-group square, in state
 and copy order. Its ends select one input copy and one output copy, giving the
 corresponding block of the inverse without computing any rational entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

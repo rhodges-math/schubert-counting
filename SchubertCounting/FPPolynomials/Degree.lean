@@ -1,6 +1,8 @@
-import SchubertCounting.FPPolynomials.CodesFP
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+module
+
+public import SchubertCounting.FPPolynomials.CodesFP
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 
 /-!
 # Zero test, degree and leading coefficient on codes of polynomials
@@ -14,6 +16,8 @@ polynomial-time.
 
 * `FPPolynomials.isZeroP_poly`, `FPPolynomials.topP_poly`, `FPPolynomials.lcP_poly`.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

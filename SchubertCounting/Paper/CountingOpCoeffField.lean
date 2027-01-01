@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencilColOpValue
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColOpValue
 
 /-! # The field `K(𝐗, 𝐘)(q)` of Proposition 5.36
 
@@ -19,6 +21,8 @@ Gauss valuation of `K(q, 𝐗, 𝐘)` with values `Q_{ω,L}` on `q` and `0` on `
   invertible at the generic point `(q, 𝐗, 𝐘, T)`.
 * `coeffGauss_opCoeff`: the valuations of the entries of `P P_𝒜⁻¹`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

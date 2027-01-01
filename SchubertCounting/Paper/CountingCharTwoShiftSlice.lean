@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGaussTransferGaussSplit
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
-import SchubertCounting.Paper.CountingCharTwoShift
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferGaussSplit
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+public import SchubertCounting.Paper.CountingCharTwoShift
 
 /-! # Isolating a scalar coordinate with the anchors left free -/
+
+@[expose] public section
 
 namespace Counting
 

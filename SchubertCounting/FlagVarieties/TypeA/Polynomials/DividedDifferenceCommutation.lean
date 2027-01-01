@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.AdjacentRoots
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.AdjacentRoots
 
 /-! # Commutation at separated adjacent positions
 
@@ -6,6 +8,8 @@ Disjoint adjacent supports give commuting transpositions and variable
 swaps. Applying the alternating-quotient identities then proves distant
 commutation for the integral divided-difference operators.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

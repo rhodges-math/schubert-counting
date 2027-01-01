@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentKernel
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelUnipotentProductInjective
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentNormality
-import Mathlib.GroupTheory.Complement
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentKernel
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelUnipotentProductInjective
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentNormality
+public import Mathlib.GroupTheory.Complement
 
 /-!
 # Borel Torus Unipotent
@@ -29,6 +31,8 @@ Divisibility of `Kˣ` provides a torus point `t` with the same diagonal, so
 (`ReductiveGroups.TorusUnipotent.BorelPoint.borelRootUnipotent_of_matrix_unipotent`).
 Uniqueness is the scheme-theoretic trivial intersection
 `ReductiveGroups.BorelRootUnipotent.torus_product_injective`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -110,7 +114,7 @@ theorem BorelPoint.exists_torus_mul_borelRootUnipotent
       apply Units.ext
       simp only [Units.coe_prod, Units.val_zpow_eq_zpow_val, Units.val_mk0, Units.val_one, c]
       exact hrel m hm)
-  let t : WithConv (B →ₐ[K] K) := AlgHom.mapDomain π t₀
+  let t : WithConv (B →ₐ[K] K) := BialgHom.mapDomain π t₀
   have htI : t ∈ CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B) I
       (CommAlgCat.of K K) := mapDomain_mem_torusPoints I π hπ hker t₀
   have htJ := torusPoints_le_borelPoints I J hJI htI
@@ -135,7 +139,7 @@ theorem BorelPoint.exists_torus_mul_borelRootUnipotent
     intro k
     rw [hPv, upperMatrix_mul_diag hupt' hup, mul_comm, ← hdt k]
     exact upperMatrix_diag_mul_eq_one hupt hupt' (pointBasisMatrix_mul_inv n ρ b t) k
-  have hnil : ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ v) :
+  have hnil : ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ v) :
       Matrix (Fin n) (Fin n) K) - 1) ^ n = 0 :=
     (pointBasisMatrix_sub_one_pow_eq_zero_iff n ρ b v n).mp
       (pow_card_eq_zero_of_matrixUpperGap_one (matrixUpperGap_one_sub_one hupv hdv))

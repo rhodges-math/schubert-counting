@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportDynkinAcyclic
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedBlocksForest
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportDynkinAcyclic
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedBlocksForest
 
 /-!
 # Boolean Root Growth
 
 A reflected positive root gains one omitted simple-root leaf. The
 coefficient on that leaf retains the integral Cartan weight. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

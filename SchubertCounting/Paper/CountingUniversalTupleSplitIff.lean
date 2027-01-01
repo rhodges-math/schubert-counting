@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingUniversalTupleSplitBound
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleSplitBound
 
 /-! # The fixed and ordinary generic split fullness tests coincide -/
+
+@[expose] public section
 
 namespace Counting
 

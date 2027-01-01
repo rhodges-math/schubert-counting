@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPRoundMove
-import SchubertCounting.FPLinearAlgebra.ZModCode
+module
+
+public import SchubertCounting.Paper.CountingFPRoundMove
+public import SchubertCounting.FPLinearAlgebra.ZModCode
 
 /-!
 # Growing the square of whole blocks on codes
@@ -7,6 +9,8 @@ import SchubertCounting.FPLinearAlgebra.ZModCode
 Store the ordered row and column indices and the last successful specialization. Try each
 candidate row, column and trial scalar in fixed order.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

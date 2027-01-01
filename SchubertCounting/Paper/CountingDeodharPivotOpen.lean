@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDeodharRichardsonFrames
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import SchubertCounting.Paper.CountingDeodharRichardsonFrames
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-! # The opposite pivot open inside the first affine Schubert cell -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -90,7 +94,9 @@ theorem richardsonCellFirst_inBigCell (a z : Equiv.Perm (Fin n))
       isUnit_det_perm_mul z (cellLower_isLowerUnitriangular (Rev * z) (q ∘ Sum.inr)))).symm ▸
     inBigCell_matrixFlag_perm_mul z (cellLower_isLowerUnitriangular (Rev * z) (q ∘ Sum.inr))
 
-private theorem richardsonCell_pivot_unit (k : Type*) [CommRing k] (a z : Equiv.Perm (Fin n)) :
+/-- The pivot polynomial, evaluated at the first-list coordinates of the Richardson cell, is a
+unit. -/
+theorem richardsonCell_pivot_unit (k : Type*) [CommRing k] (a z : Equiv.Perm (Fin n)) :
     IsUnit (aeval (richardsonCellCoordinate k a z ∘ Sum.inl) (richardsonPivotPolynomial k a z)) :=
   (isUnit_aeval_richardsonPivotPoly_iff (k := k) a z _).mpr
     (richardsonCellFirst_inBigCell a z _ (richardsonCellCoordinate_upper k a z))

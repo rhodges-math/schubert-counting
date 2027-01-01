@@ -1,7 +1,10 @@
-import SchubertCounting.Paper.CountingRecoverDigits
-import SchubertCounting.Paper.CountingLabelPositions
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SchubertCounting.Paper.CountingRecoverDigits
+public import SchubertCounting.Paper.CountingLabelPositions
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Control.Applicative
 
 /-!
 # Selecting a vertex by digits
@@ -16,6 +19,8 @@ least `k` (`Counting.pert_lt_iff`). The perturbed objective is again of the form
 constant, and its value decodes, by division with nonnegative remainder, to the minimum and to
 every coordinate of the selected point (`Counting.decodeMin`, `Counting.decodePt`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

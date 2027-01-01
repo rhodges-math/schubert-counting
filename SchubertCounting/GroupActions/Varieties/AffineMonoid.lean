@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.PointMonoids
-import SchubertCounting.GroupActions.Varieties.AffineGroup
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointMonoids
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
 
 /-! # The canonical affine monoid unit
 
 Mathlib constructs the affine monoid directly from a bialgebra. Its unit is the
 counit point and is the same unit inherited by the affine group of a Hopf algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GroupActions

@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootStringNonvanishing
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicTripleBondExpression
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootStringNonvanishing
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicTripleBondExpression
 
 /-!
 # Triple Bond Root Expression Nonvanishing
@@ -8,6 +10,8 @@ The Case 2 root expression yields a nonzero iterated Lie bracket
 under an explicit additive realization of the abstract root pairing in
 the roots of a split semisimple Lie algebra. This does not identify an
 arbitrary reductive group's root datum with that Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

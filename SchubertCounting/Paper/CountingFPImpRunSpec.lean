@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpStepSpec
-import SchubertCounting.Paper.CountingFPImpStateFP
+module
+
+public import SchubertCounting.Paper.CountingFPImpStepSpec
+public import SchubertCounting.Paper.CountingFPImpStateFP
 
 /-!
 # Correctness of the coded improving-product search
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPImpStateFP
 Retaining a chain increases the dimension of the retained span. This bounds both the number
 of chains and their lengths, so every step operates within the widths of the codes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

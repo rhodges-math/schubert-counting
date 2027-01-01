@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStepSetup
-import SchubertCounting.Paper.CountingPreserveOutput
+module
+
+public import SchubertCounting.Paper.CountingBitStepSetup
+public import SchubertCounting.Paper.CountingPreserveOutput
 
 /-! # Truncated tables and coefficient systems over `K` (Proposition 8.35)
 
@@ -21,6 +23,8 @@ module provides the coefficient level of that computation.
   the passage from (8.37) to the updated table in the last paragraph of the proof of
   Proposition 8.35.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

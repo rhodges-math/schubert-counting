@@ -1,11 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
-import SchubertCounting.ReductiveGroups.Lie.Exponential.MatrixRowNilpotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.MatrixRowNilpotence
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # GL Coordinate Nilpotent
 
 A nilpotent tangent matrix induces a locally nilpotent derivation on the
 localized GL coordinate algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

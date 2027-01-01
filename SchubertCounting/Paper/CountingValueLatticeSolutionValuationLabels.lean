@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionValuations
-import SchubertCounting.Paper.CountingResidueIndependentCount
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionValuations
+public import SchubertCounting.Paper.CountingResidueIndependentCount
 
 /-! # Recovering a consistent label from an arbitrary normalized extension -/
+
+@[expose] public section
 
 namespace Counting
 

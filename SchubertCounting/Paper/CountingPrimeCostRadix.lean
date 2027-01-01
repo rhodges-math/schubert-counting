@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeCostDigit
-import SchubertCounting.Ellipsoid.StrEuclid
+module
+
+public import SchubertCounting.Paper.CountingPrimeCostDigit
+public import SchubertCounting.Ellipsoid.StrEuclid
 
 /-! # Computing the integer radix and costs
 
@@ -7,11 +9,14 @@ The scan takes the largest absolute digit together with the determinant magnitud
 The cost words read the signed digits in the resulting radix.
 -/
 
+@[expose] public section
+
 namespace Counting.PrimeChart
 
 open Complexity LinearProgramming VecVer Finset
 
-private def maxWord (W : ℕ) (a b : ℤ) : ℤ :=
+/-- The larger of two integers, decided by the sign bit of their difference as a width-`W` word. -/
+def maxWord (W : ℕ) (a b : ℤ) : ℤ :=
   if Ellipsoid.negW W (a - b) then b else a
 
 private theorem maxWord_wordFn {W : List Bool → ℕ} {A B : List Bool → ℤ}
@@ -19,7 +24,9 @@ private theorem maxWord_wordFn {W : List Bool → ℕ} {A B : List Bool → ℤ}
     WordFn W fun q => maxWord (W q) (A q) (B q) :=
   WordFn.ite (Ellipsoid.FPPred.negW (hA.sub hB)) hB hA
 
-private noncomputable def digitAbs (y : List Bool) (W k : ℕ) : ℤ :=
+/-- The width-`W` absolute value of the weight digit with flat index `k`: coordinate `k % N` of
+parameter `k / N`, where `N` is the number of lower positions. -/
+noncomputable def digitAbs (y : List Bool) (W k : ℕ) : ℤ :=
   Ellipsoid.absW W (parameterDigit y (k / numLower (nOf y)) (k % numLower (nOf y)))
 
 private theorem digitAbs_wordFn {W : List Bool → ℕ} {Y : List Bool → List Bool}
@@ -29,13 +36,17 @@ private theorem digitAbs_wordFn {W : List Bool → ℕ} {Y : List Bool → List 
   have hN := numLower_unary (nOf_unary hY)
   exact Ellipsoid.WordFn.absW (parameterDigit_wordFn hW hY (hK.div hN) (hK.mod hN) hWidth)
 
-private noncomputable def digitStep (y : List Bool) (W k : ℕ) (s : List Bool) : List Bool :=
+/-- One step of the scan: the word of the larger of the current maximum `s` and the absolute
+digit with flat index `k`. -/
+noncomputable def digitStep (y : List Bool) (W k : ℕ) (s : List Bool) : List Bool :=
   word W (maxWord W (Ellipsoid.semW W s) (digitAbs y W k))
 
-private noncomputable def digitSeed (y : List Bool) (W : ℕ) : List Bool :=
+/-- The starting word of the scan: the larger of one and the determinant magnitude. -/
+noncomputable def digitSeed (y : List Bool) (W : ℕ) : List Bool :=
   word W (maxWord W 1 (weightRead y))
 
-private noncomputable def digitLoop (y : List Bool) (W : ℕ) : List Bool :=
+/-- The scan over all weight digits from `digitSeed`, keeping the largest value seen. -/
+noncomputable def digitLoop (y : List Bool) (W : ℕ) : List Bool :=
   loopN (digitStep y W) (expSize y * numLower (nOf y)) (digitSeed y W)
 
 /-- The largest absolute weight digit, including the determinant magnitude and one. -/

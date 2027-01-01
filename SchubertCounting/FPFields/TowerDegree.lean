@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.FactorStr
-import Mathlib.Data.Nat.Prime.Defs
+module
+
+public import SchubertCounting.FPFields.FactorStr
+public import Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # Degrees along the prime factor tower
@@ -8,6 +10,8 @@ Trial division determines the next prime factor. The remaining quotient decrease
 it is greater than one, and the complementary factor of the specified degree gives the
 dimension reached along the field tower.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.LetterRank
-import SchubertCounting.SkewFields.Constants
-import SchubertCounting.SkewFields.FreeExtension
+module
+
+public import SchubertCounting.SkewFields.LetterRank
+public import SchubertCounting.SkewFields.Constants
+public import SchubertCounting.SkewFields.FreeExtension
 
 /-! # Final-letter deletion in Malcev–Neumann series
 
@@ -8,6 +10,8 @@ A free-group projection with trivial kernel gives the usual word coefficients
 and deletion operations over any coefficient division ring. The rank formula
 then applies to the ambient group series and to its rational division subring.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,8 +1,21 @@
-import SchubertCounting.Paper.CountingLatticeSeries
-import SchubertCounting.SkewFields.Closure
-import Mathlib.Algebra.MonoidAlgebra.Defs
-import Mathlib.Algebra.FreeMonoid.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import SchubertCounting.Paper.CountingLatticeSeries
+public import SchubertCounting.SkewFields.Closure
+public import Mathlib.Algebra.MonoidAlgebra.Defs
+public import Mathlib.Algebra.FreeMonoid.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.AlgebraTower
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # The lattice optimization problem
@@ -28,6 +41,8 @@ are central in `𝔻_K((π))` (`constL`), and the letter `U_i` at cost `a_i` is 
   `π^{a_i} U_i`), and `D_0 = diag(π^{d_i})`.
 * `anchorGen`: **the columns** `(H⁻¹A_{f_r}) ⋯ (H⁻¹A_{f_1}) H⁻¹ Σ e_j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,12 @@
-import SchubertCounting.FPFields.TabIdentity
-import SchubertCounting.FPFields.TabOneBasis
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.FPFields.TabIdentity
+public import SchubertCounting.FPFields.TabOneBasis
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-! # Binary field table normalization on codes -/
+
+@[expose] public section
 
 namespace FPFields
 

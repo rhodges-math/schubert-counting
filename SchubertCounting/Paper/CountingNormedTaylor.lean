@@ -1,5 +1,19 @@
-import SchubertCounting.SeriesFields.Taylor
-import Mathlib.Analysis.Normed.Field.Ultra
+module
+
+public import SchubertCounting.SeriesFields.Taylor
+public import Mathlib.Analysis.Normed.Field.Ultra
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Taylor estimates in the nonarchimedean unit ball
@@ -8,6 +22,8 @@ Norm bounds define ideals in the unit-ball subring. Applying the algebraic
 Taylor congruences in these ideals gives an error bound that is linear in
 the increment, with a factor equal to the radius around the fixed center.
 -/
+
+@[expose] public section
 
 namespace Counting.RealHensel
 

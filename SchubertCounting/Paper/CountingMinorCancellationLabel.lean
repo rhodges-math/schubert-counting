@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingMinorCancellationExample
-import SchubertCounting.Paper.CountingAdmissible
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationExample
+public import SchubertCounting.Paper.CountingAdmissible
 
 /-! # The explicit weight-one label of the cancelled minor -/
+
+@[expose] public section
 
 namespace Counting
 

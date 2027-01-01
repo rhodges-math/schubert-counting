@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingOrderPriceCentralAffine
+module
+
+public import SchubertCounting.Paper.CountingOrderPriceCentralAffine
 
 /-! # Signed costs and generic fullness -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationFibreReads
+module
+
+public import SchubertCounting.Permanents.OrientationFibreReads
 
 /-! # Integer addresses for the labelled orientation multigraph
 
@@ -6,6 +8,8 @@ The wire pairs the bounded exactly-one formula with the unary segment count. Ver
 edges use consecutive blocks in the order of their finite constructors. Each indexed
 variable fibre is padded to one pair when no literal uses that variable.
 -/
+
+@[expose] public section
 
 noncomputable section
 

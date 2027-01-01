@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisScan
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisScan
 
 /-!
 # Seeds and valid extensions for the path scan
@@ -7,6 +9,8 @@ The last factor has the sentinel coefficient index and records the initial
 inverse block. Earlier factors may use any coefficient and any inverse block.
 The same encoding applies to both orientations of the scan.
 -/
+
+@[expose] public section
 
 namespace Counting
 

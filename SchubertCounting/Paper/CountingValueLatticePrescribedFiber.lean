@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueAnchorIndependence
-import SchubertCounting.Paper.CountingResidueLabelRealization
-import SchubertCounting.Paper.CountingResidueRecoverUnique
+module
+
+public import SchubertCounting.Paper.CountingResidueAnchorIndependence
+public import SchubertCounting.Paper.CountingResidueLabelRealization
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
 
 /-! # Valuation fibers before imposing the chart equations -/
+
+@[expose] public section
 
 namespace Counting
 

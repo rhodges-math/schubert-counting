@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingExamples
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+module
+
+public import SchubertCounting.Paper.CountingExamples
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 
 /-! # A Deodhar example in `S_4` -/
+
+@[expose] public section
 
 namespace Counting
 

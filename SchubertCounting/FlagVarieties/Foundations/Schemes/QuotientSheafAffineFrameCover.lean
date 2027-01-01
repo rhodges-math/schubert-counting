@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafFrameTransitions
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafFrameTransitions
 
 /-!
 # Constructed affine frame covers for line sheaves
@@ -8,6 +10,8 @@ affine neighborhood. Thus the affine cover, frames, and
 quasicoherence used by the projective-map gluing are consequences of
 local line-sheaf triviality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.CoordinateCharts
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import SchubertCounting.GroupActions.Varieties.CoordinateCharts
+public import Mathlib.RingTheory.Localization.Away.Basic
 
 /-! # Inversion of a punctured additive coordinate
 
 The nonzero-parameter open of the additive group has a regular inversion isomorphism.
 Its pullback on the localized coordinate algebra interchanges the generator and its inverse.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -14,10 +18,14 @@ universe u
 namespace GroupActions
 variable (K : Type u) [Field K]
 
-private abbrev additiveGenerator := SymmetricAlgebra.ι K K 1
-private abbrev additiveLocalization := Localization.Away (additiveGenerator K)
+/-- The coordinate function of the additive line. -/
+abbrev additiveGenerator := SymmetricAlgebra.ι K K 1
+/-- The coordinate ring of the punctured additive line, obtained by inverting the coordinate. -/
+abbrev additiveLocalization := Localization.Away (additiveGenerator K)
 
-private def inverseCoordinateMap : SymmetricAlgebra K K →ₐ[K] additiveLocalization K :=
+/-- The algebra map from the coordinate ring of the additive line to that of the punctured line
+sending the coordinate `t` to `t⁻¹`. -/
+def inverseCoordinateMap : SymmetricAlgebra K K →ₐ[K] additiveLocalization K :=
   (Polynomial.aeval (IsLocalization.Away.invSelf (additiveGenerator K))).comp
     (ReductiveGroups.gaPolynomialEquiv K).toAlgHom
 
@@ -31,12 +39,14 @@ private theorem invSelf_isUnit :
   isUnit_iff_exists_inv.mpr ⟨algebraMap _ _ (additiveGenerator K), by
     rw [mul_comm, IsLocalization.Away.mul_invSelf]⟩
 
-private theorem inverseCoordinate_unit :
+/-- The image of the coordinate under `inverseCoordinateMap` is a unit. -/
+theorem inverseCoordinate_unit :
     IsUnit (inverseCoordinateMap K (additiveGenerator K)) := by
   rw [inverseCoordinate_generator]
   exact invSelf_isUnit K
 
-private def inverseLocalization : additiveLocalization K →ₐ[K] additiveLocalization K :=
+/-- The inversion `t ↦ t⁻¹` on the coordinate ring of the punctured additive line. -/
+def inverseLocalization : additiveLocalization K →ₐ[K] additiveLocalization K :=
   IsLocalization.Away.liftAlgHom (f := inverseCoordinateMap K)
     (additiveGenerator K) (inverseCoordinate_unit K)
 
@@ -56,7 +66,8 @@ private theorem inverseLocalization_invSelf :
   rw [map_mul, map_one, inverseLocalization_generator] at h
   exact h.trans (by rw [mul_comm, IsLocalization.Away.mul_invSelf])
 
-private theorem inverseLocalization_twice :
+/-- Inversion on the coordinate ring of the punctured additive line is an involution. -/
+theorem inverseLocalization_twice :
     (inverseLocalization K).comp (inverseLocalization K) = AlgHom.id K _ := by
   let a := IsScalarTower.toAlgHom K (SymmetricAlgebra K K) (additiveLocalization K)
   have h : ((inverseLocalization K).comp (inverseLocalization K)).comp a = a := by
@@ -78,7 +89,9 @@ private theorem inverseLocalization_twice :
   apply IsLocalization.ringHom_ext (Submonoid.powers (additiveGenerator K))
   exact congrArg AlgHom.toRingHom h
 
-private def inverseLocalizationEquiv : additiveLocalization K ≃ₐ[K] additiveLocalization K :=
+/-- Inversion `t ↦ t⁻¹` as an algebra automorphism of the coordinate ring of the punctured additive
+line. -/
+def inverseLocalizationEquiv : additiveLocalization K ≃ₐ[K] additiveLocalization K :=
   AlgEquiv.ofAlgHom (inverseLocalization K) (inverseLocalization K)
     (inverseLocalization_twice K) (inverseLocalization_twice K)
 
@@ -89,7 +102,9 @@ private instance inverseLocalizationFinite :
     (inferInstance : Algebra.FiniteType K (SymmetricAlgebra K K))
     (inferInstance : Algebra.FiniteType (SymmetricAlgebra K K) (additiveLocalization K))
 
-private def puncturedLocalizationIso :
+/-- The open subvariety of the additive line where the coordinate is nonzero is the affine variety
+of the localization at the coordinate. -/
+def puncturedLocalizationIso :
     ((additiveVariety K).openSubvariety (additiveNonzero K)).toOver ≅
       (affineVariety K (additiveLocalization K)).toOver :=
   Over.isoMk (basicOpenIsoSpecAway (R := CommRingCat.of (SymmetricAlgebra K K))

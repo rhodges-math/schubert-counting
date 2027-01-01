@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-!
 # Coefficients of the inverse of a normalized pencil
@@ -8,6 +10,8 @@ of the pencil and the entries of the inverse of its reduction lie in a subring, 
 coefficients of the inverse. The recurrence solves one coefficient at a time using only that
 constant inverse, addition and multiplication.
 -/
+
+@[expose] public section
 
 namespace Counting
 

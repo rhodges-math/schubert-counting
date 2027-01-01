@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingLatticeIncidence
-import SchubertCounting.Paper.CountingLatticeSquareLabel
-import SchubertCounting.Paper.CountingLatticeDetBound
-import SchubertCounting.Paper.CountingLatticeFinite
-import SchubertCounting.Paper.CountingLatticeWord
+module
+
+public import SchubertCounting.Paper.CountingLatticeIncidence
+public import SchubertCounting.Paper.CountingLatticeSquareLabel
+public import SchubertCounting.Paper.CountingLatticeDetBound
+public import SchubertCounting.Paper.CountingLatticeFinite
+public import SchubertCounting.Paper.CountingLatticeWord
 
 /-!
 # Bounds for products at every incidence (statement)
@@ -23,6 +25,8 @@ coefficient and `δ` its cost, and pass to `𝕜 = 𝔽_{p₀}` with `p₀ ∤ �
   `U_i = I_ℓ`; (iii) `E_{0,ℓ} 𝒰_{w,ℓ} a_{j,ℓ}` is integral for generic `U_i`, for every word `w`
   and anchor `j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-! # Elimination over a ring of blocks
 
@@ -11,6 +13,8 @@ right part of the inverse of each leading square of `M` inverts it.
 
 This is the elimination behind the factorization (4.3) in blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

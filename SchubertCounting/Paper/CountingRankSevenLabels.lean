@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankSevenIncidence
-import SchubertCounting.Paper.CountingRankLaplace
+module
+
+public import SchubertCounting.Paper.CountingRankSevenIncidence
+public import SchubertCounting.Paper.CountingRankLaplace
 
 /-!
 # The four labels of Remark 5.26
@@ -17,11 +19,15 @@ The exponent row of a position `p` is `𝓔_p = V_p - V_{a(p)}`, with the potent
 two charts. The weights are one, one, one and two (`sevenLabel_weight`).
 -/
 
+@[expose] public section
+
 namespace Counting.RankSeven
 
 open RankExample
 
-private def anchorTable : Fin 4 → List ℕ := ![
+/-- The anchor partitions of the four labels: for each position in row order, the row-order index
+of its anchor. -/
+def anchorTable : Fin 4 → List ℕ := ![
   [0, 0, 2, 0, 4, 5, 6, 7, 8, 9, 10, 4, 12, 12,
    12, 15, 16, 17, 5, 10, 10, 21, 22, 23, 5, 6, 26, 26],
   [0, 0, 2, 0, 4, 5, 6, 7, 5, 9, 10, 4, 12, 12,
@@ -54,7 +60,8 @@ def sevenLabel (k : Fin 4) : Label 7 sevenD :=
 def nonList (k : Fin 4) : List (sevenLabel k).NonAnchor :=
   posList.filterMap fun e => if h : sevenAnchor k e ≠ e then some ⟨e, h⟩ else none
 
-private theorem nonList_length (k : Fin 4) : (nonList k).length = sevenD := by
+/-- Each of the four labels has `sevenD` nonanchor positions. -/
+theorem nonList_length (k : Fin 4) : (nonList k).length = sevenD := by
   revert k
   decide +kernel
 

@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.LogarithmCoordinateMap
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialScaling
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.LogarithmCoordinateMap
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialScaling
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Borel Root Logarithm Differential
 
 The chosen inverse-exponential coordinates have the expected first-order
 behavior on every Ga curve in the Borel Ga-only subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

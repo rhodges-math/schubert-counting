@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsLift
+module
+
+public import SchubertCounting.Paper.CountingChartsLift
 
 /-!
 # One insertion step for observations (recovery of the chart parameters)
@@ -8,6 +10,8 @@ after that insertion, whose block starts at position `i`: unchanged if the prefi
 most `i`, and otherwise with one more column and the row `k` adjoined to the chosen rows
 (`observation_liftObs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

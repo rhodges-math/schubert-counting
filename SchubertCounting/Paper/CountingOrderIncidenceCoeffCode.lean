@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderIncidenceHolder
-import SchubertCounting.FPLinearAlgebra.FieldCode
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceHolder
+public import SchubertCounting.FPLinearAlgebra.FieldCode
 
 /-!
 # Encoding the affine incidence pencils
@@ -9,6 +11,8 @@ fresh letters, in row and extra-column order. Both kinds of square use this
 alphabet. A row query has only original columns, whereas a price query also
 has the fresh columns.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

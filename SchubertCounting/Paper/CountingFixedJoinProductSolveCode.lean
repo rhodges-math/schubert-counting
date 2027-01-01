@@ -1,9 +1,13 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductTableCode
-import SchubertCounting.Paper.CountingFixedJoinCostWord
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductTableCode
+public import SchubertCounting.Paper.CountingFixedJoinCostWord
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-! # Executable coefficient solves at each product join point -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientRootSpaces
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRootDerived
-import Mathlib.Algebra.Lie.Weights.Linear
-import Mathlib.LinearAlgebra.Isomorphisms
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientRootSpaces
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRootDerived
+public import Mathlib.Algebra.Lie.Weights.Linear
+public import Mathlib.LinearAlgebra.Isomorphisms
 
 /-!
 # Center Quotient Weight Descent
 
 Descend adjoint weights through the original Lie algebra's center
 quotient, with an arbitrary choice of the original Lie algebra is semisimple. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,7 +23,9 @@ variable {K L : Type*} [Field K] [IsAlgClosed K] [CharZero K]
   (H : LieSubalgebra K L) [H.IsCartanSubalgebra]
 
 omit [IsAlgClosed K] in
-private theorem CenterQuotientCartanMap.ker_le_weight_ker
+/-- Every weight of the Cartan subalgebra vanishes on the kernel of its map to the center
+quotient. -/
+theorem CenterQuotientCartanMap.ker_le_weight_ker
     (χ : Weight K H L) :
     (centerQuotientCartanMap H).toLinearMap.ker ≤ χ.toLinear.ker := by
   intro h hh

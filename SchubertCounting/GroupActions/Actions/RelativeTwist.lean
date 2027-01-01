@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.Points
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
 
 /-! # Relative action automorphisms
 
@@ -14,6 +16,8 @@ acted on by the group. This automorphism preserves the first projection.
 * `GroupActions.actionTwist_fst`: the first projection is preserved.
 * `GroupActions.lift_actionTwist`: the formula on pairs of morphisms.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj

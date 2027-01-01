@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankValuationParamCache
-import SchubertCounting.Paper.CountingRankValuationMongeCache
-import SchubertCounting.Paper.CountingRankValuationData
-import SchubertCounting.Paper.CountingRankForest
+module
+
+public import SchubertCounting.Paper.CountingRankValuationParamCache
+public import SchubertCounting.Paper.CountingRankValuationMongeCache
+public import SchubertCounting.Paper.CountingRankValuationData
+public import SchubertCounting.Paper.CountingRankForest
 
 /-!
 # Scaled valuation rows of the rank-fourteen paths
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingRankForest
 The parameter rows are scaled by the positive determinant magnitude, and
 the root row uses the prescribed column-by-column Monge digit order.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 
@@ -29,7 +33,8 @@ def mongeRow (i : Fin 105) (j : Digit) : ℤ :=
   | some (r, c), some (u, v) => if c = v ∧ c ≤ u ∧ u ≤ r then 1 else 0
   | _, _ => 0
 
-private def parameterWord (second : Bool) (i : ℕ) : ℕ :=
+/-- The packed base-eight word of parameter row `i` of the chosen path, zero outside the range. -/
+def parameterWord (second : Bool) (i : ℕ) : ℕ :=
   ((if second then secondValuationWords else firstValuationWords)[i]?).getD 0
 
 /-- The scaled parameter row obtained from the base-eight data. -/
@@ -178,24 +183,35 @@ theorem termValue_digitBound (second : Bool) (p : ExampleProfile) (t : ExampleTe
     | some i => exact parameterAt_bounds second i j
   cases second <;> simp [termValue, scale] <;> omega
 
-private structure Readings where
+/-- The scalar readings of the Monge rows of the outputs and of the parameter rows. -/
+structure Readings where
+  /-- The scalar readings of the Monge rows of the outputs. -/
   anchors : Array ℤ
+  /-- The scalar readings of the parameter rows. -/
   parameters : Array ℤ
 
-private def readings (second : Bool) : Readings :=
+/-- The cached scalar readings of the chosen path. -/
+def readings (second : Bool) : Readings :=
   ⟨cachedMongeReadings, cachedParameterReadings second⟩
 
-private def exponentRead (r : Readings) (p : ExampleProfile) : ℤ :=
+/-- The scalar reading of the exponent of a profile: the signed sum of the readings of its
+increments. -/
+def exponentRead (r : Readings) (p : ExampleProfile) : ℤ :=
   (p.increments.map fun (i, z) => z * (r.parameters[i]?.getD 0)).sum
 
-private def letterRead (r : Readings) : Option ℕ → ℤ
+/-- The scalar reading of a letter, with zero for a constant term. -/
+def letterRead (r : Readings) : Option ℕ → ℤ
   | none => 0
   | some i => r.parameters[i]?.getD 0
 
-private def termRead (second : Bool) (r : Readings) (p : ExampleProfile) (t : ExampleTerm) : ℤ :=
+/-- The scalar reading of a term: the scaled Monge reading of the root plus the exponent reading
+of the profile and the reading of the letter. -/
+def termRead (second : Bool) (r : Readings) (p : ExampleProfile) (t : ExampleTerm) : ℤ :=
   scale second * (r.anchors[p.root]?.getD 0) + exponentRead r p + letterRead r t.letter
 
-private def orderRead (second : Bool) (r : Readings) (i : ℕ) (p : ExampleProfile) : ℤ :=
+/-- The scalar reading of the order equation at output `i`: the scaled difference of the Monge
+readings of `i` and of the root. -/
+def orderRead (second : Bool) (r : Readings) (i : ℕ) (p : ExampleProfile) : ℤ :=
   scale second * (r.anchors[i]?.getD 0 - r.anchors[p.root]?.getD 0)
 
 private theorem exponentRead_eq (second : Bool) (p : ExampleProfile) :
@@ -232,21 +248,27 @@ private theorem orderRead_eq (second : Bool) (i : ℕ) (p : ExampleProfile) :
   rw [mongeReading_eq, mongeReading_eq, ← readValuation_sub, ← readValuation_mul]
   rfl
 
-private def atProfile (profiles : Array (Option ExampleProfile)) (v : ℕ) : Option ExampleProfile :=
+/-- The profile recorded at the vertex `v`, if any. -/
+def atProfile (profiles : Array (Option ExampleProfile)) (v : ℕ) : Option ExampleProfile :=
   profiles[v]?.join
 
-private def checkOrder (second : Bool) (r : Readings) (profiles : Array (Option ExampleProfile))
+/-- Check the order equation at the vertex `v` of output `i`: its profile passes `profileCheck`
+and its exponent reading equals the order reading. -/
+def checkOrder (second : Bool) (r : Readings) (profiles : Array (Option ExampleProfile))
     (v i : ℕ) : Bool :=
   match atProfile profiles v with
   | none => false
   | some p => profileCheck p && decide (exponentRead r p = orderRead second r i p)
 
-private def checkedTermRead (second : Bool) (r : Readings)
+/-- The scalar reading of a term whose vertex has a profile passing `profileCheck`. -/
+def checkedTermRead (second : Bool) (r : Readings)
     (profiles : Array (Option ExampleProfile)) (term : ExampleTerm) : Option ℤ := do
   let p ← atProfile profiles term.vertex
   if profileCheck p then some (termRead second r p term) else none
 
-private def checkChoice (second : Bool) (r : Readings) (profiles : Array (Option ExampleProfile))
+/-- Check a choice on scalar readings: the two retained readings are equal, and the omitted
+reading, when present, is strictly larger. -/
+def checkChoice (second : Bool) (r : Readings) (profiles : Array (Option ExampleProfile))
     (choice : ExampleChoice) : Bool :=
   let value := checkedTermRead second r profiles
   match value choice.first, value choice.second with
@@ -345,7 +367,9 @@ private theorem checkChoice_sound (second : Bool) (profiles : Array (Option Exam
           (termValue_digitBound second v term hbv)).mp ?_⟩
         rwa [hva, hvc]
 
-private def CheckedValuationData (second : Bool) (outputs : List ℕ)
+/-- The replayed data exist, the profile at each output satisfies the order equation as a row, and
+every choice satisfies `ChoiceComparisons`. -/
+def CheckedValuationData (second : Bool) (outputs : List ℕ)
     (profileData : Option (Array (Option ExampleProfile)))
     (choiceData : Option (List ExampleChoice)) :
     Prop :=

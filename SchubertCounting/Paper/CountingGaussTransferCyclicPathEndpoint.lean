@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicPathPolynomials
-import SchubertCounting.Paper.CountingGaussTransferBlockLimit
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicPathPolynomials
+public import SchubertCounting.Paper.CountingGaussTransferBlockLimit
 
 /-!
 # The cyclic graph at zero increments
@@ -8,6 +10,8 @@ Deleting the increment coordinates specializes the interpolated incidence
 to its constant term. The cyclic span theorem controls the values along
 the path, and the fixed-endpoint inverse argument transports the graph test.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

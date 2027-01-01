@@ -1,12 +1,18 @@
-import SchubertCounting.Paper.CountingRankValuationFast
+module
+
+public import SchubertCounting.Paper.CountingRankValuationFast
 
 /-! # Streaming the base-eight valuation data into signed valuation readings -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ValuationDigits
 
 open scoped BigOperators
 
-private def readBaseEightLoop : ℕ → ℕ → ℤ → ℤ
+/-- Append the first `d` base-eight digits of `word`, least significant first and each lowered by
+three, to `value` as further digits in base 8192. -/
+def readBaseEightLoop : ℕ → ℕ → ℤ → ℤ
   | 0, _, value => value
   | d + 1, word, value =>
       readBaseEightLoop d (word / 8) (8192 * value + (word % 8 : ℕ) - 3)

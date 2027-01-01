@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPivotMoves
-import SchubertCounting.Paper.CountingOmissionTensor
+module
+
+public import SchubertCounting.Paper.CountingPivotMoves
+public import SchubertCounting.Paper.CountingOmissionTensor
 
 /-! # The operations of the diagram in the proof of Theorem 4.5
 
@@ -9,6 +11,8 @@ then following `R_F` in reverse and `R_H`, gives one list of operations whose fi
 second factors are the two sides of each summand in the last line of (4.45). For
 `g = U P_{w₀} Λ V` the reversed pivot values of `g` are the valuations of the diagonal of `Λ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

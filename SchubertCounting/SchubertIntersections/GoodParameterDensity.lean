@@ -1,7 +1,11 @@
-import SchubertCounting.PolynomialSystems.NonzeroLocusDensity
-import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
+module
+
+public import SchubertCounting.PolynomialSystems.NonzeroLocusDensity
+public import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
 
 /-! # Density of the principal opens of matrix-parameter pairs -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -10,7 +14,7 @@ theorem dense_polynomialParameterOpen {n : ℕ} {p : MvPolynomial (MatrixPairInd
     (hp : p ≠ 0) : Dense (polynomialParameterOpen p) := by
   let e := generalLinearPairCoordinatesHomeomorph n
   have h := (PolynomialSystems.dense_nonzeroLocus hp).preimage
-    ((isOpen_invertiblePairEntryDomain n).isOpenMap_subtype_val.comp e.isOpenMap)
+    ((isOpen_invertiblePairEntryDomain n).isOpenMap_subtypeVal.comp e.isOpenMap)
   change Dense {gh : Matrix.GeneralLinearGroup (Fin n) ℂ ×
       Matrix.GeneralLinearGroup (Fin n) ℂ |
     MvPolynomial.eval (matrixPairEntries (gh.1.val, gh.2.val)) p ≠ 0} at h

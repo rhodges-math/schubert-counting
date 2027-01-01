@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGaussTransferAffineTensor
-import SchubertCounting.Paper.CountingGaussTransferNestedFraction
-import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
-import SchubertCounting.Paper.CountingTensorPolynomialDomain
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferAffineTensor
+public import SchubertCounting.Paper.CountingGaussTransferNestedFraction
+public import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
+public import SchubertCounting.Paper.CountingTensorPolynomialDomain
 
 /-! # Identifying the split cyclic tuple with ordinary independent coordinates -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOneExtremeBits
-import SchubertCounting.Permanents.ExactlyOneConstraintTargets
+module
+
+public import SchubertCounting.Permanents.ExactlyOneExtremeBits
+public import SchubertCounting.Permanents.ExactlyOneConstraintTargets
 
 /-! # Recovering the unique assignment from an extreme orientation
 
 The cyclic link at rank zero gives a value for every listed variable. Constancy around the
 variable cycle and the boundary equations recover every labelled graph direction from it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

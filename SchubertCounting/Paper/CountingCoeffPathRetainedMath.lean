@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCoeffPathEval
-import SchubertCounting.Paper.CountingCoeffPathProjectionMaps
-import SchubertCounting.Paper.CountingRankSecondSub
-import SchubertCounting.Paper.CountingCoeffPathBasisRank
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathEval
+public import SchubertCounting.Paper.CountingCoeffPathProjectionMaps
+public import SchubertCounting.Paper.CountingRankSecondSub
+public import SchubertCounting.Paper.CountingCoeffPathBasisRank
 
 /-!
 # Spanning path coordinates from the retained legal words
@@ -10,6 +12,8 @@ The returned independent words give affine paths. Containment of all
 legal word values in their span implies the raw row and column relations needed
 for the reduced coordinate projection.
 -/
+
+@[expose] public section
 
 namespace Counting
 

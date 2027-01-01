@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarTensorOutput
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarTensorOutput
 
 /-!
 # Blocks of the inverse of an evaluated pencil (Theorem 6.12)
@@ -11,6 +13,8 @@ the `r`th coordinate row `u` and the `c`th coordinate column `v` of `Id_t`, the 
 * `blockMinOrder P r c`: the minimum entry order of `P_{r,c}`.
 * `scalarTensorOutput_single`: `(u ⊗ Id) P (v ⊗ Id) = P_{r,c}` for coordinate vectors.
 -/
+
+@[expose] public section
 
 namespace Counting.ScalarBlocks
 

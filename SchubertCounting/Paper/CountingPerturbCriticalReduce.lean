@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCriticalScale
-import SchubertCounting.Paper.CountingPerturbThirdFlagScale
+module
+
+public import SchubertCounting.Paper.CountingPerturbCriticalScale
+public import SchubertCounting.Paper.CountingPerturbThirdFlagScale
 
 /-! # The prefix fractions are integral once the scaled prefix fractions reduce to one
 
@@ -12,6 +14,8 @@ coefficients (`prefixFrac_mem_of_unit`): otherwise the critical scale `ε` gives
 integral scaled fractions one of which has a coefficient of value `0` in positive degree,
 contrary to the choice of `ε`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

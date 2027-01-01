@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordProperty
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordProperty
 
 /-!
 # Presentation-preserving normalization of arbitrary simple words
@@ -9,6 +11,8 @@ appending the final letter to it is a reduced expression for the previous
 prefix. The proved reduced-word equality identifies those two expressions
 in the formal presentation, where the final repeated simple cancels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

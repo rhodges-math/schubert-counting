@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistencyTestLabel
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestLabel
 
 /-!
 # Rank one
@@ -7,6 +9,8 @@ In rank one the only label is consistent. For `n = 1` there is one position, the
 is `(1)`, and every label with `j(e) ≤ e`, `j(j(e)) = j(e)` and no parameters is consistent
 (`ofData_mem_rankOne`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

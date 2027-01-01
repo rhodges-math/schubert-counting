@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenericDeodharCover
+module
+
+public import SchubertCounting.Paper.CountingGenericDeodharCover
 
 /-! # Deodhar paths over a division ring
 
@@ -6,6 +8,8 @@ The chart of a Richardson flag records its ascents, omissions and descents. The 
 values are those used in the three-flag tensor. A descent decreases their number by two
 relative to the difference of the lengths of the two pivot permutations.
 -/
+
+@[expose] public section
 
 namespace Counting
 

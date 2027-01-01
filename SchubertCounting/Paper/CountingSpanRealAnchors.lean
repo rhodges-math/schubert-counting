@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanRealCoset
+module
+
+public import SchubertCounting.Paper.CountingSpanRealCoset
 
 /-! # The canonical anchor basis of a real-valued chart solution
 -/
+
+@[expose] public section
 
 namespace Counting
 

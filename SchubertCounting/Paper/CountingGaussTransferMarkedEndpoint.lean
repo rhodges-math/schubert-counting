@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingGaussTransferAffineCoords
-import SchubertCounting.Paper.CountingTensorGaussCost
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Order.Filter.Finite
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferAffineCoords
+public import SchubertCounting.Paper.CountingTensorGaussCost
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Order.Filter.Finite
 
 /-!
 # Killing the positive-cost variables at a Gauss endpoint
@@ -11,6 +13,8 @@ A rational function of the retained variables has constant value along
 the interpolation. The error in any specialized polynomial has positive
 degree in the deleted variables and tends in value to infinity.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -80,7 +84,7 @@ theorem support_killCompl_error (p : P τ) {m : τ →₀ ℕ}
         nth_rw 1 [← hmap]
         exact coeff_rename_mapDomain f hf _ _
       _ = _ := by rw [coeff_killCompl, hmap]
-  exact (mem_support_iff.mp hm) (by rw [coeff_sub, he, sub_self])
+  exact (mem_support_iff.mp hm) (by rw [AddMonoidAlgebra.coeff_sub, sub_apply, he, sub_self])
 
 /-- Monomial degree in the coordinates outside the retained variables. -/
 noncomputable def deletedDegree (f : σ → τ) : (τ →₀ ℕ) →+ ℚ := by

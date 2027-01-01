@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogOmission
-import SchubertCounting.Paper.CountingFullDifferentialLogTriangle
-import SchubertCounting.Paper.CountingFullDifferentialTraceTensor
-import SchubertCounting.Paper.CountingFullDifferentialDiagonalChange
-import SchubertCounting.Paper.CountingTriangleLatticeRepresentatives
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogOmission
+public import SchubertCounting.Paper.CountingFullDifferentialLogTriangle
+public import SchubertCounting.Paper.CountingFullDifferentialTraceTensor
+public import SchubertCounting.Paper.CountingFullDifferentialDiagonalChange
+public import SchubertCounting.Paper.CountingTriangleLatticeRepresentatives
 
 /-! # The integral logarithmic tensor in the three flag charts -/
+
+@[expose] public section
 
 namespace Counting
 

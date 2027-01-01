@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
 
 /-!
 # Normalized quotient charts
@@ -10,6 +12,8 @@ This is the module calculation for Grassmannian charts. Open chart coverage
 is `Flags/CoordinateChartCover.lean`; scheme gluing and representability are
 `Schemes/SelectedChartGlueData.lean` and `Schemes/SelectedAffineClassification.lean`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonArithCode
+module
+
+public import SchubertCounting.Paper.CountingFPCanonArithCode
 
 /-!
 # Adding the empty word to a representation on codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPCanonArithCode
 The inverse algorithm uses the direct sum with a one-state representation of the empty word.
 A sign can be applied to the original start row before taking the sum.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

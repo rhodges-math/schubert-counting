@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanChartIndependent
-import SchubertCounting.Paper.CountingFormulaSetup
+module
+
+public import SchubertCounting.Paper.CountingSpanChartIndependent
+public import SchubertCounting.Paper.CountingFormulaSetup
 
 /-! # The combined chart list spans only target values -/
+
+@[expose] public section
 
 namespace Counting
 

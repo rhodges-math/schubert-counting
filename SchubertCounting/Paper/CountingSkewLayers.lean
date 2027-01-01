@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSkewSystems
-import SchubertCounting.Paper.CountingSkewTight
-import SchubertCounting.SkewFields.LayersValue
+module
+
+public import SchubertCounting.Paper.CountingSkewSystems
+public import SchubertCounting.Paper.CountingSkewTight
+public import SchubertCounting.SkewFields.LayersValue
 
 /-!
 # Consecutive primary coefficients
@@ -20,6 +22,8 @@ triangular in the levels with diagonal blocks `I - ∑_ℓ M⁰_ℓ [ℓ]`, whos
   system is the coefficient of `f` at primary value `m + d` for `d = 0, …, L`, and the square has
   the stated block structure and dimension `n (L + 1)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -56,7 +60,7 @@ theorem layerSys_square (m : ℤ) (L : ℕ) :
     Matrix.sub_apply, map_sum]
   rw [sub_eq_add_neg, ← Finset.sum_neg_distrib]
   congr 1
-  · rw [one_apply, one_apply]
+  · rw [Matrix.one_apply, Matrix.one_apply]
     split_ifs <;> simp
   · refine Finset.sum_congr rfl fun ℓ _ => ?_
     have hh : IsHomog (rho a (FreeGroup.mk [ℓ]) + 0)
@@ -152,8 +156,9 @@ theorem layerSys_out {Z : Matrix (Fin n) (Fin n) (SeriesField k ι a)} {m : ℤ}
     (hend : ∀ j, β j ≠ 0 → m ≤ wordPot a p j) (d : Fin (L + 1)) :
     ((layerSys a p α β M m L).outMat a * lev (wordPot a p) L Z *
       (layerSys a p α β M m L).inMat a) () d = valPart a (m + d) (LinRep.uZv α β Z) := by
-  simp only [LinRep.uZv, mul_apply, LinRep.rowS, LinRep.colS, Matrix.of_apply, Finset.sum_mul,
-    map_sum, LinSystem.outMat, LinSystem.inMat, Matrix.map_apply, Fintype.sum_prod_type]
+  simp only [LinRep.uZv, Matrix.mul_apply, LinRep.rowS, LinRep.colS, Matrix.of_apply,
+    Finset.sum_mul, map_sum, LinSystem.outMat, LinSystem.inMat, Matrix.map_apply,
+    Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -200,7 +205,7 @@ theorem layers (f : SeriesField k ι a)
   have hAZ : Above P Z := isAbove_stackSeries hP hc hMM
   have hAN : Above P (1 - R.letterMat a) := fun i j => by
     refine IsAbove.sub ?_ (isAbove_sum _ fun ℓ _ => ?_)
-    · rw [one_apply]
+    · rw [Matrix.one_apply]
       split_ifs with hij
       · rw [hij, sub_self]; exact isHomog_one.isAbove
       · exact isAbove_zero _

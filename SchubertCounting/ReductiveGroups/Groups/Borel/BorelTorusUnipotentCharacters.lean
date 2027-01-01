@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-!
 # Borel Torus Unipotent Characters
@@ -17,6 +19,8 @@ Two facts about field-valued points of a finite-rank split torus
    relation satisfied by the characters (Baer extension, since `Kˣ` is
    divisible). The independent-family case is
    `exists_torusPoint_character_values`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent
@@ -115,14 +119,14 @@ theorem BorelTorusUnipotentCharacters.exists_of_torusPoint_multiplicative
       ring
     rw [Finset.sum_congr rfl hexp, Finset.sum_sub_distrib, ← Finset.mul_sum, hst, sub_self]
   have hcoeff : G.coeff χ = F.coeff χ * (s.ofConv (MonoidAlgebra.single χ 1) - s.ofConv F) := by
-    simp only [G, MonoidAlgebra.coeff_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+    simp only [G, MonoidAlgebra.coeff_sum, FunLike.coe_sum, Finset.sum_apply]
     rw [Finset.sum_eq_single χ]
     · simp
     · intro m _ hm
       simp [hm]
     · intro h
       exact absurd hχ h
-  rw [hG, MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hcoeff
+  rw [hG, MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hcoeff
   have hne : F.coeff χ ≠ 0 := Finsupp.mem_support_iff.mp hχ
   have hsub := (mul_eq_zero.mp hcoeff.symm).resolve_left hne
   exact (sub_eq_zero.mp hsub).symm
@@ -160,13 +164,15 @@ theorem BorelTorusUnipotentCharacters.exists_character_values_of_relations
     ∃ t : WithConv (MonoidAlgebra K M →ₐ[K] K),
       ∀ s, t.ofConv (MonoidAlgebra.single (χ s) 1) = c s := by
   classical
-  let _ : DivisibleBy (Additive Kˣ) ℤ :=
-    divisibleByOfSMulRightSurj (Additive Kˣ) ℤ (fun {n} hn a => by
-      obtain ⟨v, hv⟩ := units_zpow_surjective' (K := K) hn (Additive.toMul a)
+  have _ : IsDivisibleBy (Additive Kˣ) ℕ :=
+    (isDivisibleBy_iff_smul_surjective (Additive Kˣ) ℕ).mpr fun {n} hn a => by
+      obtain ⟨v, hv⟩ := units_zpow_surjective' (K := K) (Int.natCast_ne_zero.mpr hn)
+        (Additive.toMul a)
       exact ⟨Additive.ofMul v, by
         change n • Additive.ofMul v = a
+        rw [← natCast_zsmul]
         rw [← ofMul_zpow]
-        exact congrArg Additive.ofMul hv⟩)
+        exact congrArg Additive.ofMul hv⟩
   let ψ : (S → ℤ) →ₗ[ℤ] (ι →₀ ℤ) :=
     Fintype.linearCombination ℤ (fun s => Multiplicative.toAdd (χ s))
   let φ : (S → ℤ) →ₗ[ℤ] Additive Kˣ :=
@@ -186,7 +192,7 @@ theorem BorelTorusUnipotentCharacters.exists_character_values_of_relations
     rw [← LinearMap.ker_eq_bot]
     exact Submodule.ker_liftQ_eq_bot _ _ _ le_rfl
   let g := (LinearMap.ker ψ).liftQ φ hle
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (Additive Kˣ)).extension_property i hi g
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy (Additive Kˣ)).extension_property i hi g
   let e : M →* K :=
     { toFun := fun m => ((Additive.toMul (h (Multiplicative.toAdd m)) : Kˣ) : K)
       map_one' := by simp

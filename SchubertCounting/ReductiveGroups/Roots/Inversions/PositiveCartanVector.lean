@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
-import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
+public import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 
 /-!
 # Positive Cartan Vector
@@ -7,6 +9,8 @@ import Mathlib.LinearAlgebra.RootSystem.Finite.Nondegenerate
 The finite root form excludes a nonzero nonnegative simple-coordinate
 vector with nonpositive Cartan pairings on its occupied vertices. Unlike
 the root-sum obstruction, the vector need not itself be a root. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -35,7 +39,7 @@ theorem SimpleCartan.pairing_of_nonnegative_coefficients
     obtain ⟨i, hi⟩ := hne
     intro hz
     have he := congrArg (fun y : P.rootSpan ℤ => b.toWeightBasisInt.repr y i) hz
-    simp [x, Finsupp.finsetSum_apply, Finsupp.single_apply] at he
+    simp [x, Finsupp.single_apply] at he
     omega
   have hpair (i j : b.support) :
       2 * B.posForm (b.toWeightBasisInt i) (b.toWeightBasisInt j) =

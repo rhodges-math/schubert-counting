@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserveDetOrders
+module
+
+public import SchubertCounting.Paper.CountingPreserveDetOrders
 
 /-! # The auxiliary variable `Z` (the setting of §7.3)
 
@@ -16,6 +18,8 @@ variables becomes a pencil `snocPencil A W` in the active variables and `Z`, wit
 Hence the conclusion of Proposition 7.40 for `(T, T_Z)` gives it for `T`
 (`SquareTest.restrict`).
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

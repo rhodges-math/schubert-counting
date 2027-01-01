@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharWordFactors
-import SchubertCounting.Paper.CountingValuedChartUnique
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordFactors
+public import SchubertCounting.Paper.CountingValuedChartUnique
 
 /-! # The Bruhat obstruction to an extra omission along a positive path -/
+
+@[expose] public section
 
 namespace Counting
 

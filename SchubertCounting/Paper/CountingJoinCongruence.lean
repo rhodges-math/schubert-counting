@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDigitsReturn
-import SchubertCounting.Paper.CountingRankOrdTrunc
+module
+
+public import SchubertCounting.Paper.CountingDigitsReturn
+public import SchubertCounting.Paper.CountingRankOrdTrunc
 
 /-! # Solvability and exact readback of the coefficient congruence -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

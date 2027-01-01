@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixProjections
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixProjections
 
 /-! # Chart identifications of reduced-word prefixes
 
 Appending the next letter identifies its simple-extension cell with the next prefix cell.
 This identification commutes with the flag inclusion and with the preceding-cell projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory ReductiveGroups
 namespace SchubertGeometry

@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
 
 /-! The arbitrary-scheme classifier agrees with the original affine kernel classifier. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

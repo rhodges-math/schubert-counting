@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorsionTorus
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorsionTorus
 
 /-!
 # Diagonalizable Torus Factor
 
 Every Hopf morphism from a finite-type diagonalizable group to a
 torus factors through its canonical torsion-free torus subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -41,7 +45,7 @@ so its closed subgroup lies inside the canonical torus of `D(M)`. -/
 theorem torsionFreeTorusIdeal_le_ker
     (π : MonoidAlgebra K M →ₐc[K] MonoidAlgebra K L) :
     (torsionFreeTorusIdeal (K := K) (M := M)).toIdeal ≤
-      RingHom.ker (π : MonoidAlgebra K M →ₐ[K] MonoidAlgebra K L) := by
+      RingHom.ker (π : MonoidAlgebra K M →+* MonoidAlgebra K L) := by
   intro a ha
   have hq : torsionFreeCoordinateMap (K := K) (M := M) a = 0 := by
     exact (TauCeti.HopfIdeal.mem_kerOfSurjective _ _).mp ha

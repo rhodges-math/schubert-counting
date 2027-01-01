@@ -1,5 +1,12 @@
-import SchubertCounting.SkewFields.CostOrder
-import Mathlib.Data.Matrix.Mul
+module
+
+public import SchubertCounting.SkewFields.CostOrder
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Algebra.Module.End
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-! # Magnus coefficients of a word by transition matrices
 
@@ -17,6 +24,8 @@ variable; a variable `ξ_j` then comes from a later letter `x_s` of index `j` wi
 The state function `SkewFields.magnusState x t` is the coefficient function of the product of the
 rest of the word with the open letter (`SkewFields.openSeries`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

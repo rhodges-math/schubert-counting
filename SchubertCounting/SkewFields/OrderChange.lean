@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.AffineRank
-import SchubertCounting.SkewFields.Realization
+module
+
+public import SchubertCounting.SkewFields.AffineRank
+public import SchubertCounting.SkewFields.Realization
 
 /-! # Independence of the order
 
@@ -12,6 +14,8 @@ order-free rank formula. Hence the identity on rational expressions gives ring i
 letters, and ranks of matrices over the rational closures do not depend on the order
 (`SkewFields.rightNullity_map_orderChange`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

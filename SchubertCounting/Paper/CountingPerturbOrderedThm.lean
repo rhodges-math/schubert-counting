@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCenterChart
-import SchubertCounting.Paper.CountingPerturbCenterFamily
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterChart
+public import SchubertCounting.Paper.CountingPerturbCenterFamily
 
 /-! # The ordered bound (statement)
 
@@ -14,6 +16,8 @@ Dividing by `g_e(0)` instead of `μ_e` changes nothing: both have the value `ν 
 (`centerTarget_valued`). `OrderedBound a a' z` is the ordered bound for every independent strictly
 Monge choice of values.
 -/
+
+@[expose] public section
 
 namespace Counting
 

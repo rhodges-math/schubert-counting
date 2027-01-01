@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCharTwoScalarMinGraph
-import SchubertCounting.Paper.CountingCharTwoScalarTest
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.Paper.CountingCharTwoScalarMinGraph
+public import SchubertCounting.Paper.CountingCharTwoScalarTest
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import Mathlib.Algebra.Field.ZMod
 
 /-! # Reading the reduced scalar test in a valued rational function field -/
+
+@[expose] public section
 
 namespace Counting
 

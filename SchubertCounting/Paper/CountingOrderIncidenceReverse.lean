@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbUpdate
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Paper.CountingPerturbUpdate
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Reverse search for the current update variable
@@ -7,6 +9,8 @@ import SchubertCounting.LinearProgramming.Vectors.Search
 A change replaces one holder. Scanning the changes backwards returns its
 last replacement, or the initial holder if no change affected its position.
 -/
+
+@[expose] public section
 
 namespace Counting.UpdSystem
 

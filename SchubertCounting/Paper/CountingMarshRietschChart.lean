@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschFactors
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschFactors
 
 /-! # The Marsh–Rietsch parametrization of an open Richardson variety (Lemma 4.38(i))
 
@@ -8,6 +10,8 @@ multiplication by `B⁺` (`MatrixFlag`). For a reduced word `τ = s_{i_1} ⋯ s_
 omissions and in `D` at the descents, are exactly the flags of `R°_{γ,τ}`, each once
 (`marshRietsch_chart_bijOn`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

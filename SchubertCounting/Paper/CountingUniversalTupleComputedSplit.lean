@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingUniversalTupleComputed
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFullness
-import SchubertCounting.Paper.CountingUniversalTupleReflect
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleComputed
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFullness
+public import SchubertCounting.Paper.CountingUniversalTupleReflect
 
 /-! # The computed tuple for ordinary and cyclic coefficient models -/
+
+@[expose] public section
 
 namespace Counting
 

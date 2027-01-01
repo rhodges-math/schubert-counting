@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.PositiveIntegers
+module
+
+public import SchubertCounting.Encodings.PositiveIntegers
 
 /-!
 # Streams of self-delimiting integer tokens
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.PositiveIntegers
 Concatenating positive-integer tokens gives an unambiguous stream. Repeatedly dropping the
 declared first token is polynomial-time for a unary number of steps and never enlarges the state.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingIncMapDef
-import SchubertCounting.Paper.CountingIncidencePencil
-import SchubertCounting.Paper.CountingShearsUpper
+module
+
+public import SchubertCounting.Paper.CountingIncMapDef
+public import SchubertCounting.Paper.CountingIncidencePencil
+public import SchubertCounting.Paper.CountingShearsUpper
 
 /-! # The linearized incidence system `Lin(Σ)` (Construction 6.4)
 
@@ -26,6 +28,8 @@ every lower triangular position `(a, b) ∉ I_w`.
   `Incidence.evalOverRing (algebraMap K 𝔅) (coeffs K I U) Z`, with
   `A(Z)_{ij} = (A₀)_{ij} 1 + Σₖ (Aₖ)_{ij} Zₖ`.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

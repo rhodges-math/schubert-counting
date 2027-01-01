@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.BorelStabilizer
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.BorelStabilizer
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Regular differences of flag lifts
 
 Two group-valued morphisms representing the same flag differ by a regular Borel-valued
 morphism. Reduced-source factorization upgrades pointwise Borel membership to a morphism.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 open scoped CategoryTheory.MonObj
@@ -33,8 +37,8 @@ variable (X : GroupActions.Variety K)
 include hf
 
 private theorem difference_mem (p : X.points) :
-    Set.range (GroupActions.Variety.mapPoints (GroupActions.borelInclusion G))
-      (GroupActions.Variety.mapPoints (f⁻¹ * g) p) := by
+    GroupActions.Variety.mapPoints (f⁻¹ * g) p ∈
+      Set.range (GroupActions.Variety.mapPoints (GroupActions.borelInclusion G)) := by
   let a := (GroupActions.reductivePointsMulEquiv G).symm
     (GroupActions.Variety.mapPoints f p)
   let b := (GroupActions.reductivePointsMulEquiv G).symm
@@ -58,7 +62,9 @@ private theorem difference_mem (p : X.points) :
     (congrArg₂ (fun x y => x * y)
       (map_inv (GroupActions.reductivePointsMulEquiv G) a) rfl)
 
-private theorem difference_range : Set.range (f⁻¹ * g).left ⊆
+/-- The difference `f⁻¹ * g` of two group-valued lifts of one flag morphism has image in the
+Borel subgroup. -/
+theorem difference_range : Set.range (f⁻¹ * g).left ⊆
     Set.range (GroupActions.borelInclusion G).left :=
   GroupActions.Variety.range_subset_of_mapPoints (f⁻¹ * g)
     (GroupActions.borelInclusion G) (by rintro _ ⟨p, rfl⟩; exact difference_mem G X f g hf p)

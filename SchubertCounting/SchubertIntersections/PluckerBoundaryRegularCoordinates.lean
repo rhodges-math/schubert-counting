@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryEvaluation
-import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceTopology
-import SchubertCounting.SchubertIntersections.PluckerPencilChartEvaluation
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryEvaluation
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceTopology
+public import SchubertCounting.SchubertIntersections.PluckerPencilChartEvaluation
 
 /-! # Analytic boundary coordinates from the algebraic regular chart -/
+
+@[expose] public section
 
 noncomputable section
 

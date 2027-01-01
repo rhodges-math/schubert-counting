@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingColumnExchangeForms
+module
+
+public import SchubertCounting.Paper.CountingColumnExchangeForms
 
 /-! # Lemma 4.23: exchanging two adjacent columns of a Bruhat normal form
 
 Indices are zero-based: the letter `j` exchanges columns `j` and `j + 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

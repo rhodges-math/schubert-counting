@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharWordTorusMap
-import SchubertCounting.Paper.CountingDeodharWordReadBackward
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordTorusMap
+public import SchubertCounting.Paper.CountingDeodharWordReadBackward
 
 /-! # Regular word readings and comparison with algebra points of the torus -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -18,7 +22,8 @@ variable {word : List (Fin (n - 1))} {z : Equiv.Perm (Fin n)}
 local notation "a" => CoxeterSystem.wordProd (permutationCoxeterSystem n) word
 local notation "ch" => Prod.snd (backwardScan word z)
 
-private theorem deodharWordRead_indexLt (hred : (permutationCoxeterSystem n).IsReduced word)
+/-- Every parameter index is less than the number of read pairs of the backward scan. -/
+theorem deodharWordRead_indexLt (hred : (permutationCoxeterSystem n).IsReduced word)
     (hz : (permutationCoxeterSystem n).BruhatLE z ((permutationCoxeterSystem n).wordProd word))
     (A : Mat R) (j : Fin (paramCount a z)) :
     j.val < (deodharWordReadPairs word ch A).length := by

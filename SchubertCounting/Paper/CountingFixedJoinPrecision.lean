@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingJoinCongruenceWindows
-import SchubertCounting.Paper.CountingOrderDigitDouble
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceWindows
+public import SchubertCounting.Paper.CountingOrderDigitDouble
 
 /-! # Coefficient precision through the two fixed-join updates -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

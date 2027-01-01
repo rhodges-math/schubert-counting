@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOptEnlarge
-import SchubertCounting.Paper.CountingRankStatements
+module
+
+public import SchubertCounting.Paper.CountingRankOptEnlarge
+public import SchubertCounting.Paper.CountingRankStatements
 
 /-!
 # The optimum formula from the maximum normalized rank
@@ -17,6 +19,8 @@ nonnegative, so they must all vanish. Its inverse is integral, proving the isomo
 * `optimumFormula_of_secondRank`: **the maximum normalized rank implies the optimum formula**
   (`OptimumFormula`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.AlgebraicIncidence
-import SchubertCounting.FlagVarieties.Charts.Trivialization
+module
+
+public import SchubertCounting.SchubertIntersections.AlgebraicIncidence
+public import SchubertCounting.FlagVarieties.Charts.Trivialization
 
 /-!
 # Three pivot charts over algebraic incidence
@@ -8,6 +10,8 @@ Pulling back the three existing pivot charts along the fixed and inverse-
 translated flag maps gives an open immersion into ambient incidence. Each
 chart supplies its existing regular adapted frame through the orbit section.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWitnessCode
-import SchubertCounting.Paper.CountingInputCode
-import SchubertCounting.Paper.CountingMembershipTriple
+module
+
+public import SchubertCounting.Paper.CountingWitnessCode
+public import SchubertCounting.Paper.CountingInputCode
+public import SchubertCounting.Paper.CountingMembershipTriple
 
 /-!
 # The verifier of Theorem 1.1 (§6.4)
@@ -25,6 +27,8 @@ Here `N` is the number of lower triangular positions, `ℓ(w)` the number of inv
 and `M = N - ℓ(w)`. The quantities of the triple are read from the encoding of [HY26]
 `rankCode x`, on which the checks are `TripleChecks` and `AcceptsAt`.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

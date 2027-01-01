@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinPrecision
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinPrecision
 
 /-! # The order and normalized coefficients through a two-list bit step -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

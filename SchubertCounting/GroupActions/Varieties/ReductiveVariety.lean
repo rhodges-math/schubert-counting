@@ -1,9 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import SchubertCounting.GroupActions.Varieties.AffinePointTopology
-import SchubertCounting.GroupActions.Actions.Points
-import TauCeti.RingTheory.Smooth.GeometricallyReduced
-import Mathlib.AlgebraicGeometry.Group.Affine
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import SchubertCounting.GroupActions.Varieties.AffinePointTopology
+public import SchubertCounting.GroupActions.Actions.Points
+public import TauCeti.RingTheory.Smooth.GeometricallyReduced
+public import Mathlib.AlgebraicGeometry.Group.Affine
 
 /-! # Reductive groups as affine varieties
 
@@ -22,6 +24,8 @@ points identify with the convolution group of algebra homomorphisms into the bas
 * `GroupActions.reductiveVarietyConnected`: the reductive variety is connected.
 * `GroupActions.isClosed_borelPoints`: the Borel points form a closed subset.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
@@ -48,7 +52,8 @@ private theorem coordinateSmooth : Algebra.Smooth K G.coordinateAlgebra := G.red
 
 attribute [local instance] coordinateSmooth
 
-private theorem coordinateReduced : IsReduced G.coordinateAlgebra :=
+/-- The coordinate algebra of a reductive group is reduced, since it is smooth over a field. -/
+theorem coordinateReduced : IsReduced G.coordinateAlgebra :=
   TauCeti.isReduced_of_smooth K G.coordinateAlgebra
 
 attribute [instance] coordinateReduced
@@ -58,8 +63,8 @@ def reductiveVariety : Variety K := affineVariety K G.coordinateAlgebra
 
 /-- The variety of a reductive group is connected. -/
 instance reductiveVarietyConnected : ConnectedSpace (reductiveVariety G).scheme :=
-  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace K
-    (CommHopfAlgCat.of K G.coordinateAlgebra) G.reductive.geometricallyConnected
+  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace
+    (H := CommHopfAlgCat.of K G.coordinateAlgebra) G.reductive.geometricallyConnected
 
 /-- The Hopf algebra structure makes the reductive variety a group object. -/
 instance reductiveVarietyGroup : GrpObj (reductiveVariety G).toOver := by

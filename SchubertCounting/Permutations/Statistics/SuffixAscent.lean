@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.SuffixExchange
+module
+
+public import SchubertCounting.Permutations.Statistics.SuffixExchange
 
 /-! # Suffix counts under a gap-free ascent exchange
 
@@ -17,6 +19,8 @@ entire prefix before the right position is below the right endpoint value.
 Membership away from the exchanged positions is compared directly. The two exceptional
 membership contributions are then restored to the common twice-erased finite set.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

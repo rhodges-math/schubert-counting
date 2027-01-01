@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCyclicDeriv
-import SchubertCounting.Paper.CountingPerturbCyclicRot
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicDeriv
+public import SchubertCounting.Paper.CountingPerturbCyclicRot
 
 /-! # The exponent matrix of the rotation values is invertible
 
@@ -13,6 +15,8 @@ difference in the lower triangle, so this linear transformation is invertible ov
   integer): the rotation values of independent values are independent
   (`rotPosVal_linearIndependent`), so no nonzero row combination of `rotExp` vanishes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

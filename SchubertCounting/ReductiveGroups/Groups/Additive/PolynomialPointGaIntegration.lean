@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.PolynomialMatrixGaMorphism
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDescent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.PolynomialMatrixGaMorphism
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDescent
 
 /-!
 # Polynomial Point Ga Integration
 
 A polynomial matrix one-parameter group whose unit-parameter point
 belongs to a closed affine subgroup integrates inside that original subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,12 +28,12 @@ theorem PolynomialPointGaIntegration.existsUnique_of_polynomial_matrix_point
     (hadd : ∀ s t : K, polynomialMatrixValue p (s + t) =
       polynomialMatrixValue p s * polynomialMatrixValue p t)
     (hone : polynomialMatrixValue p 1 =
-      (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+      (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K)) :
     ∃! x : B →ₐc[K] SymmetricAlgebra K K,
       gaAffineGroupPoints x (Multiplicative.ofAdd 1) = g := by
   obtain ⟨φ, hφ, _⟩ := PolynomialMatrixGaMorphism.existsUnique_of_polynomial_matrix_curve
-    p hzero hadd (AlgHom.mapDomain ρ g) hone
+    p hzero hadd (BialgHom.mapDomain ρ g) hone
   obtain ⟨x, hx, _⟩ := GaUnitPointDescent.existsUnique_of_unitPoint_factor ρ hρ φ g hφ
   refine ⟨x, hx.2, ?_⟩
   intro y hy

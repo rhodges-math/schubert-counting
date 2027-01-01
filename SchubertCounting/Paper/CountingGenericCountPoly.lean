@@ -1,6 +1,9 @@
-import SchubertCounting.Paper.CountingGenericTransfer
-import SchubertCounting.Paper.CountingThirdFlagFactor
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.Paper.CountingGenericTransfer
+public import SchubertCounting.Paper.CountingThirdFlagFactor
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Polynomial
 
 /-!
 # Normalizing a general pair of reference flags
@@ -13,6 +16,8 @@ nonzero polynomial `factorPoly`, nonzero at `(1, P_{w₀})`. Hence for a nonzero
 the entries of `(g, h)` there are `k, b₁, b₂` and a lower `T₀` with `p(k T₀ b₁, k P_{w₀} b₂) ≠ 0`
 (`exists_pair_normal`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeThetaLift
-import SchubertCounting.Paper.CountingPrimeThetaZero
-import SchubertCounting.Paper.CountingPrimeThetaScalar
+module
+
+public import SchubertCounting.Paper.CountingPrimeThetaLift
+public import SchubertCounting.Paper.CountingPrimeThetaZero
+public import SchubertCounting.Paper.CountingPrimeThetaScalar
 
 /-!
 # Reading the scalar system from the leading data (soundness of the test at one prime)
@@ -11,6 +13,8 @@ leading coefficient `χ_num/χ_den` of `det H_ℓ(θ)`, and the reductions `C_nu
 scalar determinant `det H_sc` has order exactly `d`, and every scalar numerator
 `(E_sc adj(H_sc) Σ)_{uv}` vanishes below `d` with coefficient `[π^d] det H_sc · C(0)_{uv}` at `d`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -60,7 +64,7 @@ theorem lead_read {t : ℕ} (E0 : Matrix (Fin t) (Fin s) (NCPoly k r)) (e0 : Fin
   obtain ⟨hd1, -, hd3⟩ := theta_det_read (P.thetaPencilP Z) hχd hlow hD'
   rw [P.thetaPencilP_zero Z] at hd1 hd3
   have hw : χd.coeff χd.natTrailingDegree ≠ 0 := by
-    rw [← trailingCoeff]; exact trailingCoeff_nonzero_iff_nonzero.2 hχd
+    rw [← trailingCoeff]; exact trailingCoeff_ne_zero.2 hχd
   set c₀ := χn.coeff χd.natTrailingDegree / χd.coeff χd.natTrailingDegree
   have hc₀ : c₀ ≠ 0 := div_ne_zero hχ0 hw
   have hdetD : ((P.scalarSq K ⊗ₖ (1 : Matrix (Fin ℓ) (Fin ℓ) (LaurentSeries K))).det).coeff
@@ -76,7 +80,7 @@ theorem lead_read {t : ℕ} (E0 : Matrix (Fin t) (Fin s) (NCPoly k r)) (e0 : Fin
   have h := (hnum (u, ⟨0, hℓ⟩) (v, ⟨0, hℓ⟩)).2
   have hw' : (Cd (u, ⟨0, hℓ⟩) (v, ⟨0, hℓ⟩)).coeff
       (Cd (u, ⟨0, hℓ⟩) (v, ⟨0, hℓ⟩)).natTrailingDegree ≠ 0 := by
-    rw [← trailingCoeff]; exact trailingCoeff_nonzero_iff_nonzero.2 (hCd _ _)
+    rw [← trailingCoeff]; exact trailingCoeff_ne_zero.2 (hCd _ _)
   rw [← eq_div_iff (mul_ne_zero hw hw')] at h
   rw [h, atZeroQ, mul_div_mul_comm]
 

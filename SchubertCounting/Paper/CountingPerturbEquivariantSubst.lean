@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantWeyl
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantWeyl
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-! # The generic substitution into the cyclic algebra
 
@@ -16,6 +18,8 @@ generic: the substitution `Counting.weylSubst` of the entries of `b` is injectiv
 * the embedding `y ↦ y t^{w(y)}` (`Counting.weightEmbed`), injective because distinct monomials
   stay distinct in the coefficient at their weight (`Counting.coeff_weightEmbed_weight`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -64,13 +68,13 @@ theorem coeff_weightEmbed_weight (w : τ → Γ) (P : MvPolynomial τ k) (m : τ
   · rw [Finset.sum_eq_single m]
     · simp
     · intro m' _ hm'
-      split_ifs <;> simp [coeff_monomial, hm']
+      split_ifs <;> simp [coeff_monomial, Ne.symm hm']
     · intro h; exact absurd hm h
   · rw [Finset.sum_eq_zero, eq_comm, ← MvPolynomial.notMem_support_iff]
     · exact hm
     · intro m' hm'
       have hne : m' ≠ m := fun h => hm (h ▸ hm')
-      split_ifs <;> simp [coeff_monomial, hne]
+      split_ifs <;> simp [coeff_monomial, hne.symm]
 
 /-- The weighted embedding is injective. -/
 theorem weightEmbed_injective (w : τ → Γ) : Function.Injective (weightEmbed k w) := by

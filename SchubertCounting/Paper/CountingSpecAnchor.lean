@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingSpecAnchorProduct
+module
+
+public import SchubertCounting.Paper.CountingSpecAnchorProduct
 
 /-! # Anchor specialization
 
@@ -13,6 +15,8 @@ Lemma 5.15. `𝕀` is a domain with fraction field `K_gen`, `c ↦ c̄` a homomo
 * `anchor_real_min`: **(5.19)**, consistency over `K_sp` through the real valuation `ν^δ`.
 * `anchor_specialization`: **Lemma 5.15**.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

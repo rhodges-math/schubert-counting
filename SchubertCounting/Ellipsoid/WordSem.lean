@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Words.Div
-import SchubertCounting.LinearProgramming.Vectors.Blocks
+module
+
+public import SchubertCounting.LinearProgramming.Words.Div
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
 
 /-!
 # Integer operations with word semantics
@@ -25,6 +27,8 @@ operations whenever the operands fit.
 * `Ellipsoid.tdivW_eq`, `Ellipsoid.fdivW_eq`, `Ellipsoid.negW_iff`, `Ellipsoid.rdW_vecStr`:
   agreement for operands that fit.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

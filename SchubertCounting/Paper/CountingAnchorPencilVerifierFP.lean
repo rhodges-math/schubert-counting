@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencilVerifier
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilVerifier
 
 /-!
 # The anchor-pencil test runs in polynomial time
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingAnchorPencilVerifier
 Each part of the test of Theorem 6.16 is computed in polynomial time: the pencil, rows, columns
 and packed costs, the applications of Theorem 6.12, and the final comparisons of packed values.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

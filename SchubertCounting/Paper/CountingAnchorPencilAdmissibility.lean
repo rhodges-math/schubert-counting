@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingAnchorBlockAccept
-import SchubertCounting.Paper.CountingMembershipGood
-import SchubertCounting.Paper.CountingMembershipFPCheck
-import SchubertCounting.Paper.CountingConsistencyTestRankOne
-import SchubertCounting.Paper.CountingConsistencyTestTriple
-import SchubertCounting.Paper.CountingConsistencyBasis
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockAccept
+public import SchubertCounting.Paper.CountingMembershipGood
+public import SchubertCounting.Paper.CountingMembershipFPCheck
+public import SchubertCounting.Paper.CountingConsistencyTestRankOne
+public import SchubertCounting.Paper.CountingConsistencyTestTriple
+public import SchubertCounting.Paper.CountingConsistencyBasis
 
 /-!
 # Theorem 6.16: the admissibility test
@@ -19,6 +21,8 @@ consistent.
 * `consistencyBasisInP_anchorPencil`: **Theorem 6.16**.
 * `consistencyInP_anchorPencil`: Theorem 6.16 for the basis (6.18).
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

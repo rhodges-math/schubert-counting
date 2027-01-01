@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Transitions
-import SchubertCounting.GroupActions.Rosenlicht.ProductSections
-import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Transitions
+public import SchubertCounting.GroupActions.Rosenlicht.ProductSections
+public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
 /-!
 # Graphs and differences of flag chart coordinates
@@ -19,6 +21,8 @@ quotient of the two translated group coordinates is an algebraic morphism on tha
 * `SchubertGeometry.flagOverlapGraph_preimmersion`: the graph is a preimmersion.
 * `SchubertGeometry.flagChartDifference_points`: its relative quotient on rational points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory Topology
 

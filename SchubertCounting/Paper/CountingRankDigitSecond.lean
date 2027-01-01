@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankDigitSecondGen
-import SchubertCounting.Paper.CountingRankDigitRational
-import SchubertCounting.Paper.CountingRankOptFormula
+module
+
+public import SchubertCounting.Paper.CountingRankDigitSecondGen
+public import SchubertCounting.Paper.CountingRankDigitRational
+public import SchubertCounting.Paper.CountingRankOptFormula
 
 /-!
 # The second weight bound: the second pencil at nearby costs
@@ -14,6 +16,8 @@ orders differ from `m` times each other by at most `shℓ(D + 1)` (`abs_order_su
 Dividing by `ℓ` gives the second weight bound (`secondWeightBound_of_finiteValues`); with the
 rational weight bound these are the **weight-change bounds** (`changeWeight_of_finiteValues`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafGenerators
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafPullback
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafGenerators
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafPullback
 
 /-!
 # Pullback of scalar maps and labelled free sheaves
@@ -8,6 +10,8 @@ Scalar multiplication on the unit sheaf is induced by the associated
 sheaf functor. Its pullback compatibility uses the structure-sheaf map
 of `Spec.map` and the sheaf pullback adjunction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

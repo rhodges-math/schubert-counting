@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CellFrames
-import SchubertCounting.SchubertIntersections.IncidenceProper
+module
+
+public import SchubertCounting.SchubertIntersections.CellFrames
+public import SchubertCounting.SchubertIntersections.IncidenceProper
 
 /-!
 # Global coordinates of the open cell incidence
@@ -8,6 +10,8 @@ Three affine cell coordinates and two upper triangular invertible frames give
 every point of open incidence uniquely. The parameter projection is explicitly
 `(M₁ b₂ M₂⁻¹, M₁ b₃ M₃⁻¹)`. No nonemptiness of its fibers is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

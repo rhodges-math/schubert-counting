@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafUniqueness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafUniqueness
 
 /-!
 # Unique coordinate presentation of an affine locally free quotient sheaf
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafU
 Existence and uniqueness use the original source map. Arbitrary changes
 of the quotient target are allowed exactly when that map is preserved.
 -/
+
+@[expose] public section
 
 noncomputable section
 

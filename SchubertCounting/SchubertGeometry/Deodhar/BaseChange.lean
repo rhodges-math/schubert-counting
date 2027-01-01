@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ProductChart
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ProductChart
 
 /-! # Base change of increasing cell projections
 
@@ -6,13 +8,17 @@ The product chart pulls back along any scheme morphism to the preceding cell. Th
 resulting isomorphism preserves the base projection and the extension-chart morphism.
 -/
 
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups
 open CartesianMonoidalCategory MonoidalCategory
 namespace SchubertGeometry
 noncomputable section
 universe u
 
-private def chartPullbackIso {D : Type*} [Category D] [CartesianMonoidalCategory D]
+/-- If `e : B ⊗ A ≅ E` carries `π` to the first projection, then the pullback of `π` along
+`f : X ⟶ B` is `X ⊗ A`. -/
+def chartPullbackIso {D : Type*} [Category D] [CartesianMonoidalCategory D]
     [HasPullbacks D] {B A E X : D} (e : B ⊗ A ≅ E) (π : E ⟶ B)
     (h : e.hom ≫ π = fst B A) (f : X ⟶ B) : X ⊗ A ≅ pullback f π := by
   let c : X ⊗ A ⟶ E := (f ⊗ₘ 𝟙 A) ≫ e.hom

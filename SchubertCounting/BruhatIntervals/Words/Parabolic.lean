@@ -1,5 +1,10 @@
-import TauCeti.GroupTheory.Coxeter.Parabolic
-import SchubertCounting.BruhatIntervals.Realizations.Roots
+module
+
+public import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
+public import SchubertCounting.BruhatIntervals.Realizations.Roots
+public import Mathlib.Data.List.GetD
+public import Mathlib.GroupTheory.NoncommCoprod
+public import TauCeti.Algebra.Group.Subgroup.ZPowers
 
 /-!
 # Length-additive parabolic decompositions
@@ -22,6 +27,8 @@ of a standard parabolic subgroup, on either side. Both factorizations add Coxete
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Section 2.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

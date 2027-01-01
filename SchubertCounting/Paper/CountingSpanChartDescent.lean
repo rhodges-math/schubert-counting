@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanFiniteZeros
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingGenericTransfer
+module
+
+public import SchubertCounting.Paper.CountingSpanFiniteZeros
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingGenericTransfer
 
 /-! # Descent of chart solutions from a field extension -/
+
+@[expose] public section
 
 namespace Counting
 

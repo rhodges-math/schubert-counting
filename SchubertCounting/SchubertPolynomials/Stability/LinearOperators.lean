@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Stability.Simple
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import SchubertCounting.Permutations.Classes.Intervals.WordCuts
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Simple
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import SchubertCounting.Permutations.Classes.Intervals.WordCuts
 
 /-! # Linear forms through divided-difference words
 
@@ -17,6 +19,8 @@ two adjacent coefficients. The twisted product rule transports those coefficient
 
 Coefficients are finitely supported over an arbitrary commutative ring.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -45,9 +49,9 @@ theorem linearForm_single (j : ℕ+) (r : R) :
 theorem dividedDifference_linearForm (i : ℕ+) (a : ℕ+ →₀ R) :
     dividedDifference R i (linearForm R a) = MvPolynomial.C (a i - a (i + 1)) := by
   induction a using Finsupp.induction_linear with
-  | zero => simp only [map_zero, Finsupp.zero_apply, sub_self]
+  | zero => simp only [map_zero, zero_apply, sub_self]
   | add a b ha hb =>
-    simp only [map_add, ha, hb, Finsupp.add_apply]
+    simp only [map_add, ha, hb, add_apply]
     rw [← MvPolynomial.C_add]
     congr 1
     ring
@@ -96,10 +100,10 @@ def wordCoefficients : List ℕ+ → (ℕ+ →₀ R) → ℕ+ →₀ R
 theorem wordCoefficients_apply (word : List ℕ+) (a : ℕ+ →₀ R) (j : ℕ+) :
     wordCoefficients word a j = a ((wordProduct word)⁻¹ j) := by
   induction word generalizing j with
-  | nil => simp only [wordCoefficients, wordProduct_nil, inv_one, one_apply]
+  | nil => simp only [wordCoefficients, wordProduct_nil, inv_one, FinitaryPerm.one_apply]
   | cons i word ih =>
     simp only [wordCoefficients, Finsupp.equivMapDomain_apply, Equiv.symm_swap, ih,
-      wordProduct_cons, mul_inv_rev, mul_apply, simpleTransposition, swap_inv]
+      wordProduct_cons, mul_inv_rev, FinitaryPerm.mul_apply, simpleTransposition, swap_inv]
     rfl
 
 /-- A selected letter contributes its suffix-transported coefficient and deleted operator. -/

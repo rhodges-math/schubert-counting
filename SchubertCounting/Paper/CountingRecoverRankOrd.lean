@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverRank
-import SchubertCounting.Paper.CountingRankOrdAdd
+module
+
+public import SchubertCounting.Paper.CountingRecoverRank
+public import SchubertCounting.Paper.CountingRankOrdAdd
 
 /-!
 # Laurent polynomial matrices and their truncations
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingRankOrdAdd
   `Counting.toepMat N T C`: the block lower triangular Toeplitz matrix of the `C_t` modulo `π^N`,
   which is the truncation of `lauOf 0 T C` and commutes with evaluations and flattening.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -102,7 +106,7 @@ theorem rightRank_eq_rank {m p : Type*} [Fintype p] (A : Matrix m p K) :
       simp only [j, AddEquiv.coe_mk, Equiv.coe_fn_mk, Submodule.coe_smul, Pi.smul_apply,
         MulOpposite.smul_eq_mul_unop, smul_eq_mul]
       exact mul_comm _ _)
-  rw [rightRank, Matrix.rank, finrank, finrank, hr]
+  rw [rightRank, ← Matrix.finrank_range_mulVecLin, finrank, finrank, hr]
 
 end Comm
 

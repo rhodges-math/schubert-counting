@@ -1,7 +1,9 @@
-import SchubertCounting.SkewFields.FullLeast
-import SchubertCounting.SkewFields.InverseMain
-import SchubertCounting.SkewFields.Systems
-import SchubertCounting.SkewFields.Closure
+module
+
+public import SchubertCounting.SkewFields.FullLeast
+public import SchubertCounting.SkewFields.InverseMain
+public import SchubertCounting.SkewFields.Systems
+public import SchubertCounting.SkewFields.Closure
 
 /-! # A series in full canonical form lies in `𝔻`
 
@@ -16,6 +18,8 @@ invertible over `𝔻`, and its inverse is `Z` (`SkewFields.entries_mem_of_mul_e
 `f ∈ 𝔻` (`SkewFields.mem_rationalClosure_of_isFullCanon`), and `f` is the rational expression
 `α (I - ∑_ℓ M_ℓ [ℓ])⁻¹ β`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

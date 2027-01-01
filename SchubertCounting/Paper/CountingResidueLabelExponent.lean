@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingResidueLabelSystem
-import SchubertCounting.Paper.CountingValueLatticeField
-import SchubertCounting.Paper.CountingValueLatticeLabel
-import SchubertCounting.Paper.CountingResidueLaurent
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelSystem
+public import SchubertCounting.Paper.CountingValueLatticeField
+public import SchubertCounting.Paper.CountingValueLatticeLabel
+public import SchubertCounting.Paper.CountingResidueLaurent
 
 /-! # The exponent matrix and valuation tests of the normalized label system -/
+
+@[expose] public section
 
 namespace Counting
 

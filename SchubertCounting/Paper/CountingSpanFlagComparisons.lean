@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanFlagLifts
+module
+
+public import SchubertCounting.Paper.CountingSpanFlagLifts
 
 /-! # The comparisons between the third flag and the two original flags -/
+
+@[expose] public section
 
 namespace Counting
 

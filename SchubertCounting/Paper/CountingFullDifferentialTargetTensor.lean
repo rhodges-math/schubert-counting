@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
-import SchubertCounting.Paper.CountingFullDifferentialAdvancingTensor
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
+public import SchubertCounting.Paper.CountingFullDifferentialAdvancingTensor
 
 /-! # The target tensor on the row-reversal pivots -/
+
+@[expose] public section
 
 namespace Counting
 

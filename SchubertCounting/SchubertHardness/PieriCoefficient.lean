@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.PieriAllocationEquiv
-import SchubertCounting.SchubertIntersections.PolynomialCoefficients
-import SchubertCounting.SchubertPolynomials.Products.SeparatedColumns
+module
+
+public import SchubertCounting.SchubertHardness.PieriAllocationEquiv
+public import SchubertCounting.SchubertIntersections.PolynomialCoefficients
+public import SchubertCounting.SchubertPolynomials.Products.SeparatedColumns
 
 /-! # The allocation count as a Schubert coefficient
 
 The separated column rule counts endpoint sequences once. The allocation bijection identifies
 those sequences with the original unordered two-job allocations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

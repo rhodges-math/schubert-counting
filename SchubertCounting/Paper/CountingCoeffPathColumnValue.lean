@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCoeffPathPointFactorValue
-import SchubertCounting.Paper.CountingCoeffPathInputValue
-import SchubertCounting.Paper.CountingCoeffPathOutputSelectSpec
-import SchubertCounting.Paper.CountingCoeffPathWordValue
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointFactorValue
+public import SchubertCounting.Paper.CountingCoeffPathInputValue
+public import SchubertCounting.Paper.CountingCoeffPathOutputSelectSpec
+public import SchubertCounting.Paper.CountingCoeffPathWordValue
 
 /-!
 # Exact value of a coded path column
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingCoeffPathWordValue
 The padded product multiplies the factors in word order. Evaluating its single
 input port gives the product with the original input vector.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordIdentity
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordInfinitesimal
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSolvability
-import SchubertCounting.ReductiveGroups.Groups.Tangents.InfinitesimalTangentDetection
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordIdentity
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWordInfinitesimal
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSolvability
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.InfinitesimalTangentDetection
 
 /-!
 # Solvable Tangent
 
 Solvability of rational points implies solvability of the
 tangent Lie algebra of a reduced affine group of finite type. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

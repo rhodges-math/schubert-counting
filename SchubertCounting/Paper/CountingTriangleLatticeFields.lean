@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTriangleLatticeIndices
-import SchubertCounting.Paper.CountingCyclicReadChart
-import SchubertCounting.Paper.CountingSpanChartIndependent
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeIndices
+public import SchubertCounting.Paper.CountingCyclicReadChart
+public import SchubertCounting.Paper.CountingSpanChartIndependent
 
 /-! # Algebraic descent of the opposite factors and of the third chart -/
+
+@[expose] public section
 
 namespace Counting
 

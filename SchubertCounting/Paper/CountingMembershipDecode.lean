@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipGood
-import SchubertCounting.Paper.CountingMembershipLabel
+module
+
+public import SchubertCounting.Paper.CountingMembershipGood
+public import SchubertCounting.Paper.CountingMembershipLabel
 
 /-!
 # Decoding an accepted witness (§6.4)
@@ -9,6 +11,8 @@ For an input passing the triple checks, an accepted witness `η` decodes to a co
 and an integer `0 ≤ h < |det 𝓔|` (`labelOf_mem`, `hRead_lt_weight`); and `η` is the witness
 string of this label and `h` (`eq_witness`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

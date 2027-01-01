@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbTaylor
-import SchubertCounting.Paper.CountingPerturbMatchingInv
-import SchubertCounting.SeriesFields.TowerValuation
-import Mathlib.RingTheory.MvPowerSeries.Substitution
+module
+
+public import SchubertCounting.Paper.CountingPerturbTaylor
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
+public import SchubertCounting.SeriesFields.TowerValuation
+public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 /-! # The critical scale
 
@@ -15,6 +17,8 @@ on reduction. Hence every scaled `f_i` has integral Taylor coefficients and some
 a Taylor coefficient of value `0` in positive degree (`exists_critical_scale`). The maximum is a
 finite maximum in the value group `ℚ^N` (lexicographic), using only rational multiples.
 -/
+
+@[expose] public section
 
 namespace Counting
 

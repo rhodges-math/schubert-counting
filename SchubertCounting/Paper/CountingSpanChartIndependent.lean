@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartValues
+module
+
+public import SchubertCounting.Paper.CountingSpanChartValues
 
 /-! # The two incidence chart lists are jointly independent -/
+
+@[expose] public section
 
 namespace Counting
 

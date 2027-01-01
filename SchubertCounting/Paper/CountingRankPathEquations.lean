@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankUpdates
+module
+
+public import SchubertCounting.Paper.CountingRankUpdates
 
 /-! # The original equations recorded by a choice of retained terms -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

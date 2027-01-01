@@ -1,7 +1,12 @@
-import SchubertCounting.Permanents.CountingCookLevinSlots
-import Complexitylib.SAT.Semantics
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinSlots
+public import Complexitylib.SAT.Semantics
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Lean.Meta.Transform
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Set.Piecewise
 
 /-!
 # Canonical padding of finite tableau assignments
@@ -9,6 +14,8 @@ import Mathlib.Data.Fintype.BigOperators
 Every variable in the mixed-radix box has one fixed position. Negative unit clauses set every
 unused slot and every choice slot to false, so deterministic traces have no padding multiplicity.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

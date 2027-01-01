@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicLabelRotation
-import SchubertCounting.Paper.CountingCyclicInverseFlags
+module
+
+public import SchubertCounting.Paper.CountingCyclicLabelRotation
+public import SchubertCounting.Paper.CountingCyclicInverseFlags
 
 /-! # Surjectivity of label rotation and the comparison of its fiber weights -/
+
+@[expose] public section
 
 namespace Counting
 

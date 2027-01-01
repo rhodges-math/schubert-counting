@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCharTwoPadic
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import SchubertCounting.Paper.CountingCharTwoPadic
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import SchubertCounting.Paper.CountingSpanValue
 
 /-!
 # Integral p-adic minima as rational function values
@@ -9,6 +11,8 @@ For integral coefficients, the varying p-adic order is the affine slope of a
 term and the monomial weight is its intercept. The values of quotients
 therefore agree with the real piecewise-affine cost differences.
 -/
+
+@[expose] public section
 
 namespace Counting
 

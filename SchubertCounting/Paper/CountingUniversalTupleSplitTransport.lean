@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
 
 /-! # Transporting an affine evaluation through a compatible coefficient split -/
+
+@[expose] public section
 
 namespace Counting
 

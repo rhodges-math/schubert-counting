@@ -1,8 +1,10 @@
-import SchubertCounting.SeriesFields.MonicFactors
-import SchubertCounting.SeriesFields.PowerSeriesHensel
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.Algebra.Polynomial.Degree.Domain
-import Mathlib.Algebra.Polynomial.Div
+module
+
+public import SchubertCounting.SeriesFields.MonicFactors
+public import SchubertCounting.SeriesFields.PowerSeriesHensel
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.Algebra.Polynomial.Degree.Domain
+public import Mathlib.Algebra.Polynomial.Div
 
 /-!
 # Lifting coprime factorizations over a power series ring
@@ -14,6 +16,8 @@ closed: the differential of multiplication on monic factors, `(u, v) ↦ u g₀ 
 `deg u < deg f₀`, `deg v < deg g₀`, is an isomorphism by coprimality, so the factorization lifts by
 the degree recursion of `SeriesFields.existsUnique_powerSeries_zero`.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 
@@ -146,7 +150,7 @@ theorem exists_monic_factors_lift (Q : (PowerSeries K)[X]) (hQ : Q.Monic) (f₀ 
     rw [← hQ.natDegree_map PowerSeries.constantCoeff, hfac, hf.natDegree_mul hg]
   have hfg : (monicOf (x ∘ Sum.inl) * monicOf (x ∘ Sum.inr)).natDegree = p + q := by
     rw [(monicOf_monic _).natDegree_mul (monicOf_monic _), natDegree_monicOf, natDegree_monicOf]
-  refine Polynomial.ext fun n => ?_
+  ext n : 2
   by_cases hn : n < p + q
   · have := hxF (finSumFinEquiv.symm ⟨n, hn⟩)
     rw [eval_factorEquations, Equiv.apply_symm_apply, coeff_sub, sub_eq_zero] at this

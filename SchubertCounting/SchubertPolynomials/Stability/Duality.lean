@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Stability.Homogeneous
-import SchubertCounting.Permutations.Finitary.LengthBounds
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Homogeneous
+public import SchubertCounting.Permutations.Finitary.LengthBounds
 
 /-! # Dual divided-difference functionals
 
@@ -18,6 +20,8 @@ Equal lengths use the unique maximum-length element and nil-Coxeter vanishing.
 Unequal lengths use homogeneous degrees and overlong-operator annihilation.
 No Schubert basis or leading-monomial theorem is used.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -72,8 +76,8 @@ theorem schubertFunctional_schubert (u v : FinitaryPerm ℕ+) :
       rw [map_zero]
       omega
     · rw [permutationDivided_schubert_of_eq_length u v heq he,
-        AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        AddMonoidAlgebra.coeff_zero, zero_apply]
     · rw [permutationDivided_zero_of_degree_lt u (schubert_isHomogeneous v) hgt,
-        AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+        AddMonoidAlgebra.coeff_zero, zero_apply]
 
 end SchubertPolynomial

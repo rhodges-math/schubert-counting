@@ -1,8 +1,10 @@
-import SchubertCounting.RelativizedClasses.WitnessCounts
-import SchubertCounting.RelativizedClasses.DecisionBridge
-import SchubertCounting.RelativizedClasses.Lengths
-import SchubertCounting.Encodings.IntEncode
-import Mathlib.Data.List.OfFn
+module
+
+public import SchubertCounting.RelativizedClasses.WitnessCounts
+public import SchubertCounting.RelativizedClasses.DecisionBridge
+public import SchubertCounting.RelativizedClasses.Lengths
+public import SchubertCounting.Encodings.IntEncode
+public import Mathlib.Data.List.OfFn
 
 /-!
 # Zero padding for computable witness lengths
@@ -10,6 +12,8 @@ import Mathlib.Data.List.OfFn
 Requiring every surplus witness bit to be false gives each shorter witness exactly one extension.
 This realizes polynomial-time computable witness formats inside the fixed-polynomial definition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

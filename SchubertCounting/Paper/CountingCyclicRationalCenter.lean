@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicRationalModel
-import Mathlib.GroupTheory.GroupAction.FixedPoints
+module
+
+public import SchubertCounting.Paper.CountingCyclicRationalModel
+public import Mathlib.GroupTheory.GroupAction.FixedPoints
 
 /-! # The center and split coordinates of the rational cyclic model -/
+
+@[expose] public section
 
 namespace Counting
 

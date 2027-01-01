@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.AmbientPairScheme
-import SchubertCounting.SchubertIntersections.GoodParameters
+module
+
+public import SchubertCounting.SchubertIntersections.AmbientPairScheme
+public import SchubertCounting.SchubertIntersections.GoodParameters
 
 /-!
 # An ambient polynomial excluding exceptional parameters
@@ -8,6 +10,8 @@ The closed exceptional locus pulls back to an ideal in the localized entry
 ring. An ideal element separating one good point has a polynomial numerator;
 that numerator vanishes on every exceptional invertible pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 

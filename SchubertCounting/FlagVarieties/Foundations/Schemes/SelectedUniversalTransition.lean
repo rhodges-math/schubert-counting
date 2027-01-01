@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalLocalRestriction
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalLocalRestriction
 
 /-!
 # Target transitions on the full universal chart intersections
@@ -7,6 +9,8 @@ The original quotient points agree on the determinant localization.
 Their canonical sheaf target isomorphism transports to the full intersection
 and preserves the restriction of the one original global free source.
 -/
+
+@[expose] public section
 
 noncomputable section
 

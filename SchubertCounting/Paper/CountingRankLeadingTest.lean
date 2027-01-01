@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankLeadingLattice
-import SchubertCounting.Paper.CountingRankLatBasic
-import SchubertCounting.Paper.CountingLatticeLeading
+module
+
+public import SchubertCounting.Paper.CountingRankLeadingLattice
+public import SchubertCounting.Paper.CountingRankLatBasic
+public import SchubertCounting.Paper.CountingLatticeLeading
 
 /-!
 # The leading-data test
@@ -16,6 +18,8 @@ For a feasible pair, the test returns `true` exactly when `HV = R` and `E_0 V` c
 columns. It makes `t s` order queries and one invertibility query of size `s`, and `O(t s)` further
 operations.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,9 +1,62 @@
-import SchubertCounting.GroupActions.Varieties.Differentials
-import Mathlib.LinearAlgebra.TensorProduct.Lift
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
-import Mathlib.AlgebraicGeometry.Morphisms.IsIso
+module
+
+public import SchubertCounting.GroupActions.Varieties.Differentials
+public import Mathlib.LinearAlgebra.TensorProduct.Lift
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
+public import Mathlib.AlgebraicGeometry.Morphisms.IsIso
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Category.Ring.Epi
+public import Mathlib.Algebra.Category.Ring.LinearAlgebra
+public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.Order.Ring.Finset
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Discrete.StructuredArrow
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Final.Connected
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Products.Associator
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.SModEq.Pointwise
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Extension.Cotangent.Free
+public import Mathlib.RingTheory.Extension.Presentation.Core
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.Localization.Free
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.RingHom.EssFiniteType
+public import Mathlib.RingTheory.RingHom.FinitePresentation
+public import Mathlib.RingTheory.RingHom.Injective
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.Smooth.AdicCompletion
+public import Mathlib.RingTheory.Smooth.Local
+public import Mathlib.RingTheory.Smooth.Pi
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+public import Mathlib.RingTheory.Unramified.Pi
+public import Mathlib.Topology.UniformSpace.Compact
 
 /-! # Differential maps on cotangent fibers
 
@@ -22,6 +75,8 @@ cotangent fibers. Precomposition of derivations agrees with the dual differentia
 * `GroupActions.etale_of_bijective_derivations`: bijective derivation maps detect étaleness.
 * `GroupActions.openImmersion_of_etale`: an étale universally injective map is an open immersion.
 -/
+
+@[expose] public section
 
 open KaehlerDifferential
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -89,7 +144,7 @@ theorem cotangentFiberMap_baseChange :
         (TensorProduct.AlgebraTensorModule.cancelBaseChange S T L L Ω[S⁄R]).symm.toLinearMap := by
   apply TensorProduct.AlgebraTensorModule.ext
   intro l ω
-  simp only [cotangentFiberMap_tmul, LinearMap.comp_apply, LinearEquiv.coe_coe,
+  simp only [cotangentFiberMap_tmul, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     TensorProduct.AlgebraTensorModule.cancelBaseChange_symm_tmul, LinearMap.baseChange_tmul,
     KaehlerDifferential.mapBaseChange_tmul, one_smul]
   simp only [TensorProduct.smul_tmul', smul_eq_mul, mul_one]

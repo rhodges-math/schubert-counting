@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinFlat
-import SchubertCounting.Permanents.CountingCookLevinPadding
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinFlat
+public import SchubertCounting.Permanents.CountingCookLevinPadding
 
 /-!
 # The support of the canonical deterministic trace
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinPadding
 Every true variable listed by the existing trace assignment has an active finite slot. The state,
 cell and head bounds give its explicit preimage in the same mixed-radix box used by the emitter.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

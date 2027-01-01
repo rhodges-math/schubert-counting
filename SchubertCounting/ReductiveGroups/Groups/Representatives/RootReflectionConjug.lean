@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootWeylRepresentative
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupConjugation
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
-import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootWeylRepresentative
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupConjugation
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
+public import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
 
 /-!
 # Root Reflection Conjugation
 
 Transport of root vectors and their integrated additive subgroups
 by an original-group point acting on the fixed torus tangent. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

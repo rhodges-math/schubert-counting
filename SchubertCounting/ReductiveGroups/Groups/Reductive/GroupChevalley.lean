@@ -1,8 +1,24 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupInvolution
-import TauCeti.Algebra.Lie.Weights.Chevalley.Twist
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupInvolution
+public import TauCeti.Algebra.Lie.Weights.Chevalley.Twist
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.GroupTheory.GroupAction.Blocks
+public import TauCeti.Algebra.Lie.Rat
+public import TauCeti.Algebra.Module.LinearMap.Iterate
+public import TauCeti.GroupTheory.GroupAction.Hom
+public import TauCeti.LinearAlgebra.Dual.Lemmas
+public import TauCeti.LinearAlgebra.LinearIndependent.Extend
+public import TauCeti.LinearAlgebra.LinearMap.Comp
+public import TauCeti.LinearAlgebra.RootSystem.Chain
+public import TauCeti.LinearAlgebra.RootSystem.Flip
+public import TauCeti.LinearAlgebra.RootSystem.PairingInvariance
+public import TauCeti.LinearAlgebra.RootSystem.RootSpan
+public import TauCeti.LinearAlgebra.RootSystem.Weyl.Group
 
 /-! # Compatible root vectors in reductive tangent quotients -/
+
+@[expose] public section
 
 noncomputable section
 

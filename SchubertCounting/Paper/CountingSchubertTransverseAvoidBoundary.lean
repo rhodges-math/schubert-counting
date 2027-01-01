@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingSchubertTransverseBoundary
-import SchubertCounting.Paper.CountingSchubertTransverseCodim
-import SchubertCounting.Paper.CountingSchubertTransverseTangent
-import SchubertCounting.Paper.CountingSchubertTransverseTransport
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseBoundary
+public import SchubertCounting.Paper.CountingSchubertTransverseCodim
+public import SchubertCounting.Paper.CountingSchubertTransverseTangent
+public import SchubertCounting.Paper.CountingSchubertTransverseTransport
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-! # Boundary avoidance for expected-dimension-zero Schubert intersections -/
+
+@[expose] public section
 
 namespace Counting
 

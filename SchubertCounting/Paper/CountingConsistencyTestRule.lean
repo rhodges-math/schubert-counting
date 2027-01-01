@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeSpec
-import SchubertCounting.Paper.CountingPrimeBound
-import SchubertCounting.Paper.CountingPrimePrefix
+module
+
+public import SchubertCounting.Paper.CountingPrimeSpec
+public import SchubertCounting.Paper.CountingPrimeBound
+public import SchubertCounting.Paper.CountingPrimePrefix
 
 /-!
 # The acceptance rule of Theorem 6.16
@@ -14,6 +16,8 @@ each position `e` (index `t < N`) one of them has `C_{e, j(e)} ≠ 0`.
 `selRule_iff`: **the rule accepts exactly the consistent labels**, given the specification of the
 test at every prime (proof of Theorem 6.16 assuming a test at one prime).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicKernelEval
-import SchubertCounting.Paper.CountingSquareTestSemilinear
+module
+
+public import SchubertCounting.Paper.CountingCyclicKernelEval
+public import SchubertCounting.Paper.CountingSquareTestSemilinear
 
 /-! # The cyclic kernel lemma (Lemma 7.27)
 
@@ -19,6 +21,8 @@ coefficients) preserves `ker A_sq(z)`; on a right basis its coordinate matrix `C
 (7.33) and (7.34) with `h = kt` and `z' = z^t`. Taking `ord_z` of determinants (Lemma 7.25)
 gives `kt · orddet C = t · dim ker A_sq(z)`, so `k` divides `dim ker A_sq(z)`, a contradiction.
 -/
+
+@[expose] public section
 
 namespace Counting
 

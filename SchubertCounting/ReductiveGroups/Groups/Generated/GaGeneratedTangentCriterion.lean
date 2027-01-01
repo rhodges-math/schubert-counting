@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
 
 /-!
 # Ga Generated Tangent Criterion
@@ -8,6 +10,8 @@ The generated closed subgroup can be tested using its generating
 tangents: a Hopf ideal is killed by all additive-group morphisms exactly
 when it is killed by all their tangent derivations. Characteristic zero
 enters through uniqueness and recovery of Ga morphisms. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -26,17 +30,17 @@ theorem gaMorphism_kills_hopfIdeal_iff
     rw [map_zero, gaAffineGroupTangent, gaOriginDerivation_comp_apply,
       h b hb, map_zero, Polynomial.coeff_zero]
   · intro h b hb
-    let q := (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) I).hom
+    let q := (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) I).hom
     have hq : Function.Surjective q :=
-      TauCeti.CommHopfAlgCat.mkQuotient_surjective (CommHopfAlgCat.of K B) I
+      CommHopfAlgCat.mkQuotient_surjective (CommHopfAlgCat.of K B) I
     have hd : ∀ a, q a = 0 → gaAffineGroupTangent φ a = 0 := by
       intro a ha
-      exact h a ((TauCeti.CommHopfAlgCat.mkQuotient_eq_zero_iff
+      exact h a ((CommHopfAlgCat.mkQuotient_eq_zero_iff
         (CommHopfAlgCat.of K B) I a).mp ha)
     exact GaMorphism.kills_kernel_of_tangent_factors q φ
       (surjectiveTangentDescend q hq (gaAffineGroupTangent φ) hd)
       (surjectiveTangentDescend_comp q hq (gaAffineGroupTangent φ) hd).symm b
-      ((TauCeti.CommHopfAlgCat.mkQuotient_eq_zero_iff
+      ((CommHopfAlgCat.mkQuotient_eq_zero_iff
         (CommHopfAlgCat.of K B) I b).mpr hb)
 
 /-- The defining universal property of the generated subgroup, expressed

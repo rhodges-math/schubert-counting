@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerPencil
-import SchubertCounting.SchubertIntersections.ChartCriticalFunction
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencil
+public import SchubertCounting.SchubertIntersections.ChartCriticalFunction
 
 /-! # Algebraic closed loci for the common Plücker pencil
 
@@ -8,6 +10,8 @@ adapted frame. The complement of their chartwise nonzero loci is Zariski closed.
 Intersecting its reduced ideal sheaf with the translated Schubert incidence gives
 a proper family over the translating matrices and the coefficient base.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeMatrix
+module
+
+public import SchubertCounting.Paper.CountingLinearizeMatrix
 
 /-! # The size of `Lin(Σ)` and its pencil at `End_K(𝔄)` (Lemma 6.6, first part)
 
@@ -12,6 +14,8 @@ Construction 6.4 is the matrix of the `K`-linear map given by the left-hand side
 * `endZ`: the endomorphisms `Z`.
 * `lhsLin_eq_eval`: `A(Z)` is the matrix of the map of (6.5).
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 
@@ -112,7 +116,7 @@ theorem evalOverRing_end_apply {ι i j : Type*} [Fintype ι] (C : Option ι → 
     evalOverRing (algebraMap K (Module.End K 𝔄)) C Z e u s =
       C none e u • s + ∑ l, C (some l) e u • Z l s := by
   simp only [evalOverRing, LinearMap.add_apply, Module.algebraMap_end_apply,
-    LinearMap.sum_apply, Module.End.mul_apply]
+    LinearMap.sum_apply, mul_apply_eq_comp]
 
 /-- The term of the variable in an update equation. -/
 private theorem letterSign_smul (x : Fin mF → 𝔄) (y : Fin mG → 𝔄) (l : Fin mF ⊕ Fin mG)

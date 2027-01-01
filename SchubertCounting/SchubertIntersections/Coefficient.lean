@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.GenericCount
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
+module
+
+public import SchubertCounting.SchubertIntersections.GenericCount
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
 
 /-!
 # Schubert coefficients defined by the proved generic intersection count
@@ -14,6 +16,8 @@ in Borel's presentation. The Schubert classes indexed by `a` and `w₀a` are
 dual under the intersection pairing, which gives the generic intersection
 interpretation of the structure constants.
 -/
+
+@[expose] public section
 
 noncomputable section
 

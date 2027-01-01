@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankFiniteDet
-import SchubertCounting.Paper.CountingRankParam
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteDet
+public import SchubertCounting.Paper.CountingRankParam
 
 /-!
 # Evaluation at generic matrices: finite matrix evaluations (proof)
@@ -15,6 +17,8 @@ of one size `ℓ ≥ 1` (`exists_of_genCert`), where the identity assertion make
 on each coefficient. Then leading coefficients stay invertible (`genCert_lead`), ranks are
 multiplied by `ℓ` (`genCert_rank`) and determinant orders by `ℓ` (`genCert_det`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

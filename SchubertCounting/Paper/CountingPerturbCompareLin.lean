@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCompareComp
-import SchubertCounting.Paper.CountingPerturbOrderedNeg
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareComp
+public import SchubertCounting.Paper.CountingPerturbOrderedNeg
 
 /-! # The reduced derivatives of the two changes of chart are inverse
 
@@ -10,6 +12,8 @@ derivatives are inverse. The derivative at the center of a formal map
 directions the two derivatives are inverse (`derivMat_flagChange_inv`); their entries are integral,
 so their reductions are inverse as well.
 -/
+
+@[expose] public section
 
 universe u
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeCostRadixEq
-import SchubertCounting.Paper.CountingPrimeCostOrder
-import SchubertCounting.Paper.CountingPrimeCostLabel
-import SchubertCounting.Paper.CountingVectorPackingOrder
+module
+
+public import SchubertCounting.Paper.CountingPrimeCostRadixEq
+public import SchubertCounting.Paper.CountingPrimeCostOrder
+public import SchubertCounting.Paper.CountingPrimeCostLabel
+public import SchubertCounting.Paper.CountingVectorPackingOrder
 
 /-!
 # The packed costs of Corollary 6.13, in polynomial time
@@ -16,6 +18,8 @@ used by the label readers.
 * `costRead_wordFn`, `posRead_wordFn`: the readings are written in polynomial time as words of
   a given width.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

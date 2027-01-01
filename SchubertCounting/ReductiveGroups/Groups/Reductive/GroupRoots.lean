@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepresentative
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepresentative
 
 /-!
 # Weyl representative points of a reductive group
@@ -8,6 +10,8 @@ Chosen products of root reflection points represent the Weyl group in the
 normalizer of the maximal torus. Their adjoint action transports each root
 character subspace to its Weyl image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

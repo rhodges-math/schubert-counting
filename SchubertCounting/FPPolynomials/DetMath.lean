@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanRank
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanRank
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # The determinant by Gauss–Jordan elimination
@@ -16,6 +18,8 @@ final matrix is the identity and the product is the determinant; otherwise the r
 * `FPPolynomials.det_gjStep`: the determinant after one step.
 * `FPPolynomials.det_eq_detRun`: **the determinant from the Gauss–Jordan run.**
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 
@@ -162,7 +166,7 @@ theorem det_eq_detRun (n : ℕ) (M : ℕ → ℕ → K) :
       ext a b
       have := h.unit b b.2 a a.2
       rw [pc_eq_self h.pc_lt h.pc_mono b.2] at this
-      rw [toMat, of_apply, this, one_apply]
+      rw [toMat, of_apply, this, Matrix.one_apply]
       exact if_congr Fin.ext_iff.symm rfl rfl
     have := detRun_inv r M r le_rfl
     rw [detRun_snd, ← gjRun, hid, det_one, mul_one] at this

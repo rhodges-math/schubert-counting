@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceParams
-import SchubertCounting.Paper.CountingDifferentialKForm
+module
+
+public import SchubertCounting.Paper.CountingIndependenceParams
+public import SchubertCounting.Paper.CountingDifferentialKForm
 
 /-!
 # The reduction argument for independence at every solution
@@ -15,6 +17,8 @@ hence zero; and `𝒦` is invertible. `linearIndependent_outBlocks` applies this
 `L_Q = D L_g` with an integral right inverse of `L_g` gives that `D*c` reduces to zero. This
 gives the independence of the values of the entries of `Q`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

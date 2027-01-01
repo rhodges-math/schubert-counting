@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
 
 /-!
 # String arithmetic for simple extensions of a coded field
@@ -17,6 +19,8 @@ polynomial-time; `FPLinearAlgebra.ExtCodeOverEnc` proves what they compute.
 * `FieldCode.xsInv`: the inverse, by solving the system of multiplication with right side the
   coordinates of `1` (`FieldCode.solveS` over `F`).
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankWalkPairCache
+module
+
+public import SchubertCounting.Paper.CountingRankWalkPairCache
 
 /-! # The root-only replay of the rank-fourteen walks -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

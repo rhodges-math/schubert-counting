@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateScale
-import SchubertCounting.Paper.CountingProbePairUpdateSplit
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateScale
+public import SchubertCounting.Paper.CountingProbePairUpdateSplit
 
 /-! # The pencils of the update of the first list (proof of Proposition 8.35)
 
@@ -17,6 +19,8 @@ at `𝖸` of the pencil `A_α(T, ·)` over `K(π)` (`evalLetters_fixedX`).
   with the bits of the first list gives `π^{d+ε_0} A_{α'}(·, S_Y)` and `π^{d+ε_0} M_{α'}`.
 * `evalLetters_fixedX`: `M(T)` is `A_α(T, ·)` evaluated at `𝖸`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 
@@ -64,7 +68,7 @@ theorem tensMat_fixedY (C : Option (Fin mF ⊕ Fin mG) → Matrix (Fin t) (Fin t
     Matrix.of_apply, Option.map_none, Option.map_some, Sum.swap_inl, Sum.swap_inr, optLetter,
     Option.elim, algebraMap_laur]
   by_cases hu : u = u' <;> by_cases hk : k = k' <;> simp [hu, hk, Matrix.one_apply]
-  all_goals abel
+  abel
 
 /-- **The `(r, c)` block of `A_α(S_X, S_Y)⁻¹`** is the array of the inverse of `A_α(·, S_Y)` at
 `S_X`, in the rows `(r, u)` and columns `(c, v)`. -/

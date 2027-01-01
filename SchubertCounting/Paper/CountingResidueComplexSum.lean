@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingResidueFormula
-import SchubertCounting.Paper.CountingResidueComplexConsistency
-import SchubertCounting.Paper.CountingSpanGenericLabelCard
-import SchubertCounting.Paper.CountingSpanRealGenericCount
+module
+
+public import SchubertCounting.Paper.CountingResidueFormula
+public import SchubertCounting.Paper.CountingResidueComplexConsistency
+public import SchubertCounting.Paper.CountingSpanGenericLabelCard
+public import SchubertCounting.Paper.CountingSpanRealGenericCount
 
 /-! # The complex generic fiber counted by the residue argument -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingBlockStdLabelProduct
-import SchubertCounting.Paper.CountingMembershipCode
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SchubertCounting.Paper.CountingBlockStdLabelProduct
+public import SchubertCounting.Paper.CountingMembershipCode
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-! # Repeated direct sums of consistent labels -/
+
+@[expose] public section
 
 namespace Counting
 

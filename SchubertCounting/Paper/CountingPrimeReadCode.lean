@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeLeadingFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeLeadingFP
 
 /-!
 # Reading the codes of the output of the leading-data test
@@ -13,6 +15,8 @@ range over any bound above the sizes involved. The tests at `θ = 0` in these te
 * `trailOf_extPolyEnc`: the lowest degree of a polynomial (`0` for the zero polynomial), as the
   number of indices below which every coefficient vanishes.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -80,7 +84,8 @@ theorem extCoord_extEnc (x : AdjoinRoot q) (i : ℕ) :
 theorem extCoord_eq_iff {N : ℕ} (hN : q.natDegree ≤ N) (x y : AdjoinRoot q) :
     x = y ↔ ∀ i < N, extCoord (extEnc hq x) i = extCoord (extEnc hq y) i := by
   refine ⟨fun h _ _ => by rw [h], fun h => ?_⟩
-  refine (AdjoinRoot.mk_leftInverse hq).injective (Polynomial.ext fun i => ?_)
+  refine (AdjoinRoot.mk_leftInverse hq).injective ?_
+  ext i : 2
   by_cases hi : i < N
   · have := h i hi
     rw [extCoord_extEnc, extCoord_extEnc] at this
@@ -98,8 +103,9 @@ theorem extCoord_zero_iff {N : ℕ} (hN : q.natDegree ≤ N) (x : AdjoinRoot q) 
 theorem extCoord_algebraMap_mul (c : ZMod p) (y : AdjoinRoot q) (i : ℕ) :
     extCoord (extEnc hq (algebraMap (ZMod p) (AdjoinRoot q) c * y)) i =
       c.val * extCoord (extEnc hq y) i % p := by
-  rw [extCoord_extEnc, extCoord_extEnc, ← Algebra.smul_def, map_smul, coeff_smul, smul_eq_mul,
-    ZMod.val_mul]
+  rw [extCoord_extEnc, extCoord_extEnc, ← Algebra.smul_def, map_smul,
+    AddMonoidAlgebra.coeff_smul_apply,
+    smul_eq_mul, ZMod.val_mul]
 
 /-- **Coordinates of the coefficients of a polynomial**, for every index. -/
 theorem polyCoord_extPolyEnc (P : (AdjoinRoot q)[X]) (i l : ℕ) :
@@ -145,7 +151,7 @@ theorem trailOf_extPolyEnc {N : ℕ} (hN : q.natDegree ≤ N) (P : (AdjoinRoot q
     constructor
     · rintro ⟨-, h⟩
       by_contra hi
-      exact (trailingCoeff_nonzero_iff_nonzero.2 h0) (h _ (not_lt.1 hi))
+      exact (trailingCoeff_ne_zero.2 h0) (h _ (not_lt.1 hi))
     · intro hi
       exact ⟨by omega, fun j hj => coeff_eq_zero_of_lt_natTrailingDegree (by omega)⟩
 

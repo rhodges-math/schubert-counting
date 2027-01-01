@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupConjugation
 
 /-!
 # Borel Root Exponential Conjugation
 
 Conjugation of points in the Borel Ga-only subgroup follows from
 the adjoint action on their tangent vectors. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

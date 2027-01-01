@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Charts.FieldCover
-import SchubertCounting.FlagVarieties.Foundations.Flags.Field
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Lean.Elab.Tactic.Omega
+module
+
+public import SchubertCounting.FlagVarieties.Charts.FieldCover
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Field
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Lean.Elab.Tactic.Omega
 
 /-!
 # Adapted bases for complete flags
@@ -13,6 +15,8 @@ The basis is constructed from the adapted vectors of a suitable pivot chart.
 
 * `exists_basis_flag` gives an adapted basis for every complete flag over a field.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -52,7 +56,7 @@ theorem exists_basis_flag {K : Type u} [Field K] {n : ℕ} (F : CompleteFlag K n
     simp only [b, Module.Basis.map_apply, Pi.basisFun_apply]
     change L.toLinearMap (Pi.single i 1) = _
     rw [show L.toLinearMap = Matrix.toLin' M from Matrix.toLinearEquiv'_apply M _,
-      Matrix.toLin'_apply, Matrix.mulVec_single_one]
+      Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
     rfl
   refine ⟨b, fun j => ?_⟩
   change Submodule.span K ((fun i => b i) '' {i : Fin n | i.val < j.val}) = F.step j

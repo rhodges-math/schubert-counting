@@ -1,11 +1,15 @@
-import SchubertCounting.LinearProgramming.Matrix.Inverse
-import SchubertCounting.LinearProgramming.Matrix.BareissFP
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.Inverse
+public import SchubertCounting.LinearProgramming.Matrix.BareissFP
 
 /-! # Integer size bounds for the Gram inverse construction
 
 Gram entries have size at most `d U²`; coordinate borders also contain ones.
 Existing determinant bounds then control every fraction-free intermediate.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

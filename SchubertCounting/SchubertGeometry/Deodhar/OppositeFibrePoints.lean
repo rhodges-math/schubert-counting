@@ -1,13 +1,18 @@
-import SchubertCounting.SchubertGeometry.Cells.OppositeFrames
-import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
-import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
-import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.OppositeFrames
+public import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
+public import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
+public import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
+import all Mathlib.GroupTheory.Coxeter.Basic
 
 /-! # Opposite cells in a simple-root fibre
 
 For an opposite-unipotent Weyl frame, simple-root parameters have zero and nonzero
 opposite-cell strata at an ascent, and one reflected stratum at a descent.
 -/
+
+@[expose] public section
 
 open ReductiveGroups TauCeti
 noncomputable section

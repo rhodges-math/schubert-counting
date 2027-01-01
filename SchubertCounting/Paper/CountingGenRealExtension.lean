@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextExtension
-import SchubertCounting.Paper.CountingGenRealAlg
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextExtension
+public import SchubertCounting.Paper.CountingGenRealAlg
 
 /-! # Proposition 5.31(iii): `D ⊗_K K₁` after a finite extension `K₁/K`
 
@@ -12,6 +14,8 @@ extension `k'/k` with `k`-basis `e`, `D' = cycText k' m T` is the algebra built 
 * `extText`: the ring `D ⊗_k k'`; `realization_extension_text`: it is isomorphic to the division
   ring `D'`, a central division algebra of dimension `h²` over its center `F'`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 
@@ -174,7 +178,8 @@ def tensorStep₂ : 𝒟 ⊗[F] (F ⊗[k] k') ≃ₗ[F] F' ⊗[F] 𝒟 :=
 
 /-- `D ⊗_k k' ≅ F' ⊗_F D` sends `A ⊗ c` to `c ⊗ A`. -/
 theorem tensorStep_tmul (A : 𝒟) (c : k') :
-    tensorStep₂ m T e (tensorStep₁ m T (A ⊗ₜ c)) = fixedHom k k' m T c ⊗ₜ A := by
+    tensorStep₂ m T e (tensorStep₁ (k := k) (k' := k') m T (A ⊗ₜ c)) =
+      fixedHom k k' m T c ⊗ₜ A := by
   change tensorStep₂ m T e (A ⊗ₜ (1 ⊗ₜ c)) = _
   change TensorProduct.comm F 𝒟 F' (A ⊗ₜ fixedTensorEquiv m T e (1 ⊗ₜ c)) = _
   rw [fixedTensorEquiv_tmul]

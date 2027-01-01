@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateYMain
-import SchubertCounting.Paper.CountingProbePairRunIter
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateYMain
+public import SchubertCounting.Paper.CountingProbePairRunIter
 
 /-! # Proposition 8.35 for the exponents of `𝖸`
 
@@ -12,6 +14,8 @@ columns `(c, j)` (`pqBlock_pairPencil`). By (8.3) the bit change of `π^d N` is
 * `two_list_update_y`: Proposition 8.35 for the exponents of `𝖸`.
 * `yUpdates_of`: the same in the form `YUpdates` used in the proof of Theorem 6.12.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

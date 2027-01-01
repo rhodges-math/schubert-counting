@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCentralMultivarGauss
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
 
 /-! Over a field the Ore central fractions agree with ordinary rational
 functions, and the two Gauss value definitions agree. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

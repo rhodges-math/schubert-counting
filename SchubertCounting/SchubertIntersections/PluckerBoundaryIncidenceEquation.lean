@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceTopology
-import SchubertCounting.SchubertIntersections.PluckerPencilLocus
-import SchubertCounting.FlagVarieties.Schubert.BorelAbsorption
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceTopology
+public import SchubertCounting.SchubertIntersections.PluckerPencilLocus
+public import SchubertCounting.FlagVarieties.Schubert.BorelAbsorption
 
 /-! # The scalar equation in an open boundary incidence chart -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCyclicLog
-import SchubertCounting.Paper.CountingPerturbCyclicPert
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicLog
+public import SchubertCounting.Paper.CountingPerturbCyclicPert
 
 /-! # The least matchings of the bordered square
 
@@ -16,6 +18,8 @@ ones `incPerm 0` and `incPerm x` (`border_least_on`). As matchings of square mat
   `∑_{y<k} [s] B_{r + x.succAbove y, y} - ∑_{y<k} [s] B_{r + 1 + y, y}`: logarithmic
   differentiation of the two increasing matchings.
 -/
+
+@[expose] public section
 
 namespace Counting
 

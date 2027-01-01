@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartRecovery
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartRecovery
 
 /-!
 # Simultaneous principal coordinate cover of a ring flag
@@ -8,6 +10,8 @@ Choose a derived selected-quotient cover at every step of the given
 flag. Products of their denominators give a common principal refinement. The
 quotient steps and their kernels remain those of the original flag.
 -/
+
+@[expose] public section
 
 noncomputable section
 

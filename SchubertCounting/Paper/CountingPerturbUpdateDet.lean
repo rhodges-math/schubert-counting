@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbUpdate
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbUpdate
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # The Schur complement of an update square
@@ -20,6 +22,8 @@ ordered as in `UIdx` (steps, inputs, observations) the sign is `+1`.
   at an observation variable and a final equation is the entry of the observed rows times the
   inverse prefix minor.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -79,7 +83,7 @@ theorem det_flatBlk_block_one {ι α : Type*} [Fintype ι] [DecidableEq ι] [Dec
     (flatBlk (X.toSquareBlock b a)).det = 1 := by
   have : X.toSquareBlock b a = 1 := by
     ext x y : 1
-    rw [toSquareBlock_def, Matrix.of_apply, h1 _ _ x.2 y.2, Matrix.one_apply]
+    rw [toSquareBlock_def, Matrix.toBlock_apply, h1 _ _ x.2 y.2, Matrix.one_apply]
     by_cases e : x = y
     · rw [ite_eq_left e, ite_eq_left (congrArg Subtype.val e)]
     · rw [ite_eq_right e, ite_eq_right (fun e' => e (Subtype.ext e'))]
@@ -234,7 +238,7 @@ theorem det_flat_square (q : Fin m → Blk) :
         congr 1
         ext ⟨c, i⟩ ⟨d, j⟩
         simp only [flatBlk, submatrix_apply, Equiv.prodCongr_apply, Prod.map, Equiv.refl_apply,
-          toSquareBlock_def, Matrix.of_apply, pivEquiv]
+          toSquareBlock_def, pivEquiv]
         exact congrFun (congrFun (U.square_mul_sol q (.inr (.inl i)) j) c) d
       · intro a ha
         refine det_flatBlk_block_one _ _ _ fun x y hx hy => ?_

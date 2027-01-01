@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewOps
+module
+
+public import SchubertCounting.Paper.CountingFPSkewOps
 
 /-!
 # Elimination on codes of full canonical forms
@@ -17,6 +19,8 @@ A phase is `Nr + 1` steps (`Counting.SkewFP.CanonOps.runS`). The run keeps the l
 state and is polynomial-time whenever the canonical arithmetic is
 (`Counting.SkewFP.CanonOps.runS_FP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

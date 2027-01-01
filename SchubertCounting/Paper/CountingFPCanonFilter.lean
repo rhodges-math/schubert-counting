@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonArithCode
+module
+
+public import SchubertCounting.Paper.CountingFPCanonArithCode
 
 /-!
 # The reduction filter on representation codes
@@ -7,6 +9,8 @@ Each state is paired with the last letter or the empty marker. The transition to
 is omitted when the source marker records its inverse. The filter on codes computes the reduction
 filter of a linear representation.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -88,7 +92,9 @@ include hP
 
 private theorem filterStartS_num (a : Fin d × Option (Fin g × Bool)) :
     filterStartS F z (repCode F z g R P) g R d (filterNum g d a) = F.enc z (P.filter.start a) := by
-  rw [filterStartS, filterNum_div, filterNum_mod]
+  rw [filterStartS]
+  dsimp only
+  rw [filterNum_div, filterNum_mod]
   rcases a with ⟨i, _ | l⟩
   · rw [ite_eq_left ⟨i.isLt, filterMem_none g⟩, stE_repCode_fin P hP]
     rfl
@@ -100,13 +106,17 @@ private theorem filterStartS_num (a : Fin d × Option (Fin g × Bool)) :
 
 private theorem filterTermS_num (a : Fin d × Option (Fin g × Bool)) :
     filterTermS F z (repCode F z g R P) g R d (filterNum g d a) = F.enc z (P.filter.term a) := by
-  rw [filterTermS, filterNum_div, ite_eq_left a.1.isLt, tmE_repCode_fin P hP]
+  rw [filterTermS]
+  dsimp only
+  rw [filterNum_div, ite_eq_left a.1.isLt, tmE_repCode_fin P hP]
   rfl
 
 private theorem filterTransS_num (a b : Fin d × Option (Fin g × Bool)) (l : Fin g × Bool) :
     filterTransS F z (repCode F z g R P) g R d (letIdx l) (filterNum g d a) (filterNum g d b) =
       F.enc z (P.filter.trans l a b) := by
-  rw [filterTransS, filterNum_div, filterNum_div, filterNum_mod, filterNum_mod,
+  rw [filterTransS]
+  dsimp only
+  rw [filterNum_div, filterNum_div, filterNum_mod, filterNum_mod,
     invLetterNum_letIdx, LinRep.filter_trans]
   have h₁ := filterSome b.2 l
   have h₂ := filterSome a.2 (letterInv l)

@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Realizations.Form
-import Mathlib.GroupTheory.Coxeter.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Form
+public import Mathlib.GroupTheory.Coxeter.Basic
 
 /-!
 # Realizations of Coxeter systems
@@ -30,6 +32,8 @@ squared length one. Rescaling root vectors by positive real numbers preserves th
 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Chapter 4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 
@@ -118,7 +122,7 @@ theorem action_mem_roots (w : W) {x : V} (h : x ∈ realization.roots) :
     realization.action w x ∈ realization.roots := by
   obtain ⟨v, i, rfl⟩ := h
   refine ⟨w * v, i, ?_⟩
-  rw [map_mul, LinearEquiv.mul_apply]
+  rw [map_mul, mul_apply_eq_comp]
 
 /-- The positive cone consists of finite nonnegative linear combinations of simple roots. -/
 def positiveCone : Set V :=

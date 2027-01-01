@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.OppositeCellMeet
-import SchubertCounting.SchubertIntersections.OppositeFrames
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.SchubertIntersections.OppositeCellMeet
+public import SchubertCounting.SchubertIntersections.OppositeFrames
+public import Mathlib.Tactic.Group
 
 /-! # Meeting of equal-degree cells in the open double coset -/
+
+@[expose] public section
 
 noncomputable section
 

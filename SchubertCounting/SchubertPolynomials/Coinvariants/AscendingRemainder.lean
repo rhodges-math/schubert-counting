@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRelations
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRelations
 
 /-! # Bounded remainders modulo the symmetric ideal
 
@@ -10,6 +12,8 @@ polynomial belongs to the symmetric-generator ideal, over every commutative ring
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

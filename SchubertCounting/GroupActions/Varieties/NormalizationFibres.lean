@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.PolynomialNormalization
-import SchubertCounting.GroupActions.Varieties.IntegralFibres
-import Mathlib.RingTheory.RingHom.Integral
+module
+
+public import SchubertCounting.GroupActions.Varieties.PolynomialNormalization
+public import SchubertCounting.GroupActions.Varieties.IntegralFibres
+public import Mathlib.RingTheory.RingHom.Integral
 
 /-! # Localized polynomial normalizations and their fibres
 
@@ -8,6 +10,8 @@ Localizing the coefficients and parameters of a polynomial normalization gives t
 same integral map in any models of the localizations. This identifies the relative
 normalization with a polynomial map over the localized base.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 open scoped TensorProduct

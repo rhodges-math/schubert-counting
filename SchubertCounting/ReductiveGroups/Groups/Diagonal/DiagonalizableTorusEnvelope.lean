@@ -1,13 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorusFactor
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusQuotientTangent
-import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
-import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorusFactor
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusQuotientTangent
+public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
+public import TauCeti.Algebra.Coalgebra.Subcoalgebra.GroupLike
+import all TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
+import all TauCeti.Algebra.HopfAlgebra.HopfIdeal.Kernel
 
 /-!
 # Diagonalizable Torus Envelope
 
 A torus envelope of an original diagonalizable finite-type affine group,
 retaining the original coordinate Hopf algebra and fixed torus subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -28,7 +34,7 @@ private theorem torusEnvelope_of_presentation
       TauCeti.torusCommHopfAlgProperty K
         (TauCeti.FiniteTypeCommHopfAlgCat.quotient H J) ∧
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient H.obj J).hom).range = ⊤ := by
+        (CommHopfAlgCat.mkQuotient H.obj J).hom).range = ⊤ := by
   let φ : H →ₐc[K] MonoidAlgebra K (M ⧸ CommGroup.torsion M) :=
     torsionFreeCoordinateMap.comp e.symm.toBialgHom
   have hφ : Function.Surjective φ :=
@@ -56,10 +62,10 @@ private theorem torusEnvelope_of_presentation
         TauCeti.FiniteTypeCommHopfAlgCat.of K
           (MonoidAlgebra K (M ⧸ CommGroup.torsion M)) :=
       ObjectProperty.isoMk _
-        (TauCeti.CommHopfAlgCat.quotientKerOfSurjectiveIso f hφ)
+        (CommHopfAlgCat.Hom.quotientKerOfSurjectiveIso f hφ)
     exact (TauCeti.torusCommHopfAlgProperty K).prop_of_iso ei.symm
       (torsionFreeCoordinate_torus (K := K) (M := M))
-  · let q := (TauCeti.CommHopfAlgCat.mkQuotient H.obj J).hom
+  · let q := (CommHopfAlgCat.mkQuotient H.obj J).hom
     let eb := TauCeti.HopfIdeal.kerLiftBialgEquiv φ hφ
     have he : Function.Surjective
         (TauCeti.derivationCompLieHom (B := K) e.symm.toBialgHom) := by
@@ -107,7 +113,7 @@ theorem diagonalizable_exists_torusEnvelope
       TauCeti.torusCommHopfAlgProperty K
         (TauCeti.FiniteTypeCommHopfAlgCat.quotient H J) ∧
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient H.obj J).hom).range = ⊤ := by
+        (CommHopfAlgCat.mkQuotient H.obj J).hom).range = ⊤ := by
   have : Group.FG (GroupLike K H) :=
     TauCeti.GroupLike.fg_of_finiteType_of_groupLikeSetSpan_eq_top K H
       (inferInstanceAs (Algebra.FiniteType K H)) hH

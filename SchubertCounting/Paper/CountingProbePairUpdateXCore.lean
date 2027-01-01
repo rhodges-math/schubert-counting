@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateX
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateX
 
 /-! # The congruence for the update of the first list (Proposition 8.35, case `𝖷`)
 
@@ -14,6 +16,8 @@ tensored with `Id_q`), suppose that the two equations (8.22) have integral solut
 the readback of Lemma 8.16 with `Π ⊗ Id_q`: the system is consistent and every solution gives
 the coefficients of `π^{2b} A_{α'}`-block below `k`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

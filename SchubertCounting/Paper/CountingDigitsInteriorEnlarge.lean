@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsInteriorBound
+module
+
+public import SchubertCounting.Paper.CountingDigitsInteriorBound
 
 /-!
 # The interior criterion: the enlargement inside the range
@@ -15,6 +17,8 @@ respectively, hence still in the specified range, which contradicts optimality i
 * `defect_nonpos_interior`: under the upper half of the interior condition, no subspace has positive
   defect for the reductions `red(G_R⁻¹ F_f G_V)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

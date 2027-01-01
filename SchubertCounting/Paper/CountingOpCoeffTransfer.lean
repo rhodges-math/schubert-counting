@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpCoeffField
-import SchubertCounting.Paper.CountingOpTransfer
+module
+
+public import SchubertCounting.Paper.CountingOpCoeffField
+public import SchubertCounting.Paper.CountingOpTransfer
 
 /-! # Proposition 5.36: the operator transfer criterion
 
@@ -23,6 +25,8 @@ algebra `D` of Proposition 5.31 ((5.41)), so Lemma 5.9 makes `𝐝` constant on 
 * `operator_generic_blocks`: **(5.39)**.
 * `transfer_blocks`: **Proposition 5.36**.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

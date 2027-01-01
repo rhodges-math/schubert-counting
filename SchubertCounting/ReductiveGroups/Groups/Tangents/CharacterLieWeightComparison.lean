@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
 
 /-!
 # Character Lie Weight Comparison
 
 Torus-character weight spaces equal the corresponding generalized
 Lie root spaces. The comparison includes the identity character. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

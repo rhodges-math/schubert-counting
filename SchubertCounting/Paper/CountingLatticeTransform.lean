@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeForest
+module
+
+public import SchubertCounting.Paper.CountingLatticeForest
 
 /-!
 # The transformed incidence square
@@ -13,6 +15,8 @@ import SchubertCounting.Paper.CountingLatticeForest
   `s_new - s_old + s_src (y_g markM_gᵀ)`: the unmarked perturbations disappear, and only the
   marked one at the second chart parameter `y_g` remains.
 -/
+
+@[expose] public section
 
 namespace Counting
 

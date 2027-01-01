@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductWords
+module
+
+public import SchubertCounting.SkewFields.ProductWords
 
 /-! # The coefficients of a product
 
@@ -12,6 +14,8 @@ with the cancellation matrix `C`. Hence the filtered cut
 representation `SkewFields.LinRep.prodRep` represents the product
 (`SkewFields.LinRep.wordCoeff_mul`); it has dimension `(r₁ + r₂)(1 + |𝒜|)` and positive cycles.
 -/
+
+@[expose] public section
 
 noncomputable section
 

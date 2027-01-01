@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
 
 /-! # Restricting variety morphisms over an open base
 
 Restricting the target of a variety morphism to an open subset also restricts the source
 to its inverse image. The resulting scheme morphism is still a morphism over the field.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

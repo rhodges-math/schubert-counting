@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarTensorOutput
-import SchubertCounting.Paper.CountingTensorPolynomialDomain
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarTensorOutput
+public import SchubertCounting.Paper.CountingTensorPolynomialDomain
 
 /-! # Ordinary scalar profile from an active central coefficient model -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

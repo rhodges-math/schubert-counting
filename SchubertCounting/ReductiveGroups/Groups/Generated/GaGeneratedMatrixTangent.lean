@@ -1,6 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedMatrixIdentity
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedMatrixIdentity
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Ga Generated Matrix Tangent
@@ -8,6 +13,8 @@ import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
 Linear matrix equations on generated points give exact linear
 equations on the tangent of their closed generated subgroup. In particular,
 unitriangular point equations imply strictly triangular tangent matrices. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -25,7 +32,7 @@ theorem GaGeneratedTangent.matrix_entry_eq_zero_of_points
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (i j : Fin n) (c : K)
     (hp : ∀ g : gaGeneratedPointSubgroup x,
-      (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g.val) :
+      (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g.val) :
         Matrix (Fin n) (Fin n) K) i j = c)
     (d : Derivation K B (Bialgebra.CounitAlgebra K B K))
     (hd : d ∈ (derivationCompLieHom (B := K)
@@ -40,7 +47,7 @@ theorem GaGeneratedTangent.matrix_entry_eq_zero_of_points
       (GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear n
         (g.val.ofConv.comp ρ.toAlgHom)) i) j
     change g.val.ofConv (ρ (GeneralLinear.genericMatrix K n i j)) =
-      (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g.val) :
+      (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g.val) :
         Matrix (Fin n) (Fin n) K) i j at hm
     change g.val.ofConv (ρ (GeneralLinear.genericMatrix K n i j) - algebraMap K B c) = 0
     rw [map_sub, AlgHom.commutes, hm, hp g]
@@ -58,7 +65,7 @@ theorem GaGeneratedTangent.matrixUpperGap_of_points
     (x : ι → B →ₐc[K] SymmetricAlgebra K K) (n : ℕ)
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (hp : ∀ g : gaGeneratedPointSubgroup x,
-      matrixUpperGap 1 ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g.val) :
+      matrixUpperGap 1 ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g.val) :
         Matrix (Fin n) (Fin n) K) - 1))
     (d : Derivation K B (Bialgebra.CounitAlgebra K B K))
     (hd : d ∈ (derivationCompLieHom (B := K)

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorPacking
+module
+
+public import SchubertCounting.Paper.CountingVectorPacking
 
 /-!
 # The packing preserves the lexicographic order on its range (Corollary 6.13)
@@ -7,6 +9,8 @@ If `Dγ, Dγ' ∈ [-T, T]^N` and `β = 2T + 1`, the shifted integers `λ(γ) + (
 `λ(γ') + (β^N - 1)/2` have the base-`β` digits `Dγ_j + T` and `Dγ'_j + T`. Hence `λ` compares `γ`
 and `γ'` lexicographically. Here the digits of a difference lie in `[-(β - 1), β - 1]`.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

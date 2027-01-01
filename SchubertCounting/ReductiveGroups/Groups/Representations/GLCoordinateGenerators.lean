@@ -1,5 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateTruncation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateTruncation
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
 
 /-!
 # GL Coordinate Generators
@@ -7,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateTrunc
 The generic entries and determinant inverse generate the GL
 coordinate algebra. The proof uses localization exhaustion and does not
 require injectivity of the polynomial presentation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

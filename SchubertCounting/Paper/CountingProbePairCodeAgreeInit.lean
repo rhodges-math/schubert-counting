@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairCodeWin
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeWin
 
 /-!
 # The matrix tested at `α = 0` is `pairMat0`
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingProbePairCodeWin
 * `initMat_eq_pairMat0`: **`initMat` is the initial matrix `pairMat0` of the run**.
 * `tblRun_start`: the start of the run is the order and window of `initTable`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

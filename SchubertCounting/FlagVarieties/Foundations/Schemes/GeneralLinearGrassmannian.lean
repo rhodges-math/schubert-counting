@@ -1,12 +1,125 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixAction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixAffineQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafRecovery
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
-import SchubertCounting.FlagVarieties.Foundations.Flags.ProjectiveGrassmannian
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedAffineClassification
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
-import Mathlib.AlgebraicGeometry.Pullbacks
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixAction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixAffineQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafRecovery
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
+public import SchubertCounting.FlagVarieties.Foundations.Flags.ProjectiveGrassmannian
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedAffineClassification
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.Algebra.Category.Ring.Epi
+public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.Module.SnakeLemma
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.CategoryTheory.Functor.ReflectsIso.Limits
+public import Mathlib.CategoryTheory.Limits.EpiMono
+public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Matrix.Reflection
+public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.Vec
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Logic.Equiv.Embedding
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.RingTheory.Finiteness.NilpotentKer
+public import Mathlib.RingTheory.Ideal.IsPrincipal
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import Mathlib.RingTheory.Idempotents
+public import Mathlib.RingTheory.RingHom.FinitePresentation
+public import Mathlib.RingTheory.RingHom.Injective
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.Tactic.Observe
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.Module.Simple
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import TauCeti.Algebra.Algebra.Subalgebra.Basic
+public import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+public import TauCeti.Algebra.Algebra.Subalgebra.Matrix
+public import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+public import TauCeti.Algebra.BigOperators.Finset.Pairs
+public import TauCeti.Algebra.Group.Torsion
+public import TauCeti.Algebra.HopfAlgebra.TensorShear
+public import TauCeti.Algebra.Module.LinearMap.EndQuotient
+public import TauCeti.Algebra.Module.LocalizedModule.Basic
+public import TauCeti.Algebra.Module.LocalizedModule.Submodule
+public import TauCeti.Algebra.Module.Projective.LinearMap
+public import TauCeti.Algebra.Module.Submodule.Map
+public import TauCeti.Algebra.Star.Basic
+public import TauCeti.AlgebraicGeometry.AffineGroupScheme.FiniteType
+public import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
+public import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+public import TauCeti.AlgebraicGeometry.Morphisms.UnderlyingMap
+public import TauCeti.AlgebraicGeometry.Scheme.Opens
+public import TauCeti.CategoryTheory.Adjunction.Mates
+public import TauCeti.CategoryTheory.Limits.Preserves.NatTrans
+public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
+public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+public import TauCeti.CategoryTheory.Monoidal.Grp.Basic
+public import TauCeti.CategoryTheory.Thin
+public import TauCeti.CategoryTheory.Yoneda
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.Data.Finset.Image
+public import TauCeti.GroupTheory.Index.Exact
+public import TauCeti.LinearAlgebra.Dual.Divisibility
+public import TauCeti.LinearAlgebra.Exact
+public import TauCeti.LinearAlgebra.Isomorphisms
+public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+public import TauCeti.LinearAlgebra.Matrix.Congruence
+public import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+public import TauCeti.LinearAlgebra.Matrix.Diagonal
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+public import TauCeti.LinearAlgebra.Matrix.Intertwining
+public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+public import TauCeti.LinearAlgebra.Quotient.Basic
+public import TauCeti.LinearAlgebra.Submodule.Quotient
+public import TauCeti.LinearAlgebra.TensorProduct.Quotient
+public import TauCeti.LinearAlgebra.TensorProduct.Tower
+public import TauCeti.Logic.Equiv.Basic
+public import TauCeti.Order.CompleteBooleanAlgebra
+public import TauCeti.RingTheory.Flat.FractionRing
+public import TauCeti.RingTheory.Flat.NonZeroDivisors
+public import TauCeti.RingTheory.Flat.TensorProduct
+public import TauCeti.RingTheory.Flat.TorsionFree
+public import TauCeti.RingTheory.Flat.Tower
+public import TauCeti.RingTheory.Ideal.Colon
+public import TauCeti.RingTheory.Ideal.Extended
+public import TauCeti.RingTheory.Ideal.Maps
+public import TauCeti.RingTheory.Ideal.Operations
+public import TauCeti.RingTheory.Ideal.Span.Pair
+public import TauCeti.RingTheory.Localization.Annihilator
+public import TauCeti.RingTheory.Localization.Module.TensorProduct
+public import TauCeti.RingTheory.QuasiFinite.Basic
+public import TauCeti.RingTheory.Regular.IsSMulRegular
+public import TauCeti.RingTheory.Regular.Pair
+public import TauCeti.RingTheory.RingHom.Quotient
+public import TauCeti.RingTheory.TensorProduct.IsIntegral
+public import TauCeti.RingTheory.TensorProduct.LiftEquiv
+public import TauCeti.RingTheory.TensorProduct.Quotient
+public import TauCeti.Topology.Sheaves.Presheaf
+public import TauCeti.Topology.Sheaves.SheafCondition.Sites
 
 /-!
 # The general-linear action on quotient Grassmannians
@@ -14,6 +127,8 @@ import Mathlib.AlgebraicGeometry.Pullbacks
 The universal invertible matrix transports the universal quotient over `GLₙ ×_R Gr_d(Rⁿ)`.
 Its classifying morphism defines the general-linear action and preserves the coefficient base.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

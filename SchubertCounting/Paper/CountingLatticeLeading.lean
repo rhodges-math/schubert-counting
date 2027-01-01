@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeFinite
+module
+
+public import SchubertCounting.Paper.CountingLatticeFinite
 
 /-!
 # Leading data by matrix evaluation (statement)
@@ -17,6 +19,8 @@ that `det H_ℓ(θ)` has order `ℓ d` (so `χ(θ) = [π^{ℓd}] det H_ℓ(θ) �
 (the deterministic polynomial-time tests of the two conditions, and the computation of `Z_i`,
 `χ` and `C_Σ` as coefficient lists) are stated with the polynomial-time layer.
 -/
+
+@[expose] public section
 
 namespace Counting
 

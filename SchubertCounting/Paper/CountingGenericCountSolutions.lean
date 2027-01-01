@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenericCountCells
+module
+
+public import SchubertCounting.Paper.CountingGenericCountCells
 
 /-!
 # Solutions of (2.7) from points of the intersection, and back
@@ -10,6 +12,8 @@ the pair `(g, h) = (k T b₁, k P_{w₀} b₂)`. Write `z = w₀ w`.
   `F E• = P_{w₀} b₂ X_w(ζ) E• ∈ B⁻ P_z E•` because `h ∈ k P_{w₀} B⁺`.
 * `mem_intersection_of_solution`: a solution `(F, G)` gives the point `k F E•`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

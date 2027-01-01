@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPoint
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPoint
 
 /-!
 # The linearized equations at a tangent vector (the differential identity)
@@ -12,6 +14,8 @@ of the third flag give the linearized incidence equations used in the proof:
 Here `δ(X P)` is `chartDiff` of the chart of `F` in the directions `ξ_x`, and likewise for
 `Y` and `Z`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

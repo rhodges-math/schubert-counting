@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalRestrictionCoherence
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalRestrictionCoherence
 
 /-!
 # Transport of coordinate sheaf morphisms
@@ -7,6 +9,8 @@ Canonical restriction comparisons give functorial transport of
 morphisms between coordinate free sheaves. On open immersions this equals
 transport by pullback, and transport along an isomorphism is injective.
 -/
+
+@[expose] public section
 
 noncomputable section
 

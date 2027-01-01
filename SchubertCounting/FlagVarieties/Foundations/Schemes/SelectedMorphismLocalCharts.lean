@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
-import Mathlib.AlgebraicGeometry.Cover.Open
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
+public import Mathlib.AlgebraicGeometry.Cover.Open
 
 /-!
 # Principal local chart presentations of arbitrary incoming morphisms
@@ -9,6 +11,8 @@ images and taking principal neighborhoods on an affine source gives
 local factorizations. The scalar condition on an incoming map then recovers
 algebra homomorphisms, not just pointwise coordinate functions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

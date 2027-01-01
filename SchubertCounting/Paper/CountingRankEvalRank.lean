@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSkewRank
-import SchubertCounting.Paper.CountingRankSetup
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingSkewRank
+public import SchubertCounting.Paper.CountingRankSetup
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # The rank of an affine pencil at a matrix substitution
@@ -15,6 +17,8 @@ with `K^ℓ`; the evaluated matrix maps the first into the second.
 * `flatMat_evalPencilR`: for `R = Mat_ℓ(K)`, the flattened matrix is `∑_j Bⱼ ⊗ Zⱼ` (`Z₀ = I`);
 * `rank_flatMat_evalPencilR_le`: `rank A(Z) ≤ ℓ · rank_𝔻 A`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -84,7 +88,7 @@ theorem exists_left_inverse {d : Type*} [Fintype d] [DecidableEq d] [DecidableEq
   refine ⟨LinearMap.toMatrix' g, ?_⟩
   have := congrArg LinearMap.toMatrix' hg
   rwa [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_id, ← Matrix.toLin'_apply',
-    LinearMap.toMatrix'_toLin'] at this
+    Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin] at this
 
 /-- The rank of a matrix `A` with `A G = H T`, `G` with a left inverse: the kernel of `A`
 contains the image under `G` of the kernel of `T`. -/
@@ -107,7 +111,7 @@ theorem rank_le_of_mul_eq {p q d e : Type*} [Fintype p] [Fintype d] [Fintype e]
     exact Submodule.finrank_mono hmap
   have h4 : T.rank ≤ Fintype.card e := T.rank_le_card_height
   rw [Module.finrank_fintype_fun_eq_card] at h1 h2
-  rw [Matrix.rank] at h4 ⊢
+  simp only [← Matrix.finrank_range_mulVecLin] at h4 ⊢
   omega
 
 /-- The letters `U_i` of `𝔻` are the letters of the rational closure at costs `0`. -/

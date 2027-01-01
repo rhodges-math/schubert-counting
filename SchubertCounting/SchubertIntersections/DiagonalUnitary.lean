@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.UnitaryTriangular
-import Mathlib.Topology.Algebra.Group.Quotient
+module
+
+public import SchubertCounting.SchubertIntersections.UnitaryTriangular
+public import Mathlib.Topology.Algebra.Group.Quotient
 
 /-!
 # The subgroup of diagonal unitary frames
@@ -15,6 +17,8 @@ subgroup is closed, since triangularity is given by vanishing matrix entries.
 
 * `isClosed_diagonalUnitarySubgroup` gives closedness of this subgroup.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -54,6 +58,6 @@ theorem isClosed_diagonalUnitarySubgroup {ι : Type u} [Fintype ι] [DecidableEq
   rw [heq]
   have hclosed : IsClosed {M : Matrix ι ι R | M.BlockTriangular id} :=
     isClosed_setOfPred_blockTriangular
-  exact hclosed.preimage continuous_subtype_val
+  exact hclosed.preimage continuous_subtypeVal
 
 end SchubertIntersections

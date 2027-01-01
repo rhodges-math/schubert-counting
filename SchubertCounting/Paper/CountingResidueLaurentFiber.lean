@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Regular.Flat
-import SchubertCounting.Paper.CountingResidueLiftRegular
-import SchubertCounting.Paper.CountingResidueLaurent
+module
+
+public import Mathlib.RingTheory.Regular.Flat
+public import SchubertCounting.Paper.CountingResidueLiftRegular
+public import SchubertCounting.Paper.CountingResidueLaurent
 
 /-! # Base change and localization of Laurent residual equations -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -60,7 +64,7 @@ noncomputable def laurentResidue : MonoidAlgebra R G →ₐ[R] MonoidAlgebra (Re
 
 /-- Coefficientwise Laurent reduction has kernel the extension of the maximal ideal. -/
 theorem laurentResidue_ker :
-    RingHom.ker (laurentResidue R G) = specialFiberIdeal R (MonoidAlgebra R G) := by
+    RingHom.ker (laurentResidue R G).toRingHom = specialFiberIdeal R (MonoidAlgebra R G) := by
   classical
   let φ := laurentResidue R G
   refine le_antisymm ?_ (Ideal.map_le_iff_le_comap.mpr ?_)

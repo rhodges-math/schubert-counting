@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3Recover
-import SchubertCounting.Paper.CountingBitStepFactors
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Recover
+public import SchubertCounting.Paper.CountingBitStepFactors
 
 /-! # Lemma 8.21 and (8.22): integral witnesses at the probe tuple
 
@@ -17,6 +19,8 @@ minimum, by Proposition 7.48 at `S`), which is at most `a` smaller by Lemma 8.3.
 The cited results enter as `OutputPreservation D T s H` (Proposition 7.48, including the
 invertibility of `A(T)` and `A(S)`) and `BitBound D m H a` (Lemma 8.3).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

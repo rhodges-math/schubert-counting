@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransitionLaws
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransitionLaws
 
 /-!
 # The universal determinant overlap of two full-flag incidence charts
@@ -7,6 +9,8 @@ We localize the incidence quotient by the product of the selected
 determinants. The stepwise regular maps therefore define a morphism to
 the target incidence chart on this entire ring, including nilpotents.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

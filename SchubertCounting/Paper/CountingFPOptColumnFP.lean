@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptColumnCodeEq
+module
+
+public import SchubertCounting.Paper.CountingFPOptColumnCodeEq
 
 /-!
 # Computing the independent input columns from coded rank queries
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPOptColumnCodeEq
 A prefix query masks the remaining input columns and computes the rank of exactly that
 prefix. The first rank increases select a basis of the output column span.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

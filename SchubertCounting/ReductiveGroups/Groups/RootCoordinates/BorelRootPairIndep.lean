@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
 
 /-!
 # Borel Root Pair Independence
@@ -8,6 +10,8 @@ Distinct positive roots of a reduced root system are linearly independent;
 consequently two distinct original Borel root characters are linearly
 independent in the character lattice, and the original torus points take
 arbitrary independent nonzero values on them. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

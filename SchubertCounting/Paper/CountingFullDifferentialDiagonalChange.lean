@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticePivots
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticePivots
 
 /-! # The integral diagonal change in the three-flag logarithmic tensor -/
+
+@[expose] public section
 
 namespace Counting
 

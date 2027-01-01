@@ -1,11 +1,15 @@
-import SchubertCounting.RelativizedClasses.CountEncoding
-import SchubertCounting.RelativizedClasses.WitnessCounts
+module
+
+public import SchubertCounting.RelativizedClasses.CountEncoding
+public import SchubertCounting.RelativizedClasses.WitnessCounts
 
 /-! # Polynomial-time metric reductions of counting functions
 
 A metric reduction computes one query and then computes the exact binary result from the original
 input paired with that query's binary answer. Both programs are uniform polynomial-time functions.
 -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

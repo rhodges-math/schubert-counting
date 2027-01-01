@@ -1,6 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.OppositeUnipotentVariety
-import SchubertCounting.GroupActions.Varieties.AffineGroup
-import SchubertCounting.GroupActions.Varieties.OpenPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.OppositeUnipotentVariety
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational points of opposite unipotent varieties
 
@@ -11,6 +14,8 @@ group points annihilating its defining Hopf ideal.
 
 * `GroupActions.oppositeUnipotentPointsMulEquiv`: the rational-point subgroup identification.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 
@@ -23,11 +28,7 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem oppositeUnipotentPointsReduced : IsReduced G.oppositeUnipotentAlgebra := by
-  have : Algebra.Smooth K G.oppositeUnipotentAlgebra := G.oppositeUnipotent_smooth
-  exact TauCeti.isReduced_of_smooth K G.oppositeUnipotentAlgebra
-
-attribute [local instance] oppositeUnipotentPointsReduced
+attribute [local instance] oppositeUnipotentReduced
 
 /-- Points of the opposite unipotent variety form its specified subgroup of group points. -/
 def oppositeUnipotentPointsMulEquiv :

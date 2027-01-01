@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinTokens
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinTokens
 
 /-!
 # Replacing a block of encoded clauses
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinTokens
 Clause counts determine two suffixes of the original stream. Keeping the complementary prefix and
 inserting a replacement gives a polynomial-time block splice with exact well-formed semantics.
 -/
+
+@[expose] public section
 
 namespace Permanents
 
@@ -30,7 +34,9 @@ theorem replaceClauseBlock_encode (first middle last : CNF) (replacement : List 
   have hmiddle : clausesTail (CNF.encode (middle ++ last)) middle.length = CNF.encode last := by
     simpa only [List.drop_left] using clausesTail_encode (middle ++ last) middle.length
       (by simp only [List.length_append]; omega)
-  rw [replaceClauseBlock, hfirst, hmiddle]
+  rw [replaceClauseBlock, hfirst]
+  dsimp only
+  rw [hmiddle]
   simp only [CNF.encode_append, List.length_append]
   have hlength : (CNF.encode first).length + (CNF.encode middle).length +
       (CNF.encode last).length - ((CNF.encode middle).length + (CNF.encode last).length) =

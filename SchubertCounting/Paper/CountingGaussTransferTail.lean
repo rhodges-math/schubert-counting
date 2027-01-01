@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferMin
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferMin
 
 /-!
 # Finite Gauss minima at large costs
@@ -8,6 +10,8 @@ large cost, a term of slope zero beats every positive-slope term. A bounded
 minimum therefore guarantees a term of slope zero. A change from a positive
 initial slope forces a tie before the slope-zero term takes over.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussCostTerm
 

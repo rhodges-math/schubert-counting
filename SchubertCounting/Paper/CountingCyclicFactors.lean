@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicFlagRotation
-import SchubertCounting.Paper.CountingPerturbRowsFlag
-import SchubertCounting.Paper.CountingDifferentialExistSolve
-import SchubertCounting.Paper.CountingDifferentialSystem
+module
+
+public import SchubertCounting.Paper.CountingCyclicFlagRotation
+public import SchubertCounting.Paper.CountingPerturbRowsFlag
+public import SchubertCounting.Paper.CountingDifferentialExistSolve
+public import SchubertCounting.Paper.CountingDifferentialSystem
 
 /-! # The factors after one change of reference flags -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.LinearProgramming.Matrix.BareissFP
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import SchubertCounting.LinearProgramming.Matrix.Inverse
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.BareissFP
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import SchubertCounting.LinearProgramming.Matrix.Inverse
 
 /-!
 # Polynomial-time programs for Gram-based inversion
@@ -8,6 +10,8 @@ import SchubertCounting.LinearProgramming.Matrix.Inverse
 The input integer matrix occupies fixed-width row-major words. Gram entries use only
 modular sums and products; bordered fraction-free loops will supply common inverse numerators.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 
@@ -255,7 +259,7 @@ theorem inverseRegular_nonsingular (W d U : ℕ) (B : ℕ → ℕ → ℤ)
   have hprefix : ∀ l, l ≤ d → leadMinor (inverseGram B d) l ≠ 0 := by
     intro l
     induction l using Nat.strong_induction_on with
-    | h l ih =>
+    | ind l ih =>
       intro hl
       cases l with
       | zero => simp only [leadMinor_zero, ne_eq, one_ne_zero, not_false_eq_true]

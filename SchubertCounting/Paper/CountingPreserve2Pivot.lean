@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2DetOrders
+module
+
+public import SchubertCounting.Paper.CountingPreserve2DetOrders
 
 /-! # Pivots and the inverse corner ((7.50))
 
@@ -12,6 +14,8 @@ Tools for the proof of Proposition 7.48, for a pencil `A` of size `b + 1`.
 * `cornerBlock_isUnit`: the kernel argument: if `X` is invertible and so is the matrix obtained
   by deleting the first block row and the last block column, then `(X⁻¹)_{b+1,1}` is invertible.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

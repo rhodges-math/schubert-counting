@@ -1,14 +1,20 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMorphismDescent
-import SchubertCounting.ReductiveGroups.Groups.Additive.NilpotentMatrixGaMorphism
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPointInjectivity
-import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRootNilpotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMorphismDescent
+public import SchubertCounting.ReductiveGroups.Groups.Additive.NilpotentMatrixGaMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPointInjectivity
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRootNilpotence
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Affine Group Root Integration
 
 Integrate nilpotent and nonzero-weight tangents inside the original
 affine group.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

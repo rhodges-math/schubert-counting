@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessLeft
-import SchubertCounting.Paper.CountingFixedJoinWitnessRight
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessLeft
+public import SchubertCounting.Paper.CountingFixedJoinWitnessRight
 
 /-! # Minor sizes and the state bound for first-list witness realizations -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

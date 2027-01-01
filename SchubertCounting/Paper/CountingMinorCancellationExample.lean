@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingExamples
-import SchubertCounting.Paper.CountingLabelSpace
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import SchubertCounting.Paper.CountingExamples
+public import SchubertCounting.Paper.CountingLabelSpace
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # The cancelled minor in the four-by-four incidence example -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -10,18 +14,29 @@ open Matrix
 
 variable {K : Type*} [Field K]
 
-private abbrev p11 : LowerPos 4 := LowerPos.mk 0 0 (by decide)
-private abbrev p21 : LowerPos 4 := LowerPos.mk 1 0 (by decide)
-private abbrev p22 : LowerPos 4 := LowerPos.mk 1 1 (by decide)
-private abbrev p31 : LowerPos 4 := LowerPos.mk 2 0 (by decide)
-private abbrev p32 : LowerPos 4 := LowerPos.mk 2 1 (by decide)
-private abbrev p33 : LowerPos 4 := LowerPos.mk 2 2 (by decide)
-private abbrev p41 : LowerPos 4 := LowerPos.mk 3 0 (by decide)
-private abbrev p42 : LowerPos 4 := LowerPos.mk 3 1 (by decide)
-private abbrev p43 : LowerPos 4 := LowerPos.mk 3 2 (by decide)
+/-- The lower position `11` of a `4 × 4` matrix. -/
+abbrev p11 : LowerPos 4 := LowerPos.mk 0 0 (by decide)
+/-- The lower position `21` of a `4 × 4` matrix. -/
+abbrev p21 : LowerPos 4 := LowerPos.mk 1 0 (by decide)
+/-- The lower position `22` of a `4 × 4` matrix. -/
+abbrev p22 : LowerPos 4 := LowerPos.mk 1 1 (by decide)
+/-- The lower position `31` of a `4 × 4` matrix. -/
+abbrev p31 : LowerPos 4 := LowerPos.mk 2 0 (by decide)
+/-- The lower position `32` of a `4 × 4` matrix. -/
+abbrev p32 : LowerPos 4 := LowerPos.mk 2 1 (by decide)
+/-- The lower position `33` of a `4 × 4` matrix. -/
+abbrev p33 : LowerPos 4 := LowerPos.mk 2 2 (by decide)
+/-- The lower position `41` of a `4 × 4` matrix. -/
+abbrev p41 : LowerPos 4 := LowerPos.mk 3 0 (by decide)
+/-- The lower position `42` of a `4 × 4` matrix. -/
+abbrev p42 : LowerPos 4 := LowerPos.mk 3 1 (by decide)
+/-- The lower position `43` of a `4 × 4` matrix. -/
+abbrev p43 : LowerPos 4 := LowerPos.mk 3 2 (by decide)
 
-private abbrev c42 : AllowedPos ex2Z := ⟨p42, by decide⟩
-private abbrev c43 : AllowedPos ex2Z := ⟨p43, by decide⟩
+/-- The allowed position `42` of the second example. -/
+abbrev c42 : AllowedPos ex2Z := ⟨p42, by decide⟩
+/-- The allowed position `43` of the second example. -/
+abbrev c43 : AllowedPos ex2Z := ⟨p43, by decide⟩
 
 /-- The minor on rows `41,42` and stabilizer columns `42,43`. -/
 def ex2CancelledMinor (x y₁ y₂ y₃ : K) : Matrix (Fin 2) (Fin 2) K :=

@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.NormalizationFibres
+module
+
+public import SchubertCounting.GroupActions.Varieties.NormalizationFibres
 
 /-! # Scalar fibres of localized algebras
 
@@ -6,6 +8,8 @@ Tensoring a localized algebra with an algebra over the localized base recovers t
 scalar fibre of the original algebra. Polynomial normalization therefore gives a single
 open part of the base where every field fibre has the generic dimension.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 

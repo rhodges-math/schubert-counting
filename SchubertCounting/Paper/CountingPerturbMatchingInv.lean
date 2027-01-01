@@ -1,6 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbMatchingDet
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.RingTheory.MvPowerSeries.Inverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbMatchingDet
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
 /-!
 # The block matching rule, the inverse blocks
@@ -17,6 +20,8 @@ every term splits into `h - 1` full matchings and one matching of the scalar cof
 `det M̃ / (det M)^h` is integral with constant term of value `0`, so
 its reciprocal is integral (`inv_mem_intSeries`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

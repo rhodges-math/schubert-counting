@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffPathReachable
-import SchubertCounting.Paper.CountingCoeffPathHidden
-import SchubertCounting.Paper.CountingCoeffPathQuotient
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathReachable
+public import SchubertCounting.Paper.CountingCoeffPathHidden
+public import SchubertCounting.Paper.CountingCoeffPathQuotient
 
 /-!
 # Quotienting invisible states and targets
@@ -9,6 +11,8 @@ A full pencil induces a full quotient pencil on its invisible pair. Every output
 path descends through the quotient. The image of the old path columns spans the
 new source, and the new path rows have no common kernel.
 -/
+
+@[expose] public section
 
 namespace Counting
 

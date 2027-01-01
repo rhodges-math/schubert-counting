@@ -1,10 +1,99 @@
-import SchubertCounting.ReductiveGroups.GLn.Points
-import SchubertCounting.ReductiveGroups.GLn.NormalUnipotent
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
-import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
-import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
-import TauCeti.RingTheory.Smooth.GeometricallyReduced
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.Points
+public import SchubertCounting.ReductiveGroups.GLn.NormalUnipotent
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
+public import TauCeti.Algebra.AlgebraicGroup.Reductive.Basic
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
+public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.PointAction
+public import TauCeti.RingTheory.Smooth.GeometricallyReduced
+public import Mathlib.Algebra.MonoidAlgebra.Grading
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Mathlib.Algebra.Polynomial.Basis
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Data.Finset.Grade
+public import Mathlib.Data.Finset.Pairwise
+public import Mathlib.Dynamics.Newton
+public import Mathlib.GroupTheory.Perm.DomMulAct
+public import Mathlib.Order.Extension.Linear
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.AdicCompletion.Topology
+public import Mathlib.RingTheory.GradedAlgebra.RingHom
+public import Mathlib.RingTheory.Noetherian.OfPrime
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.Tactic.Ring.NamePowerVars
+public import TauCeti.Algebra.Algebra.Hom.Pi
+public import TauCeti.Algebra.AlgebraicGroup.Smooth.BaseChange
+public import TauCeti.Algebra.BigOperators.Finset.Filter
+public import TauCeti.Algebra.BigOperators.Finset.Powerset
+public import TauCeti.Algebra.BigOperators.Finset.Range
+public import TauCeti.Algebra.BigOperators.Intervals
+public import TauCeti.Algebra.BigOperators.Ring.Finset
+public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.Morphism
+public import TauCeti.Algebra.Coalgebra.Subcomodule.PointsAction
+public import TauCeti.Algebra.MvPolynomial.Degrees
+public import TauCeti.Algebra.MvPolynomial.Fin.Three
+public import TauCeti.Algebra.MvPolynomial.Fin.Two
+public import TauCeti.Algebra.MvPolynomial.Rename
+public import TauCeti.Algebra.Order.Antidiag.Finsupp.Equiv
+public import TauCeti.Algebra.Order.Antidiag.Finsupp.Multiples
+public import TauCeti.Algebra.Order.BigOperators.Fin
+public import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import TauCeti.Algebra.Order.GroupWithZero.Basic
+public import TauCeti.Algebra.Polynomial.BigOperators
+public import TauCeti.Algebra.Polynomial.Div
+public import TauCeti.Algebra.Polynomial.DivX
+public import TauCeti.Algebra.Polynomial.Eval.Degree
+public import TauCeti.Algebra.Polynomial.LinearFactor.Basic
+public import TauCeti.Algebra.Polynomial.QDerivative
+public import TauCeti.Algebra.Polynomial.Taylor
+public import TauCeti.Algebra.Ring.GeomSum
+public import TauCeti.Algebra.Ring.Parity
+public import TauCeti.CategoryTheory.EqToHom
+public import TauCeti.Data.Finset.Basic
+public import TauCeti.Data.Finset.Card
+public import TauCeti.Data.Finsupp.Fin
+public import TauCeti.Data.Finsupp.Sigma
+public import TauCeti.Data.Fintype.Card.Embedding
+public import TauCeti.Data.Nat.Choose.Bounds
+public import TauCeti.Data.Nat.Choose.Cast
+public import TauCeti.Data.Set.PowersetCard
+public import TauCeti.LinearAlgebra.Charpoly.Nilpotent
+public import TauCeti.LinearAlgebra.Eigenspace.Commute
+public import TauCeti.LinearAlgebra.Eigenspace.Unipotent
+public import TauCeti.LinearAlgebra.End.Nilpotent.Basic
+public import TauCeti.LinearAlgebra.GeneralLinearGroup.Basic
+public import TauCeti.LinearAlgebra.LinearMap.BaseChange
+public import TauCeti.LinearAlgebra.Matrix.Charpoly.Adjugate
+public import TauCeti.LinearAlgebra.Matrix.Determinant.Pencil
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
+public import TauCeti.LinearAlgebra.Matrix.Polynomial.Basic
+public import TauCeti.LinearAlgebra.Matrix.ToLin
+public import TauCeti.LinearAlgebra.Matrix.Triangular.VanishesBelow
+public import TauCeti.LinearAlgebra.Prod
+public import TauCeti.LinearAlgebra.Span.Basic
+public import TauCeti.Logic.Equiv.Fin.Rotate
+public import TauCeti.Order.Fin.Tuple
+public import TauCeti.Order.Preorder.Finite
+public import TauCeti.RingTheory.Adjoin.Unit
+public import TauCeti.RingTheory.GradedAlgebra.Basic
+public import TauCeti.RingTheory.Ideal.Quotient.Coprime
+public import TauCeti.RingTheory.MvPolynomial.Initial.Weight
+public import TauCeti.RingTheory.MvPowerSeries.Order
+public import TauCeti.RingTheory.MvPowerSeries.Rename
+public import TauCeti.RingTheory.Nilpotent.Pi
+public import TauCeti.RingTheory.Polynomial.Opposites
+public import TauCeti.RingTheory.Polynomial.Truncated.Basic
+public import TauCeti.RingTheory.PowerSeries.Basic
+public import TauCeti.RingTheory.PowerSeries.Evaluation
+public import TauCeti.RingTheory.PowerSeries.Jacobson
+public import TauCeti.RingTheory.PowerSeries.Order
+public import TauCeti.RingTheory.PowerSeries.Trunc
+public import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+public import TauCeti.Topology.Discrete
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
 
 /-!
 # The general linear group is reductive
@@ -32,6 +121,8 @@ geometric fibre of `GL_n` over `K` is `GL_n` over `K̄`.
 * J. S. Milne, *Algebraic Groups* (2017), Example 19.18 and §19.b.
 * T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §7.6.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.GLn
@@ -130,10 +221,12 @@ variable (L : Type u) [Field L] (n : ℕ)
 /-- **A normal smooth closed subgroup of `GL_n` whose points over an algebraic closure are
 unipotent is trivial.** -/
 theorem Reductive.of_isNormal_of_smoothUnipotent
-    (I : HopfIdeal L (finiteTypeCoordinateHopfAlgebra L n)) (hI : I.IsNormal)
+    (I : HopfIdeal L (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n)))
+    (hI : I.IsNormal)
     (hU : smoothUnipotentCommHopfAlgProperty L
-      (FiniteTypeCommHopfAlgCat.quotient (finiteTypeCoordinateHopfAlgebra L n) I)) :
-    I = HopfIdeal.augmentation L (finiteTypeCoordinateHopfAlgebra L n) := by
+      (FiniteTypeCommHopfAlgCat.quotient
+        (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n)) I)) :
+    I = HopfIdeal.augmentation L (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n)) := by
   obtain ⟨hsmooth, hunip⟩ := (smoothUnipotentCommHopfAlgProperty_iff L _).mp hU
   let F := AlgebraicClosure L
   let I' : HopfIdeal L (coordinateHopfAlgebra L n) := I
@@ -174,7 +267,7 @@ end Normal
 
 /-- **The general linear group is reductive over every field.** -/
 theorem reductive (K : Type u) [Field K] (n : ℕ) :
-    reductiveCommHopfAlgProperty K (finiteTypeCoordinateHopfAlgebra K n) := by
+    reductiveCommHopfAlgProperty K (FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n)) := by
   apply reductiveCommHopfAlgProperty_of_geometricFiber_iso K _
     (finiteTypeCoordinateHopfAlgebra (AlgebraicClosure K) n) (smooth K n)
     (geometricallyConnected K n)

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeValueGroup
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeValueGroup
 
 /-! # The three value lattices of a solution carrying a label -/
+
+@[expose] public section
 
 namespace Counting
 

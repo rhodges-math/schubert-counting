@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsStabilizerCore
+module
+
+public import SchubertCounting.Paper.CountingChartsStabilizerCore
 
 /-!
 # The suffix at a selected exchange
@@ -12,6 +14,8 @@ the right of `s_i` and of the selected ones among them. With the rank criterion 
 (`stabilizer_shear`): `I + E_{i,i+1}(M)` fixes the flag of `F`, for every block `M` and every choice
 of invertible parameters, over every stably finite ring of blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

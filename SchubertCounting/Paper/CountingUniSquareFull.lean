@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareData
-import SchubertCounting.Paper.CountingCyclicKernel
+module
+
+public import SchubertCounting.Paper.CountingUniSquareData
+public import SchubertCounting.Paper.CountingCyclicKernel
 
 /-! # The universal tuple preserves invertibility ((iii) ⇒ (ii) of Proposition 7.40)
 
@@ -12,6 +14,8 @@ For the choices `D` of Construction 7.36:
 * `UniSquareData.tuple_of_rect`: if `A_rect(H)` is injective over `𝔅_F`, then `A(T)` is
   invertible over `𝔅`, by Lemma 7.27, the normalization and Lemma 7.35.
 -/
+
+@[expose] public section
 
 namespace Counting
 

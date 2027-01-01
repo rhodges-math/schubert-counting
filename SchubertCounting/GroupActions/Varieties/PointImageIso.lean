@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.Factorization
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
-import SchubertCounting.GroupActions.Varieties.OpenPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.Factorization
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
 
 /-! # Isomorphisms determined by rational images
 
@@ -18,6 +20,8 @@ factor uniquely through each other and give an isomorphism over the ambient vari
 
 * `GroupActions.Variety.pointImageIso`: the isomorphism between equal reduced images.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

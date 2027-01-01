@@ -1,6 +1,39 @@
-import SchubertCounting.Paper.CountingGaussTransferSeriesVal
-import SchubertCounting.SkewFields.WordsGroup
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSeriesVal
+public import SchubertCounting.SkewFields.WordsGroup
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-! # Determinant value at a full leading coefficient
 
@@ -8,6 +41,8 @@ A scalar shift makes a matrix integral. If its leading coefficient is full,
 the reduction of the shifted determinant is nonzero. The determinant value
 then equals the entry value times the matrix size.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -20,7 +55,8 @@ variable {Γ K n : Type*} [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid
 
 local notation "L" => MNSeries (Multiplicative Γ) K
 
-private abbrev seriesCommRing (Γ K : Type*) [AddCommGroup Γ] [LinearOrder Γ]
+/-- The series ring `MNSeries (Multiplicative Γ) K` over a field `K`, as a commutative ring. -/
+abbrev seriesCommRing (Γ K : Type*) [AddCommGroup Γ] [LinearOrder Γ]
     [IsOrderedAddMonoid Γ] [Field K] : CommRing (MNSeries (Multiplicative Γ) K) :=
   { (inferInstance : Ring (MNSeries (Multiplicative Γ) K)) with
     mul_comm := MNSeries.mul_comm_of_comm }

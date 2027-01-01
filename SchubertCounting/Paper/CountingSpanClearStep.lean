@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingSpanClear
-import Mathlib.LinearAlgebra.Span.Defs
+module
+
+public import SchubertCounting.Paper.CountingSpanClear
+public import Mathlib.LinearAlgebra.Span.Defs
 
 /-! # One row elimination step
 
 Adjoining a row to the preceding space adds the leading column of its cleared representative.
 The updated projection can be computed from the old projection by clearing that new column.
 -/
+
+@[expose] public section
 
 namespace Counting
 

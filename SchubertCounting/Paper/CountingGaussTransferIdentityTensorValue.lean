@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferAnchorRowMin
-import SchubertCounting.Paper.CountingGaussTransferBlockLimit
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferAnchorRowMin
+public import SchubertCounting.Paper.CountingGaussTransferBlockLimit
 
 /-! The identity tensor graph has the scalar graph minimum in each split entry. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

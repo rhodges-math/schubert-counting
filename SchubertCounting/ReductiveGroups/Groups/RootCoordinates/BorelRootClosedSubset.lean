@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductSupport
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCharHeights
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductLinearCoeffs
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductSupport
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCharHeights
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductLinearCoeffs
 
 /-!
 # Borel Root Closed Subset
@@ -15,6 +17,8 @@ logarithm has dual root coordinates supported on `S` are exactly the ordered
 products of the root Ga points indexed by `S`, in any order, with unique
 parameters. -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups
 
@@ -25,12 +29,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- K-points of the original Ga-only Borel subgroup. -/
 abbrev borelRootUnipotentPoints (J : HopfIdeal K B) (π : B →ₐc[K] MonoidAlgebra K M)
@@ -175,7 +173,7 @@ theorem exists_borelRootSubset_polynomialEquiv
     rw [hej, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hij : i = j
     · subst hij; simp
-    · have hne : j.val ≠ i.val := fun h => hij (Subtype.ext h).symm
+    · have hne : i.val ≠ j.val := fun h => hij (Subtype.ext h)
       simp [hij, hne]
   exact ⟨positiveWeightPolynomialAlgEquiv (fun j : S => d j.val) (fun j => hd _) p hw hlinear,
     fun i => positiveWeightPolynomialAlgEquiv_X _ _ _ _ _ i⟩

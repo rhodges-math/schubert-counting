@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestOrder
-import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
-import SchubertCounting.SchubertGeometry.Parabolics.BruhatClosure
-import SchubertCounting.SchubertGeometry.Parabolics.Order
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestOrder
+public import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
+public import SchubertCounting.SchubertGeometry.Parabolics.BruhatClosure
+public import SchubertCounting.SchubertGeometry.Parabolics.Order
 
 /-! # The upper cells of opposite Schubert varieties
 
 Longest translation carries opposite Borel orbits to ordinary Borel orbits.
 The resulting homeomorphism transports orbit closures and reverses their Bruhat indices.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups Topology
 namespace SchubertGeometry

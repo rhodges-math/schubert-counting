@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAdmissible
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-! # The anchor system in blocks and the response maps
 
@@ -23,6 +25,8 @@ e.col}` (`blockOut`).
   source `anchorSq⁻¹ β` solves the anchor equations and its target is `respMap β`;
   `eq_respSource`: it is the only solution; `map_respMap`: `Φ` commutes with ring maps.
 -/
+
+@[expose] public section
 
 namespace Counting
 

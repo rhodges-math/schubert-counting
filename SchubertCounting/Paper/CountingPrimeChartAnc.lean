@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeChartVarEq
-import SchubertCounting.Paper.CountingPrimeReaderFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartVarEq
+public import SchubertCounting.Paper.CountingPrimeReaderFP
 
 /-!
 # The matched anchors, computed
@@ -9,6 +11,8 @@ input of a triple and a label, the anchor matched with the allowed position of r
 index of the fixed index of rank `ℓ` of the anchor list (`Counting.PrimeChart.ancPos`,
 `Counting.PrimeChart.ancPos_of`), found by search.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

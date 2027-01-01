@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionGenData
-import SchubertCounting.Paper.CountingRankOptBound
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import SchubertCounting.Paper.CountingCompletionGenData
+public import SchubertCounting.Paper.CountingRankOptBound
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
 # Linear systems realizing matrices
@@ -17,6 +19,8 @@ The constructions:
 * inverses: solve `X z = y` by the bordered square `[[S, -In], [Out, 0]]` (`IsRealized.inv`);
 * constant factors on both sides (`IsRealized.const`) and `X ⊗ I_h` (`IsRealized.kron`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -76,7 +80,7 @@ theorem kronI_mul [Fintype n] (X : Matrix m n R) (Y : Matrix n l R) :
 /-- `I ⊗ I = I`. -/
 theorem kronI_one [DecidableEq m] : kronI h (1 : Matrix m m R) = 1 := by
   ext p q
-  simp only [kronI, one_apply, Prod.ext_iff]
+  simp only [kronI, Matrix.one_apply, Prod.ext_iff]
   by_cases h2 : p.2 = q.2 <;> simp [h2]
 
 /-- `⊗ I` commutes with entrywise maps fixing `0`. -/

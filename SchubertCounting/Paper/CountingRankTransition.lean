@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankMonk
+module
+
+public import SchubertCounting.Paper.CountingRankMonk
 
 /-!
 # The signed Monk transition
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingRankMonk
 Two successive initial sums differ by a single variable. In the difference of
 their Monk operators, only covers incident to that variable survive.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

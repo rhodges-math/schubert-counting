@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingUniversalTupleComputedFraction
-import SchubertCounting.Paper.CountingUniversalTupleComputedSplit
-import SchubertCounting.Paper.CountingUniversalTuplePassiveComputed
-import SchubertCounting.Paper.CountingFixedJoinComputedModelData
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleComputedFraction
+public import SchubertCounting.Paper.CountingUniversalTupleComputedSplit
+public import SchubertCounting.Paper.CountingUniversalTuplePassiveComputed
+public import SchubertCounting.Paper.CountingFixedJoinComputedModelData
 
 /-! # The signed product model for the computed binary tuples -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 
@@ -13,7 +17,8 @@ noncomputable section
 
 attribute [local irreducible] cycS
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance fixedJoinModelCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

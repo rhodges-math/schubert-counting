@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingConsistencyTest
-import SchubertCounting.Paper.CountingPrimeTestDefs
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTest
+public import SchubertCounting.Paper.CountingPrimeTestDefs
 
 /-!
 # The index data of the reading at `θ = 0`, from the codes
@@ -13,6 +15,8 @@ index `i`, the column of `M` of its anchor. All three are read from the anchor l
 * `allowedRank_labelCol`: the column of the anchor of `e` is the number of fixed indices below
   the anchor index of `e` (anchors and columns are matched in order).
 -/
+
+@[expose] public section
 
 namespace Counting
 

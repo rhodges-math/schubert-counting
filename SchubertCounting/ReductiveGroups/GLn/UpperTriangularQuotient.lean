@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
-import Mathlib.RingTheory.Localization.Away.Basic
-import Mathlib.LinearAlgebra.Matrix.MvPolynomial
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
+public import Mathlib.RingTheory.Localization.Away.Basic
+public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 
 /-!
 # The coordinate ring of the upper-triangular subgroup is an integral domain
@@ -25,6 +27,8 @@ domain and is itself an integral domain; geometrically, `B ≅ T × U` is irredu
 * A. Borel, *Linear Algebraic Groups*, 2nd ed. (1991), §10.6.
 * J. S. Milne, *Algebraic Groups* (2017), Example 1.14 and §6.a.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.GLn
@@ -109,7 +113,7 @@ theorem isUnit_det_upperSpecialization : IsUnit (upperSpecialization L n).det :=
   exact IsLocalization.Away.algebraMap_isUnit _
 
 /-- Evaluation of the polynomial coordinates at the generic upper-triangular matrix. -/
-def upperEvalPoly : MatrixMonoid.CoordinateRing L n →ₐ[L] UpperCoordinateRing L n :=
+def upperEvalPoly : MatrixMonoid.CoordinateRing L (Fin n) →ₐ[L] UpperCoordinateRing L n :=
   MvPolynomial.aeval fun ij => upperSpecialization L n ij.1 ij.2
 
 /-- For these parameters,

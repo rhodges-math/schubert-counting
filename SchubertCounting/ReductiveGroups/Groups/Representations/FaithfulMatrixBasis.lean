@@ -1,12 +1,42 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
-import SchubertCounting.ReductiveGroups.Groups.Solvable.GeneratedTriangularSolvability
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.GeneratedTriangularSolvability
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Matrix.Reflection
+public import Mathlib.LinearAlgebra.Matrix.Vec
+public import Mathlib.Logic.Equiv.Embedding
+public import Mathlib.Topology.Algebra.Module.Simple
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import TauCeti.Algebra.Algebra.Subalgebra.Matrix
+public import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+public import TauCeti.Algebra.BigOperators.Finset.Pairs
+public import TauCeti.Algebra.Group.Torsion
+public import TauCeti.Algebra.Star.Basic
+public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+public import TauCeti.LinearAlgebra.Matrix.Congruence
+public import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+public import TauCeti.LinearAlgebra.Matrix.Diagonal
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+public import TauCeti.LinearAlgebra.Matrix.Intertwining
+public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+public import TauCeti.Logic.Equiv.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Faithful Matrix Basis
 
 Changing a faithful coordinate representation to a basis
 preserves faithfulness of the original point group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -21,7 +51,7 @@ variable {K B : Type*} [Field K] [CommRing B] [HopfAlgebra K B] {n : ℕ}
       Function.Injective τ ∧ ∀ g,
         (τ g : Matrix (Fin n) (Fin n) K) =
           LinearMap.toMatrix b b (Matrix.toLin'
-            (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ g) :
+            (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
               Matrix (Fin n) (Fin n) K))
 ```
 -/
@@ -32,11 +62,11 @@ theorem exists_faithful_matrixPoints_in_basis
       Function.Injective τ ∧ ∀ g,
         (τ g : Matrix (Fin n) (Fin n) K) =
           LinearMap.toMatrix b b (Matrix.toLin'
-            (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ g) :
+            (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
               Matrix (Fin n) (Fin n) K)) := by
   obtain ⟨P, hP⟩ := exists_matrixBasisConjugation n b
   let f := (TauCeti.GeneralLinear.pointsMulEquiv (R := K) (A := K) n).toMonoidHom.comp
-    (TauCeti.AlgHom.mapDomain ρ)
+    (BialgHom.mapDomain ρ)
   have hf : Function.Injective f := by
     intro g h hgh
     have hp := (TauCeti.GeneralLinear.pointsMulEquiv (R := K) (A := K) n).injective hgh
@@ -75,7 +105,7 @@ theorem CommonKernelQuotient.borelCandidate_of_matrixBasis
     (htri : ∀ i (p : WithConv (D i →ₐ[K'] K')),
       matrixUpperGap 0 (LinearMap.toMatrix b b (Matrix.toLin'
         (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain ρ
+          (BialgHom.mapDomain ρ
             (toConv (p.ofConv.comp ((f i).hom : H →ₐ[K'] D i)))) :
               Matrix (Fin n) (Fin n) K')))) :
     TauCeti.HopfIdeal.IsBorelCandidate K'

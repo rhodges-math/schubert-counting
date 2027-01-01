@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingProbePairCodeRun
-import SchubertCounting.Paper.CountingProbePairCodeInitEnc
-import SchubertCounting.Paper.CountingProbePairCodeInitFP
-import SchubertCounting.Paper.CountingFixedJoinDetBinarySpec
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeRun
+public import SchubertCounting.Paper.CountingProbePairCodeInitEnc
+public import SchubertCounting.Paper.CountingProbePairCodeInitFP
+public import SchubertCounting.Paper.CountingFixedJoinDetBinarySpec
 
 /-!
 # The run for one block on codes computes `tblRun`
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingFixedJoinDetBinarySpec
 * `runS_enc`: **the coded run is the code of `tblRun`** started from the block of the computed
   inverse.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

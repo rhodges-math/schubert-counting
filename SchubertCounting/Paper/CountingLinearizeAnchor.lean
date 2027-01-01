@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLinearizeVec
-import SchubertCounting.Paper.CountingLinearizeChart
-import SchubertCounting.Paper.CountingLinearizeNumber
+module
+
+public import SchubertCounting.Paper.CountingLinearizeVec
+public import SchubertCounting.Paper.CountingLinearizeChart
+public import SchubertCounting.Paper.CountingLinearizeNumber
 
 /-! # The pencil of `Lin(Σ)` over `Mat_h(K(𝐗, 𝐘)(q))`
 
@@ -17,6 +19,8 @@ the equations as `0, …, t - 1`, the evaluation `A(qZ)` is `qSquare` of `A`.
 * `flatU`, `flatE`: the coordinates of values of the unknowns and of the equations.
 * `qSquare_linCoeffs_mulVec`: `A(qZ)` is the matrix of the left-hand sides of (6.5).
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

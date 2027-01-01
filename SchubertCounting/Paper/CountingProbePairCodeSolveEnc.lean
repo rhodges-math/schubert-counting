@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeSolve
-import SchubertCounting.Paper.CountingJoinCongruenceExactCode
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeSolve
+public import SchubertCounting.Paper.CountingJoinCongruenceExactCode
 
 /-!
 # The coded update of one list computes the update on windows
@@ -12,6 +14,8 @@ over `K`; the coded column solver then returns the code of `tblUpdate`.
 * `tblEntriesS_eq`: a matrix written entry by entry is the code `congruenceMatrixCode`.
 * `tblUpdateS_enc`: **the coded update is the code of `tblUpdate`.**
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValueLatticeFiberRatio
-import SchubertCounting.Paper.CountingValueLatticeHomogeneous
-import SchubertCounting.Paper.CountingValueLatticeTameCoordinates
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeFiberRatio
+public import SchubertCounting.Paper.CountingValueLatticeHomogeneous
+public import SchubertCounting.Paper.CountingValueLatticeTameCoordinates
 
 /-! # The tame torsor after scaling at a chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

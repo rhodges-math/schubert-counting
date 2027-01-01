@@ -1,4 +1,6 @@
-import SchubertCounting.FPPolynomials.Gcd
+module
+
+public import SchubertCounting.FPPolynomials.Gcd
 
 /-!
 # The extended Euclidean algorithm
@@ -18,6 +20,8 @@ deg g`), because `deg q + deg a = deg b` when `q ≠ 0`.
 
 * `FPPolynomials.xRun_spec`: **Bezout coefficients of degree `< N`** from `N` steps.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

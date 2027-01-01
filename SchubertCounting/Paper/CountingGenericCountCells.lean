@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingGenericCountField
-import SchubertCounting.Paper.CountingGenericCountLength
-import SchubertCounting.Paper.CountingGenericCountOrbits
-import SchubertCounting.SchubertIntersections.Coefficient
-import SchubertCounting.SchubertIntersections.CellNormalForm
+module
+
+public import SchubertCounting.Paper.CountingGenericCountField
+public import SchubertCounting.Paper.CountingGenericCountLength
+public import SchubertCounting.Paper.CountingGenericCountOrbits
+public import SchubertCounting.SchubertIntersections.Coefficient
+public import SchubertCounting.SchubertIntersections.CellNormalForm
 
 /-!
 # Points of the intersection and solutions of (2.7)
@@ -17,6 +19,8 @@ variety of the proof of Proposition 2.6, and the left factor `k ∈ B⁺` preser
 * `isPairSolution_of_cell`: such a point gives a solution of (2.7) at `T`.
 * `mem_intersection_of_solution`: a solution of (2.7) at `T` gives a point `k F E•`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

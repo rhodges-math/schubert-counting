@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.Points
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
 
 /-! # Right translations of a group variety
 
@@ -13,6 +15,8 @@ Its map on rational points is right multiplication in the rational-point group.
 
 * `GroupActions.rightTranslation_points`: the rational-point multiplication formula.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj

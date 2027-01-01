@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferSplitSeries
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSplitSeries
 
 /-!
 # Projecting the split leading valuation
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingGaussTransferSplitSeries
 Taking the primary part of a leading series value commutes with the least
 entry comparison after a faithful coefficient splitting.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

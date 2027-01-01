@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathQuotient
-import SchubertCounting.Paper.CountingCoeffPathTensorBorder
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathQuotient
+public import SchubertCounting.Paper.CountingCoeffPathTensorBorder
 
 /-!
 # Intertwining over the free letters and at tensor points
@@ -8,6 +10,8 @@ A coefficientwise intertwining equation persists under generic and tensor evalua
 On tensor copy blocks the repeated inclusion or projection acts on the original state
 indices, giving the pathwise equation used for restriction and quotient.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
 
 /-!
 # Original coordinate generators under the free-sheaf comparison
@@ -7,6 +9,8 @@ The comparison with a free sheaf respects each original summand map, not
 merely its abstract isomorphism class. These identities are used to compare
 matrix quotient maps after scheme restriction and base change.
 -/
+
+@[expose] public section
 
 noncomputable section
 

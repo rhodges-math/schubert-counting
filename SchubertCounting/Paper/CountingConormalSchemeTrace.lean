@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingConormalGlobal
+module
+
+public import SchubertCounting.Paper.CountingConormalGlobal
 
 /-! # The global conormal scheme in the trace-pairing realization -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -90,7 +94,7 @@ theorem conormalScheme_trace_locus (E : ι → CompleteFlag K n) (C : ι → End
     have h : F.toFieldFlag = E a := hE a
     exact (RingFlag.ofFieldFlag_toFieldFlag F).symm.trans (congrArg RingFlag.ofFieldFlag h)
   have hMat (a : ι) : conormalChartMatrix w x a = LinearMap.toMatrix' (C a) := by
-    rw [← hC a, LinearMap.toMatrix'_toLin']
+    rw [← hC a, Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin]
     rfl
   rw [← funext hFlag, ← funext hMat, conormalAmbientPoint_chart]
   change (∃ p, p ≫ conormalSchemeι (ι := ι) (n := n) k =

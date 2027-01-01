@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationFibreCorrespondence
-import SchubertCounting.Permanents.OrientationWireFormulaRead
+module
+
+public import SchubertCounting.Permanents.OrientationFibreCorrespondence
+public import SchubertCounting.Permanents.OrientationWireFormulaRead
 
 /-! # Decoding finite padded variable-pair addresses
 
 The sum selector has exactly one containing variable block. On a canonical formula wire its
 prefixes equal the finite offsets, so the variable and within-fibre rank are recovered exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

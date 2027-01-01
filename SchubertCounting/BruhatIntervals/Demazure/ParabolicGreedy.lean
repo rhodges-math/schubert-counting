@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Demazure.Greedy
-import SchubertCounting.BruhatIntervals.Demazure.GreedyOrder
+module
+
+public import SchubertCounting.BruhatIntervals.Demazure.Greedy
+public import SchubertCounting.BruhatIntervals.Demazure.GreedyOrder
 
 /-!
 # Greedy subexpressions on parabolic indices
@@ -22,6 +24,8 @@ word, including the positions discarded before taking the Demazure product.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 2.2 and 2.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

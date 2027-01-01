@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferences
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferences
+public import Mathlib.GroupTheory.Perm.Sign
 
 /-! # Adjacent simple roots and their long root
 
@@ -7,6 +9,8 @@ Consecutive adjacent positions determine three positive roots. Variable
 swaps permute or negate these roots, and their Vandermonde product is
 nonzero in the integral polynomial ring.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

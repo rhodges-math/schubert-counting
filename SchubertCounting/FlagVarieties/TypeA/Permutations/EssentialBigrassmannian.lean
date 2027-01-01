@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCovers
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCovers
 
 /-!
 # Essential permutations are bigrassmannian
@@ -8,6 +10,8 @@ rank-matrix model developed in this project.  The proof first shows that an
 essential permutation has a unique right descent.  A value-swapping version
 of the same argument gives a unique descent of its inverse.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

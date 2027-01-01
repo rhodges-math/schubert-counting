@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Words.Positions
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Positions
 
 /-! # Positive distinguished subexpressions
 
@@ -16,6 +18,8 @@ every element below the product of a fixed reduced word.
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Representation Theory 8
   (2004), 212–242, Lemma 3.5.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

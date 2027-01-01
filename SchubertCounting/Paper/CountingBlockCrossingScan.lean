@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockHighScan
+module
+
+public import SchubertCounting.Paper.CountingBlockHighScan
 
 /-! # Backwards scan across a block boundary -/
+
+@[expose] public section
 
 namespace Counting
 

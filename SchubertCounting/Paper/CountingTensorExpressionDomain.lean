@@ -1,12 +1,16 @@
-import SchubertCounting.Paper.CountingTensorPencilFull
-import SchubertCounting.Paper.CountingRankOptFormula
-import SchubertCounting.SkewFields.FreeExtensionCoordinates
+module
+
+public import SchubertCounting.Paper.CountingTensorPencilFull
+public import SchubertCounting.Paper.CountingRankOptFormula
+public import SchubertCounting.SkewFields.FreeExtensionCoordinates
 
 /-! # Definedness of rational expressions at two-group tensor points
 
 Invertibility of the affine systems for inverse nodes gives the relation
 between concrete division-ring evaluation and generic tensor evaluation.
 -/
+
+@[expose] public section
 
 namespace Counting
 

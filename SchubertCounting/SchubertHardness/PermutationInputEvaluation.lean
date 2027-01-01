@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.CanonicalWordEvaluation
+module
+
+public import SchubertCounting.SchubertHardness.CanonicalWordEvaluation
 
 /-!
 # Canonical words derived from validated input lists
@@ -6,6 +8,8 @@ import SchubertCounting.SchubertHardness.CanonicalWordEvaluation
 The first two word permutations reverse the values of the input permutation. The third uses
 the input values directly. All lengths and word labels are provided by the neutral FP parser.
 -/
+
+@[expose] public section
 
 noncomputable section
 

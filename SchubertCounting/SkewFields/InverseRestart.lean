@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseSeries
+module
+
+public import SchubertCounting.SkewFields.InverseSeries
 
 /-! # Concatenating factors: the restart representation
 
@@ -14,6 +16,8 @@ entry spells a word of product greater than the identity. A walk for `N` either 
 pieces, and a walk for `M` from a nonzero start (`SkewFields.LinRep.restart_walk`); a closed
 walk of the second kind is a conjugate of a product of pieces.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -35,7 +39,7 @@ theorem restart_edge {x y : σ} {ℓ : ι × Bool} (h : R.restart.Edge x ℓ y) 
   push Not at hn
   apply h
   change (R.trans ℓ * (1 + vecMulVec R.term R.start)) x y = 0
-  rw [mul_add, mul_one, add_apply, mul_apply]
+  rw [mul_add, mul_one, Matrix.add_apply, Matrix.mul_apply]
   have h₀ : R.trans ℓ x y = 0 := not_not.mp hn.1
   rw [h₀, zero_add]
   refine Finset.sum_eq_zero fun m _ => ?_

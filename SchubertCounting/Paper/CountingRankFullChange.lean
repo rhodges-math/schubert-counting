@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFullSpec
-import SchubertCounting.Paper.CountingRankOptFormula
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.Paper.CountingRankFullSpec
+public import SchubertCounting.Paper.CountingRankOptFormula
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-!
 # The change of the optimum, from evaluation at generic matrices
@@ -19,6 +21,8 @@ weight bound and divide by the common size. The initial columns have no effect o
 * `changeOptimum_of_finiteValues`: **the change of the optimum** (`ChangeOptimum`), with the
   maximum normalized rank from `secondRank_holds`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

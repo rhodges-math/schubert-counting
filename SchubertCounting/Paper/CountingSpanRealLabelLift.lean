@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanRealLabelEval
-import SchubertCounting.Paper.CountingSpanChartDescent
-import SchubertCounting.Paper.CountingSpanResidueCongruence
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabelEval
+public import SchubertCounting.Paper.CountingSpanChartDescent
+public import SchubertCounting.Paper.CountingSpanResidueCongruence
 
 /-! # Unique real-valued lifts of the residue torus roots -/
+
+@[expose] public section
 
 namespace Counting
 

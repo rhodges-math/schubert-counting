@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Variety
-import SchubertCounting.SchubertGeometry.FlagVariety.QuotientOpen
-import SchubertCounting.GroupActions.Varieties.OpenPointMaps
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Variety
+public import SchubertCounting.SchubertGeometry.FlagVariety.QuotientOpen
+public import SchubertCounting.GroupActions.Varieties.OpenPointMaps
 
 /-! # The topology of rational flag points
 
 The Borel-coset point equivalence identifies the quotient and scheme Zariski topologies.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 
@@ -21,13 +25,15 @@ private theorem quotientPoints_comp :
         GroupActions.reductivePointsHomeomorph G :=
   funext (fun g => (flagQuotientMorphism_points G g).symm)
 
-private theorem flagPointsContinuous : Continuous (flagVarietyPointsEquiv G) := by
+/-- The identification of Borel cosets with flag variety points is continuous. -/
+theorem flagPointsContinuous : Continuous (flagVarietyPointsEquiv G) := by
   apply (flagProjection_quotientMap G).continuous_iff.mpr
   rw [quotientPoints_comp]
   exact (GroupActions.Variety.continuous_mapPoints (flagQuotientMorphism G)).comp
     (GroupActions.reductivePointsHomeomorph G).continuous
 
-private theorem flagPointsOpen : IsOpenMap (flagVarietyPointsEquiv G) := by
+/-- The identification of Borel cosets with flag variety points is an open map. -/
+theorem flagPointsOpen : IsOpenMap (flagVarietyPointsEquiv G) := by
   apply IsOpenMap.of_comp (continuous_flagProjection G) (flagProjection_surjective G)
   rw [quotientPoints_comp]
   exact (GroupActions.Variety.isOpenMap_mapPoints (flagQuotientMorphism G)

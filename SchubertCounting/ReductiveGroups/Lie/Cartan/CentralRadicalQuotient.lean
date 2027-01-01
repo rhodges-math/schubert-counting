@@ -1,6 +1,53 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RadicalQuotient
-import Mathlib.Algebra.Lie.CartanCriterion
-import Mathlib.Algebra.Lie.Extension
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RadicalQuotient
+public import Mathlib.Algebra.Lie.CartanCriterion
+public import Mathlib.Algebra.Lie.Extension
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.DirectSum.LinearMap
+public import Mathlib.Algebra.Divisibility.Prod
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Lie.AdjointAction.JordanChevalley
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Dynamics.Newton
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Eigenspace.Matrix
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.PID
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Artinian.Instances
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # Central Radical Quotient
@@ -8,6 +55,8 @@ import Mathlib.Algebra.Lie.Extension
 The center quotient of a finite-dimensional reductive Lie algebra:
 Killing on the quotient and a central extension with middle exactly the
 original Lie algebra.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

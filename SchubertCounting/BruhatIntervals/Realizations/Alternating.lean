@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Realizations.Roots
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Roots
 
 /-!
 # Alternating words acting on simple roots
@@ -24,6 +26,8 @@ where a coefficient vanishes. Exponent zero uses their evaluation at two.
   Lemma 4.2.4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals
 
 open Polynomial.Chebyshev
@@ -47,7 +51,8 @@ private theorem chebyshev_s_nonneg (m : ℕ) (k : ℤ) (hm : 3 ≤ m)
     nlinarith [Real.pi_pos]
   have heval := S_two_mul_real_cos (2 * Real.pi / (m : ℝ)) k
   have hsin := Real.sin_nonneg_of_nonneg_of_le_pi hangle0 hanglepi
-  exact nonneg_of_mul_nonneg_left (heval ▸ hsin) hsinpos
+  rw [← heval] at hsin
+  exact nonneg_of_mul_nonneg_left hsin hsinpos
 
 private theorem chebyshev_sum_sin (m r : ℕ) :
     ((S ℝ (r : ℤ)).eval (2 * Real.cos (2 * Real.pi / (m : ℝ))) +

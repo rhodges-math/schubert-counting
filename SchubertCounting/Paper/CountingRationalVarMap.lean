@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCyclicFixedField
+module
+
+public import SchubertCounting.Paper.CountingCyclicFixedField
 
 /-! # Change of coefficient field for rational functions and cyclic rotations -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueMonomial
+module
+
+public import SchubertCounting.Paper.CountingResidueMonomial
 
 /-! # Evaluating and reducing scaled incidence equations -/
+
+@[expose] public section
 
 namespace Counting
 

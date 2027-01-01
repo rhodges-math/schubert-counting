@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafOrderedSections
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafOrderedSections
 
 /-!
 # Sheaf frame coordinates and their common-unit transitions
@@ -8,6 +10,8 @@ sections in a local sheaf frame. Restricting the sheaf frame
 restricts those coefficients. Two such frames on an intersection differ
 by a common unit of its ring of sections.
 -/
+
+@[expose] public section
 
 noncomputable section
 

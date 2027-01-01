@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingPrimeCost
+module
+
+public import SchubertCounting.Paper.CountingPrimeCost
 
 /-!
 # Bit bounds for the integer costs
 
 The bounds on Cramer's-rule digits give bit budgets for the radix and for both cost vectors.
 -/
+
+@[expose] public section
 
 namespace Counting
 

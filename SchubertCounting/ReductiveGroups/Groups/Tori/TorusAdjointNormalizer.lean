@@ -1,15 +1,20 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusTangentContainment
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectPoint
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusTangentContainment
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectPoint
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Torus Adjoint Normalizer
 
 A point preserving the tangent of a fixed split torus
 also preserves its defining Hopf ideal. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -79,7 +84,7 @@ theorem TorusIdeal.iff_of_adjoint_tangent_bijective
     intro t
     obtain ⟨u, hu⟩ := honto t
     have heq : affineGroupAdjointRepresentation g⁻¹ (t : 𝔤) = (u : 𝔤) := by
-      rw [← hu, ← Module.End.mul_apply, ← map_mul]
+      rw [← hu, ← mul_apply_eq_comp, ← map_mul]
       simp
     rw [heq]
     exact u.property

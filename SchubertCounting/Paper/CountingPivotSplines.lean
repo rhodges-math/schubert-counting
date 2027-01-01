@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
-import SchubertCounting.Paper.CountingTriangleLatticePivots
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
+public import SchubertCounting.Paper.CountingTriangleLatticePivots
 
 /-! # Pivot valuations as splines on the permutohedral graph
 
@@ -12,6 +14,8 @@ coefficient vectors by `c ↦ c ∘ σ⁻¹`, and the dot action is
 increments of an exchange, in the form `(s_ij · ρ_A)(π) - ρ_A(π) = ξ (t_i - t_j)` and
 `ρ_A(π) - ρ_A(π') = η (t_i - t_j)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

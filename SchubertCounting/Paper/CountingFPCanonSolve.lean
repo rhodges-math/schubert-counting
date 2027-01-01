@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWord
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
 
 /-!
 # Span tests by Gauss–Jordan elimination
@@ -10,6 +12,8 @@ it is set exactly when the system is solvable (`Counting.CanonFP.solvB_enc`), an
 whose columns are the vectors is solvable exactly when the right side is in their span
 (`Counting.CanonFP.exists_solves_iff_mem_span`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

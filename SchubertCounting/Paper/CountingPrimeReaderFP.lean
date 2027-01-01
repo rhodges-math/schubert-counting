@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeReader
-import SchubertCounting.Paper.CountingPrimeReadCodeFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeReader
+public import SchubertCounting.Paper.CountingPrimeReadCodeFP
 
 /-!
 # The reading at `θ = 0` in polynomial time
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingPrimeReadCodeFP
 quantifier over unary bounds of polynomial-time tests on the codes), as needed
 for the reading at `θ = 0` in polynomial time (`PrimeReadFP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

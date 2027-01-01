@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschDeodhar
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschDeodhar
 
 /-! # The Marsh–Rietsch map is polynomial with a regular inverse (Construction 2.22)
 
@@ -17,6 +19,8 @@ given by formulas:
 
 Positions `j` and letters are counted from `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSpanChartUpperStep
-import SchubertCounting.Paper.CountingSpanChartOmission
-import SchubertCounting.Paper.CountingSpanChartWord
-import SchubertCounting.Paper.CountingChartsInverseRead
+module
+
+public import SchubertCounting.Paper.CountingSpanChartUpperStep
+public import SchubertCounting.Paper.CountingSpanChartOmission
+public import SchubertCounting.Paper.CountingSpanChartWord
+public import SchubertCounting.Paper.CountingChartsInverseRead
 
 /-! # The upper form with an integral triangular tensor -/
+
+@[expose] public section
 
 namespace Counting
 

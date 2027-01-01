@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFormulaMain
-import SchubertCounting.Paper.CountingGenericThirdChart
-import SchubertCounting.SeriesFields.Transfer
+module
+
+public import SchubertCounting.Paper.CountingFormulaMain
+public import SchubertCounting.Paper.CountingGenericThirdChart
+public import SchubertCounting.SeriesFields.Transfer
 
 /-!
 # Vanishing off the Bruhat comparisons (§2.2)
@@ -13,6 +15,8 @@ and left multiplication by `w₀` reverses Bruhat order, so `c^w_{u,v} = 0` unle
   independent over a given countable field (the transfer of the monomial target `s^ω`).
 * `schubertCoefficient_eq_zero_of_not_le`: the vanishing, for a balanced triple.
 -/
+
+@[expose] public section
 
 namespace Counting
 

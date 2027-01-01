@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafRestrictionComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafRestrictionComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
 
 /-!
 # Canonical free-sheaf restriction coherence
@@ -8,6 +10,8 @@ The unit comparison respects composition of open immersions, using the
 composition formula for the structure sheaf's `appIso`. Preserved coproduct generators
 then give the same coherence for every original finite coordinate free sheaf.
 -/
+
+@[expose] public section
 
 noncomputable section
 

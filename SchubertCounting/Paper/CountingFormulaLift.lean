@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaLiftData
-import SchubertCounting.Paper.CountingPuiseux
+module
+
+public import SchubertCounting.Paper.CountingFormulaLiftData
+public import SchubertCounting.Paper.CountingPuiseux
 
 /-!
 # The `|det 𝓔|` solutions of a consistent label (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ reduced equations, each lifting uniquely by Hensel lifting since the Jacobian th
 invertible; and there are `|det 𝓔|` of those (`card_torusZeros`).
 * `card_labelSolutions`: the chart solutions with values `W` are `|det 𝓔|` in number.
 -/
+
+@[expose] public section
 
 namespace Counting
 

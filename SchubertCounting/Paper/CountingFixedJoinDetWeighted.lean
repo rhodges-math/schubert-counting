@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinDetGeneric
-import SchubertCounting.Paper.CountingFixedJoinDetRankGap
-import SchubertCounting.Paper.CountingFixedJoinDetSwap
-import SchubertCounting.Paper.CountingOrderPriceCentralFullness
-import SchubertCounting.Paper.CountingOrderSignedMinimum
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetGeneric
+public import SchubertCounting.Paper.CountingFixedJoinDetRankGap
+public import SchubertCounting.Paper.CountingFixedJoinDetSwap
+public import SchubertCounting.Paper.CountingOrderPriceCentralFullness
+public import SchubertCounting.Paper.CountingOrderSignedMinimum
 
 /-! # Signed determinant correctness and the ordinary substitution minimum -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

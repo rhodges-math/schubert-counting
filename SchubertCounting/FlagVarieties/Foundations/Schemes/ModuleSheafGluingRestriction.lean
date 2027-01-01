@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingQuotient
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingQuotient
 
 /-!
 # Supplying overlap transitions on the open subschemes
@@ -7,6 +9,8 @@ The over-site comparison of sections agrees with scheme-module restriction.
 The canonical site equivalence transports transition isomorphisms together
 with their common-source identities.
 -/
+
+@[expose] public section
 
 noncomputable section
 

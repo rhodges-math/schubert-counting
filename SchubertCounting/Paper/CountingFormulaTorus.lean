@@ -1,5 +1,7 @@
-import SchubertCounting.TorusEquations.Main
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.TorusEquations.Main
+public import SchubertCounting.SeriesFields.Main
 
 /-!
 # The reduced equations on the torus (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ nonzero constants, i.e. `r^{α_k} = A_k / B_k` with `α_k = γ_k - β_k` the row
 * `isUnit_det_jacobianAt`: at each solution the Jacobian is `-diag(A r^β) 𝓔 diag(r)⁻¹`, so it is
   invertible ("the logarithmic Jacobian is `𝓔` up to invertible row scalings").
 -/
+
+@[expose] public section
 
 namespace Counting
 

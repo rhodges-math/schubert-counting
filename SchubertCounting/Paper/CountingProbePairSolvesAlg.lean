@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairSolves
-import SchubertCounting.Paper.CountingProbePairBlocksSetup
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolves
+public import SchubertCounting.Paper.CountingProbePairBlocksSetup
 
 /-! # The division algebra `E` of the proof of Lemma 8.29 as a split algebra of letters
 
@@ -15,6 +17,8 @@ applies with `E = R.E`.
 * `two_solves_column_alg`, `two_solves_row_alg`: **Lemma 8.31** at `S_Y` with `E = R.E`.
 -/
 
+@[expose] public section
+
 namespace Counting.ProbePair
 
 open Matrix SkewFields FixedJoin Preserve BitStep CentralMultivar
@@ -23,12 +27,15 @@ noncomputable section
 
 variable {K : Type} [Field K] {mF mG h : ℕ}
 
-private def secondPoly (K : Type) [Field K] (mF mG h : ℕ) :
+/-- The map `K[𝖸] → K(𝖷, 𝖸)` sending each entry of the generic matrices `𝖸_j` to the
+corresponding variable of the second group. -/
+def secondPoly (K : Type) [Field K] (mF mG h : ℕ) :
     Polys K (FoldedPassiveVar mG h) →+* TensorGenField K (Fin mF) (Fin mG) h h :=
   (algebraMap (MvPolynomial (TensorVars (Fin mF) (Fin mG) h h) K) _).comp
     (MvPolynomial.rename (R := K) (Sum.inr : FoldedPassiveVar mG h → _)).toRingHom
 
-private theorem secondPoly_injective : Function.Injective (secondPoly K mF mG h) := by
+/-- The map `K[𝖸] → K(𝖷, 𝖸)` of the second group of variables is injective. -/
+theorem secondPoly_injective : Function.Injective (secondPoly K mF mG h) := by
   have h1 := MvPolynomial.rename_injective (R := K) _
     (Sum.inr_injective (α := Fin mF × Fin h × Fin h) (β := FoldedPassiveVar mG h))
   have h2 := IsFractionRing.injective (MvPolynomial (TensorVars (Fin mF) (Fin mG) h h) K)

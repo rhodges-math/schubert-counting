@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingCharTwoGraph
-import SchubertCounting.Paper.CountingCharTwoGraphTranslate
-import SchubertCounting.Paper.CountingGaussTransferAnchor
-import SchubertCounting.Paper.CountingPerturbBoundCompare
-import SchubertCounting.Paper.CountingSpanRealLabels
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGraph
+public import SchubertCounting.Paper.CountingCharTwoGraphTranslate
+public import SchubertCounting.Paper.CountingGaussTransferAnchor
+public import SchubertCounting.Paper.CountingPerturbBoundCompare
+public import SchubertCounting.Paper.CountingSpanRealLabels
 
 /-! # Scalar Cramer values with separate anchor variables -/
+
+@[expose] public section
 
 namespace Counting
 

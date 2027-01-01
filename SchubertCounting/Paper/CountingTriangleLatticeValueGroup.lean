@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeFields
-import SchubertCounting.Paper.CountingTriangleLatticeJoin
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeFields
+public import SchubertCounting.Paper.CountingTriangleLatticeJoin
 
 /-! # The triangle lattice of a solution lies in its value group -/
+
+@[expose] public section
 
 namespace Counting
 

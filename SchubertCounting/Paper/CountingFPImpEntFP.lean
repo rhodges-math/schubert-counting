@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpEnt
-import SchubertCounting.Paper.CountingFPNormRank
+module
+
+public import SchubertCounting.Paper.CountingFPImpEnt
+public import SchubertCounting.Paper.CountingFPNormRank
 
 /-!
 # The chain rank query in polynomial time
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRank
 A chain substitution is assembled entry by entry. The rank algorithm for systems affine in the
 signed letters computes the rank of its chain matrix.
 -/
+
+@[expose] public section
 
 namespace Counting
 

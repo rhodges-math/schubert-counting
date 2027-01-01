@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationUnusedIndex
-import SchubertCounting.Permanents.OrientationWireFormulaRead
+module
+
+public import SchubertCounting.Permanents.OrientationUnusedIndex
+public import SchubertCounting.Permanents.OrientationWireFormulaRead
 
 /-! # Recovering unused variables from the graph wire
 
 Counting zero occurrence fibres agrees with the inherited finite variable order. The bounded
 sum selector therefore recovers precisely the unused variable at each finite address.
 -/
+
+@[expose] public section
 
 noncomputable section
 

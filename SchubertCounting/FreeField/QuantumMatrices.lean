@@ -1,11 +1,94 @@
-import SchubertCounting.FreeField.QuantumSeries
-import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Order.Monoid.Prod
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Group.AddChar
-import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.FreeField.QuantumSeries
+public import Mathlib.Algebra.Algebra.Basic
+public import Mathlib.Algebra.Order.Monoid.Prod
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Group.AddChar
+public import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Group.Subgroup
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Hom.Units
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Asymptotics.Prod
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Connected
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Data.PNat.Prime
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 /-!
 # The Weyl lift of matrices into a division ring of Hahn series
@@ -23,6 +106,8 @@ This file is adapted from OpenAI's Lean proof of the hitting-list theorem for ra
 (github.com/openai/math, `lean/OAI/Computability/RationalHitting/QuantumMatrices.lean`), licensed
 under the Apache License 2.0; see `LICENSE` and `NOTICE.md` in this folder.
 -/
+
+@[expose] public section
 
 namespace FreeField.HahnMatrix
 open HahnSeries Matrix

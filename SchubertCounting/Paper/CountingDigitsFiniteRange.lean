@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDigitsWinRank
-import SchubertCounting.Paper.CountingDigitsWindow
-import SchubertCounting.Paper.CountingDigitsBounded
+module
+
+public import SchubertCounting.Paper.CountingDigitsWinRank
+public import SchubertCounting.Paper.CountingDigitsWindow
+public import SchubertCounting.Paper.CountingDigitsBounded
 
 /-!
 # The least pair in the specified range
@@ -18,6 +20,8 @@ maximizer of `d` for the maps `C_f : E_l → E_l → E_l/W` and `Y = W + ∑_f F
 That the inverse images are lattices is the triangular basis argument for right `𝒪`-closed sets
 between two multiples of `𝒪^s` (`isLattice_of_isWin`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneGateStage
+module
+
+public import SchubertCounting.Permanents.ExactlyOneGateStage
 
 /-! # Encoding exactly-one gates in polynomial time
 
 A width-three clause calls at most two gates. Width and variable fields
 are unary, and the clause-batch scan allocates consecutive fresh indices.
 -/
+
+@[expose] public section
 
 namespace Permanents
 
@@ -34,7 +38,9 @@ private theorem exactOrGate_encode_mem_FP {out : List Bool → ℕ} {x y : List 
   simp only [exactOrGate, CNF.encode_cons, CNF.encode_nil, Clause.encode_cons,
     Clause.encode_nil, List.append_assoc, List.append_nil]
 
-private def scannedExactDisjunction (wire : List Bool) (i n : ℕ) : CNF :=
+/-- The exactly-one encoding of the scanned clause at index `i`, of at most three literals, using
+fresh variables from `n` on. -/
+def scannedExactDisjunction (wire : List Bool) (i n : ℕ) : CNF :=
   let r := cnfClauseLength wire i
   let x := cnfReadLit wire i 0
   let y := cnfReadLit wire i 1

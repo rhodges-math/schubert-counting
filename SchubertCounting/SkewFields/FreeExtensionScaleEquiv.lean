@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.FreeExtensionScale
+module
+
+public import SchubertCounting.SkewFields.FreeExtensionScale
 
 /-!
 # Inverting the rescaling of free letters
@@ -6,6 +8,8 @@ import SchubertCounting.SkewFields.FreeExtensionScale
 A homomorphism from a free extension is determined by the coefficients and
 the letters. Scaling by inverse unit weights inverts the rescaling map.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -98,9 +102,11 @@ variable {k ι κ : Type*} [Field k] [LinearOrder ι] [WellFoundedLT ι]
 
 /-- Rescale the two families of letters independently by ground-field units. -/
 def rescale (u : ι → kˣ) (v : κ → kˣ) : TwoGroupField k ι κ ≃+* TwoGroupField k ι κ :=
-  let f := FreeExtension.rescaleEquiv (RingHom.id k) (fun c x => mul_comm c x) u
-  let g := FreeExtension.rescaleEquiv (FreeExtension.coeffIncl (ι := ι))
-    (fun c x => FreeExtension.coeffIncl_central (ι := ι) (E := k) c (fun a => mul_comm c a) x) v
+  let f : FreeExtension k ι ≃+* FreeExtension k ι :=
+    FreeExtension.rescaleEquiv (RingHom.id k) (fun c x => mul_comm c x) u
+  let g : TwoGroupField k ι κ ≃+* TwoGroupField k ι κ :=
+    FreeExtension.rescaleEquiv (E := FreeExtension k ι) (ι := κ) (FreeExtension.coeffIncl (ι := ι))
+      (fun c x => FreeExtension.coeffIncl_central (ι := ι) (E := k) c (fun a => mul_comm c a) x) v
   (FreeExtension.mapCoeffsEquiv f).trans g
 
 /-- Rescaling fixes the ground field in the two-group division ring. -/

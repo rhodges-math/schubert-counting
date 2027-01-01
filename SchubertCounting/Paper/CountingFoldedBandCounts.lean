@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedCounts
-import SchubertCounting.Paper.CountingFoldedPositions
+module
+
+public import SchubertCounting.Paper.CountingFoldedCounts
+public import SchubertCounting.Paper.CountingFoldedPositions
 
 /-! # Summing the vanishing dimensions in the rectangular test -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertIntersections.MonkPaths
+module
+
+public import SchubertCounting.SchubertIntersections.MonkPaths
 
 /-! # Values along transposition paths
 
 Untouched positions keep their initial values. For a path with disjoint endpoint pairs,
 a used position holds the initial value at its partner.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

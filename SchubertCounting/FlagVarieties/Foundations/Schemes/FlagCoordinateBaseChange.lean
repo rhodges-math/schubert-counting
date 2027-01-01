@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateCoverLocal
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateCoverLocal
 
 /-!
 # Base change of the original coordinate flag
@@ -7,6 +9,8 @@ The steps are the coordinate scalar extensions of the given flag
 quotients. Nesting and endpoints follow from tensor-image functoriality;
 there is no substituted rank-defined flag.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingJoinCongruenceCode
-import SchubertCounting.Paper.CountingFPCanonCancel
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceCode
+public import SchubertCounting.Paper.CountingFPCanonCancel
 
 /-! # The coded solver on matrices with named row and column indices -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

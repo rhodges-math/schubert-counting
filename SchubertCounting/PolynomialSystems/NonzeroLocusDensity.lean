@@ -1,7 +1,11 @@
-import SchubertCounting.PolynomialSystems.NonzeroLocus
-import Mathlib.Topology.Algebra.Module.Cardinality
+module
+
+public import SchubertCounting.PolynomialSystems.NonzeroLocus
+public import Mathlib.Topology.Algebra.Module.Cardinality
 
 /-! # Density of polynomial nonvanishing over the complex numbers -/
+
+@[expose] public section
 
 namespace PolynomialSystems
 

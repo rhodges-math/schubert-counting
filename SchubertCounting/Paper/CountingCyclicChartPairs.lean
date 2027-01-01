@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFormulaSetup
+module
+
+public import SchubertCounting.Paper.CountingFormulaSetup
 
 /-! # The unique chart coordinates of a flag pair -/
+
+@[expose] public section
 
 namespace Counting
 

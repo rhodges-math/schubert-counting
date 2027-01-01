@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitExpr
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankDigitExpr
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # The second pencil as computations (for the second weight bound)
@@ -10,6 +12,8 @@ product of its letters (`wordExpr`), a polynomial the sum of its terms (`ncExpr`
 power of `π` or of `π⁻¹` (`piExpr`). At costs `a` in `𝔻_K((π))` the computations evaluate to
 `H(Y)` (`eval_secondExpr_L`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

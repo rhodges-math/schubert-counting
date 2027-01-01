@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingJoinCongruenceBlocked
-import SchubertCounting.Paper.CountingJoinCongruenceFinite
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceBlocked
+public import SchubertCounting.Paper.CountingJoinCongruenceFinite
 
 /-! # Constructing the scalar coefficient congruence with passive blocks -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -47,7 +51,9 @@ def joinWindowEntryS (z W : List Bool) (d : JoinSolveShape) (p i t j u v : ℕ) 
   F.ent z W (d.source * d.passive) (((p * d.source + i) * d.precision + t) * d.passive + u)
     (j * d.passive + v)
 
-private def joinContractEntryS (z W : List Bool) (d : JoinSolveShape)
+/-- The coded contracted window entry: at letter zero the simultaneous join plus the base at the
+anchor row, otherwise the negated individual window. -/
+def joinContractEntryS (z W : List Bool) (d : JoinSolveShape)
     (l i t j u v : ℕ) : List Bool :=
   if l = 0 then
     F.addC z (joinWindowEntryS F z W d (d.letters + 1) i t j u v)
@@ -55,7 +61,9 @@ private def joinContractEntryS (z W : List Bool) (d : JoinSolveShape)
   else F.sub z (F.zero z) (joinWindowEntryS F z W d l i t j u v)
 
 
-private def joinSystemEntryS (z W Y bits : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
+/-- The coded entry of the convolution system matrix, pairing contracted windows with the target
+tuple `Y` shifted by the digits `bits`. -/
+def joinSystemEntryS (z W Y bits : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
   let a := r / d.passive / d.precision
   let b := c / d.passive / d.precision
   let t := r / d.passive % d.precision
@@ -70,7 +78,8 @@ private def joinSystemEntryS (z W Y bits : List Bool) (d : JoinSolveShape) (r c 
       else F.zero z) (d.letters + 1)
   else F.zero z
 
-private def joinInputEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
+/-- The coded entry of the right-hand columns: the shifted base window at the anchor column. -/
+def joinInputEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
   let a := r / d.passive / d.precision
   let t := r / d.passive % d.precision
   if d.shift ≤ t ∧ a % d.target = c / d.passive then
@@ -78,7 +87,8 @@ private def joinInputEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) :
       (r % d.passive) (c % d.passive)
   else F.zero z
 
-private def joinReadEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
+/-- The coded entry of the readback matrix: the shifted base window in the anchor row. -/
+def joinReadEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) : List Bool :=
   let a := r / d.passive / d.precision
   let b := c / d.passive / d.precision
   let t := r / d.passive % d.precision
@@ -88,7 +98,8 @@ private def joinReadEntryS (z W : List Bool) (d : JoinSolveShape) (r c : ℕ) : 
       (r % d.passive) (c % d.passive)
   else F.zero z
 
-private def matrixEntriesS (m n : ℕ) (entry : ℕ → ℕ → List Bool) : List Bool :=
+/-- The row-major code of an `m × n` matrix from its coded entries. -/
+def matrixEntriesS (m n : ℕ) (entry : ℕ → ℕ → List Bool) : List Bool :=
   (List.range (m * n)).flatMap fun t => entry (t / n) (t % n)
 
 /-- Construct the three coefficient matrices and use the coded congruence solver. -/
@@ -225,10 +236,13 @@ open Matrix
 
 variable {z W Y bits : List Bool} {l h q g N : ℕ}
 
-private abbrev JoinWindowTypes (F : FieldCode) (z : List Bool) (l h g N : ℕ) :=
+/-- Stored join windows with `l` letters, `h` source rows, `N` degrees and `g × g` scalar blocks
+over `F.K z`. -/
+abbrev JoinWindowTypes (F : FieldCode) (z : List Bool) (l h g N : ℕ) :=
   StoredJoinWindows (Fin l) (Matrix (Fin g) (Fin g) (F.K z)) N h
 
-private def joinShape (l h q g N : ℕ) (e : Fin h) (b : ℕ) : JoinSolveShape :=
+/-- The join solve shape with the given dimensions, anchor `e` and shift `b`. -/
+def joinShape (l h q g N : ℕ) (e : Fin h) (b : ℕ) : JoinSolveShape :=
   ⟨l, h, q, g, N, e.val, b⟩
 
 /-- An encoding of the selected base and join entries, target tuple, and digit. -/
@@ -422,11 +436,13 @@ private def joinDomainEnum (h q N g : ℕ) :
     (coefficientProductIndex (coefficientProductIndex (Equiv.refl _) (Equiv.refl _)) (Equiv.refl _))
     (Equiv.refl _)
 
-private def joinRowsEnum (q N g : ℕ) :
+/-- Row-major enumeration of the readback rows `(Fin q × Fin N) × Fin g`. -/
+def joinRowsEnum (q N g : ℕ) :
     Fin ((q * N) * g) ≃ ((Fin q × Fin N) × Fin g) :=
   coefficientProductIndex (coefficientProductIndex (Equiv.refl _) (Equiv.refl _)) (Equiv.refl _)
 
-private def joinColsEnum (q g : ℕ) : Fin (q * g) ≃ (Fin q × Fin g) :=
+/-- Row-major enumeration of the readback columns `Fin q × Fin g`. -/
+def joinColsEnum (q g : ℕ) : Fin (q * g) ≃ (Fin q × Fin g) :=
   coefficientProductIndex (Equiv.refl _) (Equiv.refl _)
 
 /-- The code of the coefficient readback, keeping the passive rows inside each degree. -/

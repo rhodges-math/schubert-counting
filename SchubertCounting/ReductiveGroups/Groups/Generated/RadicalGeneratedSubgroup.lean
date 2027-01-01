@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.AffineGroupRadicalIntegration
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
-import Mathlib.Algebra.Lie.Semisimple.Defs
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.AffineGroupRadicalIntegration
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+public import Mathlib.Algebra.Lie.Semisimple.Defs
 
 /-!
 # Radical Generated Subgroup
@@ -9,6 +11,8 @@ The closed subgroup generated inside the original affine
 group by the uniquely integrated radical-bracket tangents.  Its properties are proved in
 `Groups/RadicalGeneratedProperties.lean`, `Groups/RadicalGeneratedNormality.lean`
 and `Groups/RadicalGeneratedUnipotence.lean`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

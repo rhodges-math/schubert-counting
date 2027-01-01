@@ -1,6 +1,10 @@
-import SchubertCounting.BruhatIntervals.Permutations.RankCounts
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.RankCounts
 
 /-! # One-position recurrences for permutation prefix ranks -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinCompressionProfile
-import SchubertCounting.Paper.CountingCoeffPathTensor
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinCompressionProfile
+public import SchubertCounting.Paper.CountingCoeffPathTensor
 
 /-! # Scalar output profiles at typed copies of a fixed tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

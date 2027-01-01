@@ -2,19 +2,71 @@
 Adapted from TauCeti.Algebra.AlgebraicGroup.GeneralLinear.DiagonalTorus,
 Copyright (c) 2026 The Tau Ceti contributors. Apache 2.0 license.
 -/
-import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
-import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
-import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
-import Mathlib.Algebra.Group.Pi.Units
-import Mathlib.LinearAlgebra.Matrix.Diagonal
+
+module
+
+public import TauCeti.Algebra.AlgebraicGroup.SplitTorus.Basic
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+public import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.Yoneda
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
+public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Mathlib.Algebra.DirectSum.LinearMap
+public import Mathlib.Algebra.MonoidAlgebra.Ideal
+public import Mathlib.Algebra.MvPolynomial.Coeff
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+public import Mathlib.Data.Sym.Card
+public import Mathlib.LinearAlgebra.PID
+public import Mathlib.Tactic.ENatToNat
+public import TauCeti.Algebra.Algebra.Subalgebra.Equalizer
+public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.BaseChange
+public import TauCeti.Algebra.AlgebraicGroup.Representation.ComoduleAlgebra
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Antipode
+public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+public import TauCeti.Algebra.DirectSum.Internal
+public import TauCeti.Algebra.Lie.Subalgebra.Automorphism
+public import TauCeti.Algebra.Lie.TraceForm
+public import TauCeti.Algebra.Module.Submodule.Invariant
+public import TauCeti.Algebra.Module.Submodule.Ker
+public import TauCeti.Algebra.MvPolynomial.Division
+public import TauCeti.Algebra.MvPolynomial.Monomial
+public import TauCeti.Algebra.Ring.Commutator
+public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Basic
+public import TauCeti.Data.DFinsupp.ExtendDomain
+public import TauCeti.Data.Finsupp.Weight
+public import TauCeti.Data.Nat.Choose.Basic
+public import TauCeti.GroupTheory.GroupAction.Closure
+public import TauCeti.LinearAlgebra.BilinearForm.PosSemidef
+public import TauCeti.LinearAlgebra.BilinearForm.TensorProduct
+public import TauCeti.LinearAlgebra.End.OrderTwoThree
+public import TauCeti.LinearAlgebra.QuadraticForm.Even
+public import TauCeti.LinearAlgebra.Submodule.Compl
+public import TauCeti.LinearAlgebra.Submodule.Independent
+public import TauCeti.LinearAlgebra.Trace.Idempotent
+public import TauCeti.RingTheory.Derivation.LocallyNilpotent
+public import TauCeti.RingTheory.Derivation.Nilpotent
+public import TauCeti.RingTheory.FiniteType.Tensor.Product
+public import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
+public import TauCeti.RingTheory.Ideal.Operations.TriangularProduct
+public import TauCeti.RingTheory.Idempotents.RootOfOne
+public import TauCeti.RingTheory.Localization.Ideal
+public import TauCeti.RingTheory.MvPolynomial.Binomial.Support
+public import TauCeti.RingTheory.MvPolynomial.Ideal
+public import TauCeti.RingTheory.Polynomial.Nilpotent
+public import TauCeti.RingTheory.Support.Basic
+public import TauCeti.RingTheory.TensorProduct.Reduced
+import all TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Diagonal Matrix Torus
 
 The concrete diagonal torus in the existing general-linear coordinate Hopf algebra. -/
+
+@[expose] public section
+
 open CategoryTheory WithConv TauCeti TauCeti.GeneralLinear
 open scoped CategoryTheory.MonObj
 namespace ReductiveGroups
@@ -191,7 +243,7 @@ noncomputable def diagonalTorusCoordinateMap :
 /-- Precomposition by the diagonal-torus coordinate morphism is the previously constructed
 natural map on convolution points. -/
 theorem MapPointsFunctor.diagonal_torus :
-    (CommHopfAlgCat.mapPointsFunctor.{u, u, u}
+    (CommHopfAlgCat.Hom.mapPointsFunctor.{u, u, u}
       (diagonalTorusCoordinateMap (R := R) (N := N)) :
       HopfAlgebra.pointsFunctor
           (R := R)
@@ -212,14 +264,14 @@ theorem MapPointsFunctor.diagonal_torus_app
     (f : HopfAlgebra.points
       (R := R)
       (H := MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))) A) :
-    (CommHopfAlgCat.mapPointsFunctor
+    (CommHopfAlgCat.Hom.mapPointsFunctor
       (diagonalTorusCoordinateMap (R := R) (N := N))).app A f =
       diagonalTorusPoints f := by
   -- Transport the same-universe computation at the generic point `id_K` to `f` by naturality.
   let K := MonoidAlgebra R (Multiplicative (ULift.{u} (Fin N) →₀ ℤ))
   let p : WithConv (K →ₐ[R] K) := toConv (AlgHom.id R K)
   have hp :
-      (CommHopfAlgCat.mapPointsFunctor
+      (CommHopfAlgCat.Hom.mapPointsFunctor
         (diagonalTorusCoordinateMap (R := R) (N := N))).app (CommAlgCat.of R K) p =
         diagonalTorusPoints p := by
     rw [MapPointsFunctor.diagonal_torus, diagonalTorusPointsMap_app]
@@ -228,13 +280,13 @@ theorem MapPointsFunctor.diagonal_torus_app
     simp only [AlgHom.mapValue_apply, p, AlgHom.comp_id, WithConv.toConv_ofConv]
   have hnat :
       AlgHom.mapValue (H := coordinateHopfAlgebra R N) f.ofConv
-          ((CommHopfAlgCat.mapPointsFunctor
+          ((CommHopfAlgCat.Hom.mapPointsFunctor
             (diagonalTorusCoordinateMap (R := R) (N := N))).app (CommAlgCat.of R K) p) =
-        (CommHopfAlgCat.mapPointsFunctor
+        (CommHopfAlgCat.Hom.mapPointsFunctor
           (diagonalTorusCoordinateMap (R := R) (N := N))).app A
             (AlgHom.mapValue (H := K) f.ofConv p) := by
     exact DFunLike.congr_fun
-      (AlgHom.mapValue_mapDomain
+      (BialgHom.mapValue_mapDomain
         (diagonalTorusCoordinateMap (R := R) (N := N)).hom f.ofConv) p
   rw [← hfp, ← hnat, hp, mapValue_diagonalTorusPoints]
 
@@ -257,7 +309,7 @@ theorem diagonalTorusCoordinateMap_X (i j : Fin N) :
     (fun q : WithConv (coordinateHopfAlgebra R N →ₐ[R] K) ↦ q.ofConv
       (coordinateHopfAlgebraAlgEquiv R N
         (coordinateRingMap R N (MvPolynomial.X (i, j))))) hpoints
-  rw [CommHopfAlgCat.mapPointsFunctor_app_apply_apply] at heval
+  rw [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply] at heval
   have hdiag := congrArg
     (fun g : Matrix.GeneralLinearGroup (Fin N) K ↦ g i j)
       (pointsMulEquiv_diagonalTorusPoints p)

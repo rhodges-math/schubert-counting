@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeWin
-import SchubertCounting.Paper.CountingProbePairCodeFlat
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeWin
+public import SchubertCounting.Paper.CountingProbePairCodeFlat
 
 /-!
 # The update of the second list on windows is the update of `Y`
@@ -12,6 +14,8 @@ system solved by `tblUpdate` on the block `(i, j)` of `tblWin T k` is the coeffi
 * `ySys_coeff`, `yRhs_coeff`, `yRdo_coeff`: the coefficients of the flattened system, of its
   right-hand side and of its readout on the block `(i, j)` are those of `ySys`, `yRhs`, `yRdo`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

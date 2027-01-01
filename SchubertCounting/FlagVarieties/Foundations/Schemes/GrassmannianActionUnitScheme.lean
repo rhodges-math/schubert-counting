@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianLawsUnit
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianLawsUnit
 
 /-! The unit section and its scheme-level action law. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

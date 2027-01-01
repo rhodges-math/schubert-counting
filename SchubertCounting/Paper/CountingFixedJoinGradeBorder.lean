@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinGrade
-import SchubertCounting.Paper.CountingRankDigitSecond
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinGrade
+public import SchubertCounting.Paper.CountingRankDigitSecond
 
 /-! # Degree and scaling of ordinary split determinant polynomials -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

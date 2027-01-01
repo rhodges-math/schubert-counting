@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AlgebraicTangentJordan
-import Mathlib.LinearAlgebra.JordanChevalley
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AlgebraicTangentJordan
+public import Mathlib.LinearAlgebra.JordanChevalley
 
 /-!
 # Algebraic Tangent Jordan Existence
 
 The Jordan–Chevalley parts of a matrix tangent descend to the
 original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

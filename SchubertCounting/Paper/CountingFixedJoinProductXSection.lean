@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductYSection
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductYSection
 
 /-! # Exchanging the axes of the exact product pencil -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

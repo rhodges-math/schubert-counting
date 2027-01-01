@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencil
-import SchubertCounting.SchubertIntersections.FieldFlagTopology
-import SchubertCounting.SchubertIntersections.CellFrames
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencil
+public import SchubertCounting.SchubertIntersections.FieldFlagTopology
+public import SchubertCounting.SchubertIntersections.CellFrames
 
 /-! # Closed flag loci of the translated Plücker pencil
 
@@ -8,6 +10,8 @@ Frame independence descends each equation from invertible matrices to flags.
 The unitary frame projection is an open quotient map, so the joint equation is
 closed in the product of the compact flag space and the parameter line.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -57,7 +61,7 @@ theorem continuous_pluckerPencil_unitary {n : ℕ}
     Continuous (fun z : Matrix.unitaryGroup (Fin n) ℂ × ℂ =>
       pluckerPencil a b cut A B z.2 (z.1 : Matrix (Fin n) (Fin n) ℂ)) := by
   have hM : Continuous (fun z : Matrix.unitaryGroup (Fin n) ℂ × ℂ =>
-      (z.1 : Matrix (Fin n) (Fin n) ℂ)) := continuous_subtype_val.comp continuous_fst
+      (z.1 : Matrix (Fin n) (Fin n) ℂ)) := continuous_subtypeVal.comp continuous_fst
   have hAM : Continuous (fun z : Matrix.unitaryGroup (Fin n) ℂ × ℂ =>
       A * (z.1 : Matrix (Fin n) (Fin n) ℂ)) := continuous_const.matrix_mul hM
   have hBM : Continuous (fun z : Matrix.unitaryGroup (Fin n) ℂ × ℂ =>

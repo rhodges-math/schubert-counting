@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.MultiplicityFreeSupportPartition
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.MultiplicityFreeSupportPartition
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Simple support of a positive root
@@ -9,6 +11,8 @@ The support is measured in the integral root-span basis. The
 coefficient lemmas below are prerequisites for proving that this support
 is connected in the underlying Dynkin graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -34,6 +38,7 @@ theorem simpleRootCoeffInt_simple (b : P.Base) (i j : b.support) :
     apply Subtype.ext
     simp
   simp [simpleRootCoeffInt, he, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- The equality is
 
@@ -50,7 +55,7 @@ theorem simpleRootCoeffInt_add (b : P.Base) {α β γ : ι}
       P.rootSpanMem ℤ α + P.rootSpanMem ℤ β := by
     apply Subtype.ext
     exact h
-  simp only [simpleRootCoeffInt, hspan, map_add, Finsupp.add_apply]
+  simp only [simpleRootCoeffInt, hspan, map_add, add_apply]
 
 /-- The equality is
 
@@ -67,7 +72,7 @@ theorem simpleRootCoeffInt_sub (b : P.Base) {α β γ : ι}
       P.rootSpanMem ℤ α - P.rootSpanMem ℤ β := by
     apply Subtype.ext
     exact h
-  simp only [simpleRootCoeffInt, hspan, map_sub, Finsupp.sub_apply]
+  simp only [simpleRootCoeffInt, hspan, map_sub, sub_apply]
 
 /-- For these parameters,
 

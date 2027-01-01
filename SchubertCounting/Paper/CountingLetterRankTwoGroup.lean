@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingLetterRankRationalOrder
-import SchubertCounting.Paper.CountingRankEvalRank
+module
+
+public import SchubertCounting.Paper.CountingLetterRankRationalOrder
+public import SchubertCounting.Paper.CountingRankEvalRank
 
 /-! # Specialization in two groups
 
 The second-group pencil has coefficients in the Laurent series on the first
 group. Substituting second-group matrices leaves an affine first-group pencil.
 -/
+
+@[expose] public section
 
 namespace Counting
 

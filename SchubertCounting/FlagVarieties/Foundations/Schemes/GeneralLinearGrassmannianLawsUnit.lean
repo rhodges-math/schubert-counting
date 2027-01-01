@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianAffine
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianAffine
 
 /-! Identity-matrix evaluation of the varying morphism. The group
 scheme unit is the vendor's coordinate counit. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

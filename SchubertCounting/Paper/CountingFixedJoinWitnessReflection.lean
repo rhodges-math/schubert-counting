@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
-import SchubertCounting.Paper.CountingFixedJoinCompressionProfile
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
+public import SchubertCounting.Paper.CountingFixedJoinCompressionProfile
 
 /-! # Reflecting integrality from a full split evaluation -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

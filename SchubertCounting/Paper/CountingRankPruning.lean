@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankInterval
-import SchubertCounting.Paper.CountingRankDivDepth
-import SchubertCounting.SchubertPolynomials.Stability.Divided
+module
+
+public import SchubertCounting.Paper.CountingRankInterval
+public import SchubertCounting.Paper.CountingRankDivDepth
+public import SchubertCounting.SchubertPolynomials.Stability.Divided
 
 /-!
 # The consecutive-interval pruning rule
@@ -9,6 +11,8 @@ A Schubert polynomial admits a nonzero sequence of internal divided differences
 of length exactly the internal inversion count. The product bound then rules out
 every output whose internal inversion count exceeds the sum of the input counts.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -33,7 +37,7 @@ theorem schubert_internal_depth (p : Schubert.FinPermutation n) {a b : ℕ} (hb 
       DivDepth (internalLetter a b) (k + 1) (schubert ℤ (ofFinite n q)) := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro q hq i hi
       obtain ⟨ha, hib⟩ := hi
       let d := AdjacentPosition.endingAt ⟨(i : ℕ), hib.trans_le hb⟩ i.pos
@@ -64,7 +68,7 @@ theorem exists_internal_word (p : Schubert.FinPermutation n) (a b : ℕ) :
         wordDividedDifference ℤ word (schubert ℤ (ofFinite n q)) ≠ 0 := by
     intro k
     induction k using Nat.strong_induction_on with
-    | h k ih =>
+    | ind k ih =>
       intro q hq
       by_cases hzero : k = 0
       · exact ⟨[], hzero.symm, by simp, schubert_ne_zero _⟩

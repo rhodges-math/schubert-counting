@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-!
 # Multiplication and relabelling of root product coordinates
@@ -8,6 +10,7 @@ Relabelling roots renames polynomial variables. Concatenating two root orders
 computes the group multiplication pullback into the tensor product of their charts.
 -/
 
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -75,9 +78,7 @@ theorem gaProductCoordinate_sum (x : ι ⊕ κ → B →ₐc[K] SymmetricAlgebra
         (1 ⊗ₜ[K] p) * (1 ⊗ₜ[K] MvPolynomial.X i) by
           rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul], map_mul, hp]
       simp [E]
-  have h := TauCeti.Bialgebra.toConv_comp_comulAlgHom φ
-  simp only [TauCeti.Bialgebra.TensorProduct.includeLeft_toAlgHom,
-    TauCeti.Bialgebra.TensorProduct.includeRight_toAlgHom] at h
+  have h := AlgHom.toConv_comp_comulAlgHom φ
   change WithConv.toConv (φ.comp (Bialgebra.comulAlgHom K B)) =
     WithConv.toConv (φ.comp Algebra.TensorProduct.includeLeft) *
       WithConv.toConv (φ.comp Algebra.TensorProduct.includeRight) at h

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransverseAvoidBoundary
-import SchubertCounting.Paper.CountingSchubertTransverseCellMotion
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseAvoidBoundary
+public import SchubertCounting.Paper.CountingSchubertTransverseCellMotion
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
 
 /-! # The tangent space of a Schubert cell in flag coordinates -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -56,7 +60,8 @@ theorem schubert_dual_cell_lift_iff (G H A : Mat K) (hG : IsUnit G.det) (hH : Is
   · intro h
     obtain ⟨X, hX, Y, hY, hxy⟩ := Submodule.mem_sup.mp h
     let V := LinearMap.toMatrix' Y
-    have hV : Matrix.toLin' V = Y := Matrix.toLin'_toMatrix' _
+    have hV : Matrix.toLin' V = Y :=
+      (Matrix.toLin'_apply' _).trans (LinearMap.mulVecLin_toMatrix' _)
     have hn : (G⁻¹ * V * G).IsUpperTriangular :=
       (conormal_frame_stabilizer_iff G V (unitOfDet _ hG)).mp (by simpa only [hV] using hY)
     have hdiff : Matrix.toLin' (A - V) = X := by

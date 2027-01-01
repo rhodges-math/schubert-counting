@@ -1,10 +1,12 @@
-import SchubertCounting.SchubertGeometry.Deodhar.FibreFrames
-import SchubertCounting.SchubertGeometry.Deodhar.OppositeFibrePoints
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.SchubertGeometry.Deodhar.InitialCell
-import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
-import SchubertCounting.BruhatIntervals.SubexpressionPaths
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.FibreFrames
+public import SchubertCounting.SchubertGeometry.Deodhar.OppositeFibrePoints
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixCharts
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.SchubertGeometry.Deodhar.InitialCell
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
+public import SchubertCounting.BruhatIntervals.SubexpressionPaths
 
 /-! # Deodhar component covers
 
@@ -13,6 +15,8 @@ The resulting finite family covers every prefix cell (`deodharPrefix_supports_co
 
 See R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups SchubertGeometry GroupActions
 open BruhatIntervals Topology

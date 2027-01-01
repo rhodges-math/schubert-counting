@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingSpecCoefficient
+module
+
+public import SchubertCounting.Paper.CountingSpecCoefficient
 
 /-! # Coefficient specialization as `τ → +∞`
 
@@ -10,6 +12,8 @@ survive in `K_sp` keep the value `α · γ`, while the others have value
 * `coefficient_limit`: **Lemma 5.13 (ii)**.
 * `coefficient_specialization`: **Lemma 5.13**.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorsCostsInt
-import SchubertCounting.Paper.CountingLatticeSquareLabel
+module
+
+public import SchubertCounting.Paper.CountingVectorsCostsInt
+public import SchubertCounting.Paper.CountingLatticeSquareLabel
 
 /-!
 # The integer costs of the variables
@@ -16,6 +18,8 @@ variable is its integer vector read in radix `R` (`qCost` for `q_i`, `tCost` for
   exponents in `[0, m]`, plus two weights, has digits at most `(ℓ(w) m + 2) C₀ ≤ N L C₀`, so
   the leading nonzero digit determines the sign (`costDiff_lt_iff`, `costDiff_eq_iff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

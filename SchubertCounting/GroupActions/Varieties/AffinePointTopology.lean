@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Algebra.PointZariski
-import SchubertCounting.GroupActions.Varieties.AffineVariety
+module
+
+public import SchubertCounting.ReductiveGroups.Algebra.PointZariski
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
 
 /-! # The Zariski topology on affine rational points
 
@@ -12,6 +14,8 @@ scheme-theoretic rational points.
 * `GroupActions.affineVarietyPointsHomeomorph`: the topological affine-points identification.
 
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

@@ -1,8 +1,28 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-! # Central multiples of polynomials over a finite-dimensional division algebra
 
@@ -17,6 +37,8 @@ because `E[ν]` has no zero divisors.
   `P/f` with `0 ≠ f ∈ F[T]`" of Lemma 5.28 for a division algebra finite-dimensional over a
   central subfield.
 -/
+
+@[expose] public section
 
 namespace Counting.UniSquare
 
@@ -50,7 +72,7 @@ theorem cpoly_single (m : ν →₀ ℕ) (c : C) :
 
 private theorem repr_mul_algebraMap (b : Basis ι C E) (e : E) (c : C) (j : ι) :
     b.repr (e * algebraMap C E c) j = b.repr e j * c := by
-  rw [← Algebra.commutes, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul,
+  rw [← Algebra.commutes, ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul,
     mul_comm]
 
 /-- Coordinates are `C[ν]`-linear: `coord_j(x f) = coord_j(x) f` for central `f`. -/
@@ -103,7 +125,7 @@ theorem coordPoly_sum (b : Basis ι C E) (v : ι → MvPolynomial ν C) (j : ι)
   · simp only [Finsupp.single_eq_same]
     exact one_mul _
   · intro k _ hk
-    rw [Finsupp.single_apply, ite_eq_right_iff.mpr (fun h => absurd h hk),
+    rw [Finsupp.single_apply, ite_eq_right_iff.mpr (fun h => absurd h.symm hk),
       AddMonoidAlgebra.single_zero, zero_mul]
   · simp
 

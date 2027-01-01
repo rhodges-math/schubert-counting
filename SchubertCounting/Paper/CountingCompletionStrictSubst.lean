@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionStrictTwist
-import SchubertCounting.Paper.CountingCompletionStrictImage
-import SchubertCounting.Paper.CountingOptimizer
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictTwist
+public import SchubertCounting.Paper.CountingCompletionStrictImage
+public import SchubertCounting.Paper.CountingOptimizer
 
 /-!
 # The substitution `π ↦ λ⁻¹π`, `U_i ↦ λ^{a_i} U_i`
@@ -12,6 +14,8 @@ the coefficients and `π^t ↦ λ^{-t} π^t`. It is a ring endomorphism with inv
 (`IsOrdDet.substL`), and strictly normalized bases (`IsStrictBasis.substL`). Extension of the
 constants also preserves strictly normalized bases (`IsStrictBasis.extendL`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

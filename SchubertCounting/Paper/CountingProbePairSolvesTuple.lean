@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairSolvesBorder
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolvesBorder
 
 /-! # The specialized system (8.34) and the solutions at `S_Y`
 
@@ -11,6 +13,8 @@ At a tuple `S` over `K` (in Lemma 8.31, `S = S_Y`) the bordered pencil of (8.32)
   solution of (8.34), extended by zero blocks, is an integral solution at `S`.
 * `specialized_row`: the same for item (ii).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

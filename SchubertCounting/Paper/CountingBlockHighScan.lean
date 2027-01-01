@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockScanPrefix
+module
+
+public import SchubertCounting.Paper.CountingBlockScanPrefix
 
 /-! # Component decisions in the high part of the opposite block-sum scan -/
+
+@[expose] public section
 
 namespace Counting
 

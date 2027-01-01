@@ -1,7 +1,10 @@
-import SchubertCounting.FPFields.ArtinSchreier
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.FieldTheory.KummerExtension
-import Mathlib.FieldTheory.Galois.Basic
+module
+
+public import SchubertCounting.FPFields.ArtinSchreier
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.FieldTheory.KummerExtension
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
 /-!
 # Extensions of prime degree `l ≠ p₀`: the mathematics
@@ -17,6 +20,8 @@ The cyclic extension of prime degree `l ≠ p₀` over a finite field `K` with `
   degree `l` over `K` (`FPFields.natDegree_minpoly_of_fix`), and such points exist when
   `l ∣ [L : K]` (`FPFields.exists_fix_not_mem`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -34,7 +39,7 @@ theorem exists_algebraMap_of_pow_card {x : L} (hx : x ^ Fintype.card K = x) :
   push Not at hne
   have hq1 : 1 < Fintype.card K := Fintype.one_lt_card
   set q : L[X] := X ^ Fintype.card K - X
-  have hq0 : q ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero L hq1
+  have hq0 : q ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hq1
   set S : Finset L := Finset.univ.image (algebraMap K L)
   have hS : S.card = Fintype.card K := by
     rw [Finset.card_image_of_injective _ (algebraMap K L).injective, Finset.card_univ]
@@ -51,7 +56,7 @@ theorem exists_algebraMap_of_pow_card {x : L} (hx : x ^ Fintype.card K = x) :
   have h1 := Finset.card_le_card hsub
   rw [Finset.card_insert_of_notMem hxS, hS] at h1
   have h2 := (Multiset.toFinset_card_le q.roots).trans (card_roots' q)
-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq L hq1] at h2
+  rw [Polynomial.natDegree_X_pow_sub_X hq1] at h2
   omega
 
 /-- **A point fixed by the `|K|^l`-th power map and outside `K` has degree `l` over `K`**: the
@@ -111,7 +116,7 @@ theorem exists_fix_not_mem [Finite L] {l : ℕ} (hl : l.Prime)
   have hne : F ≠ ⊥ := fun h => by
     rw [h, IntermediateField.finrank_bot] at hKF
     exact hl.one_lt.ne hKF
-  obtain ⟨x, hxF, hxbot⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hne)
+  obtain ⟨x, hxF, hxbot⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hne)
   refine ⟨x, ?_, fun h => hxbot (IntermediateField.mem_bot.mpr h)⟩
   have hfix := (IntermediateField.mem_fixedField_iff _ x).mp hxF (σ ^ l)
     (Subgroup.mem_zpowers _)

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
-import SchubertCounting.Paper.CountingCentralMultivarGroundConsts
-import SchubertCounting.Paper.CountingOrderPriceRescale
+module
+
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+public import SchubertCounting.Paper.CountingCentralMultivarGroundConsts
+public import SchubertCounting.Paper.CountingOrderPriceRescale
 
 /-! # Agreement of central affine pencils with signed Laurent queries -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverSelect
-import SchubertCounting.Paper.CountingVectorsMax
+module
+
+public import SchubertCounting.Paper.CountingRecoverSelect
+public import SchubertCounting.Paper.CountingVectorsMax
 
 /-!
 # The enlarged polytope `𝒬` and its face at `W*`
@@ -19,6 +21,8 @@ row sets are precisely the transversals of `L`. This follows from the agreement 
 the description of the face of `𝒫` by its transversal points; a `0/1` coordinate vector is not a
 convex combination of other `0/1` vectors (`Counting.mem_convexHull_chi`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

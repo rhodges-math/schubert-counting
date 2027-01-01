@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeDataScalar
-import SchubertCounting.Paper.CountingPrimeSelect
-import SchubertCounting.Paper.CountingPrimeScalar
+module
+
+public import SchubertCounting.Paper.CountingPrimeDataScalar
+public import SchubertCounting.Paper.CountingPrimeSelect
+public import SchubertCounting.Paper.CountingPrimeScalar
 
 /-!
 # The numerators of the square of a label, and their reductions
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingPrimeScalar
   of an integer polynomial is the reduction mod `p` of its cost polynomial (`costPoly κ c`) at
   `k`; so `Δ(π^κ)` and the numerators read the reductions of `scalarDelta` and `scaledNum`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

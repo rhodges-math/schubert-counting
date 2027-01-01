@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartAppendDiag
+module
+
+public import SchubertCounting.Paper.CountingSpanChartAppendDiag
 
 /-! # Comparing lifts modulo the tensor span of a subspace -/
+
+@[expose] public section
 
 namespace Counting
 

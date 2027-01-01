@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.MagnusSearch
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SchubertCounting.SkewFields.MagnusSearch
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-! # Size bounds for the Magnus comparison
 
@@ -14,6 +16,8 @@ The bit lengths in the comparison are polynomial. For a word `x` of length `L`:
   elimination are bordered minors of these, bounded by `LinearProgramming.minorBound`
   (`LinearProgramming.abs_borderedMinor_le_minorBound`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalQuotientIso
-import Mathlib.AlgebraicGeometry.Cover.Open
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalQuotientIso
+public import Mathlib.AlgebraicGeometry.Cover.Open
 
 /-!
 # Module-sheaf equality tested on a scheme open cover
@@ -8,6 +10,8 @@ The cover maps may be arbitrary open immersions, including the localization
 maps in the derived affine presentation cover. No identification of a cover
 domain with an open subscheme is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 

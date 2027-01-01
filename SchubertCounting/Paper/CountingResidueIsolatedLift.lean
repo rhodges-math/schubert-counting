@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingResidueIsolatedRegular
-import SchubertCounting.Paper.CountingResiduePolynomialLocal
-import SchubertCounting.Paper.CountingResidueLiftRegular
-import SchubertCounting.Paper.CountingResidueSpecialK
+module
+
+public import SchubertCounting.Paper.CountingResidueIsolatedRegular
+public import SchubertCounting.Paper.CountingResiduePolynomialLocal
+public import SchubertCounting.Paper.CountingResidueLiftRegular
+public import SchubertCounting.Paper.CountingResidueSpecialK
 
 /-! # Multiplicity-preserving lifting at an isolated polynomial zero -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -82,7 +86,9 @@ noncomputable def polynomialSystemResiduePoint (f : σ → P) (t : σ → κ)
   let Q := (polynomialSystemPoint red(f) t ht).restrictScalars R
   exact Q.comp (e.toAlgHom.comp (Ideal.Quotient.mkₐ R (specialFiberIdeal R A(f))))
 
-private theorem polynomialSystemResiduePoint_mk (f : σ → P) (t : σ → κ)
+/-- The residue point sends the class of a polynomial `h` to the value at `t` of the reduction
+of `h`. -/
+theorem polynomialSystemResiduePoint_mk (f : σ → P) (t : σ → κ)
     (ht : ∀ i, aeval t (polynomialResidue R (f i)) = 0) (h : P) :
     polynomialSystemResiduePoint R f t ht (Ideal.Quotient.mk _ h) =
       aeval t (polynomialResidue R h) := by
@@ -97,7 +103,7 @@ def PolynomialResidueTuples (f : σ → P) (t : σ → κ) :=
 /-- Fixing the reduction prime agrees with fixing the coordinates of a residual zero. -/
 noncomputable def polynomialResidueTuplesEquiv (f : σ → P) (t : σ → κ)
     (ht : ∀ i, aeval t (polynomialResidue R (f i)) = 0) :
-    ResiduePoints R (RingHom.ker (polynomialSystemResiduePoint R f t ht)) ≃
+    ResiduePoints R (RingHom.ker (polynomialSystemResiduePoint R f t ht).toRingHom) ≃
       PolynomialResidueTuples R f t := by
   let g := polynomialSystemResiduePoint R f t ht
   let I := Ideal.ofList (List.ofFn f)
@@ -172,7 +178,7 @@ theorem residue_lift_at_isolated_zero
     (f : σ → P) (t : σ → κ)
     (ht : ∀ i, aeval t (polynomialResidue O (f i)) = 0)
     (hIsolated : IsOpen {polynomialSystemPointPrime (fun i => polynomialResidue O (f i)) t ht}) :
-    let p := RingHom.ker (polynomialSystemResiduePoint O f t ht)
+    let p := RingHom.ker (polynomialSystemResiduePoint O f t ht).toRingHom
     let _ : p.IsPrime := RingHom.ker_isPrime _
     ∃ hFinite : Module.Finite O (Localization.AtPrime p),
       let _ : Module.Finite O (Localization.AtPrime p) := hFinite
@@ -187,7 +193,7 @@ theorem residue_lift_at_isolated_zero
   let B := P ⧸ I
   let J := specialFiberIdeal O B
   let g := polynomialSystemResiduePoint O f t ht
-  let p := RingHom.ker g
+  let p := RingHom.ker g.toRingHom
   let _ : p.IsPrime := RingHom.ker_isPrime _
   let f₀ (i : σ) := polynomialResidue O (f i)
   let I₀ := Ideal.ofList (List.ofFn f₀)
@@ -207,7 +213,8 @@ theorem residue_lift_at_isolated_zero
   let _ : Algebra.FinitePresentation O B := Algebra.FinitePresentation.quotient
     ⟨fs.toFinset, by simp [I, Ideal.ofList]⟩
   let _ : Algebra.QuasiFiniteAt O p := quasiFiniteAt_of_isolated_special O B q hOpen
-  have hAmbient : p.comap (Ideal.Quotient.mk I) = q₀.comap (polynomialResidue O (ι := σ)) := by
+  have hAmbient :
+      p.comap (Ideal.Quotient.mk I) = q₀.comap (polynomialResidue O (ι := σ)).toRingHom := by
     ext a
     change g (Ideal.Quotient.mk I a) = 0 ↔
       polynomialSystemPoint f₀ t ht (Ideal.Quotient.mk I₀ (polynomialResidue O a)) = 0
@@ -223,7 +230,7 @@ theorem residue_lift_at_isolated_zero
       let N := specialFiberIdeal O A
       IsWeaklyRegular (A ⧸ N) ((fs.map (algebraMap P A)).map (Ideal.Quotient.mk N))
     have hEq : (⟨p.comap (Ideal.Quotient.mk I), inferInstance⟩ : PrimeSpectrum P) =
-        ⟨q₀.comap (polynomialResidue O), inferInstance⟩ := PrimeSpectrum.ext hAmbient
+        ⟨q₀.comap (polynomialResidue O).toRingHom, inferInstance⟩ := PrimeSpectrum.ext hAmbient
     exact (congrArg key hEq).mpr (localized_polynomial_residue_regular O q₀ fs hReg₀)
   let hFinite := valuation_localization_finite v p (Ideal.map_le_iff_le_comap.mp hp)
   let _ : Module.Finite O (Localization.AtPrime p) := hFinite

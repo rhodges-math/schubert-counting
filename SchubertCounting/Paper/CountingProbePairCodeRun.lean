@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairCodeInit
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
-import SchubertCounting.Paper.CountingFixedJoinDetBinaryCode
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeInit
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
+public import SchubertCounting.Paper.CountingFixedJoinDetBinaryCode
 
 /-!
 # The run of the proof of Theorem 6.12 for one block
@@ -15,6 +17,8 @@ most significant first), each with both list updates.
 * `runStepS`, `runS`: the same on codes, with the exponents read from words of width `W`
   (`j = W`) and the state `word U d ++ window` of fixed length.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

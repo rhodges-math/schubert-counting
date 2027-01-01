@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.LocallyClosedVarieties
-import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.LocallyClosedVarieties
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 
 /-! # Image dimensions under immersions
 
@@ -11,6 +13,8 @@ properties.
 
 * `GroupActions.Variety.dim_closure_image_immersion`: closure dimension under an immersion.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueChartRigidity
-import SchubertCounting.Paper.CountingResidueLabelFiber
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import SchubertCounting.Paper.CountingResidueChartRigidity
+public import SchubertCounting.Paper.CountingResidueLabelFiber
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # Counting chart points carrying a consistent label -/
+
+@[expose] public section
 
 namespace Counting
 

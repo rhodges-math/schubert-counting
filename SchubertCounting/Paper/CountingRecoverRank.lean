@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRecoverRankHom
+module
+
+public import SchubertCounting.Paper.CountingRecoverRankHom
 
 /-!
 # The rank of a polynomial matrix at a matrix substitution
@@ -16,6 +18,8 @@ affine one by unitriangular steps: if `A = A' + u v` with `u` a column and `v` a
 matrix is an affine pencil, where the bound is `rank_flatMat_evalPencilR_le`
 (the rank of an affine pencil, tensored with `K^ℓ`).
 -/
+
+@[expose] public section
 
 universe u
 
@@ -74,20 +78,14 @@ private theorem eq_affine (p : NCPoly k r) (hp : ∀ w ∈ p.coeff.support, w.to
   apply MonoidAlgebra.coeff_injective
   ext w
   simp only [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_sum, MonoidAlgebra.coeff_single,
-    Finsupp.add_apply, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.single_apply]
+    add_apply, FunLike.coe_sum, Finset.sum_apply, Finsupp.single_apply]
   rcases hw : w.toList with _ | ⟨y, _ | ⟨y', t⟩⟩
-  · have h1 : w = 1 := FreeMonoid.toList.injective (by rw [hw]; rfl)
+  · have h1 : w = 1 := FreeMonoid.ext (by rw [hw]; rfl)
     subst h1
-    have : ∀ x : Fin r, ¬ FreeMonoid.of x = (1 : FreeMonoid (Fin r)) := fun x h => by
-      have := congrArg FreeMonoid.toList h
-      simp at this
-    simp [this]
-  · have h1 : w = FreeMonoid.of y := FreeMonoid.toList.injective (by rw [hw]; rfl)
+    simp
+  · have h1 : w = FreeMonoid.of y := FreeMonoid.ext (by rw [hw]; rfl)
     subst h1
-    have : ¬ (1 : FreeMonoid (Fin r)) = FreeMonoid.of y := fun h => by
-      have := congrArg FreeMonoid.toList h
-      simp at this
-    simp [this, FreeMonoid.of_injective.eq_iff]
+    simp [FreeMonoid.of_injective.eq_iff]
   · have hn : w ∉ p.coeff.support := fun h => by
       have := hp w h
       rw [hw] at this
@@ -95,7 +93,7 @@ private theorem eq_affine (p : NCPoly k r) (hp : ∀ w ∈ p.coeff.support, w.to
     have h1 := toList_ne_of_length hw 1 (by simp)
     have h2 := fun x => toList_ne_of_length hw (FreeMonoid.of x) (by simp)
     rw [Finsupp.notMem_support_iff.1 hn]
-    simp [h1, h2]
+    simp [h1.symm, fun x => (h2 x).symm]
 
 /-- The affine pencil `B₀ + ∑ B_x U_x` of the coefficients of the words of length at most one. -/
 noncomputable def pencilOf {m n : Type*} (A : Matrix m n (NCPoly k r)) :
@@ -152,7 +150,7 @@ private theorem excMat_bordMat_lt (A : Matrix m n (NCPoly k r)) (i : m) (j : n) 
     excMat (bordMat A i j x w' ((A i j).coeff (FreeMonoid.of x * w'))) < excMat A := by
   set w := FreeMonoid.of x * w'
   have hlen : w.toList.length = w'.toList.length + 1 := by
-    simp [w, FreeMonoid.toList_mul, FreeMonoid.toList_of, add_comm]
+    simp [w, FreeMonoid.toList_mul, FreeMonoid.toList_of]
   have key : ∀ q : m × n, excPoly (if q.1 = i ∧ q.2 = j then (A i j).erase w else A q.1 q.2) +
       (if q = (i, j) then w.toList.length - 1 else 0) = excPoly (A q.1 q.2) := by
     rintro ⟨i', j'⟩
@@ -216,12 +214,12 @@ private theorem rank_le_of_exc (K : Type*) [Field K] [Algebra k K] (ℓ : ℕ)
       · exact ⟨x, t, rfl⟩
     set w' : FreeMonoid (Fin r) := FreeMonoid.ofList t
     have hwx : w = FreeMonoid.of x * w' :=
-      FreeMonoid.toList.injective (by
+      FreeMonoid.ext (by
         rw [ht, FreeMonoid.toList_mul, FreeMonoid.toList_of]; rfl)
     have hw'1 : 1 ≤ w'.toList.length := by
       rw [ht] at hlen
       simp only [List.length_cons] at hlen
-      simp only [w', FreeMonoid.toList_ofList]
+      simp only [w']
       omega
     rw [hwx] at hw
     set M := bordMat A i j x w' ((A i j).coeff (FreeMonoid.of x * w'))

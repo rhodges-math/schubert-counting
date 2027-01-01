@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelSolvableRootSaturation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelSolvableRootSaturation
 
 /-!
 # Borel Tangent Maximality
@@ -7,6 +9,8 @@ The tangent image of the original Borel is maximal among solvable Lie
 subalgebras of the original reductive tangent algebra. The proof integrates
 only nonidentity character vectors, then uses geometric Borel
 maximality and the Cartan weight decomposition. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -48,6 +52,7 @@ theorem borel_tangentImage_maximal_solvable
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro a ha
     obtain ⟨t, rfl⟩ := hd
+    simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
     change t (π a) = 0
     rw [(hker a).2 (hJI ha), map_zero]
   have hHS : H ≤ S := hHD.trans hJS

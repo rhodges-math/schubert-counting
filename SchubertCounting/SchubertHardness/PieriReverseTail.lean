@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriReverseMarkTypes
-import Mathlib.Data.List.Sort
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseMarkTypes
+public import Mathlib.Data.List.Sort
 
 /-! # The forced final star word
 
@@ -7,6 +9,8 @@ Both the proposed chain and the prescribed continuation choose exactly B,G
 from every job. Their target values strictly increase in reverse time, so the
 two lists coincide. This determines every final transposition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

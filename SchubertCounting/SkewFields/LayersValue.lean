@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.TightValue
-import Mathlib.Data.Int.Interval
+module
+
+public import SchubertCounting.SkewFields.TightValue
+public import Mathlib.Data.Int.Interval
 
 /-! # Primary coefficients of products and the leveled matrix
 
@@ -13,6 +15,8 @@ For a potential `P` on states and levels `0, …, L`, the *leveled matrix* of a 
 (`SkewFields.lev_mul`); it is additive and preserves the identity. Hence it carries the inverse
 of `I - ∑_ℓ M_ℓ [ℓ]` to the inverse of the leveled square.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -114,7 +118,7 @@ omit [Fintype σ] in
 /-- The leveled identity is the identity. -/
 theorem lev_one (P : σ → ℤ) (L : ℕ) : lev P L (1 : Matrix σ σ (SeriesField k ι a)) = 1 := by
   ext ⟨i, s⟩ ⟨j, t⟩
-  simp only [lev, one_apply, Prod.mk.injEq]
+  simp only [lev, Matrix.one_apply, Prod.mk.injEq]
   by_cases hij : i = j
   · subst hij
     have e : ((0 : ℤ) = P i - P i + ((t : ℕ) : ℤ) - ((s : ℕ) : ℤ)) ↔ s = t := by
@@ -129,7 +133,7 @@ omit [DecidableEq σ] in
 theorem lev_mul {P : σ → ℤ} {X Y : Matrix σ σ (SeriesField k ι a)} (hX : Above P X)
     (hY : Above P Y) (L : ℕ) : lev P L (X * Y) = lev P L X * lev P L Y := by
   refine Matrix.ext fun ⟨i, s⟩ ⟨j, t⟩ => ?_
-  simp only [lev, mul_apply, map_sum, Fintype.sum_prod_type]
+  simp only [lev, Matrix.mul_apply, map_sum, Fintype.sum_prod_type]
   refine Finset.sum_congr rfl fun l _ => ?_
   set f : Fin (L + 1) → ℤ := fun u => P l - P i + ((u : ℕ) : ℤ) - ((s : ℕ) : ℤ)
   have hf : Function.Injective f := fun u v h => by

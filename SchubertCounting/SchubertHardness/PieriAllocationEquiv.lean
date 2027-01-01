@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriAllocationInjective
-import SchubertCounting.SchubertHardness.PieriReverseRefinement
+module
+
+public import SchubertCounting.SchubertHardness.PieriAllocationInjective
+public import SchubertCounting.SchubertHardness.PieriReverseRefinement
 
 /-! # Allocations and column endpoint sequences
 
@@ -9,13 +11,17 @@ column endpoint sequence. Endpoints depend only on site owners, so the fixed
 allocation construction is bijective.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace Sandwich
 
 open Permanents SchubertIntersections Schubert.FinPermutation
 
-private def orderSlots {m : ℕ} (a : AllocationIntervals m)
+/-- An allowed job ordering on consecutive site pairs as a matching of jobs to the labelled
+slots of capacity-two sites. -/
+def orderSlots {m : ℕ} (a : AllocationIntervals m)
     (order : Equiv.Perm (Fin (2 * m)))
     (hallowed : ∀ i, a.allowed (order i) (twoPlaceEquiv m i).1) :
     SlotMatching a.allowed (fun _ => 2) :=

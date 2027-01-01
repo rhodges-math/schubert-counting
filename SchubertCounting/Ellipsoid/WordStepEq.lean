@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.WordStep
+module
+
+public import SchubertCounting.Ellipsoid.WordStep
 
 /-!
 # Agreement of the word step with the dyadic step
@@ -12,6 +14,8 @@ the dyadic step (`Ellipsoid.wNext_eq`).
 
 * `Ellipsoid.abs_muNum_le`, `Ellipsoid.abs_muDen_le`, `Ellipsoid.wNext_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

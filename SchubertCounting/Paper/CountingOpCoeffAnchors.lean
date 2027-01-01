@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferIncidence
-import SchubertCounting.Paper.CountingIncMapMatrix
+module
+
+public import SchubertCounting.Paper.CountingOpTransferIncidence
+public import SchubertCounting.Paper.CountingIncMapMatrix
 
 /-! # (5.35): the blocks of a solution from its anchor blocks
 
@@ -18,6 +20,8 @@ order, so that `coord_ℬ = vec`.
 * `generic_anchors`: **(5.35)**, from Lemma 2.16 (iii) with `I = 𝒜`.
 * `generic_anchors_op`: (5.35) for the matrix `𝓜` over a commutative ring.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

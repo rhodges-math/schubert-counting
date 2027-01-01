@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbCompareInt
-import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
-import SchubertCounting.Paper.CountingChartsUniform
-import SchubertCounting.Paper.CountingPerturbCyclicChange
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareInt
+public import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
+public import SchubertCounting.Paper.CountingChartsUniform
+public import SchubertCounting.Paper.CountingPerturbCyclicChange
 
 /-! # The change of chart of a common flag
 
@@ -16,6 +18,8 @@ the prefix solves (`chartObs`, `readPar`), and **`flagChange`** is the relative 
 `q'_j⁻¹ q̂_j - I_h`. **`flagChange_mem`**: it has integral Taylor coefficients and no constant
 term.
 -/
+
+@[expose] public section
 
 universe u
 

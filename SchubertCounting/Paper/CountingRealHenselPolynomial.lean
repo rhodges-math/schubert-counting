@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRealHensel
+module
+
+public import SchubertCounting.Paper.CountingRealHensel
 
 /-!
 # Newton lifting for polynomials with bounded coefficients
@@ -7,6 +9,8 @@ A polynomial whose coefficients are integral can be read over the
 unit-ball subring. This preserves its evaluations and Jacobian over the
 original field.
 -/
+
+@[expose] public section
 
 namespace Counting.RealHensel
 

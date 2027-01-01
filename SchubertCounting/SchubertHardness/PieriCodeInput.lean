@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriInput
-import SchubertCounting.SchubertHardness.PermutationCodes
+module
+
+public import SchubertCounting.SchubertHardness.PieriInput
+public import SchubertCounting.SchubertHardness.PermutationCodes
 
 /-! # Encoding finite single-cycle Pieri triples
 
 A positive-rank finite permutation triple has its prescribed external one-based code.
 The typed single-cycle conditions pass to its decoded permutations by exact rank transport.
 -/
+
+@[expose] public section
 
 noncomputable section
 

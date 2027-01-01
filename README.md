@@ -1,6 +1,6 @@
 # Lean verification of *The Weight of Three Flags*
 
-This repository, `rhodges-math/schubert-counting` (release 1.1.1), contains a
+This repository, `rhodges-math/schubert-counting` (release 1.2.0), contains a
 Lean 4 formalization of *The Weight of Three Flags* (Reuven Hodges and Hanzhang
 Yin, 2026), [arXiv:2612.45309](https://arxiv.org/abs/2612.45309).
 
@@ -44,9 +44,8 @@ corollaries, and the 101 displayed equations that its proofs cite as results,
 213 entries in all, listed in [docs/STATEMENTS.md](docs/STATEMENTS.md).
 
 These results are proved with no hypotheses beyond Lean's standard axioms. The
-development uses Lean **4.35.0-rc3**, a pinned version of **Mathlib**, and the
-**Tau Ceti** library. Lean 4.35.0-rc3 is a release candidate; the pin may move
-to the stable Lean 4.35.0 release.
+development uses Lean **4.37.0**, a pinned version of **Mathlib**, and the
+**Tau Ceti** library.
 
 Its twenty-five general libraries are independent of the paper and may be of
 use beyond it; see [Libraries](#libraries).
@@ -762,7 +761,7 @@ $(1-r^2)/(1+r^2)$ and $2r/(1+r^2)$, with elementary bounds on these functions.
 ### The FlagVarieties library
 
 [SchubertCounting/FlagVarieties/](SchubertCounting/FlagVarieties) (namespaces
-`FlagVarieties`, `Schubert` and `SchubertIntersections`, 318 files) develops the
+`FlagVarieties`, `Schubert` and `SchubertIntersections`, 319 files) develops the
 complete flag scheme $\mathrm{Fl}\_n$ over $\mathrm{Spec}\\,R$ for a commutative
 ring $R$, glued from affine incidence charts, as the scheme representing
 complete flags of locally free quotients of $\mathcal{O}^n$: its points with
@@ -1344,7 +1343,8 @@ sources; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 | `FreeField.QuantumLift.lift`, `FreeField.QuantumLift.lift_mem`, `FreeField.QuantumLift.representation` | The lift of a matrix into the twisted Hahn division ring, and its representation on matrices over the Hahn field |
 
 Each of the twenty-five general libraries is at version 0.1.0. Each imports
-only Mathlib, Tau Ceti, the vendored complexitylib files and the libraries it
+only Mathlib and the packages it depends on (Lean core, Batteries, Aesop and
+ImportGraph), Tau Ceti, the vendored complexitylib files and the libraries it
 builds on. [LIBRARY_MANIFEST.json](LIBRARY_MANIFEST.json) records their
 folders, their namespaces and the SHA-256 hash of every file.
 
@@ -1366,7 +1366,7 @@ paper uses are proved in the libraries.
 
 Install [Lean and Lake through elan](https://lean-lang.org/install/) and
 [Python 3](https://www.python.org/downloads/). Git must also be available.
-The `lean-toolchain` file selects Lean 4.35.0-rc3 automatically, and
+The `lean-toolchain` file selects Lean 4.37.0 automatically, and
 `lake-manifest.json` pins Mathlib, Tau Ceti and their public dependencies.
 
 From the repository directory, run:
@@ -1381,10 +1381,10 @@ On Windows, `py -3` can replace `python`; a short project path is recommended.
 The first setup requires internet access and space for Lean and Mathlib.
 The first command downloads public dependency caches. The Python helper first
 has Lake build the Tau Ceti modules used here and the vendored complexitylib
-files, then recompiles all **4193 local Lean modules** in dependency
-order, and exits with a nonzero status if a module fails. The full build took
-about 8½ hours on a laptop with 16 GB of memory; fewer jobs use less memory and
-take longer. The modules that check certificates by kernel evaluation
+files, then recompiles all **4194 local Lean modules** in dependency
+order, and exits with a nonzero status if a module fails. With
+`--jobs 16 --parallel-kernel` the full build took about 24 minutes
+on a 16-core machine; fewer jobs use less memory and take longer. The modules that check certificates by kernel evaluation
 (`decide +kernel`) can need about 12 GB each, so by default the helper compiles
 each of them alone, with no other module running. On a machine with enough
 memory, `--parallel-kernel` compiles them like the other modules, `--jobs` at a
@@ -1447,7 +1447,8 @@ updating the hash inventory before that integrity check can pass again.
 - `SchubertCounting/Paper/Audit.lean`: the audit described above.
 - `verify_labels.py`: the computational check of the two examples of the paper.
 - `vendor/complexitylib/`: 228 vendored source files of complexitylib, with
-  their upstream records in `UPSTREAM_SOURCES.json`.
+  their upstream records (and the exact diffs of the four edited files) in
+  `UPSTREAM_SOURCES.json`.
 - `LIBRARY_MANIFEST.json`: the version, folders and file hashes of the general
   libraries.
 - `docs/STATEMENTS.md`: the statements of the paper and their Lean
@@ -1461,16 +1462,19 @@ Redistributions must retain the [NOTICE](NOTICE) file. If you use or adapt
 this code, please cite this repository; citation metadata is in
 [CITATION.cff](CITATION.cff).
 
-The 228 files in [vendor/complexitylib/](vendor/complexitylib) are unmodified
-sources of [complexitylib](https://github.com/SamuelSchlesinger/complexitylib),
-under the **Apache License 2.0**, the license of this repository: 141 files
-from commit d29dc5d8d97de36b7425ded7fd046931a4b6d9fb, and 87 files from commit
+The 228 files in [vendor/complexitylib/](vendor/complexitylib) are sources
+of [complexitylib](https://github.com/SamuelSchlesinger/complexitylib), under
+the **Apache License 2.0**, the license of this repository: 141 files from
+commit d29dc5d8d97de36b7425ded7fd046931a4b6d9fb, and 87 files from commit
 1d31cd7627ebca5290ae808c15ed74a49d227baa of its dev branch, which contains the
-Cook–Levin theorem. Their upstream copyright notices are retained, the
+Cook–Levin theorem. 224 of them are unmodified. The other four carry
+proof-only edits for Lean 4.37.0 and the Mathlib it pins, and each begins with
+a notice saying so. Their upstream copyright notices are retained, the
 upstream license is in
 [vendor/complexitylib/LICENSE](vendor/complexitylib/LICENSE), and
 [vendor/complexitylib/UPSTREAM_SOURCES.json](vendor/complexitylib/UPSTREAM_SOURCES.json)
-records each file with its upstream commit and SHA-256 hash.
+records each file with its upstream commit and SHA-256 hash, and each edited
+file with its hash and the exact diff from the upstream file.
 
 The files
 [QuantumSeries.lean](SchubertCounting/FreeField/QuantumSeries.lean) and
@@ -1482,6 +1486,18 @@ hitting-list theorem for rational formulas in
 [SchubertCounting/FreeField/LICENSE](SchubertCounting/FreeField/LICENSE), and
 [SchubertCounting/FreeField/NOTICE.md](SchubertCounting/FreeField/NOTICE.md)
 states the changes made to them.
+
+The file
+[GeneralLinearRawLaws.lean](SchubertCounting/FlagVarieties/Foundations/Schemes/GeneralLinearRawLaws.lean)
+in `SchubertCounting/FlagVarieties/` is adapted from
+`TauCeti/Algebra/AlgebraicGroup/GeneralLinear/Scheme.lean` of
+[Tau Ceti](https://github.com/TauCetiProject/TauCeti) at commit
+48fe7a5f9ba49e3b1c11a72f54f665abc128b36a, under the **Apache License 2.0**, the
+license of this repository: the raw-coordinate group laws of the general linear
+group scheme, which later Tau Ceti commits no longer contain, moved into the
+namespace `FlagVarieties.Foundations.GeneralLinearRaw` and ported to Lean
+4.37.0. Its header states its source and the changes, and keeps the Tau Ceti
+copyright notice.
 
 Mathlib, Tau Ceti and their dependencies are downloaded by Lake at pinned
 revisions and keep their own licenses; see

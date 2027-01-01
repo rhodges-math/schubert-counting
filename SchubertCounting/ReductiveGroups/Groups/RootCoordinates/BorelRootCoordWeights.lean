@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootTorusCoords
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductEquivar
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootTorusCoords
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductEquivar
 
 /-!
 # Borel Root Coordinate Weights
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductE
 The dual coordinates of the root tangent basis transform
 by the torus characters. This proves covariance of the
 ordered-product logarithm polynomial in those coordinates. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -44,12 +48,6 @@ variable (I J : HopfIdeal K B) (hJI : J ≤ I)
   (hker : ∀ a : B, π a = 0 ↔ a ∈ I.toIdeal)
   (hB : reductiveCommHopfAlgProperty K (FiniteTypeCommHopfAlgCat.of K B))
 
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
-
 /-- Original torus conjugation acts diagonally on the dual of a
 character-indexed root basis. -/
 theorem borelRootCoordinateBasis_coord_torus_ad
@@ -57,11 +55,11 @@ theorem borelRootCoordinateBasis_coord_torus_ad
     (he : ∀ i, (e i).val ∈ affineGroupCharacterWeightSpace π i.val)
     (t : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K))
     (i : borelRootCharacterIndex J π) (d : rootTangentSpace J π hπ) :
-    e.coord i ⟨affineGroupAdjointRepresentation (AlgHom.mapDomain π t) d.val,
+    e.coord i ⟨affineGroupAdjointRepresentation (BialgHom.mapDomain π t) d.val,
       borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t d⟩ =
         t.ofConv (MonoidAlgebra.single i.val 1) * e.coord i d := by
   let A : rootTangentSpace J π hπ →ₗ[K] rootTangentSpace J π hπ :=
-    ((affineGroupAdjointRepresentation (AlgHom.mapDomain π t)).comp
+    ((affineGroupAdjointRepresentation (BialgHom.mapDomain π t)).comp
       (rootTangentSpace J π hπ).incl.toLinearMap).codRestrict
         (rootTangentSpace J π hπ).toSubmodule
         (borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t)
@@ -89,7 +87,7 @@ theorem BorelRootCoordinateProduct.torus_equivariant
   have hxU (j) : gaAffineGroupTangent (x j) ∈ rootTangentSpace J π hπ :=
     he j ▸ (e j).property
   apply BorelRootProductLogarithm.diagonal_equivariant J hJ π hπ x hxU l
-    (e.coord i) (AlgHom.mapDomain π t)
+    (e.coord i) (BialgHom.mapDomain π t)
     (borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t)
   · intro j
     exact AffineGroupAdjoint.eq_character_of_mem_weight π j.val t

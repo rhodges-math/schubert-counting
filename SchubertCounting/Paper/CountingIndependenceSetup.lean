@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaSetup
-import SchubertCounting.Paper.CountingDifferentialMixed
+module
+
+public import SchubertCounting.Paper.CountingFormulaSetup
+public import SchubertCounting.Paper.CountingDifferentialMixed
 
 /-!
 # The local solutions at a valued target
@@ -17,6 +19,8 @@ of `H` with nonzero parameters `ζ`, so that `v = w₀a' ≤ a`), and at `p` the
 `LocalTangentIsoAt m a a' z` is the same statement over `IterPuiseux m` for any number `m` of
 variables (values `ω ∈ ℚ^m`); `LocalTangentIso` is the case `m = N`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

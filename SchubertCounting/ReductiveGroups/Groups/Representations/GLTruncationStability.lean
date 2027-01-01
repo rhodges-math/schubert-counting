@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateTruncation
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
-import Mathlib.Algebra.MvPolynomial.Derivation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateTruncation
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
+public import Mathlib.Algebra.MvPolynomial.Derivation
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
 
 /-!
 # GL Truncation Stability
 
 Polynomial-degree stability of the GL coordinate tangent action. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -32,7 +37,9 @@ private theorem rowPolynomialDerivation_X
         TauCeti.GeneralLinear.tangentMatrix n d i k • MvPolynomial.X (k, j) := by
   simp [rowPolynomialDerivation]
 
-private abbrev polynomialToGL :
+/-- The algebra map from polynomials in the matrix entries to the coordinate Hopf algebra of
+`GLₙ`. -/
+abbrev polynomialToGL :
     MvPolynomial (Fin n × Fin n) K →ₐ[K]
       TauCeti.GeneralLinear.coordinateHopfAlgebra K n :=
   (TauCeti.GeneralLinear.coordinateHopfAlgebraAlgEquiv K n).toAlgHom.comp

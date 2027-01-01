@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingLatticeCost
-import SchubertCounting.Paper.CountingVectorsReps
-import Mathlib.Algebra.Order.Group.PiLex
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SchubertCounting.Paper.CountingLatticeCost
+public import SchubertCounting.Paper.CountingVectorsReps
+public import Mathlib.Algebra.Order.Group.PiLex
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Reading value vectors in a radix
@@ -14,6 +16,8 @@ digit argument (`digitVal_pos_iff`) after multiplication by `δ`. Hence comparis
 difference has such digits are preserved (`radixRead_lt_iff`, `radixRead_le_iff`,
 `radixRead_eq_iff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

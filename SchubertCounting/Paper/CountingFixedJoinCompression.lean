@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinSchurOrder
-import SchubertCounting.Paper.CountingCoeffCompressNormalize
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSchurOrder
+public import SchubertCounting.Paper.CountingCoeffCompressNormalize
 
 /-! # Compression of a normalized scalar output at a fixed tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

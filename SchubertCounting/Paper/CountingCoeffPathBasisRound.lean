@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisRun
-import SchubertCounting.Paper.CountingCoeffPathSeeds
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisRun
+public import SchubertCounting.Paper.CountingCoeffPathSeeds
 
 /-!
 # A closure round keeps the span of all one-step extensions
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathSeeds
 The scan may discard a dependent path before extension. Linearity guarantees that
 its extensions remain in the span of the extensions of the retained paths.
 -/
+
+@[expose] public section
 
 namespace Counting
 

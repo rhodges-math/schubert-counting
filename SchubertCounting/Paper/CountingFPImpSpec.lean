@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpRun
+module
+
+public import SchubertCounting.Paper.CountingFPImpRun
 
 /-!
 # The improving-product subroutine of the normalized-rank computation from the search
@@ -13,6 +15,8 @@ the order of application (`Counting.FPNormRank.seqOf`).
   `NormRankOps.Spec` keep meeting it when the improving product is found by the search**, for any
   tests deciding "improving" and "outside the retained span" and fuel `n h + 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorBlockVerifier
-import SchubertCounting.Paper.CountingAnchorBlockCode
-import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockVerifier
+public import SchubertCounting.Paper.CountingAnchorBlockCode
+public import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
 
 /-!
 # The test of Theorem 6.16 on the input of a label and a basis
@@ -13,6 +15,8 @@ values `λ(W_i)` of the rows `W_i` of `Q_{ω,L}`.
 * `blkFirstCosts_read`, `blkSecondCosts_read`: the packed values written by the test.
 * `blkAnswers_eq`: the input of Corollary 6.13 is the pencil of Lemma 6.10.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

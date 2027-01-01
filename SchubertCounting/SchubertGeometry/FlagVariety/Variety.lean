@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Quotient
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Quotient
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
 
 /-! # The flag variety
 
 The surjective quotient from the reductive group makes the separated flag scheme finite type.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
 

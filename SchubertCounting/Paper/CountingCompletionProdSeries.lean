@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionBound
-import SchubertCounting.SkewFields.ProductCoeff
+module
+
+public import SchubertCounting.Paper.CountingCompletionBound
+public import SchubertCounting.SkewFields.ProductCoeff
 
 /-!
 # Series on `F × ℤ` for multiplication by a series in the old space
@@ -15,6 +17,8 @@ import SchubertCounting.SkewFields.ProductCoeff
   function is the derivative of `A` at `p` (`Counting.wordCoeff_derivSeries`): the suffix left
   after removing `p` has no cancellation with `p` (`Counting.not_prefix_reduce`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenRealCyclic
+module
+
+public import SchubertCounting.Paper.CountingGenRealCyclic
 
 /-! # Proposition 5.31(i): generic matrices in one division algebra
 
@@ -19,6 +21,8 @@ indeterminates `T = σq ⊕ (ρ × basis index)` of Lemma 5.28, so `Ω = K(𝐜,
 * `scalar_mem_realAlg`: `D` contains `K(q) Id_h`.
 * `generic_realization_matrices`: **Proposition 5.31(i)**.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionCompatibility
-import SchubertCounting.Paper.CountingTriangleLatticeColumnBlocks
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionCompatibility
+public import SchubertCounting.Paper.CountingTriangleLatticeColumnBlocks
 
 /-! # The three arrows of the exchange square in the omission case
 
@@ -7,6 +9,8 @@ In the proof of Lemma 4.28, when exchanging columns `j, j + 1` of `A = L P_ρ B`
 omission with `ρ(j) = i` and `ρ(j + 1) = i + 1`, the top, left and bottom arrows of the
 exchange square (4.27) act by the reflections (4.29), and `L'_{i+1,i} = L_{i+1,i} + t_-`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

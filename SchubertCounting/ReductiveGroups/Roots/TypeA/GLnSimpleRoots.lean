@@ -1,5 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnRoots
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnRoots
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace
 
 /-!
 # Simple roots of the general-linear root base
@@ -8,6 +11,8 @@ The coordinate-gap functional is positive on every positive root. A root of coor
 is indecomposable, so positive-root induction makes it simple. A root with larger gap splits
 at an intermediate coordinate and cannot have simple-root height one.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 
@@ -104,7 +109,9 @@ theorem matrixRoot_simple (a b : Fin n) (hab : a ≠ b) :
     · rw [coordinateHeight_root]
       omega
 
-private def adjacentPairEquiv (n : ℕ) : Fin (n - 1) ≃
+/-- Indices below `n - 1` correspond to the pairs of distinct indices whose second entry follows
+the first. -/
+def adjacentPairEquiv (n : ℕ) : Fin (n - 1) ≃
     {p : {p : Fin n × Fin n // p.1 ≠ p.2} // p.val.2.val = p.val.1.val + 1} where
   toFun i := ⟨⟨(⟨i.val, by have hi := i.isLt; omega⟩,
     ⟨i.val + 1, by have hi := i.isLt; omega⟩), by

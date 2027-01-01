@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptExist
+module
+
+public import SchubertCounting.Paper.CountingRankOptExist
 
 /-!
 # Adapted bases and lifted lattices (for the optimum formula)
@@ -13,6 +15,8 @@ seen by completing each lifted list to a lattice basis.
   `W = ∑_f Ā_f L`, there are changes of lattice basis of orders `-dim L` and `-dim W` keeping
   every `Ã_f` integral.
 -/
+
+@[expose] public section
 
 namespace Counting
 

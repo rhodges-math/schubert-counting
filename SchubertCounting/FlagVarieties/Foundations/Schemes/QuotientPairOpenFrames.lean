@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoordinates
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineGluing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoordinates
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineGluing
 
 /-!
 # Local projective coordinates from scalar-extended quotient frames
@@ -11,6 +13,8 @@ their coprimality and common-unit overlap relations are proved, not inputs.
 The resulting morphism to the projective line is
 `Schemes/QuotientPairScheme.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingMembershipCode
-import SchubertCounting.SchubertHardness.SchubertInput
-import SchubertCounting.Encodings.InversionCount
-import SchubertCounting.LinearProgramming.Matrix.InverseWords
+module
+
+public import SchubertCounting.Paper.CountingMembershipCode
+public import SchubertCounting.SchubertHardness.SchubertInput
+public import SchubertCounting.Encodings.InversionCount
+public import SchubertCounting.LinearProgramming.Matrix.InverseWords
 
 /-!
 # The verifier of §6.4
@@ -24,6 +26,8 @@ a witness string `η`:
 
 Main definitions: `witnessLength`, `Accepts`, `verifier`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

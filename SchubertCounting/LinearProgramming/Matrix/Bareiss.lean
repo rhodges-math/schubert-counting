@@ -1,7 +1,9 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import SchubertCounting.LinearProgramming.Matrix.HadamardBound
-import Mathlib.Data.Int.Cast.Field
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import SchubertCounting.LinearProgramming.Matrix.HadamardBound
+public import Mathlib.Data.Int.Cast.Field
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Fraction-free Gaussian elimination
@@ -38,6 +40,8 @@ elimination*, Math. Comp. 22 (1968).
 * `LinearProgramming.abs_borderedMinor_le`: the size of the entries.
 -/
 
+@[expose] public section
+
 namespace LinearProgramming
 
 open Matrix
@@ -66,14 +70,14 @@ theorem det_eq_mul_det_schur {k : ℕ} (B : Matrix (Fin (k + 1)) (Fin (k + 1)) K
   have hLB : ∀ (a : Fin k) (b : Fin (k + 1)),
       (L * B) a.succ b = B a.succ b - B a.succ 0 / B 0 0 * B 0 b := by
     intro a b
-    rw [mul_apply, Fin.sum_univ_succ]
+    rw [Matrix.mul_apply, Fin.sum_univ_succ]
     simp only [L, of_apply, Fin.succ_ne_zero, ite_false, ite_true, neg_mul, Fin.succ_inj]
     rw [Finset.sum_eq_single a (fun c _ hc => by simp [Ne.symm hc]) (by simp)]
     simp only [ite_true, one_mul]
     ring
   have hL0 : ∀ b : Fin (k + 1), (L * B) 0 b = B 0 b := by
     intro b
-    rw [mul_apply, Fin.sum_univ_succ]
+    rw [Matrix.mul_apply, Fin.sum_univ_succ]
     simp [L, Fin.succ_ne_zero, (Fin.succ_ne_zero _).symm]
   rw [← one_mul B.det, ← hL, ← det_mul, det_succ_column_zero, Fin.sum_univ_succ]
   have hcol : ∀ a : Fin k, (L * B) a.succ 0 = 0 := fun a => by

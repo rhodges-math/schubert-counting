@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.AffineMulTranslations
-import SchubertCounting.GroupActions.Varieties.AffineMulTangents
-import SchubertCounting.GroupActions.Varieties.RationalDifferentials
-import Mathlib.RingTheory.RingHom.Etale
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMulTranslations
+public import SchubertCounting.GroupActions.Varieties.AffineMulTangents
+public import SchubertCounting.GroupActions.Varieties.RationalDifferentials
+public import Mathlib.RingTheory.RingHom.Etale
 
 /-!
 # Etaleness of restricted affine multiplication
@@ -13,6 +15,8 @@ rational points by translations. The rational-point differential criterion then 
 
 * `GroupActions.affineMulMap_etale`: identity differential criterion for multiplication.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 

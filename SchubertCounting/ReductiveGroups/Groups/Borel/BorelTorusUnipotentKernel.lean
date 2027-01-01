@@ -1,8 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentFlag
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixLogarithm
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentFlag
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixLogarithm
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
 
 /-!
 # Borel Torus Unipotent Kernel
@@ -22,6 +24,8 @@ upper triangular matrix of `g`, hence strictly upper triangular; the `U`-part
 is nilpotent and upper triangular, hence strictly upper triangular. So the
 torus part is represented nilpotently and vanishes by faithfulness. Thus
 `d ∈ Lie(U)`, the whole Ga curve factors through `U`, and `g ∈ U(K)`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent
@@ -104,7 +108,7 @@ theorem BorelPoint.borelRootUnipotent_of_matrix_unipotent
     (g : WithConv (B →ₐ[K] K))
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B) J
       (CommAlgCat.of K K))
-    (hu : IsNilpotent ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+    (hu : IsNilpotent ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
       Matrix (Fin n) (Fin n) K) - 1)) :
     g ∈ CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B)
       (borelRootUnipotentHopfIdeal J π hπ) (CommAlgCat.of K K) := by
@@ -129,7 +133,7 @@ theorem BorelPoint.borelRootUnipotent_of_matrix_unipotent
       (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range :=
     (tangent_mem_hopfQuotient_iff J _).mpr ((gaMorphism_kills_hopfIdeal_iff x J).mp hxJ)
   -- Its represented tangent is strictly upper triangular in the basis `b`.
-  have hpow : ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ
+  have hpow : ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ
       (gaAffineGroupPoints x (Multiplicative.ofAdd 1))) :
         Matrix (Fin n) (Fin n) K) - 1) ^ (r + 1) = 0 := by
     rw [hx, pow_succ, hr, zero_mul]

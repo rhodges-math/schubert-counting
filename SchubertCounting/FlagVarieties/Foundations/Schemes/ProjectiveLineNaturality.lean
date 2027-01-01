@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveChartNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveChartNaturality
 
 /-!
 # Pullback naturality of the ordered quotient-coordinate morphism
@@ -7,6 +9,8 @@ The ordered-pair construction commutes with scheme morphisms. Applying the
 map on global sections to a Bézout identity proves coprimality of the
 pulled-back sections.
 -/
+
+@[expose] public section
 
 noncomputable section
 

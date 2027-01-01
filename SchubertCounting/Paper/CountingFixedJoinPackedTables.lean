@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingFixedJoinWindowCode
-import SchubertCounting.LinearProgramming.Words.Add
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWindowCode
+public import SchubertCounting.LinearProgramming.Words.Add
 
 /-! # Packed coefficient tables and the order update -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

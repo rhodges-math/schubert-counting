@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartTensor
+module
+
+public import SchubertCounting.Paper.CountingSpanChartTensor
 
 /-! # Integral changes of generators along the three pivot paths -/
+
+@[expose] public section
 
 namespace Counting
 

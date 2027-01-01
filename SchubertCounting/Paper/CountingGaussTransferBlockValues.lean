@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferAffineCoords
-import Mathlib.RingTheory.Localization.Integer
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferAffineCoords
+public import Mathlib.RingTheory.Localization.Integer
 
 /-!
 # The one-value argument for split target blocks
@@ -9,6 +11,8 @@ rational entries after splitting. A common denominator for each block
 makes its least entry value a difference of two finite affine minima.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open MvPolynomial Finset Set GaussCostTerm
@@ -16,8 +20,11 @@ open WithTop.LinearOrderedAddCommGroup
 
 variable {K σ κ : Type*} [Field K] [Fintype σ] [Fintype κ]
 
-private abbrev RF (K σ : Type*) [Field K] := FractionRing (MvPolynomial σ K)
-private abbrev BlockTerms (p : κ → MvPolynomial σ K) := Σ j, {m // m ∈ (p j).support}
+/-- The field of rational functions over `K` in the variables `σ`. -/
+abbrev RF (K σ : Type*) [Field K] := FractionRing (MvPolynomial σ K)
+/-- The terms of a block of polynomials: an index `j` with a monomial in the support of
+`p j`. -/
+abbrev BlockTerms (p : κ → MvPolynomial σ K) := Σ j, {m // m ∈ (p j).support}
 
 /-- A block with a common denominator has the minimum over all terms of all
 its numerators, less the denominator minimum. -/

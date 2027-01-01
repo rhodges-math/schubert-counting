@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCharTwoGauss
-import SchubertCounting.Paper.CountingLatticeDetBound
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGauss
+public import SchubertCounting.Paper.CountingLatticeDetBound
 
 /-!
 # Cramer's rule for the scalar graph
@@ -8,6 +10,8 @@ Writing the anchors as separate indeterminates gives one polynomial numerator
 per row and a common anchor determinant. Their weighted rational values are
 the scalar graph values used in the transfer proof.
 -/
+
+@[expose] public section
 
 namespace Counting
 

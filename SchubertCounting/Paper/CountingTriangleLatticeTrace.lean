@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanChartForm
-import SchubertCounting.Paper.CountingTriangleLatticeGlobal
+module
+
+public import SchubertCounting.Paper.CountingSpanChartForm
+public import SchubertCounting.Paper.CountingTriangleLatticeGlobal
 
 /-! # Deodhar omission traces along column prefixes -/
+
+@[expose] public section
 
 namespace Counting
 

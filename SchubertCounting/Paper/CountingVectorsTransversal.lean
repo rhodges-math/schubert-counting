@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaLiftData
-import SchubertCounting.Paper.CountingVectorsMinors
+module
+
+public import SchubertCounting.Paper.CountingFormulaLiftData
+public import SchubertCounting.Paper.CountingVectorsMinors
 
 /-!
 # The minors of a consistent label
@@ -18,6 +20,8 @@ a transversal (`isTransversal_of_match`, `exists_match`). Hence, for `k` a term 
 * for a transversal, `Δ_I` has a unique least term, with exponent `k_0 + ∑_{e ∈ I} α_e`
   (`isLowest_rowMinor`), and there equality holds (`pointVal_rowMinor_eq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -74,7 +78,7 @@ theorem expRow_nsmul {d : ℕ} (m : ℕ) (α : Fin d →₀ ℕ) : expRow (m •
 theorem expRow_sum {d : ℕ} {ι : Type*} (s : Finset ι) (A : ι → Fin d →₀ ℕ) :
     expRow (∑ i ∈ s, A i) = ∑ i ∈ s, expRow (A i) := by
   funext i
-  simp [expRow, Finsupp.finsetSum_apply]
+  simp [expRow]
 
 variable {a a' z : Equiv.Perm (Fin n)}
 

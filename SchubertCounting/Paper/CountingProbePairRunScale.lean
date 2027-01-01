@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingVectorValuationOrder
-import SchubertCounting.Paper.CountingScalarBlocksDefs
-import SchubertCounting.Paper.CountingScalarBlocks
-import SchubertCounting.Paper.CountingBitStepIntegral
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationOrder
+public import SchubertCounting.Paper.CountingScalarBlocksDefs
+public import SchubertCounting.Paper.CountingScalarBlocks
+public import SchubertCounting.Paper.CountingBitStepIntegral
 
 /-!
 # Zero blocks do not depend on the exponents (proof of Theorem 6.12)
@@ -21,6 +23,8 @@ entry vanishes, whatever `α` is.
 * `invBlock_eq_zero_iff_cost`: the zero blocks of `A_α(𝖷, 𝖸)⁻¹` do not depend on `α`.
 * `blockMinOrder_top_iff_cost`: the same for the minimum entry orders `+∞`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

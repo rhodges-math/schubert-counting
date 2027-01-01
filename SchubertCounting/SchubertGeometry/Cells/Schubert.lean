@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.BorelStabilizer
-import SchubertCounting.GroupActions.Actions.Restriction
-import SchubertCounting.GroupActions.Actions.OrbitVariety
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.BorelStabilizer
+public import SchubertCounting.GroupActions.Actions.Restriction
+public import SchubertCounting.GroupActions.Actions.OrbitVariety
 
 /-! # Schubert cells and varieties
 
 Borel orbits of Weyl flags carry their reduced locally closed scheme structures.
 Their closures carry reduced closed subvariety structures.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open scoped CategoryTheory.MonObj

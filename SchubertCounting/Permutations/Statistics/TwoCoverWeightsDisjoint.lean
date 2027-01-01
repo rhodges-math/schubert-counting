@@ -1,11 +1,15 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCommuting
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCommuting
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
 
 /-! # The weighted identity on disjoint roots
 
 An increasing disjoint pair gives exactly its two commuting paths. Both are column
 crossings exactly when both cut indicators equal one, and each path has their product weight.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

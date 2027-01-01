@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnReflections
-import SchubertCounting.ReductiveGroups.Roots.PairAction
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnReflections
+public import SchubertCounting.ReductiveGroups.Roots.PairAction
 
 /-!
 # Coordinate permutations and the general-linear Weyl group
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.PairAction
 Coordinate permutations act on the already constructed root indices. Their generating
 transpositions are exactly the root reflections, so faithfulness identifies both groups.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 

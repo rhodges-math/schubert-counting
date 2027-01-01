@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.AllocationPolynomial
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.Permanents.AllocationPolynomial
+public import Mathlib.Tactic
 
 /-! # Polynomial factors for consecutive site intervals
 
 The sum of variables on an interval is the difference of its two prefix sums.
 -/
+
+@[expose] public section
 
 noncomputable section
 

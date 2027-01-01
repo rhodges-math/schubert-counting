@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilCritical
-import SchubertCounting.SchubertIntersections.IncidencePoints
-import SchubertCounting.SchubertIntersections.FinitePencilValues
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilCritical
+public import SchubertCounting.SchubertIntersections.IncidencePoints
+public import SchubertCounting.SchubertIntersections.FinitePencilValues
 
 /-! # The scalar parameter line at fixed translating matrices
 
@@ -8,6 +10,8 @@ Constant extension of the translating matrices gives a section of the matrix-pai
 scheme over the polynomial base. Pulling the proper bad image back along that
 section gives a closed subset of the affine line.
 -/
+
+@[expose] public section
 
 noncomputable section
 

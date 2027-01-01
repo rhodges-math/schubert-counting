@@ -1,14 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLTruncationStability
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateNilpotent
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateCommutation
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateSemisimple
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentLinearity
-import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentJordanKernel
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLTruncationStability
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateNilpotent
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateCommutation
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateSemisimple
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentLinearity
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentJordanKernel
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Algebraic Tangent Jordan
 
 Matrix Jordan parts descend through the original coordinate kernel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

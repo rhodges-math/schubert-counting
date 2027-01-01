@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapClosed
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalOverlap
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapClosed
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalOverlap
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 /-! # Separatedness of the quotient Grassmannian
 
@@ -8,6 +10,8 @@ On every pair of the original affine charts, the relative diagonal is the
 closed immersion of the determinant intersection proved earlier.
 The affine-cover criterion then proves separatedness of the glued scheme.
 -/
+
+@[expose] public section
 
 noncomputable section
 

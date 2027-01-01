@@ -1,12 +1,45 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonDensity
-import SchubertCounting.SchubertGeometry.Cells.RichardsonStrata
-import SchubertCounting.GroupActions.Varieties.FullDimension
-import SchubertCounting.GroupActions.Varieties.ProjectiveChartsScheme
-import SchubertCounting.GroupActions.Rosenlicht.ProductDimension
-import SchubertCounting.GroupActions.Representations.ProjectivePoints
-import SchubertCounting.GroupActions.MomentMaps.Basic
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonDensity
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonStrata
+public import SchubertCounting.GroupActions.Varieties.FullDimension
+public import SchubertCounting.GroupActions.Varieties.ProjectiveChartsScheme
+public import SchubertCounting.GroupActions.Rosenlicht.ProductDimension
+public import SchubertCounting.GroupActions.Representations.ProjectivePoints
+public import SchubertCounting.GroupActions.MomentMaps.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Batteries.Linter
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Oscillation
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+public import Mathlib.LinearAlgebra.AffineSpace.Ordered
+public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+public import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Order.Filter.AtTopBot.Floor
+public import Mathlib.SetTheory.Cardinal.ENNReal
+public import Mathlib.Topology.Algebra.Group.Compact
+public import Mathlib.Topology.Algebra.IsUniformGroup.Order
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.MetricSpace.CantorScheme
+public import Mathlib.Topology.MetricSpace.CauSeqFilter
+public import Mathlib.Topology.Order.ExtendFrom
+public import Mathlib.Topology.Order.Rolle
+public import Mathlib.Topology.Separation.CountableSeparatingOn
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups Topology
 /-! # Integral Richardson intersections

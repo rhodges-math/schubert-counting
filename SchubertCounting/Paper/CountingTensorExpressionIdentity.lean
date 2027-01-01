@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTensorExpressionDomain
+module
+
+public import SchubertCounting.Paper.CountingTensorExpressionDomain
 
 /-! # Rational identities at two-group tensor substitutions
 
@@ -6,6 +8,8 @@ A vanished scalar output has a bordered square of rank at most the order of its
 defining square. The tensor rank bound and the Schur complement preserve this
 identity at every tensor point where the original inverses exist.
 -/
+
+@[expose] public section
 
 namespace Counting
 

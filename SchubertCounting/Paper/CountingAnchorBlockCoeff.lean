@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorBlockPencil
-import SchubertCounting.Paper.CountingAnchorPencilColConv
-import SchubertCounting.Paper.CountingAnchorPencilColBlocks
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockPencil
+public import SchubertCounting.Paper.CountingAnchorPencilColConv
+public import SchubertCounting.Paper.CountingAnchorPencilColBlocks
 
 /-!
 # The blocks of `A(qZ)⁻¹` are the blocks of `P P_𝒜⁻¹`
@@ -15,6 +17,8 @@ interchanged.
 * `isUnit_blockSquare_coeff_iff`: `A(qZ)` is full exactly when `P_𝒜` is invertible.
 * `qOutput_coeff`: `[ρ_p A(qZ)⁻¹ σ_a]` is the block `(P P_𝒜⁻¹)_{p,a}`, entry by entry.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

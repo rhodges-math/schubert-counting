@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.OrientationPairCorrespondence
-import SchubertCounting.Permanents.OrientationUnusedCorrespondence
-import SchubertCounting.Permanents.OrientationGraphNumbering
+module
+
+public import SchubertCounting.Permanents.OrientationPairCorrespondence
+public import SchubertCounting.Permanents.OrientationUnusedCorrespondence
+public import SchubertCounting.Permanents.OrientationGraphNumbering
 
 /-! # Exact graph sizes in the raw formula wire
 
 The natural block lengths are the cardinalities of the same finite vertex and edge types.
 Their offsets therefore bound the canonical constructor addresses used by the decoders.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderIncidenceCoeffOriginal
-import SchubertCounting.Paper.CountingOrderIncidenceCoeffFresh
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceCoeffOriginal
+public import SchubertCounting.Paper.CountingOrderIncidenceCoeffFresh
 
 /-!
 # Exact coefficient tables for the two price queries
@@ -8,6 +10,8 @@ Update rows use their schedule indices. Observation rows follow them, in the
 order specified by the query. The same numerical coefficients represent
 both query pencils.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

@@ -1,6 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.ProjectiveCharts
-import SchubertCounting.GroupActions.Varieties.ProjectiveChartsBasis
-import SchubertCounting.GroupActions.Varieties.AffineVariety
+module
+
+public import SchubertCounting.GroupActions.Varieties.ProjectiveCharts
+public import SchubertCounting.GroupActions.Varieties.ProjectiveChartsBasis
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry MvPolynomial Opposite
 open HomogeneousLocalization
@@ -24,7 +28,8 @@ namespace GroupActions
 variable (R ι : Type u) [CommRing R] [Finite ι]
 
 omit [Finite ι] in
-private theorem homogeneous_X (j : ι) : X j ∈ homogeneousSubmodule ι R 1 :=
+/-- Each coordinate `X j` is homogeneous of degree one. -/
+theorem homogeneous_X (j : ι) : X j ∈ homogeneousSubmodule ι R 1 :=
   isHomogeneous_X R j
 
 /-- A homogeneous coordinate open is affine space in its remaining coordinate ratios. -/

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLabelSpace
+module
+
+public import SchubertCounting.Paper.CountingLabelSpace
 
 /-!
 # Deodhar products along a word (matrix form)
@@ -21,6 +23,8 @@ a `down` step only where `σ(i) > σ(i+1)`), `L` is lower unitriangular
 
 Indices are zero-based (`Fin n`); the paper's `s_i` exchanges `i, i + 1` counted from `1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

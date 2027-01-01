@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialAvoidBoundary
-import SchubertCounting.Paper.CountingSchubertTransversePartialPivotChart
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialAvoidBoundary
+public import SchubertCounting.Paper.CountingSchubertTransversePartialPivotChart
 
 /-! # Finite reduced balanced intersections of partial Schubert closures -/
+
+@[expose] public section
 
 namespace Counting
 

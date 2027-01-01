@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixLinearFormExtension
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixLinearFormExtension
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Borel Torus Unipotent Matrix
@@ -9,6 +11,8 @@ Elementary facts on upper triangular matrices used for the torus and
 unipotent factorization of Borel points: diagonals of powers, unipotent and
 nilpotent upper triangular matrices, finite logarithms of unipotent upper
 triangular matrices, and the algebra automorphism given by a change of basis. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent

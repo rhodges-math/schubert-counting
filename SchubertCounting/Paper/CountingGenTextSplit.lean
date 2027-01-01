@@ -1,7 +1,10 @@
-import SchubertCounting.Paper.CountingGenTextDivision
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SchubertCounting.Paper.CountingGenTextDivision
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-! # Lemma 5.28: the splitting field of `𝒟_T`
 
@@ -17,6 +20,8 @@ isomorphism `e : F_spl ⊗_F D ≅ Mat_h(F_spl)` of `F_spl`-algebras. Write `F_s
 * `finrank_of_split`: `dim_F D = h²`.
 * `transcendental_extension_gen`: **Lemma 5.28**.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialBound
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialBound
 
 /-!
 # The lattice iteration in trial coordinates: changes of basis and the upper bound
@@ -13,6 +15,8 @@ The iteration is `R_0 = Σ𝒪^s`, `V_l = ∑_{i,j} K_{ij} R_l`, `R_{l+1} = R_0 
 * `genPair_bound_last`: counting the initial column there are at most `2s` factors, each of order
   at least `-B₁` entrywise, so both lattices are contained in `π^{-2sB₁}𝒪^s`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

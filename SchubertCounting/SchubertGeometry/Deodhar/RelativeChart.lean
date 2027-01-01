@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.BaseChange
-import SchubertCounting.SchubertGeometry.Deodhar.LiftTwist
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.BaseChange
+public import SchubertCounting.SchubertGeometry.Deodhar.LiftTwist
 
 /-! # Relative simple-extension cell charts
 
 Changing a regular flag lift modifies the additive coordinate by its Borel comparison factor.
 The resulting chart is an isomorphism onto the pullback of the increasing-cell projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups
 open CartesianMonoidalCategory MonoidalCategory

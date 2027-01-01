@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinDecode
-import SchubertCounting.Permanents.CountingCookLevinFlatUnique
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinDecode
+public import SchubertCounting.Permanents.CountingCookLevinFlatUnique
 
 /-!
 # Uniqueness in each decoded witness fibre
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinFlatUnique
 Two satisfying free tableaux with the same decoded witness satisfy the same fixed-input tableau.
 Canonical finite-assignment uniqueness then identifies their complete bit vectors.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

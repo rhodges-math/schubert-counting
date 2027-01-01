@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencilColGeneric
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColGeneric
 
 /-!
 # The blocks of `C = 𝐌 (𝐌_𝒜)⁻¹` in the pencil of Lemma 6.10
@@ -13,6 +15,8 @@ exactly when `𝐌_𝒜` is, and then its inverse is the image of `(𝐌_𝒜)�
 * `colAnchor_inv_flat`: the inverse of the operator anchor matrix is the image of `(𝐌_𝒜)⁻¹`
   with the two tensor factors interchanged.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

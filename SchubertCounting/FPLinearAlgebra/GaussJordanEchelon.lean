@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordan
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordan
 
 /-!
 # The reduced echelon form produced by Gauss–Jordan elimination
@@ -20,6 +22,8 @@ on the columns before `c`. Every step keeps this form with one more column
 * `FPLinearAlgebra.echInv_gjRun`: the run is in reduced echelon form.
 * `FPLinearAlgebra.rowStart_eq`: the pivot count is the first row vanishing before `c`.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

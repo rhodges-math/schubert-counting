@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.FieldFlagTopology
-import Mathlib.Topology.Algebra.Group.Matrix
+module
+
+public import SchubertCounting.SchubertIntersections.FieldFlagTopology
+public import Mathlib.Topology.Algebra.Group.Matrix
 
 /-!
 # Analytic openness of pivot big cells
@@ -12,6 +14,8 @@ determinant conditions on its unitary representatives.
 * `continuous_bigCellBlock` gives continuity of the matrix used in a pivot minor.
 * `isOpen_setOf_inBigCell` proves that each pivot big cell is analytically open.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,6 +49,6 @@ theorem isOpen_setOf_inBigCell {n : ℕ} (v : Equiv.Perm (Fin n)) :
   apply isOpen_iInter_of_finite
   intro j
   exact isOpen_ne.preimage
-    (((continuous_bigCellBlock v j.val).comp continuous_subtype_val).matrix_det)
+    (((continuous_bigCellBlock v j.val).comp continuous_subtypeVal).matrix_det)
 
 end SchubertIntersections

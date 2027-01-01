@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderIncidenceSteps
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceSteps
 
 /-!
 # Enumerating rectangular blocks of update candidates
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingOrderIncidenceSteps
 Division and remainder enumerate a rectangular list of blocks. The index of
 a retained candidate is the index obtained by deleting the empty blocks.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

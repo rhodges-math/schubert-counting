@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.MonkEndpointParameters
-import SchubertCounting.SchubertIntersections.MonkShortIncidences
+module
+
+public import SchubertCounting.SchubertIntersections.MonkEndpointParameters
+public import SchubertCounting.SchubertIntersections.MonkShortIncidences
 
 /-! # Common generic translates for both affine charts of the pencil -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -64,10 +68,20 @@ theorem shortIncidence_swap_mem {n : ℕ}
     Set.mem_univ, true_and, aeval_incidenceParameterPolynomials] at h ⊢
   obtain ⟨a, b, c, hlen, x, hx⟩ := h
   refine ⟨a, c, b, by omega, exchangeIncidenceCoordinates x, ?_⟩
+  have hswap : affineCellIncidenceParameters a c b (exchangeIncidenceCoordinates x) =
+      ((affineCellIncidenceParameters a b c x).2, (affineCellIncidenceParameters a b c x).1) := by
+    simp only [affineCellIncidenceParameters, exchangeIncidenceCoordinates]
+  rw [hswap]
   funext i
   cases i with
-  | inl j => exact congrFun hx (Sum.inr j)
-  | inr j => exact congrFun hx (Sum.inl j)
+  | inl j =>
+    have h := congrFun hx (Sum.inr j)
+    simp only [matrixPairEntries, Sum.elim_inl, Sum.elim_inr] at h ⊢
+    exact h
+  | inr j =>
+    have h := congrFun hx (Sum.inl j)
+    simp only [matrixPairEntries, Sum.elim_inl, Sum.elim_inr] at h ⊢
+    exact h
 
 /-- Avoiding the short polynomial incidence locus is preserved in the reciprocal chart. -/
 theorem shortIncidence_swap_not_mem {n : ℕ}

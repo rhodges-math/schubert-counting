@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingDeodharOpenLocal
+module
+
+public import SchubertCounting.Paper.CountingDeodharOpenLocal
 
 /-! # The insertion-word torus is the affine principal open -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeCodeRecords
+module
+
+public import SchubertCounting.Paper.CountingLinearizeCodeRecords
 
 /-!
 # The positions, letters and symbols of the updates, read
@@ -11,6 +13,8 @@ On the code `y` of a triple, with `U` the updates of Construction 6.4 for the ch
   `g_p` if there is none;
 * `linHolder_eq`: **`linHolder` reads the number of `hold U t p`.**
 -/
+
+@[expose] public section
 
 namespace Counting.LinearizeCode
 

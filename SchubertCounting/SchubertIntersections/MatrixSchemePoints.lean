@@ -1,4 +1,7 @@
-import SchubertCounting.SchubertIntersections.ZariskiTopology
+module
+
+public import SchubertCounting.SchubertIntersections.ZariskiTopology
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearRawLaws
 
 /-!
 # Matrix inverses as general linear scheme points
@@ -12,6 +15,8 @@ invertible matrix.
 * `glPointOfMatrix_comp_antipode` identifies the inverse coordinate-algebra point.
 * `glSchemePoint_inv` identifies inversion of the corresponding scheme point.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -63,7 +68,8 @@ theorem glSchemePoint_inv {R : Type} [CommRing R] [Algebra R ℂ] {n : ℕ}
       GLScheme.point R n (glPointOfMatrix R
         ((g⁻¹ : Matrix.GeneralLinearGroup (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ)
         ((Matrix.isUnit_iff_isUnit_det _).mp (g⁻¹).isUnit)) := by
-  simp only [GLScheme.point, generalLinearGroupPoint, TauCeti.GeneralLinear.groupScheme_inv_left,
+  simp only [GLScheme.point, generalLinearGroupPoint,
+    Foundations.GeneralLinearRaw.groupScheme_inv_left,
     Category.assoc, Iso.inv_hom_id_assoc]
   rw [← Category.assoc]
   apply (cancel_mono (TauCeti.GeneralLinear.groupSchemeSpecIso R n).inv).2

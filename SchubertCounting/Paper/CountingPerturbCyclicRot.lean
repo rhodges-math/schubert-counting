@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingPerturbCyclicValue
-import SchubertCounting.Paper.CountingPerturbRotationCost
-import SchubertCounting.Paper.CountingPerturbCyclic
-import SchubertCounting.Paper.CountingPerturbCenter
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicValue
+public import SchubertCounting.Paper.CountingPerturbRotationCost
+public import SchubertCounting.Paper.CountingPerturbCyclic
+public import SchubertCounting.Paper.CountingPerturbCenter
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-! # The rotated target has independent strictly Monge values
 
@@ -22,6 +24,8 @@ Over `𝔽`, for a valued target `g` (`IsValuedTarget ω g`) with independent st
 * **`rotPosVal_strictMonge`**: these values are strictly Monge (2.46);
 * **`rotPosVal_linearIndependent`**: they are linearly independent over `ℚ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

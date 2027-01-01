@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationPairRead
+module
+
+public import SchubertCounting.Permanents.OrientationPairRead
 
 /-! # Polynomial-time orientation graph addresses
 
@@ -6,6 +8,8 @@ The graph vertices and labelled edges occupy consecutive arithmetic
 blocks. Each endpoint is obtained from a block test, quotient/remainder
 indices, and the corresponding formula-fibre reader.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

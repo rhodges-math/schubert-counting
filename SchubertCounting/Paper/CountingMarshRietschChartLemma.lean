@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingMarshRietschBijection
-import SchubertCounting.Paper.CountingMarshRietschDeodhar
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschBijection
+public import SchubertCounting.Paper.CountingMarshRietschDeodhar
 
 /-! # Lemma 4.38: the Marsh–Rietsch chart and its column exchanges
 
 Positions `j` along the word are counted from `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

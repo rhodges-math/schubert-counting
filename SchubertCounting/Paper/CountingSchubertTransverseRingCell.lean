@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransverseBoundary
-import SchubertCounting.Paper.CountingShears
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseBoundary
+public import SchubertCounting.Paper.CountingShears
 
 /-! # Schubert closure equations on the pivot chart of the open cell -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.GoodParameters
-import SchubertCounting.SchubertIntersections.RegularProjection
-import SchubertCounting.SchubertIntersections.FiberCardinality
-import SchubertCounting.SchubertIntersections.ForMathlib.TargetRestriction
+module
+
+public import SchubertCounting.SchubertIntersections.GoodParameters
+public import SchubertCounting.SchubertIntersections.RegularProjection
+public import SchubertCounting.SchubertIntersections.FiberCardinality
+public import SchubertCounting.SchubertIntersections.ForMathlib.TargetRestriction
 
 /-!
 # Proper local homeomorphism over the good parameter base
@@ -10,6 +12,8 @@ Every intersection over a nonexceptional parameter lies in the open
 cells and has nonsingular polynomial Jacobian. The restricted proper incidence
 projection is thus a local homeomorphism and has finite fibers, including zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.DyadicRun
-import SchubertCounting.Ellipsoid.BudgetSteps
-import SchubertCounting.Ellipsoid.EuclidSelect
+module
+
+public import SchubertCounting.Ellipsoid.DyadicRun
+public import SchubertCounting.Ellipsoid.BudgetSteps
+public import SchubertCounting.Ellipsoid.EuclidSelect
 
 /-!
 # Exact optimization by the dyadic ellipsoid method
@@ -27,6 +29,8 @@ algorithm made explicit.
 
 * `Ellipsoid.dyOpt_spec`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

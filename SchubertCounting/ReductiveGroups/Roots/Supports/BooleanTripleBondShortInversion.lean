@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondInversions
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondInversions
 
 /-!
 # Boolean Triple Bond Short Inversion
 
 The short simple root itself occurs in the Boolean inversion set
 when a non-multiplicity-free triple-bond inversion occurs. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -93,7 +97,7 @@ theorem LeftRootInversion.triple_bond_short_simple_mem
     | cons j K ih =>
       have htail : ∀ k ∈ K, k ∈ L :=
         fun k hk => hK k (List.mem_cons_of_mem _ hk)
-      simp only [simpleReflectionWord, LinearEquiv.mul_apply, ih htail]
+      simp only [simpleReflectionWord, mul_apply_eq_comp, ih htail]
       exact hfixEach j (hK j (by simp))
   have hroot := hfix L (fun j hj => hj)
   rw [LeftRootInversions.simpleWeylWord_eq_wordRootSet_ambient b word hword,

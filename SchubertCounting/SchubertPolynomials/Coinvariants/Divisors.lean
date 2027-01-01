@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.QuotientBasis
-import SchubertCounting.SchubertPolynomials.Products.FiniteMonk
-import SchubertCounting.SchubertPolynomials.Products.DivisorUniqueness
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.QuotientBasis
+public import SchubertCounting.SchubertPolynomials.Products.FiniteMonk
+public import SchubertCounting.SchubertPolynomials.Products.DivisorUniqueness
 
 /-! # Divisor generators of the finite coinvariant ring
 
@@ -8,6 +10,8 @@ The proper initial variable sums generate the quotient by positive-degree
 symmetric polynomials. In the finite Schubert basis, multiplication by each
 such sum is the crossing-cover matrix.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

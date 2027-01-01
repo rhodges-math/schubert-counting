@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSubalgebra
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSubalgebra
 
 /-!
 # Character Root Subalgebra Containment
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSubalgebra
 Containment of the original torus-character root space in an original
 Cartan-containing subalgebra is equivalent to containment of its corresponding
 root space after the center quotient. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

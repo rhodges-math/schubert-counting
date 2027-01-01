@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriForwardLastPositions
-import SchubertCounting.SchubertHardness.PieriForwardJobValues
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLastPositions
+public import SchubertCounting.SchubertHardness.PieriForwardJobValues
 
 /-! # Values before the descending G,B pairs
 
@@ -7,6 +9,8 @@ Before pair r the head carries 3(d-r). Before its G swap that G value is 3j+1;
 before its B swap the head carries 3j+1 and B still carries 3j. Every A value
 stays 3j+2 throughout the final word.
 -/
+
+@[expose] public section
 
 noncomputable section
 

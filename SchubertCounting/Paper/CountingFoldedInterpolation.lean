@@ -1,11 +1,31 @@
-import SchubertCounting.SkewFields.RightRank
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import SchubertCounting.SkewFields.RightRank
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-! # Central rectangular interpolation
 
 One input stretch and one private stretch determine a polynomial. Evaluating it on
 the output stretch is a rectangular matrix over the central field.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -32,7 +52,8 @@ theorem foldedEvalMat_mulVec {ι : Type*} (x : ι → k) (c : Fin n → E) (i : 
     ((foldedEvalMat x n).map (algebraMap k E) *ᵥ c) i = foldedEval (x i) c := by
   simp [foldedEvalMat, foldedEval, rectVandermonde_apply, Matrix.mulVec, dotProduct]
 
-private def foldedPad : Matrix (Fin (b + h)) (Fin b) k :=
+/-- The `(b + h) × b` matrix that extends a vector of length `b` by `h` zeros. -/
+def foldedPad : Matrix (Fin (b + h)) (Fin b) k :=
   Matrix.of fun i j => if i = Fin.castAdd h j then 1 else 0
 
 private theorem foldedPad_mulVec (v : Fin b → E) :

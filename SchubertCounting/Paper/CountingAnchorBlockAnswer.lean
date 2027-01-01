@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorBlockSetup
-import SchubertCounting.Paper.CountingAnchorVecOrder
-import SchubertCounting.Paper.CountingAnchorPencilCompare
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockSetup
+public import SchubertCounting.Paper.CountingAnchorVecOrder
+public import SchubertCounting.Paper.CountingAnchorPencilCompare
 
 /-!
 # The answers of Corollary 6.13 in the test of Theorem 6.16
@@ -16,6 +18,8 @@ the test at `(p, a)` are the comparisons `γ_{p,a} + ω_a ≥ ω_p` and `γ_{p,a
 * `blkHolder_eq`: the holder read by the test is that of the update system.
 * `blkAnswer_iff`: the packed comparisons at `(p, a)`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

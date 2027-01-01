@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockTail
-import SchubertCounting.SchubertIntersections.PolynomialCoefficients
+module
+
+public import SchubertCounting.Paper.CountingBlockTail
+public import SchubertCounting.SchubertIntersections.PolynomialCoefficients
 
 /-! # Schubert coefficients of repeated permutation blocks -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -87,7 +91,8 @@ theorem structureConst_blockSum {m : ℕ} {u v w : FinitaryPerm ℕ+}
     schubert_mul_of_disjoint_intervals ℤ m v V' hv (fun j hj => shiftBlockPerm_below m V hj),
     permutationDividedDifference_mul _ _ hlen, LinearMap.comp_apply,
     mul_mul_mul_comm, permutationDivided_mul_prefix hu hv W, hC]
-  rw [mul_comm _ (C (structureConst U V W)), C_mul', map_smul, coeff_smul, smul_eq_mul,
+  rw [mul_comm _ (C (structureConst U V W)), C_mul', map_smul, AddMonoidAlgebra.coeff_smul_apply,
+    smul_eq_mul,
     ← schubertFunctional_apply, ← structureConst_eq_functional, mul_comm]
 
 /-- For consecutive finite blocks, Schubert coefficients multiply under block

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLinearizeAnchorInput
-import SchubertCounting.Paper.CountingAnchorBlockLemma
+module
+
+public import SchubertCounting.Paper.CountingLinearizeAnchorInput
+public import SchubertCounting.Paper.CountingAnchorBlockLemma
 
 /-! # The pencil of `Lin(Σ)` and the update pencil
 
@@ -12,6 +14,8 @@ blocks `(P P_𝒜⁻¹)_{p,a}` of (6.11) from their inverses.
 * `linSquare_inv_eq_qOutput`: the block of `A(qZ)⁻¹` at `(g_p, g_a = T_a)` is the block
   `ρ_p B(qZ)⁻¹ σ_a` of the update pencil `B`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.FullDimension
-import SchubertCounting.GroupActions.Varieties.ClosedCoverDimension
+module
+
+public import SchubertCounting.GroupActions.Varieties.FullDimension
+public import SchubertCounting.GroupActions.Varieties.ClosedCoverDimension
 
 /-! # Dimension bounds from a finite ambient image cover
 
 Pulling back closures of the covering images gives a finite closed cover of the source.
 Each member embeds into one image closure, which bounds its dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 namespace GroupActions.Variety

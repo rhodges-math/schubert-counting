@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingShearsChart
-import SchubertCounting.Paper.CountingWeights
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SchubertCounting.Paper.CountingShearsChart
+public import SchubertCounting.Paper.CountingWeights
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Examples 2.45 and 5.1
@@ -18,6 +20,8 @@ Positions are zero-based here: the paper's position `ij` is `(i - 1, j - 1)`, it
   `y_1 y_2` cancel; the four solved equations (`ex2_equations`); and
   `ν y_3 - ν y_1 = ω_{42} - ω_{43} - ω_{32} + ω_{33} > 0` by (2.46) (`ex2_monge`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -120,7 +124,7 @@ theorem ex2_equations {x y₁ y₂ y₃ : K} (h₁ : y₁ ≠ 0) (h₂ : y₂ �
   simp
   refine ⟨by ring, ?_, ?_, ?_⟩
   all_goals field_simp
-  all_goals ring
+  ring
 
 /-- **The inequality of the second example** from (2.46):
 `ω_{32} + ω_{43} < ω_{33} + ω_{42}`, i.e.

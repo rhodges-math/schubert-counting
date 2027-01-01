@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueAlgebraic
-import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+module
+
+public import SchubertCounting.Paper.CountingResidueAlgebraic
+public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
 /-! # The degree of the canonical residue-field extension -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -13,7 +17,8 @@ variable {k K G : Type*} [Field k] [Field K] [Algebra k K] [LinearOrderedCommGro
 abbrev intermediateValuationRing (v : Valuation K G) (F : IntermediateField k K) :=
   (v.comap (algebraMap F K)).valuationSubring
 
-private def intermediateValuationInclusion (v : Valuation K G)
+/-- The inclusion of valuation rings induced by an inclusion `F ≤ E` of intermediate fields. -/
+def intermediateValuationInclusion (v : Valuation K G)
     {F E : IntermediateField k K} (h : F ≤ E) :
     intermediateValuationRing v F →+* intermediateValuationRing v E :=
   RingHom.codRestrict
@@ -21,7 +26,8 @@ private def intermediateValuationInclusion (v : Valuation K G)
       (intermediateValuationRing v F).toSubring.subtype)
     (intermediateValuationRing v E).toSubring (fun x => x.property)
 
-private instance intermediateInclusion_isLocalHom (v : Valuation K G)
+/-- The inclusion of valuation rings of nested intermediate fields is a local homomorphism. -/
+instance intermediateInclusion_isLocalHom (v : Valuation K G)
     {F E : IntermediateField k K} (h : F ≤ E) :
     IsLocalHom (intermediateValuationInclusion v h) := by
   constructor

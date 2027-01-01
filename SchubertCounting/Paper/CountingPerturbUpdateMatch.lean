@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbUpdateForest
-import SchubertCounting.Paper.CountingPerturbUpdate
+module
+
+public import SchubertCounting.Paper.CountingPerturbUpdateForest
+public import SchubertCounting.Paper.CountingPerturbUpdate
 
 /-!
 # Matchings of update squares at independent values
@@ -21,6 +23,8 @@ For the scalar update square `U.square q` over a valued field:
   nonsingular, has a unique least matching, and so has every cofactor with a matching** — the
   hypotheses of the block matching rule.
 -/
+
+@[expose] public section
 
 namespace Counting
 

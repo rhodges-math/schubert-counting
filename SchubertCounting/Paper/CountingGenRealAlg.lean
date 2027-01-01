@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextAlgebra
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextAlgebra
 
 /-! # The division algebra `𝒟_T` as a ring of its own
 
@@ -10,6 +12,8 @@ only its division ring structure, so that matrices with entries in it can be for
 * the `F(T)`-algebra structure `c • x = realCentral c * x` (`realAlg_smul`) agrees with
   that of `cycText` (`realAlgEquiv`), so `𝒟_T` is finite dimensional over `F(T)`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 

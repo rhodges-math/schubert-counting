@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertIntersections.IncidencePoints
+module
+
+public import SchubertCounting.SchubertIntersections.IncidencePoints
 
 /-! # Naturality of general-linear scheme points
 
 Changing coefficient algebras carries the scheme point determined by a general-linear coordinate
 map to the point determined by the composite algebra map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

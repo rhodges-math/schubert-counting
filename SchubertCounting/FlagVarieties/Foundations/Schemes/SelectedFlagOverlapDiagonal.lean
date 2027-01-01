@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagOverlapScheme
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagOverlapScheme
 
 /-! # Diagonal and inverse identities for full-flag scheme overlaps -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

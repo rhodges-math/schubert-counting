@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingJoinCongruenceCopies
-import SchubertCounting.Paper.CountingCoeffCompressLaurent
-import SchubertCounting.Paper.CountingDigitsStrict
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceCopies
+public import SchubertCounting.Paper.CountingCoeffCompressLaurent
+public import SchubertCounting.Paper.CountingDigitsStrict
 
 /-! # Turning output-order bounds into the two functional comparisons -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

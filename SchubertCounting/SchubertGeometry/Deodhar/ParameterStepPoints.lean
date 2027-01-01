@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterSteps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterSteps
 
 /-! # Coordinates of successive parameter varieties
 
 The increasing-step identification retains each parameter coordinate and commutes with
 projection from the parameters of the full word.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions BruhatIntervals
 open CartesianMonoidalCategory MonoidalCategory

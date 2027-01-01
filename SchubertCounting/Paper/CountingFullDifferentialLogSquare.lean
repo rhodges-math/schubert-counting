@@ -1,7 +1,11 @@
-import Mathlib.RingTheory.Derivation.Basic
-import SchubertCounting.Paper.CountingFullDifferentialExchange
+module
+
+public import Mathlib.RingTheory.Derivation.Basic
+public import SchubertCounting.Paper.CountingFullDifferentialExchange
 
 /-! # Logarithmic differentiation of a pivot exchange square -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

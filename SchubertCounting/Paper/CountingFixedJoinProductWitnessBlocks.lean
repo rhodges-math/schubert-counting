@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
 
 /-! # Assembling integral witness blocks at a passive table point -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

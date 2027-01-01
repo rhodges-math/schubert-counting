@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanChartForm
+module
+
+public import SchubertCounting.Paper.CountingSpanChartForm
 
 /-! # Appending the original target diagonal to the insertion tensor -/
+
+@[expose] public section
 
 namespace Counting
 

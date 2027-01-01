@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCentralMultivarGauss
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
 
 /-! # Gauss values under an order-preserving change of the value group
 
@@ -7,6 +9,8 @@ For a fraction cleared as `q x = p`, the Gauss value only compares the costs of 
 monomials of `p` and `q`. An additive map that is strictly increasing on these costs therefore
 transports the Gauss value. The same holds for minima of finitely many values.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

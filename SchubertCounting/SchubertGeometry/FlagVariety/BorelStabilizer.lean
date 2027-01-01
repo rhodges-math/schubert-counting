@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Action
-import SchubertCounting.GroupActions.Actions.StabilizerImages
-import SchubertCounting.GroupActions.Varieties.PointImageIso
-import SchubertCounting.GroupActions.Varieties.BorelPoints
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Action
+public import SchubertCounting.GroupActions.Actions.StabilizerImages
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
+public import SchubertCounting.GroupActions.Varieties.BorelPoints
 
 /-! # The Borel stabilizer of the base flag
 
 The closed Borel subgroup identifies with the reduced stabilizer variety of the identity flag.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -46,7 +50,9 @@ theorem borelInclusion_stabilizer :
     rw [GroupActions.borelInclusion_points, MulEquiv.apply_symm_apply]
     rfl
 
-private theorem borel_stabilizer_image :
+/-- The Borel subgroup and the stabilizer of the base flag have the same rational points in the
+group. -/
+theorem borel_stabilizer_image :
     Set.range (GroupActions.Variety.mapPoints (GroupActions.borelInclusion G)) =
       Set.range (GroupActions.Variety.mapPoints
         (GroupActions.stabilizerInclusion (GroupActions.reductiveVariety G)

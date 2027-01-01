@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharPivotOpen
-import SchubertCounting.Paper.CountingDeodharPivotFixed
+module
+
+public import SchubertCounting.Paper.CountingDeodharPivotOpen
+public import SchubertCounting.Paper.CountingDeodharPivotFixed
 
 /-! # The characteristic-free retraction onto the open Richardson stratum -/
+
+@[expose] public section
 
 namespace Counting
 

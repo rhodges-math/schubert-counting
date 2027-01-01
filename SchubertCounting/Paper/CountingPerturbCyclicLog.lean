@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbCyclicLin
-import SchubertCounting.Paper.CountingPerturbMatchingDet
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicLin
+public import SchubertCounting.Paper.CountingPerturbMatchingDet
+public import Mathlib.Tactic.LinearCombination
 
 /-! # Logarithmic differentiation of unique leading monomials
 
@@ -16,6 +18,8 @@ linear coefficient of the relative inverse entry `M̃⁻¹_{ij} / M⁻¹_{ij}` i
 the difference of the linear coefficients of the two products (`linCoeff_inv_rel`): the exponent
 of the variable in the least matching of the cofactor minus that in the least matching of `M`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

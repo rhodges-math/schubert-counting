@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeGenEval
-import SchubertCounting.Paper.CountingRankFiniteMain
-import SchubertCounting.Paper.CountingRankOptFormula
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenEval
+public import SchubertCounting.Paper.CountingRankFiniteMain
+public import SchubertCounting.Paper.CountingRankOptFormula
 
 /-!
 # Evaluation at generic matrices for the second pencil
@@ -12,6 +14,8 @@ realizes its rank and, in the full case, multiplies its determinant order by `�
 is nonzero, `H(Y)` is invertible over `𝔻_K((π))`; and if `orddet H(Y) = d`, the determinant of the
 generic value is nonzero of order `ℓ d`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

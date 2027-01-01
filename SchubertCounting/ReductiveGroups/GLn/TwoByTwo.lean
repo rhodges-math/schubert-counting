@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Data.Matrix.PEquiv
-import Mathlib.Data.Matrix.Block
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.Data.Matrix.PEquiv
+public import Mathlib.Data.Matrix.Block
 
 /-! # Two-by-two root elements and commutator identities -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 open FlagVarieties.Foundations
@@ -65,7 +69,7 @@ theorem commutator_elemD_elemX (c : F) (hc : c ≠ 0) (s : F) :
   fin_cases a <;> fin_cases b
   all_goals simp
   all_goals field_simp
-  all_goals ring
+  ring
 
 /-- The equality is
 
@@ -82,26 +86,26 @@ theorem commutator_inv_elemD_elemY (c : F) (hc : c ≠ 0) (s : F) :
   fin_cases a <;> fin_cases b
   all_goals simp
   all_goals field_simp
-  all_goals ring
+  ring
 
 /-- If a subgroup `S` of a group contains the images of all root elements of `GL_2` under a
 homomorphism, then every term of the derived series of `S` contains them. -/
 theorem mem_derivedSeries_of_elem {G : Type*} [Group G] (φ : GL (Fin 2) F →* G)
     (S : Subgroup G) (hX : ∀ t, φ (elemX t) ∈ S) (hY : ∀ t, φ (elemY t) ∈ S)
     {c : F} (hc0 : c ≠ 0) (hc : c ^ 2 ≠ 1) (k : ℕ) :
-    ∀ t, (⟨φ (elemX t), hX t⟩ : S) ∈ derivedSeries S k ∧
-      (⟨φ (elemY t), hY t⟩ : S) ∈ derivedSeries S k := by
+    ∀ t, (⟨φ (elemX t), hX t⟩ : S) ∈ Subgroup.derivedSeries S k ∧
+      (⟨φ (elemY t), hY t⟩ : S) ∈ Subgroup.derivedSeries S k := by
   have hc1 : c ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hc
   induction k with
   | zero =>
       intro t
-      simp only [derivedSeries_zero, Subgroup.mem_top, and_self]
+      simp only [Subgroup.derivedSeries_zero, Subgroup.mem_top, and_self]
   | succ k ih =>
       intro t
       let x : F → S := fun t => ⟨φ (elemX t), hX t⟩
       let y : F → S := fun t => ⟨φ (elemY t), hY t⟩
       let h : S := x c * y (-c⁻¹) * x c * (x (-1) * y 1 * x (-1))
-      have hmem : h ∈ derivedSeries S k :=
+      have hmem : h ∈ Subgroup.derivedSeries S k :=
         Subgroup.mul_mem _ (Subgroup.mul_mem _ (Subgroup.mul_mem _ (ih c).1 (ih _).2) (ih c).1)
           (Subgroup.mul_mem _ (Subgroup.mul_mem _ (ih _).1 (ih 1).2) (ih _).1)
       have hcoe : (h : G) = φ (elemD c hc0) := by
@@ -111,7 +115,7 @@ theorem mem_derivedSeries_of_elem {G : Type*} [Group G] (φ : GL (Fin 2) F →* 
       have hts : (c ^ 2 - 1) * s = t := by
         rw [hs]
         field_simp
-      rw [derivedSeries_succ]
+      rw [Subgroup.derivedSeries_succ]
       constructor
       · have heq : x t = ⁅h, x s⁆ := by
           apply Subtype.ext

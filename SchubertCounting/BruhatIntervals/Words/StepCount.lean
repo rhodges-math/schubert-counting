@@ -1,12 +1,16 @@
-import SchubertCounting.BruhatIntervals.Words.Subexpression
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic
 
 /-! # Step counts of subexpressions
 
 The change in Coxeter length at each selected letter is one or minus one. Summing these
 changes counts the omitted and decreasing steps in terms of the final prefix length.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 noncomputable section

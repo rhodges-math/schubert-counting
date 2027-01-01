@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
 
 /-!
 # Counting Borel root characters
@@ -8,6 +10,8 @@ The characters indexing Borel root coordinates correspond exactly to the positiv
 roots selected by the Borel subgroup. Their number is therefore the inversion
 count of the longest Weyl element.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,8 @@ universe u
 
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K] (G : ReductiveGroupData K)
 
-private def borelCharacterToRoot (i : borelRootCharacterIndex G.borelIdeal G.torusSplit) :
+/-- The positive root corresponding to a character indexing a Borel root coordinate. -/
+def borelCharacterToRoot (i : borelRootCharacterIndex G.borelIdeal G.torusSplit) :
     {r : G.rootIndex // G.rootBase.IsPos r} :=
   ⟨G.characterRootEquiv (borelRootCharacterOccurring G.borelIdeal G.torusSplit i),
     borelRootBase_isPos G.torusIdeal G.borelIdeal G.borel_le_torus G.isMaximalTorus

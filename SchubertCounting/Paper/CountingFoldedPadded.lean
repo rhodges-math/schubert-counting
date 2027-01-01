@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedRectangle
-import SchubertCounting.Paper.CountingFoldedConjugate
-import SchubertCounting.Paper.CountingFoldedTensorBlocks
+module
+
+public import SchubertCounting.Paper.CountingFoldedRectangle
+public import SchubertCounting.Paper.CountingFoldedConjugate
+public import SchubertCounting.Paper.CountingFoldedTensorBlocks
 
 /-! # Rank after padding and conjugating the fixed rectangular test -/
+
+@[expose] public section
 
 namespace Counting
 

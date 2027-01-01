@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingOrderInterpRankPad
-import SchubertCounting.Paper.CountingOrderInterpPackedRank
-import SchubertCounting.Paper.CountingOrderInterpBorderRank
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpRankPad
+public import SchubertCounting.Paper.CountingOrderInterpPackedRank
+public import SchubertCounting.Paper.CountingOrderInterpBorderRank
 
 /-! # Coded rank of the value of a full positive-letter system -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankGenMain
+module
+
+public import SchubertCounting.Paper.CountingRankGenMain
 
 /-!
 # The pair iteration on generator lists (computing the least maximizing pair)
@@ -14,6 +16,8 @@ columns, chosen independent on reduction):
 * `rList`, `vList`: the generator lists;
 * `rSpan_rList`, `rSpan_vList`: they span `R_l` and `V_l` of the pair iteration.
 -/
+
+@[expose] public section
 
 namespace Counting
 

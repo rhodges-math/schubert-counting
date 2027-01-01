@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFrameChange
-import Mathlib.LinearAlgebra.TensorProduct.Tower
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFrameChange
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
 /-!
 # Coordinates derived from two-generator quotient modules
@@ -9,6 +11,8 @@ After any scalar extension, a frame of that extended module gives a
 coprime coordinate pair. Frame extension is constructed by the tensor tower
 equivalence; no local coordinates or transition units are assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

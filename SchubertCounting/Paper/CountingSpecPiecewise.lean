@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecDefs
-import SchubertCounting.Paper.CountingChartOutputRigidity
+module
+
+public import SchubertCounting.Paper.CountingSpecDefs
+public import SchubertCounting.Paper.CountingChartOutputRigidity
 
 /-! # Continuous piecewise affine functions with finitely many pieces
 
@@ -10,6 +12,8 @@ import SchubertCounting.Paper.CountingChartOutputRigidity
 * `piecewiseAffineOn_inf'`: a minimum of finitely many affine functions.
 * `PiecewiseAffineOn.sub`: a difference.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

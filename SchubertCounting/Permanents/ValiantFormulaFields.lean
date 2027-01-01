@@ -1,11 +1,15 @@
-import SchubertCounting.Encodings.BoundedSortingQuery
-import Complexitylib.SAT.Encoding
+module
+
+public import SchubertCounting.Encodings.BoundedSortingQuery
+public import Complexitylib.SAT.Encoding
 
 /-! # Counts and occurrence fields of the SAT bitstream
 
 Doubled data bits form the two equal pairs. The two unequal pairs end a literal or a clause.
 All searches and counts are bounded by the encoded length, also on arbitrary bitstrings.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

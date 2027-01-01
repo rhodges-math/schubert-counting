@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptLayerZero
-import SchubertCounting.Paper.CountingFPOrderQuery
+module
+
+public import SchubertCounting.Paper.CountingFPOptLayerZero
+public import SchubertCounting.Paper.CountingFPOrderQuery
 
 /-!
 # Coding consecutive Laurent coefficients in the zero-cost field
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOrderQuery
 Build the leveled system from the weighted canonical code, and read its output in canonical
 form at zero costs. This gives an ordinary free skew-field coefficient for the window.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

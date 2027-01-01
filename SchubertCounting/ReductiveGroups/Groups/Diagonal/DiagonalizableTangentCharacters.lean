@@ -1,12 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
-import TauCeti.RingTheory.Derivation.DualNumber
-import Mathlib.Data.Finsupp.Ext
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferential
+public import TauCeti.RingTheory.Derivation.DualNumber
+public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+public import Mathlib.Data.Finsupp.Ext
+public import Mathlib.LinearAlgebra.Pi
+public import TauCeti.Algebra.Lie.AdjointAction.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Diagonalizable Tangent Characters
 
 Tangent vectors separating characters of a diagonalizable group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -14,18 +21,24 @@ open TrivSqZeroExt
 
 variable {K M : Type*} [Field K] [CommGroup M]
 
-private def dualCharacter (ψ : M →* Multiplicative K) : M →* DualNumber K where
+/-- The dual-number character `m ↦ 1 + ψ(m) ε` attached to an additive functional `ψ`
+on the character group. -/
+def dualCharacter (ψ : M →* Multiplicative K) : M →* DualNumber K where
   toFun m := inl 1 + inr (ψ m).toAdd
   map_one' := by
     ext <;> simp
   map_mul' a b := by
     ext <;> simp [fst_mul, snd_mul, map_mul, add_comm]
 
-private def dualCharacterAlgHom (ψ : M →* Multiplicative K) :
+/-- The dual-number-valued point of `K[M]` obtained by extending `dualCharacter ψ`
+linearly. -/
+def dualCharacterAlgHom (ψ : M →* Multiplicative K) :
     MonoidAlgebra K M →ₐ[K] DualNumber K :=
   MonoidAlgebra.lift K (DualNumber K) M (dualCharacter ψ)
 
-private theorem dualCharacterAlgHom_fst (ψ : M →* Multiplicative K) :
+/-- The dual-number point `dualCharacterAlgHom ψ` lies over the identity: its first
+component is the counit of `K[M]`. -/
+theorem dualCharacterAlgHom_fst (ψ : M →* Multiplicative K) :
     (fstHom K K K).comp (dualCharacterAlgHom ψ) =
       Bialgebra.counitAlgHom K (MonoidAlgebra K M) := by
   apply MonoidAlgebra.algHom_ext
@@ -42,8 +55,9 @@ def diagonalizableTangentOfAdditive (ψ : M →* Multiplicative K) :
   have hφ : (fstHom K K K).comp φ =
       Bialgebra.counitAlgHom K (MonoidAlgebra K M) :=
     dualCharacterAlgHom_fst ψ
-  exact (TauCeti.derivationToDualNumberEquivLift K (MonoidAlgebra K M)
-    (TauCeti.Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K)).symm ⟨φ, hφ⟩
+  exact (TauCeti.derivationToTrivSqZeroExtEquivLift K (MonoidAlgebra K M)
+    (TauCeti.Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K)
+    (M := TauCeti.Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K)).symm ⟨φ, hφ⟩
 
 /-- The equality is
 
@@ -59,7 +73,7 @@ theorem CharacterDifferential.of_additive_tangent
   change (diagonalizableTangentOfAdditive ψ)
     (MonoidAlgebra.single m 1) = (ψ m).toAdd
   unfold diagonalizableTangentOfAdditive
-  rw [TauCeti.derivationToDualNumberEquivLift_symm_apply]
+  rw [TauCeti.derivationToTrivSqZeroExtEquivLift_symm_apply]
   change snd (dualCharacterAlgHom ψ (MonoidAlgebra.single m 1)) = _
   rw [dualCharacterAlgHom, MonoidAlgebra.lift_single, one_smul]
   change snd (inl 1 + inr (ψ m).toAdd) = _
@@ -113,7 +127,7 @@ def latticeCoordinateCharacter (i : ι) :
     Multiplicative (ι →₀ ℤ) →* Multiplicative K where
   toFun m := Multiplicative.ofAdd ((m.toAdd i : ℤ) : K)
   map_one' := by simp
-  map_mul' a b := by simp [Finsupp.add_apply, Int.cast_add]
+  map_mul' a b := by simp [Int.cast_add]
 
 /-- A coordinate tangent vector evaluates a lattice character at that
 coordinate, viewed in the field. -/

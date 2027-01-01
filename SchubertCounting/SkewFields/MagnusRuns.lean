@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.CostOrder
+module
+
+public import SchubertCounting.SkewFields.CostOrder
 
 /-! # A nonzero Magnus coefficient in low degree
 
@@ -9,6 +11,8 @@ coefficient of its Magnus expansion at a monomial of degree between `1` and `|x|
 `ξ_{i_1} ⋯ ξ_{i_r}` is `∏ e_j ≠ 0` (`SkewFields.NCSeries.coeff_prod_runs`). So the Magnus
 comparison of `[x]` with the identity only needs the degrees up to `|x|`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

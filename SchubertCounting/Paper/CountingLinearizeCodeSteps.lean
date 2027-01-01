@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderIncidenceRecords
-import SchubertCounting.Paper.CountingAnchorPencilCode
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceRecords
+public import SchubertCounting.Paper.CountingAnchorPencilCode
 
 /-!
 # The updates of `Lin(Σ)`, read in polynomial time
@@ -17,6 +19,8 @@ factorizations of the two charts. A candidate is a factor and a coordinate `k`: 
 
 All are polynomial-time numbers.
 -/
+
+@[expose] public section
 
 namespace Counting.LinearizeCode
 

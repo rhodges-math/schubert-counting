@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import Mathlib.GroupTheory.GroupAction.Quotient
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import Mathlib.GroupTheory.GroupAction.Quotient
 
 /-! # Rational flag points
 
@@ -17,6 +19,8 @@ It carries the quotient Zariski topology and the standard left action of the gro
 * `SchubertGeometry.flagProjection_quotientMap`: the topology is the quotient topology.
 * `SchubertGeometry.baseFlagStabilizer`: the stabilizer of the base flag is the Borel subgroup.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry
 

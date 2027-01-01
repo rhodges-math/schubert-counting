@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Restrict
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Restrict
 
 /-! # Descent of shrunk subspaces (Lemma 7.43)
 
@@ -11,6 +13,8 @@ whose first `j` components vanish, and `sliceSub X j` is the image of `filtSub X
 * **Lemma 7.43** `descent_shrunk_restrict`: a shrunk subspace of coefficients over `𝔅` in
   `𝔅_F^a` gives one in `𝔅^a`, namely some `𝒱_j`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
 
 /-! # Restrictions of a Plücker section to codimension-one cells
 
@@ -6,6 +8,8 @@ A transposition within the selected columns changes only the sign of the
 normalized minor. A transposition outside those columns leaves it unchanged.
 Consequently only a transposition crossing the cut can give a zero boundary section.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

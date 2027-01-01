@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilSquare
-import SchubertCounting.Paper.CountingIncidenceState
-import SchubertCounting.Paper.CountingAdmissible
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilSquare
+public import SchubertCounting.Paper.CountingIncidenceState
+public import SchubertCounting.Paper.CountingAdmissible
 
 /-!
 # The anchor equations as a linear system (Lemma 6.10)
@@ -23,6 +25,8 @@ chosen rows are its anchors, `anchorObs`.
 The update unknowns are introduced for the column operations first and the row operations
 second; the two families of operations commute, so the final values are those of Lemma 6.10.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

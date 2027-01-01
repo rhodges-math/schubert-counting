@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockFactorProducts
-import SchubertCounting.Paper.CountingBlockLowScan
+module
+
+public import SchubertCounting.Paper.CountingBlockFactorProducts
+public import SchubertCounting.Paper.CountingBlockLowScan
 
 /-! # Separating the high-block chart factors from the shuffle -/
+
+@[expose] public section
 
 namespace Counting
 

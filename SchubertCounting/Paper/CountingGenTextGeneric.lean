@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenTextLemma
-import SchubertCounting.Paper.CountingGenTextGauss
+module
+
+public import SchubertCounting.Paper.CountingGenTextLemma
+public import SchubertCounting.Paper.CountingGenTextGauss
 
 /-! # Proposition 5.29 for an arbitrary central division algebra
 
@@ -12,6 +14,8 @@ ordered abelian group and `γ ∈ Γ^ι`. The Gauss valuations are
 * `splitRep`: `D → Mat_h(F_spl)`, `d ↦ e(1 ⊗ d)`; `splitRep_injective`.
 * `generic_gen`: **Proposition 5.29**.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 

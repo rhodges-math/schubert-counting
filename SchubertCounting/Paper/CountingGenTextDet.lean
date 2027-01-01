@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenTextGeneric
-import SchubertCounting.Paper.CountingGenRealDet
+module
+
+public import SchubertCounting.Paper.CountingGenTextGeneric
+public import SchubertCounting.Paper.CountingGenRealDet
 
 /-! # The determinant bound (5.30) in general, and the cyclic case
 
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingGenRealDet
   `Counting.GaussSeries.generic_det_bound` are the cases `D = 𝒟` (Lemma 5.27, split by
   `cyclicSplitLeft`) and `Γ = ℝ` of `generic_gen` and `generic_det_bound_gen`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 

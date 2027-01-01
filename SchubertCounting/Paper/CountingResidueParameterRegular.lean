@@ -1,7 +1,34 @@
-import Mathlib.RingTheory.Depth.Rees
-import SchubertCounting.Paper.CountingResidueRegularGenerator
+module
+
+public import Mathlib.RingTheory.Depth.Rees
+public import SchubertCounting.Paper.CountingResidueRegularGenerator
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Category.Grp.Zero
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
+public import Mathlib.CategoryTheory.Abelian.Refinements
+public import Mathlib.CategoryTheory.Category.GaloisConnection
+public import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory
+public import Mathlib.CategoryTheory.Localization.CalculusOfFractions.ComposableArrows
+public import Mathlib.CategoryTheory.Preadditive.LeftExact
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Regular.Category
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.WithTopology
 
 /-! # A regular sequence among prescribed local generators -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -74,7 +101,7 @@ theorem given_generators_regular_of_ext (k : Type*) [Field k] [Infinite k] [Alge
     have hTail (x : R) (hx : x ∈ rs) : x ∈ maximalIdeal R := hMax x (List.mem_cons_of_mem _ hx)
     have hg : g ∈ maximalIdeal R := by
       rw [show g = r + (g - r) by abel]
-      exact Ideal.add_mem _ hr ((Ideal.span_le.mpr hTail) hDiff)
+      exact Ideal.add_mem _ hr ((Ideal.span_le.mpr fun x hx => hTail x hx) hDiff)
     let Q := ModuleCat.of R (QuotSMulTop g M)
     let _ : Nontrivial Q := nontrivial_quotSMulTop_of_mem_maximalIdeal M hg
     have hNew : I ≤ Ideal.ofList rs ⊔ Module.annihilator R Q := by

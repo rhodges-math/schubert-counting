@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.BigCellPoints
-import SchubertCounting.GroupActions.Actions.Translations
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
-import Mathlib.AlgebraicGeometry.Gluing
+module
+
+public import SchubertCounting.GroupActions.Varieties.BigCellPoints
+public import SchubertCounting.GroupActions.Actions.Translations
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+public import Mathlib.AlgebraicGeometry.Gluing
 
 /-!
 # A cover of the reductive group by translated big cells
@@ -19,6 +21,8 @@ translates cover the whole scheme.
 
 * `SchubertGeometry.translatedBigCell_points`: multiplication on rational coordinates.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry TopologicalSpace
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankSecondMove
-import SchubertCounting.Paper.CountingRankSecondBound
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
-import SchubertCounting.Paper.CountingLatticeFlat
+module
+
+public import SchubertCounting.Paper.CountingRankSecondMove
+public import SchubertCounting.Paper.CountingRankSecondBound
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
+public import SchubertCounting.Paper.CountingLatticeFlat
 
 /-!
 # Whole blocks (rounding the rank)
@@ -19,6 +21,8 @@ from `S`:
 * `exists_block_square`: the flattened `M` has rank at most `ρ h`, where `ρ` is the rank of `M`
   over `S`, and an invertible square on `ρ` whole block rows and `ρ` whole block columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
 # Tensor images and the Grassmannian base-change kernels
@@ -7,6 +9,8 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 Right exactness identifies the two descriptions without a flatness premise.
 Scalar extension preserves sums and images.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations
 
@@ -22,7 +26,7 @@ theorem baseChange_mkQ_ker (P : Submodule R M) :
   have h := SetLike.ext_iff.mp (_root_.lTensor_mkQ B P) x
   change P.mkQ.lTensor B x = 0 ↔ ∃ y, P.subtype.lTensor B y = x at h
   simpa only [LinearMap.mem_ker, Submodule.baseChange, LinearMap.mem_range,
-    LinearMap.baseChange_eq_ltensor] using h
+    LinearMap.baseChange_eq_lTensor] using h
 
 /-- The range of a linear map commutes with scalar extension. -/
 theorem baseChange_range (f : M →ₗ[R] N) :
@@ -30,7 +34,7 @@ theorem baseChange_range (f : M →ₗ[R] N) :
   ext x
   have h := SetLike.ext_iff.mp (LinearMap.lTensor_range B (g := f)) x
   change (∃ y, f.lTensor B y = x) ↔ ∃ y, (LinearMap.range f).subtype.lTensor B y = x at h
-  simpa only [Submodule.baseChange, LinearMap.mem_range, LinearMap.baseChange_eq_ltensor] using
+  simpa only [Submodule.baseChange, LinearMap.mem_range, LinearMap.baseChange_eq_lTensor] using
     h.symm
 
 /-- Images of submodules commute with scalar extension. -/

@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterSelectedCoordinates
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterSelectedCoordinates
 
 /-! # Selected-step prefix projection
 
 The product decompositions at decreasing and omitted steps commute with the morphisms
 that forget parameters after an initial subword.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions BruhatIntervals
 open CartesianMonoidalCategory MonoidalCategory

@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Actions.Points
-import Mathlib.GroupTheory.GroupAction.Defs
-import Mathlib.CategoryTheory.Endomorphism
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
+public import Mathlib.GroupTheory.GroupAction.Defs
+public import Mathlib.CategoryTheory.Endomorphism
 
 /-! # Orbit morphisms and translations
 
@@ -17,6 +19,8 @@ rational group element is an automorphism of the variety.
 * `GroupActions.Variety.mapPoints_orbitMorphism`: the orbit morphism acts by the group action.
 * `GroupActions.Variety.mapPoints_translateMorphism`: translation acts by the group action.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
@@ -88,11 +92,13 @@ def translationIso (h : H.points) : X.toOver ≅ X.toOver where
 
 /-- Rational group elements act by automorphisms over the base field. -/
 def translationHom : H.points →* Aut X.toOver where
-  toFun := translationIso H X
+  toFun h := .of (translationIso H X h)
   map_one' := by
+    apply Aut.ext
     apply Iso.ext
     exact translateMorphism_one H X
   map_mul' h k := by
+    apply Aut.ext
     apply Iso.ext
     exact (translateMorphism_comp H X k h).symm
 

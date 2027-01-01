@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptWindowInteriorFP
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowInteriorFP
 
 /-!
 # Correctness of the numbered interior test
@@ -7,6 +9,8 @@ The row index for the first or last degree in a coordinate is the row-major inde
 that position. Transporting the zero tests through this numbering gives the interior
 inclusions for the lifted lattice.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

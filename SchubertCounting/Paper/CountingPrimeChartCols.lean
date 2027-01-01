@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartSteps
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartSteps
 
 /-!
 # The column system of the square system, computed
@@ -12,6 +14,8 @@ for the version made at step `g`). On the input of a triple:
 * the support of the current version of a column (`colSupp`) is a table of bits computed by a
   loop over the steps (`Counting.PrimeChart.mem_colSupp`, `Counting.PrimeChart.csSt`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
-import SchubertCounting.Paper.CountingFullDifferentialLogTrace
-import SchubertCounting.Paper.CountingTriangleLatticeChart
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogCovariance
+public import SchubertCounting.Paper.CountingFullDifferentialLogTrace
+public import SchubertCounting.Paper.CountingTriangleLatticeChart
 
 /-! # The exchange tensor from a flag's omission increments -/
+
+@[expose] public section
 
 namespace Counting
 

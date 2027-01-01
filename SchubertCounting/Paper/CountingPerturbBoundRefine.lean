@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeDetBound
+module
+
+public import SchubertCounting.Paper.CountingLatticeDetBound
 
 /-! # The refined order for the determinant bound
 
@@ -14,6 +16,8 @@ so no row needs to be discarded. Strict Monge costs give strictly Monge refined 
 costs `c = muWt κ τ` of the `μ_e`, the parameter values of a label are refined in the same way:
 `W' = (κ, W)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

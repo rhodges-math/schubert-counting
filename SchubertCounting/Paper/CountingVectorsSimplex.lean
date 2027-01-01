@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorsTransversalExp
-import SchubertCounting.Paper.CountingVectorsFace
+module
+
+public import SchubertCounting.Paper.CountingVectorsTransversalExp
+public import SchubertCounting.Paper.CountingVectorsFace
 
 /-!
 # The face of a consistent label
@@ -12,6 +14,8 @@ For a consistent label `L` (Definition 2.38, independent strictly Monge `ω`), w
 * the single replacements `I_e = J − j(e) + e` are transversals, with points
   `(k_0 + α_e, 1_{I_e})` (`transPoint_replaceSet`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

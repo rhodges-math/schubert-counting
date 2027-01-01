@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingFPLeadingJoin
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingJoin
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
 
 /-! # Joining bordered signed-system codes
 
 The entries are read either from the original two bordered systems or from the equations
 identifying the connecting unknowns with the second output.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 

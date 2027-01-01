@@ -1,6 +1,16 @@
-import SchubertCounting.FPLinearAlgebra.ExtField
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
-import Mathlib.RingTheory.AdjoinRoot
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtField
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
+public import Mathlib.RingTheory.AdjoinRoot
+public import Init.Data.Repr
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # Simple extensions of a coded field on coordinates
@@ -13,6 +23,8 @@ that the string operations of `FPLinearAlgebra.ExtCodeOverStr` compute on these 
 powers of `θ`, differences, products, the zero test, the matrix of multiplication by an element,
 and (when `q` is irreducible) the inverse.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

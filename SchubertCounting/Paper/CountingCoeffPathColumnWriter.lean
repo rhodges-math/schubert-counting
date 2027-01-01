@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointFactors
-import SchubertCounting.Paper.CountingCoeffPathOutputSelect
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointFactors
+public import SchubertCounting.Paper.CountingCoeffPathOutputSelect
 
 /-!
 # Coded path columns
@@ -8,6 +10,8 @@ The path product uses uniformly padded factor systems. Its right endpoint insert
 the original input vector in the first column, so choosing that output column
 gives the exact shape used by the rank scanner.
 -/
+
+@[expose] public section
 
 namespace Counting
 

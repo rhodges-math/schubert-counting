@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDigitsTrialHoldsOps
-import SchubertCounting.Paper.CountingDigitsPowSub
-import SchubertCounting.Paper.CountingCompletionGenOpt
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialHoldsOps
+public import SchubertCounting.Paper.CountingDigitsPowSub
+public import SchubertCounting.Paper.CountingCompletionGenOpt
 
 /-!
 # One free rational function at two cost lists
@@ -16,6 +18,8 @@ and at the new costs.
 * `SysOut2.piSub`: `π ↦ π^m` moves the value at `a` to the value at `ma`;
 * matrices (`MatSys2`): products, identities and unitriangularity carry over from `a` to `a'`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

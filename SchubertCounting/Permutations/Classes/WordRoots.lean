@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Classes.Intervals.WordCuts
-import SchubertCounting.Permutations.Statistics.AdjacentLength
+module
+
+public import SchubertCounting.Permutations.Classes.Intervals.WordCuts
+public import SchubertCounting.Permutations.Statistics.AdjacentLength
 
 /-! # Suffix-conjugated roots of adjacent words
 
@@ -12,6 +14,8 @@ import SchubertCounting.Permutations.Statistics.AdjacentLength
 The deleted product differs by the transposition of these positions. For a reduced
 word, each suffix root is positive and the tail is itself reduced.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

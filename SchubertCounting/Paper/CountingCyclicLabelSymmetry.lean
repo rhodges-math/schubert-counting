@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCyclicLabelSurjective
-import SchubertCounting.Paper.CountingCyclicCycleClosure
-import SchubertCounting.Paper.CountingCyclicCubeFlags
+module
+
+public import SchubertCounting.Paper.CountingCyclicLabelSurjective
+public import SchubertCounting.Paper.CountingCyclicCycleClosure
+public import SchubertCounting.Paper.CountingCyclicCubeFlags
 
 /-! # Cyclic symmetry of the consistent labels -/
+
+@[expose] public section
 
 namespace Counting
 

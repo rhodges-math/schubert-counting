@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
 
 /-! Transport the quotient-chain source by a constant invertible matrix. -/
+
+@[expose] public section
 
 noncomputable section
 

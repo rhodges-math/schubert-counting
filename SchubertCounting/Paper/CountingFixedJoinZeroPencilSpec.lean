@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
-import SchubertCounting.Paper.CountingFixedJoinProductInitial
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
+public import SchubertCounting.Paper.CountingFixedJoinProductInitial
 
 /-! # Correctness of the numbered affine packet and the zero-cost pencil -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

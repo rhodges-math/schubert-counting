@@ -1,10 +1,23 @@
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportQuotientConnected
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportQuotientConnected
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+public import Mathlib.Data.PNat.Basic
+public import Mathlib.Data.Set.Pairwise.List
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Order.SuccPred.Relation
 
 /-!
 # Connected Blocks Forest
 
 Crossing edges between disjoint connected vertex blocks in a forest. -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

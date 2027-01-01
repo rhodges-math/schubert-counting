@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.OrthogonalFlags
-import SchubertCounting.SchubertIntersections.CompactUnitary
+module
+
+public import SchubertCounting.SchubertIntersections.OrthogonalFlags
+public import SchubertCounting.SchubertIntersections.CompactUnitary
 
 /-!
 # Unitary frames of complete flags
@@ -15,6 +17,8 @@ Every complete complex flag has such a frame by Gram–Schmidt.
 
 * `unitaryFlag_surjective` gives a unitary frame for every complete complex flag.
 -/
+
+@[expose] public section
 
 noncomputable section
 

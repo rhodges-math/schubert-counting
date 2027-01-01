@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilLocus
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilLocus
+public import Mathlib.Topology.Maps.Proper.Basic
 
 /-! # Proper projection of a Plücker pencil on a closed flag locus
 
@@ -7,6 +9,8 @@ The flag coordinate ranges over a compact space. Intersecting the joint closed
 pencil equation with a closed flag locus therefore gives a proper projection
 to the scalar parameter line.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

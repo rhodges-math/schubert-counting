@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinWitness
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinWitness
 
 /-!
 # Fixed witness starts satisfy the free start clauses
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinWitness
 A fixed Boolean suffix supplies one of the two allowed symbols at each free cell. All cells
 outside its segment have the same symbol as the zero template, so no other start condition changes.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFiniteCert
-import SchubertCounting.Paper.CountingLatticeLeading
-import Mathlib.FieldTheory.RatFunc.AsPolynomial
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteCert
+public import SchubertCounting.Paper.CountingLatticeLeading
+public import Mathlib.FieldTheory.RatFunc.AsPolynomial
 
 /-!
 # The substitution `U_i(θ) = I + θ(Z_i - I)` (for the leading-data test)
@@ -12,6 +14,8 @@ finitely many elements of `𝔻` are in the domain of the evaluation at the `U_i
 `Z_i` over a finite extension (from the common domain with parameters):
 they remain defined over `K(θ)` at `U_i(θ)`, since they are defined at `θ = 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

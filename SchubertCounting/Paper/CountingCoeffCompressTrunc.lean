@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressLaurent
-import SchubertCounting.Paper.CountingLetterRankTensorLaurent
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressLaurent
+public import SchubertCounting.Paper.CountingLetterRankTensorLaurent
 
 /-!
 # Affine systems for coefficients by finite truncation
@@ -8,6 +10,8 @@ A finite truncation of an affine Laurent pencil is again affine in the last-grou
 Truncation commutes with both generic and tensor evaluation. The coefficients of a Laurent
 output with integral ends are therefore entries of the associated truncated output.
 -/
+
+@[expose] public section
 
 namespace Counting
 

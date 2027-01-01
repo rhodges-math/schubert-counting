@@ -1,13 +1,19 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductUpdateCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUpdateCode
 
 /-! # Mathematical interpretation of the padded product table codes -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
 open FPLinearAlgebra LinearProgramming Matrix
 
-private def optionJoinPoint (l : ℕ) : Option (Option (Fin l)) ≃ JoinPoint (Fin l) where
+/-- The join points as `Option (Option (Fin l))`: `none` is the base, `some none` the
+simultaneous join, and `some (some i)` the individual join at `i`. -/
+def optionJoinPoint (l : ℕ) : Option (Option (Fin l)) ≃ JoinPoint (Fin l) where
   toFun
     | none => .base
     | some none => .simultaneous
@@ -43,11 +49,14 @@ variable (F : FieldCode)
 
 variable {z : List Bool} {l r hX hY N : ℕ}
 
-private def productPointEnum (l r : ℕ) : Fin ((l + 2) * (r + 2)) ≃
+/-- Row-major enumeration of the pairs of join points, each in its coded order. -/
+def productPointEnum (l r : ℕ) : Fin ((l + 2) * (r + 2)) ≃
     (JoinPoint (Fin l) × JoinPoint (Fin r)) :=
   coefficientProductIndex (JoinPoint.codeEquiv l) (JoinPoint.codeEquiv r)
 
-private def productFactorEnum (hX hY : ℕ) (p : JoinPoint (Fin l) × JoinPoint (Fin r)) :
+/-- Row-major enumeration of the output indices at a pair of join points, each factor in
+its ordered enumeration. -/
+def productFactorEnum (hX hY : ℕ) (p : JoinPoint (Fin l) × JoinPoint (Fin r)) :
     Fin (p.1.size hX * p.2.size hY) ≃ ProductJoinIndex hX hY p :=
   coefficientProductIndex (p.1.finIndex hX) (p.2.finIndex hY)
 

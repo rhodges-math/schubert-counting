@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
-import Mathlib.Algebra.Polynomial.Eval.Degree
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+public import Mathlib.Algebra.Polynomial.Eval.Degree
 
 /-!
 # Polynomial Exponential Uniqueness
 
 A polynomial with the exponential coefficient recurrence is a finite exponential. -/
+
+@[expose] public section
 
 noncomputable section
 

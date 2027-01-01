@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.StepRanges
-import SchubertCounting.SchubertGeometry.Deodhar.StepIsoData
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.StepRanges
+public import SchubertCounting.SchubertGeometry.Deodhar.StepIsoData
 
 /-! # Three coordinate-step isomorphisms
 
 Increasing, omitted, and decreasing steps give the next component chart.
 -/
+
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry
 open CartesianMonoidalCategory MonoidalCategory

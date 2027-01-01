@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.IncidenceCharts
+module
+
+public import SchubertCounting.SchubertIntersections.IncidenceCharts
 
 /-!
 # Closing a regular zero locus in proper incidence
@@ -8,6 +10,8 @@ Zariski closure inside ambient incidence remains in the given closed flag
 incidence and acquires no further points inside the chart image. Projection
 of this closure is proper and has a closed parameter image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

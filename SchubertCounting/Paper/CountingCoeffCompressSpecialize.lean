@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressTruncEnds
-import SchubertCounting.Paper.CountingCoeffPathIdentity
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressTruncEnds
+public import SchubertCounting.Paper.CountingCoeffPathIdentity
 
 /-!
 # Specializing a Laurent coefficient at a common full point
@@ -8,6 +10,8 @@ The finite truncation is an affine realization of any chosen coefficient. Compar
 realization to another affine representation transfers the coefficient identity at full
 central points. The truncation is used only to prove the identity.
 -/
+
+@[expose] public section
 
 namespace Counting
 

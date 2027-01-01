@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankLaurent
-import SchubertCounting.Paper.CountingLetterRankTensor
+module
+
+public import SchubertCounting.Paper.CountingLetterRankLaurent
+public import SchubertCounting.Paper.CountingLetterRankTensor
 
 /-! # Laurent pencils under central substitutions
 
@@ -7,6 +9,8 @@ The substitution matrices have constant Laurent entries. Evaluating an integral
 coefficient family gives an integral matrix, and reduction commutes with this
 evaluation.
 -/
+
+@[expose] public section
 
 namespace Counting
 

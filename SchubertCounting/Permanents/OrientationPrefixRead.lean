@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationAllocationFields
-import SchubertCounting.Permanents.AllocationJobNumbering
+module
+
+public import SchubertCounting.Permanents.OrientationAllocationFields
+public import SchubertCounting.Permanents.AllocationJobNumbering
 
 /-! # Reading the deadline of a numbered prefix job
 
 The natural prefix selector is the finite containing-block sum for `finSigmaFinEquiv`.
 Consequently it recovers the deadline of every labelled prefix job, including among empty blocks.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialOrder
-import SchubertCounting.Paper.CountingSchubertTransversePartialCells
-import SchubertCounting.Paper.CountingSchubertTransversePartial
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialOrder
+public import SchubertCounting.Paper.CountingSchubertTransversePartialCells
+public import SchubertCounting.Paper.CountingSchubertTransversePartial
 
 /-! # Dimensions of partial Schubert normal spaces -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -103,7 +107,7 @@ private theorem columnBasis_apply (G : Mat) (hG : IsUnit G) (i j : Fin n) :
     columnBasis G hG j i = G i j := by
   rw [columnBasis, Module.Basis.map_apply]
   change (↑(G.toLinearEquiv' hG.invertible) : End) ((Pi.basisFun K (Fin n)) j) i = G i j
-  rw [Matrix.toLinearEquiv'_apply, Pi.basisFun_apply, Matrix.toLin'_apply,
+  rw [Matrix.toLinearEquiv'_apply, Pi.basisFun_apply, Matrix.mulVecLin_apply,
     Matrix.mulVec_single_one, Matrix.col_apply]
 
 private theorem columnBasis_perm (G : Mat) (hG : IsUnit G) (w : FinPermutation n) :

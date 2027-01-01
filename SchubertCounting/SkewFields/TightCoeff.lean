@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightLoss
+module
+
+public import SchubertCounting.SkewFields.TightLoss
 
 /-! # The primary coefficients lie in `𝔻`
 
@@ -20,6 +22,8 @@ inverse letters) and the entries of `T`. `SkewFields.primaryExpr` is `∑ αᵢ 
 it computes the coefficient at value `d` (`SkewFields.valPart_uZv_eq_primaryExpr`), and it lies in
 any subring containing `k`, the letters and the entries of `T` (`SkewFields.primaryExpr_mem`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDetOrder
-import SchubertCounting.Paper.CountingRankDigitBorder
-import Mathlib.Logic.Equiv.Option
+module
+
+public import SchubertCounting.Paper.CountingDetOrder
+public import SchubertCounting.Paper.CountingRankDigitBorder
+public import Mathlib.Logic.Equiv.Option
 
 /-! # Exchanging a row of a maximal minor
 
@@ -8,6 +10,8 @@ Right normalization of an invertible minor produces the identity on its rows. Re
 one row changes its determinant order by the order of the corresponding normalized
 entry, allowing infinite order for a zero entry.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 
@@ -63,8 +67,8 @@ theorem detOrder_updateOne (j : n) (u : n → Laur D) :
           fromBlocks 1 0 V (scalarMat (u j)) := by
       refine Matrix.ext fun i k => ?_
       rcases i with i | i <;> rcases k with k | k
-      · simp [updateRow_apply, one_apply, i.property, Subtype.val_inj]
-      · simp [updateRow_apply, one_apply, i.property]
+      · simp [updateRow_apply, Matrix.one_apply, i.property, Subtype.val_inj]
+      · simp [updateRow_apply, i.property]
       · change (1 : Matrix n n (Laur D)).updateRow j u j k.val = u k.val
         simp [updateRow_apply]
       · simp [updateRow_apply, scalarMat]

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingWeightFormulaAllFields
+module
+
+public import SchubertCounting.Paper.CountingWeightFormulaAllFields
 
 /-! # The weight formula on the geometric generic target over every coefficient field -/
+
+@[expose] public section
 
 namespace Counting
 

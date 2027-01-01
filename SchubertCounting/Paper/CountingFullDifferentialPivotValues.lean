@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogSquare
-import SchubertCounting.Paper.CountingTriangleLatticeTranspose
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogSquare
+public import SchubertCounting.Paper.CountingTriangleLatticeTranspose
 
 /-! # The logarithmic differentials of the intrinsic pivot entries -/
+
+@[expose] public section
 
 namespace Counting
 

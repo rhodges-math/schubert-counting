@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedMatrixCode
-import SchubertCounting.Paper.CountingFoldedRectCode
-import SchubertCounting.Paper.CountingFoldedPadded
+module
+
+public import SchubertCounting.Paper.CountingFoldedMatrixCode
+public import SchubertCounting.Paper.CountingFoldedRectCode
+public import SchubertCounting.Paper.CountingFoldedPadded
 
 /-! # Coded padding, fixed conjugation, and the wrap -/
+
+@[expose] public section
 
 namespace Counting
 

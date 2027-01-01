@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPreserveSetup
-import SchubertCounting.Paper.CountingDigitsInvariance
-import SchubertCounting.Paper.CountingRankSecondSub
-import SchubertCounting.Paper.CountingRankRoundBlocks
+module
+
+public import SchubertCounting.Paper.CountingPreserveSetup
+public import SchubertCounting.Paper.CountingDigitsInvariance
+public import SchubertCounting.Paper.CountingRankSecondSub
+public import SchubertCounting.Paper.CountingRankRoundBlocks
 
 /-! # Descent of shrunk subspaces (Lemma 7.43)
 
@@ -16,6 +18,8 @@ For coefficient matrices `A_i` over `𝔅` and the extension `e₀ : 𝔅 → �
   `U₀` normalized to the identity on a set of pivot rows is fixed by every such `σ`, because the
   normalized basis of a subspace is unique; its entries lie in the fixed ring `𝔅`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSchubertTransverseFinite
-import SchubertCounting.Paper.CountingSchubertTransverseDualFlag
-import SchubertCounting.GroupActions.Varieties.RationalTangent
-import Mathlib.AlgebraicGeometry.AlgClosed.Basic
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseFinite
+public import SchubertCounting.Paper.CountingSchubertTransverseDualFlag
+public import SchubertCounting.GroupActions.Varieties.RationalTangent
+public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 
 /-! # Testing reducedness of proper schemes by dual-number points -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -28,7 +32,7 @@ private theorem subsingleton_cotangent_of_unique_dual (X : Scheme.{u})
   let g : S →ₐ[K] K := rationalStalkPoint p hp
   let e : Derivation K S (PointAlgebra g) ≃
       {l : S →ₐ[K] D // (TrivSqZeroExt.fstHom K K K).comp l = g} :=
-    TauCeti.derivationToDualNumberEquivLift K S (PointAlgebra g)
+    TauCeti.derivationToTrivSqZeroExtEquivLift K S (PointAlgebra g) (M := PointAlgebra g)
   let r (d : Derivation K S (PointAlgebra g)) : S ⟶ CommRingCat.of D :=
     CommRingCat.ofHom (e d).val.toRingHom
   let l (d : Derivation K S (PointAlgebra g)) : Spec (.of D) ⟶ X :=

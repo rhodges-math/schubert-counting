@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Matrices of words
@@ -16,6 +18,8 @@ entry are polynomial-time (`LinearProgramming.matStr_mem_FP`, `LinearProgramming
 * `LinearProgramming.blockOf_matStr`: reading back an entry.
 * `LinearProgramming.matStr_mem_FP`, `LinearProgramming.WordFn.readMat`.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

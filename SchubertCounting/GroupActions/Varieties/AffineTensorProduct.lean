@@ -1,12 +1,17 @@
-import SchubertCounting.GroupActions.Varieties.AffineMorphisms
-import SchubertCounting.GroupActions.Varieties.AffineProduct
-import Mathlib.AlgebraicGeometry.Group.Affine
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMorphisms
+public import SchubertCounting.GroupActions.Varieties.AffineProduct
+public import Mathlib.AlgebraicGeometry.Group.Affine
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 /-! # Affine tensor products as products over the field
 
 The spectrum of a tensor algebra is the product of its two affine varieties. The
 comparison preserves projections and identifies its rational points with pairs of points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory Opposite
 open scoped TensorProduct

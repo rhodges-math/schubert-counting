@@ -1,13 +1,18 @@
-import SchubertCounting.GroupActions.Varieties.AffineGroup
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaClosedImmersion
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaClosedImmersion
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Additive varieties and root morphisms
 
 The rank-one symmetric Hopf algebra represents the additive line. Its coordinate morphisms
 give algebraic root maps with the usual field-valued parameters.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry TauCeti
 

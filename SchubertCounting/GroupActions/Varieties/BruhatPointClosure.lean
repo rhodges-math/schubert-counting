@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import SchubertCounting.GroupActions.Varieties.BruhatPoints
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import SchubertCounting.GroupActions.Varieties.BruhatPoints
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
 
 /-! # Closure of Bruhat double cosets in the reductive group -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

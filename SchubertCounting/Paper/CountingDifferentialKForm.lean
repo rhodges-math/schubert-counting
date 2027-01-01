@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDifferentialMixed
-import SchubertCounting.Paper.CountingDifferentialTau
-import SchubertCounting.Paper.CountingDifferentialAssembly
+module
+
+public import SchubertCounting.Paper.CountingDifferentialMixed
+public import SchubertCounting.Paper.CountingDifferentialTau
+public import SchubertCounting.Paper.CountingDifferentialAssembly
 
 /-!
 # `D R_g D* = 𝒦`
@@ -10,6 +12,8 @@ The blocks computed in the proof of the differential identity `D R_g D* = 𝒦` 
 (`IsDiff.form_alt_pair`) and on the third flag (`IsDiff.form_alt_third`), the mixed blocks
 (`IsDiff.form_mixed`) and the diagonal factor (`IsDiff.form_tau`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

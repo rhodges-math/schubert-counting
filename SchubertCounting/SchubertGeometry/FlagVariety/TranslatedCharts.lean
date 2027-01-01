@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.BigCellPoints
-import SchubertCounting.GroupActions.Actions.Translations
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+module
+
+public import SchubertCounting.GroupActions.Varieties.BigCellPoints
+public import SchubertCounting.GroupActions.Actions.Translations
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
 
 /-!
 # Translated opposite unipotent charts
@@ -20,6 +22,8 @@ the big-cell inverse supplies the new unipotent coordinate and a Borel coordinat
 
 * `SchubertGeometry.flagOverlap_factor`: factorization of relative coordinates.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -81,7 +85,9 @@ theorem mem_flagOverlap_iff (g h : G.points)
   rw [GroupActions.Variety.range_mapPoints]
   rfl
 
-private theorem overlap_image (g h : G.points)
+/-- On the overlap of the `g`- and `h`-translated charts, the relative chart map by `h⁻¹ * g`
+lands in the big cell. -/
+theorem overlap_image (g h : G.points)
     (x : (flagOverlapVariety G g h).points) :
     GroupActions.Variety.mapPoints
         (flagOverlapInclusion G g h ≫ flagChartMap G (h⁻¹ * g)) x ∈

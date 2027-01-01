@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicProjection
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicProjection
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSupport
 
 /-!
 # Parabolic Root Support
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootConnectedSu
 Positivity on the simple generators extends to every positive root
 supported there. Applied to a minimum left parabolic representative,
 this separates the parabolic positive roots from its left inversions. -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

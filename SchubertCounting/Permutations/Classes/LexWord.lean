@@ -1,8 +1,10 @@
-import SchubertCounting.Permutations.Classes.ReducedWords
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.List.OfFn
-import Mathlib.Data.List.Lex
-import Mathlib.Data.Finset.Max
+module
+
+public import SchubertCounting.Permutations.Classes.ReducedWords
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.List.Lex
+public import Mathlib.Data.Finset.Max
 
 /-! # Finite reduced-word enumeration
 
@@ -18,6 +20,8 @@ import Mathlib.Data.Finset.Max
 Lexicographic order is Mathlib's linear order on lists. Existence of reduced words
 supplies nonemptiness before the finite minimum is taken.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

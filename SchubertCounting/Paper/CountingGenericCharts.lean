@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenericDeodharCover
-import SchubertCounting.Paper.CountingFormulaSpace
+module
+
+public import SchubertCounting.Paper.CountingGenericDeodharCover
+public import SchubertCounting.Paper.CountingFormulaSpace
 
 /-!
 # At a general target every solution of (2.7) lies in both charts
@@ -16,6 +18,8 @@ in fewer than `N` variables are algebraically dependent (`not_algebraicIndepende
 at a target whose lower entries are algebraically independent over a field `k`, every solution lies
 in both charts at nonzero parameters (`pairSolution_mem_charts`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

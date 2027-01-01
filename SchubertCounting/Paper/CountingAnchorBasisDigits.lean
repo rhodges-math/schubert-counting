@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorBasisCode
-import SchubertCounting.Paper.CountingPrimeCostDigit
-import SchubertCounting.Paper.CountingAnchorPencilCode
+module
+
+public import SchubertCounting.Paper.CountingAnchorBasisCode
+public import SchubertCounting.Paper.CountingPrimeCostDigit
+public import SchubertCounting.Paper.CountingAnchorPencilCode
 
 /-!
 # The scaled values of a label for a given basis, in polynomial time
@@ -19,6 +21,8 @@ as in `PrimeChart.scaledInvRead`) give the integer digits of `D W_i = Σ_k (δ �
 * `digitWidth`: a bound `B` with all these digits in `[-2^B, 2^B]`.
 * `valueDigit_wordFn`, `coordDigit_wordFn`: they are computed in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBasis
 

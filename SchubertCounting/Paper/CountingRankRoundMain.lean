@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankRoundSpan
-import SchubertCounting.Paper.CountingRankRoundBlocks
-import SchubertCounting.Paper.CountingRankIncreaseLaur
+module
+
+public import SchubertCounting.Paper.CountingRankRoundSpan
+public import SchubertCounting.Paper.CountingRankRoundBlocks
+public import SchubertCounting.Paper.CountingRankIncreaseLaur
 
 /-!
 # Rounding the rank
@@ -14,6 +16,8 @@ whole block columns is invertible.
 * `exists_round`: **rounding** over a finite field `K` with `|K| > nh` and a cyclic extension `L/K`
   of degree `h`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

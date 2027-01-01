@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWords
+module
+
+public import SchubertCounting.Paper.CountingWords
 
 /-!
 # The product of the insertion word
@@ -8,6 +10,8 @@ letters below `m`, the list is the restriction of `a` to `{0, …, m - 1}` follo
 `m, …, n - 1`: a letter `v < m` sits in position `restrictPos a m v`, the number of letters below
 `m` to its left in `a` (`wordPerm_insertionWordUpTo`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

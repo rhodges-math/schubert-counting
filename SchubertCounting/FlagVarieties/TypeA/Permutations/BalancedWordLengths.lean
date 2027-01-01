@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
-import Mathlib.Data.Finset.Prod
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+public import Mathlib.Data.Finset.Prod
 
 /-!
 # Lengths of the three canonical incidence words
@@ -14,6 +16,8 @@ length `n * (n - 1)`, exactly the number of radial disk coordinates.
 * `length_trans_revPerm_add` gives the complementary inversion count.
 * `canonicalReducedWord_balanced_length` gives the required total word size.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

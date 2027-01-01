@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.Coefficient
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+module
+
+public import SchubertCounting.SchubertIntersections.Coefficient
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
 
 /-! # Common generic parameters for the two endpoint families -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieRootIndex
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieRootIndex
 
 /-!
 # Character Nonzero Root Index
 
 Nonidentity occurring characters correspond exactly to nonzero
 Lie weights, with the original character differential as evaluation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalPullbackFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalPullbackFrames
 
 /-!
 # The universal quotient pulled back to every affine chart family
@@ -7,6 +9,8 @@ An arbitrary polynomial evaluation defines a morphism from its
 coefficient spectrum. Pulling back the constructed global quotient gives
 its original selected presentation, with canonical source labels retained.
 -/
+
+@[expose] public section
 
 noncomputable section
 

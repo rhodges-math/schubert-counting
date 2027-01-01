@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsRecover
+module
+
+public import SchubertCounting.Paper.CountingChartsRecover
 
 /-!
 # The parameters are quotients of observations
@@ -14,6 +16,8 @@ parameters of the last insertion are read at the starts of the records
 (`solveCols_level`, `exists_next_record`); those of the shorter product are read after the last
 insertion with the last row adjoined (`observation_liftObs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

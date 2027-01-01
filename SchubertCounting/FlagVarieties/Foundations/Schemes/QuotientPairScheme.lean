@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairOpenFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairOpenFrames
 
 /-!
 # Projective morphisms from local frames of an extended quotient module
@@ -8,6 +10,8 @@ map. Coprimality and overlap units are derived by the preceding algebraic
 bridge. This is not an assertion that an arbitrary quotient sheaf has such
 a global module presentation or that local frames have been constructed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

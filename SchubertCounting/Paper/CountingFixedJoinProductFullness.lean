@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXOrder
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
-import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXOrder
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+public import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
 
 /-! # Base fullness agrees with the intrinsic active-over-passive square -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

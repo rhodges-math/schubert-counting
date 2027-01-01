@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.TranspositionCyclesStarSplit
+module
+
+public import SchubertCounting.SchubertIntersections.TranspositionCyclesStarSplit
 
 /-! # Ordered choices in successive cycle splits
 
@@ -6,6 +8,8 @@ The choices from successive splits at the same point are a sublist of the origin
 remaining cyclic order. A separated prefix is preserved pointwise by all subsequent
 transpositions at the common point.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

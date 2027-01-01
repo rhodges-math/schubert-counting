@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferFields
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+module
+
+public import SchubertCounting.Paper.CountingOpTransferFields
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 
 /-! # From `K(q, 𝐗, 𝐘, T)` to `K(q, H, T)`
 
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 * `isUnit_opAnchor_stat_iff`, `isUnit_opAnchor_path_iff`: invertibility of `𝓜_𝒜` in the three
   fields.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

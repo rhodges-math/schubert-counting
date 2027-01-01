@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.FlagLifts
-import SchubertCounting.SchubertGeometry.Cells.CellChart
-import SchubertCounting.GroupActions.Actions.RightTranslations
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.FlagLifts
+public import SchubertCounting.SchubertGeometry.Cells.CellChart
+public import SchubertCounting.GroupActions.Actions.RightTranslations
 
 /-! # Regular group-valued lifts of Schubert cells
 
 An inversion-root coordinate times its Weyl representative gives a regular lift of the
 Schubert cell to the reductive group. Any other regular lift differs by a regular Borel factor.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 open scoped CategoryTheory.MonObj
@@ -16,7 +20,9 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K)
 
-private def rootLift (w : G.weylGroup) : (schubertUnipotent G w).toOver ⟶
+/-- The morphism from the Schubert unipotent group to the group sending `u` to `u` times the
+Weyl representative of `w`. -/
+def rootLift (w : G.weylGroup) : (schubertUnipotent G w).toOver ⟶
     (GroupActions.reductiveVariety G).toOver :=
   schubertUnipotentInclusion G w ≫ (GroupActions.rightTranslation
     (GroupActions.reductiveVariety G) (GroupActions.reductivePointsEquiv G (G.weylPoint w))).hom
@@ -71,7 +77,9 @@ theorem schubertCellLift_points (w : G.weylGroup) (z : (schubertCell G w).points
   (GroupActions.Variety.mapPoints_comp (schubertCellIso G w).inv (rootLift G w) z).trans
     (rootLift_points G w _)
 
-private theorem cellLift_flags (w : G.weylGroup) (X : GroupActions.Variety K)
+/-- If `g` lifts the Schubert cell morphism `f` to the group, then the canonical cell lift of `f`
+has the same flag as `g`. -/
+theorem cellLift_flags (w : G.weylGroup) (X : GroupActions.Variety K)
     (f : X.toOver ⟶ (schubertCell G w).toOver)
     (g : X.toOver ⟶ (GroupActions.reductiveVariety G).toOver)
     (hg : g ≫ flagQuotientMorphism G = f ≫ schubertCellInclusion G w) :

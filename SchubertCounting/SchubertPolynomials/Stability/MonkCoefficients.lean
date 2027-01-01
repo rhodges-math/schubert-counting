@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Stability.LinearExtraction
-import SchubertCounting.SchubertPolynomials.Products.Constants
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.LinearExtraction
+public import SchubertCounting.SchubertPolynomials.Products.Constants
 
 /-! # Schubert coordinates for an initial linear factor
 
@@ -14,6 +16,8 @@ Every coordinate of an initial linear factor times a Schubert polynomial is one
 on crossing covers and zero elsewhere. Integer structure constants satisfy the
 same formula, derived from divided-difference extraction.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,5 +1,54 @@
-import SchubertCounting.Permanents.CountingCookLevinPadding
-import Complexitylib.SAT.CookLevin
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinPadding
+public import Complexitylib.SAT.CookLevin
+public import Batteries.Data.List.Count
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.CompletionName
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Asymptotics.Prod
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Free fixed-length witness cells in the initial configuration
@@ -7,6 +56,8 @@ import Complexitylib.SAT.CookLevin
 Only the witness segment of the input tape is left free, with each cell restricted to zero or one.
 All other start clauses and all seven computation families keep their existing flat tableau indices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

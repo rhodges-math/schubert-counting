@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupTangent
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.Longest
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupTangent
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.Longest
 
 /-!
 # The root data of a reductive group
@@ -15,6 +17,8 @@ chosen Borel subgroup determines a base of its root system.
 * `ReductiveGroups.ReductiveGroupData.rootBase`: the base selected by the Borel subgroup.
 * `ReductiveGroups.ReductiveGroupData.longestElement`: the longest Weyl element.
 -/
+
+@[expose] public section
 
 noncomputable section
 

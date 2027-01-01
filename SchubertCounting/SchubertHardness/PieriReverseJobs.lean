@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriReverseTail
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseTail
 
 /-! # Job transpositions in the first d covers
 
@@ -6,6 +8,8 @@ The forced tail determines the relative first-phase product. It exchanges each
 A,B pair and fixes the remaining positions. Minimal prefix cycle refinement
 therefore puts each first-phase factor in one of those two-point cycles.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ theorem pieriReverse_prefix_eq {m : ℕ} (a : AllocationIntervals m)
   have hvertex : monkPathVertex (pieriInitial a) edges (2 * m) =
       monkPathVertex (pieriInitial a) (pieriForwardEdges a 1) (2 * m) := by
     refine Nat.decreasingInduction' (m := 2 * m) (n := 3 * (2 * m))
-      (P := fun k => monkPathVertex (pieriInitial a) edges k =
+      (motive := fun k => monkPathVertex (pieriInitial a) edges k =
         monkPathVertex (pieriInitial a) (pieriForwardEdges a 1) k)
       ?_ (by omega) (hend.trans (pieriForward_endpoint a 1).symm)
     intro k hkn hkm hnext

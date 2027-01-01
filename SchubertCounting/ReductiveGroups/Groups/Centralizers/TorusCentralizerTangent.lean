@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.HopfAutomorphismFixedTangent
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusConjugFixedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointFixedWeights
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.HopfAutomorphismFixedTangent
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusConjugFixedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointFixedWeights
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 
 /-!
 # Torus Centralizer Tangent
 
 The tangent of the subgroup fixed by torus conjugation is the
 identity-character weight space in the original ambient tangent algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -22,7 +27,7 @@ theorem tangent_mem_torusConjugationFixed_iff
     (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range ↔
       d ∈ affineGroupCharacterWeightSpace π 1 := by
   rw [torusConjugationFixedHopfIdeal,
@@ -31,7 +36,7 @@ theorem tangent_mem_torusConjugationFixed_iff
   apply forall_congr'
   intro g
   change (TauCeti.derivationComp (B := K)
-    (affineGroupConjugationBialgHom (TauCeti.AlgHom.mapDomain π g)) d = d) ↔ _
+    (affineGroupConjugationBialgHom (BialgHom.mapDomain π g)) d = d) ↔ _
   rw [DerivationComp.conjugation]
   rfl
 
@@ -40,7 +45,7 @@ the original torus character action. -/
 theorem TorusConjugationFixed.tangentImage_eq_identityWeight
     (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ))) :
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range.toSubmodule =
       affineGroupCharacterWeightSpace π 1 := by
   ext d
@@ -53,7 +58,7 @@ theorem TorusCentralizerTangent.mem_torusConjugationFixed_iff_bracket [CharZero 
     (hπ : Function.Surjective π)
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range ↔
       ∀ x : diagonalizableTangentImage π,
         ⁅(x : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)), d⁆ = 0 :=

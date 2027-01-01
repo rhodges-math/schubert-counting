@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriReverseChain
-import SchubertCounting.SchubertHardness.PieriReverseRigidity
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseChain
+public import SchubertCounting.SchubertHardness.PieriReverseRigidity
 
 /-! # Endpoint sequences refine to the rigid Pieri word
 
@@ -7,6 +9,8 @@ The covers chosen from every column step cross its cut. Their final blocks
 therefore satisfy the tail hypothesis of chain rigidity. The even vertices
 recover the original endpoint sequence exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

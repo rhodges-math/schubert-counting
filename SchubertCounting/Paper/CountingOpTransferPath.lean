@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOpTransferSpecial
-import SchubertCounting.Paper.CountingSpecLinear
-import SchubertCounting.Paper.CountingSpecAnchorGauss
+module
+
+public import SchubertCounting.Paper.CountingOpTransferSpecial
+public import SchubertCounting.Paper.CountingSpecLinear
+public import SchubertCounting.Paper.CountingSpecAnchorGauss
 
 /-! # The anchor blocks over `K(H)(q, T)` and (5.40)
 
@@ -15,6 +17,8 @@ Gauss valuation over `(K(H), τ ord₀)` with `ν_τ(q) = Val_{ω^δ}(L)` and `�
 * `pathPsi`: `Ψ^(h)_𝒜(q, Id + H, (Id + H)ᵀ, T)` over `K(H)(q, T)`; `pathPsi_apply`: its entries
   are the `pathVec`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

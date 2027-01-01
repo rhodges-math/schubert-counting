@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueLabelNecessary
-import SchubertCounting.Paper.CountingResidueLabelRealization
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelNecessary
+public import SchubertCounting.Paper.CountingResidueLabelRealization
 
 /-! # The label count in arbitrary characteristic -/
+
+@[expose] public section
 
 namespace Counting
 

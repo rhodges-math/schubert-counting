@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingDivisionRingLeadingBlock
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingLeadingBlock
 
 /-! # Determinant order after eliminating one nonzero pivot -/
+
+@[expose] public section
 
 namespace Counting
 namespace LeadingBlock

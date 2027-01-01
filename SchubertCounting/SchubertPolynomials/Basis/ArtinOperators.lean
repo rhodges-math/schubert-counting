@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
-import SchubertCounting.SchubertPolynomials.Divided.Independence
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
+public import SchubertCounting.SchubertPolynomials.Divided.Independence
 
 /-!
 # Divided differences preserve the Artin span
@@ -19,6 +21,8 @@ The result applies to every commutative coefficient ring, including rings with z
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

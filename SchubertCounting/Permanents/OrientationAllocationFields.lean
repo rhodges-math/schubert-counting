@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationAllocationWire
-import SchubertCounting.Permanents.OrientationIntervalSize
+module
+
+public import SchubertCounting.Permanents.OrientationAllocationWire
+public import SchubertCounting.Permanents.OrientationIntervalSize
 
 /-! # Deadline fields of the interval writer
 
 The block capacity and prefix multiplicity readers agree with the finite deadline jobs.
 Bounded natural prefixes count the same jobs as finite sums, including blocks of multiplicity zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Order.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Order.Basic
 
 /-!
 # Subexpressions of words
@@ -26,6 +28,8 @@ the first `k` factors, so prefix `0` is the identity and the adjacent prefixes a
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Representation Theory 8 (2004),
   212–242, Section 3.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

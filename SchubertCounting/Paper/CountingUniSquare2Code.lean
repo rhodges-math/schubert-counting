@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareCode
-import SchubertCounting.Paper.CountingUniSquare2Size
+module
+
+public import SchubertCounting.Paper.CountingUniSquareCode
+public import SchubertCounting.Paper.CountingUniSquare2Size
 
 /-! # Lemma 7.37: the tuple of Construction 7.36 is computed in polynomial time
 
@@ -16,6 +18,8 @@ in unary. `FoldedTupleShape.universal_square_complexity` collects Lemma 7.37:
   Construction 7.36 over `K`, with `D.size = h_*` (`tupleCode_uniSquare`);
 * `h_* ≤ 1184 m₀⁴ s⁵ (1 + log₂ m₀ + log₂ s)` (`uniSize_log_bound`).
 -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

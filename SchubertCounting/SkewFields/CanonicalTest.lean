@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.CanonicalRep
-import SchubertCounting.SkewFields.CanonicalSuffix
+module
+
+public import SchubertCounting.SkewFields.CanonicalRep
+public import SchubertCounting.SkewFields.CanonicalSuffix
 
 /-! # Testing a proposed full canonical representation
 
@@ -18,6 +20,8 @@ independent derivatives.
 Cost: with `|A|` letters the test uses `O(|A| n⁴ + Σᵢ |pᵢ| n³)` field operations and
 `O(n² + |A| n²)` comparisons of words of length at most `n` in the order.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

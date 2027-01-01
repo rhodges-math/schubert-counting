@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIncidence
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIncidence
 
 /-!
 # The full flag incidence ring and its universal flag
@@ -7,6 +9,8 @@ The ideal consists of adjacent incidence equations. Its quotient carries
 the existing RingFlag, with selected-chart kernels as its steps,
 all inclusions proved, and the zero and full endpoints proved separately.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

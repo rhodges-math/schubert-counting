@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportedRootReflectionWord
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondShape
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.SupportedRootReflectionWord
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondShape
 
 /-!
 # Triple Bond Positive Roots
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondShape
 The six positive roots on a triple bond. The proof uses the
 proved support-restricted reflection generation, and checks the finite
 coordinate orbit under the two simple reflections. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

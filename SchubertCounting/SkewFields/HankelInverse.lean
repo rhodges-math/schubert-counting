@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.HankelDelete
-import SchubertCounting.SkewFields.Hankel
+module
+
+public import SchubertCounting.SkewFields.HankelDelete
+public import SchubertCounting.SkewFields.Hankel
 
 /-! # The Hankel rank of the entries of an inverse
 
@@ -13,6 +15,8 @@ suffix `s` of an entry of `Q⁻¹` is the coefficient function of a column obtai
 letters of `s`, so all columns lie in a span of `(1 + |𝒜|) P` functions, and so does the row
 space (`SkewFields.hankelRank_inv_le`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -119,7 +123,7 @@ theorem hankelRank_inv_le [Fintype ι] [DecidableEq m] {Q Qi : Matrix m m (MNSer
   have hv₀ : ∀ i, FreeSupp P (letterSet ι) ((Q *ᵥ v₀) i) := by
     intro i
     have e : (Q *ᵥ v₀) i = (Q * Qi) i j₀ := rfl
-    rw [e, h₁, one_apply]
+    rw [e, h₁, Matrix.one_apply]
     split_ifs
     · refine ((freeSupp_of (P := P) (k := k) 1).mono ?_)
       rw [map_one, Set.singleton_subset_iff]

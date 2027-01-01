@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
-import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
 
 /-! # Central scalars and Frobenius after adjoining rational variables -/
+
+@[expose] public section
 
 namespace Counting
 

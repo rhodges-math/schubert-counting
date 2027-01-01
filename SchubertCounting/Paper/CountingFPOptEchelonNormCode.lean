@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptEchelonNorm
-import SchubertCounting.Paper.CountingFPNormRankBord
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonNorm
+public import SchubertCounting.Paper.CountingFPNormRankBord
 
 /-!
 # Coding the bordered normalized-basis system
@@ -8,11 +10,14 @@ The new square copies the old bordered matrix at the selected output rows. Its i
 has a negative identity on the new states, and its output block copies the original output.
 -/
 
+@[expose] public section
+
 namespace Counting.OptFP
 
 open Complexity FPLinearAlgebra LinearProgramming Matrix SkewFields SkewFP
 
-private def normOldAtS (F : FieldCode) (z σ : List Bool) (m p q l i j : ℕ) : List Bool :=
+/-- The stored entry of the old bordered matrix at layer `l`, row `i` and column `j`. -/
+def normOldAtS (F : FieldCode) (z σ : List Bool) (m p q l i j : ℕ) : List Bool :=
   blockOf (F.w z) σ (l * ((m + p) * (m + q)) + i * (m + q) + j)
 
 /-- One coefficient entry of the bordered normalized-basis system. -/

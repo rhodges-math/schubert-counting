@@ -1,5 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.AffineProduct
-import Mathlib.RingTheory.Bialgebra.Convolution
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineProduct
+public import Mathlib.RingTheory.Bialgebra.Convolution
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 /-! # Affine multiplication in coordinates
 
@@ -14,6 +17,8 @@ affine factors. Evaluation at a pair of points agrees with the convolution produ
 
 * `GroupActions.affineMulMap_points`: evaluation agrees with convolution of the two included points.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct

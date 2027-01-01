@@ -1,6 +1,9 @@
-import SchubertCounting.SchubertIntersections.FrameEquality
-import Mathlib.Topology.Algebra.ProperAction.Basic
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import SchubertCounting.SchubertIntersections.FrameEquality
+public import Mathlib.Topology.Algebra.ProperAction.Basic
+public import Mathlib.Topology.Homeomorph.Lemmas
+public import Mathlib.Topology.LocalAtTarget
 
 /-!
 # Compact Hausdorff topology on complete complex flags
@@ -18,6 +21,8 @@ diagonal unitary matrices. This gives their compact Hausdorff topology.
 * `completeFlagCompactSpace` and `completeFlagT2Space` give compactness and separation.
 * `continuous_unitaryFlag` gives continuity of the unitary frame projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

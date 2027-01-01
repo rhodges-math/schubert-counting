@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingProbePairCodeInit
-import SchubertCounting.Paper.CountingProbePairCodeStepEnc
-import SchubertCounting.Paper.CountingProbePairCodeInitFP
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeInit
+public import SchubertCounting.Paper.CountingProbePairCodeStepEnc
+public import SchubertCounting.Paper.CountingProbePairCodeInitFP
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
 
 /-!
 # The start of the run on codes computes `A_0(S_X, S_Y)`, its inverse and the initial windows
@@ -10,6 +12,8 @@ import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
 * `initInvertS_iff`, `initInvS_enc`: the invertibility test and the computed inverse.
 * `initWindowS_enc`, `blockZeroS_iff`: the initial window and the zero test of a block.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Conjugation
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
 /-!
 # Tangents of conjugate closed subgroups
@@ -17,6 +20,8 @@ the adjoint differential directly.
 
 * `ReductiveGroups.conjugate_tangentImage`: the tangent image after conjugation.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -35,7 +40,11 @@ abbrev hopfTangentImage (I : HopfIdeal K B) :
 /-- The specialized coordinate conjugation morphism is the point-conjugation algebra map. -/
 theorem conjugationAlgHom_eq_point (g : WithConv (B →ₐ[K] K)) :
     affineGroupConjugationAlgHom g = HopfAlgebra.pointConjugationAlgHom g := by
-  rfl
+  apply WithConv.toConv_injective
+  have h := affineGroupConjugationAlgHom_point g (WithConv.toConv (AlgHom.id K B))
+  rw [WithConv.ofConv_toConv, AlgHom.id_comp] at h
+  rw [h, HopfAlgebra.toConv_pointConjugationAlgHom, AlgHom.mapValue_apply,
+    show IsScalarTower.toAlgHom K K B = Algebra.ofId K B from AlgHom.ext fun _ => rfl]
 
 /-- The adjoint action maps a subgroup tangent vector into the conjugate subgroup tangent. -/
 theorem adjoint_mem_conjugate_tangent (I : HopfIdeal K B) (g : WithConv (B →ₐ[K] K))
@@ -47,7 +56,7 @@ theorem adjoint_mem_conjugate_tangent (I : HopfIdeal K B) (g : WithConv (B →�
       derivationComp (B := K) (affineGroupConjugationBialgHom g) d := by
     simpa only [affineGroupAdjointLieEquiv_apply, affineGroupAdjointRepresentation_apply] using
       (DerivationComp.conjugation g d).symm
-  rw [hder]
+  rw [hder, derivationComp_apply]
   change d (affineGroupConjugationAlgHom g a) = 0
   rw [conjugationAlgHom_eq_point]
   exact (tangent_mem_hopfQuotient_iff I d).mp hd _ (HopfIdeal.mem_conjugate.mp ha)
@@ -67,7 +76,7 @@ theorem conjugate_tangentImage (I : HopfIdeal K B) (g : WithConv (B →ₐ[K] K)
       simpa only [x, HopfIdeal.conjugate_inv_conjugate] using h
     have hxeq : affineGroupAdjointLieEquiv g x = d := by
       change affineGroupAdjointRepresentation g (affineGroupAdjointRepresentation g⁻¹ d) = d
-      rw [← Module.End.mul_apply, ← map_mul]
+      rw [← mul_apply_eq_comp, ← map_mul]
       simp
     exact Submodule.mem_map.mpr ⟨x, hx, hxeq⟩
   · intro hd

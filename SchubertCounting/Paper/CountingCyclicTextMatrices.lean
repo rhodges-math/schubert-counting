@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextField
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextField
 
 /-! # The matrices `D(v)` and `S` and the algebra `𝒟`
 
@@ -14,6 +16,8 @@ basis by `S e_i = e_{i+1}` (`i < h`), `S e_h = b e_1`, and considers the `F`-spa
 * `textBasis`: the matrices `D(a₁^i) S^j`; `linearIndependent_textBasis` shows that they are
   linearly independent over `K` (the Vandermonde step of Lemma 5.27).
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -51,11 +55,11 @@ theorem shiftS_pow_apply (j : ℕ) (p q : Fin (m + 1)) : (shiftS k m T ^ j) p q 
     if (p : ℕ) = ((q : ℕ) + j) % (m + 1) then bVar k m T ^ (((q : ℕ) + j) / (m + 1)) else 0 := by
   induction j generalizing q with
   | zero =>
-    rw [pow_zero, one_apply, add_zero, Nat.mod_eq_of_lt q.isLt, Nat.div_eq_of_lt q.isLt,
+    rw [pow_zero, Matrix.one_apply, add_zero, Nat.mod_eq_of_lt q.isLt, Nat.div_eq_of_lt q.isLt,
       pow_zero]
     simp only [Fin.val_inj]
   | succ j ih =>
-    rw [pow_succ, mul_apply, Finset.sum_eq_single (q + 1)]
+    rw [pow_succ, Matrix.mul_apply, Finset.sum_eq_single (q + 1)]
     · rw [ih, shiftS_apply, ite_eq_left rfl]
       by_cases hq : q = Fin.last m
       · subst hq
@@ -77,7 +81,8 @@ theorem shiftS_pow_apply (j : ℕ) (p q : Fin (m + 1)) : (shiftS k m T ^ j) p q 
 theorem shiftS_pow_card : shiftS k m T ^ (m + 1) = bVar k m T • (1 : Mat) := by
   ext p q
   rw [shiftS_pow_apply, Nat.add_mod_right, Nat.mod_eq_of_lt q.isLt,
-    Nat.add_div_right _ (Nat.succ_pos m), Nat.div_eq_of_lt q.isLt, Matrix.smul_apply, one_apply]
+    Nat.add_div_right _ (Nat.succ_pos m), Nat.div_eq_of_lt q.isLt, Matrix.smul_apply,
+    Matrix.one_apply]
   simp only [Fin.val_inj]
   split_ifs <;> simp
 

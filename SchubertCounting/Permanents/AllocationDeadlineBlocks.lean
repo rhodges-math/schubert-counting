@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.NestedBlockCountProduct
-import SchubertCounting.Permanents.BlockEligibleCounts
+module
+
+public import SchubertCounting.Permanents.NestedBlockCountProduct
+public import SchubertCounting.Permanents.BlockEligibleCounts
 
 /-! # Deadline jobs in consecutive capacity blocks
 
@@ -7,6 +9,8 @@ Each vertex has a block of twice the segment count many sites. The first
 half has capacity one and the second half capacity two. Only the final
 deadline of a block carries the difference between its two vertex labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

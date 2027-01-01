@@ -1,5 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingOverlap
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingOverlap
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Free
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
 
 /-!
 # Gluing common-source quotient module sheaves
@@ -8,6 +11,8 @@ Local module sheaves and epimorphisms from one global source glue along
 commuting overlap isomorphisms. The resulting global quotient restricts to
 the local targets and recovers their quotient maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

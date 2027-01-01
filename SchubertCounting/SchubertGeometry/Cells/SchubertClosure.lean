@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.Schubert
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Schubert
 
 /-! # Irreducibility of Schubert closures
 
 The closed reduced closure of an integral Borel orbit is integral.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

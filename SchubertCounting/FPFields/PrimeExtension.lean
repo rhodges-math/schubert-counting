@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.KummerExtension
-import SchubertCounting.FPFields.TowerBlocks
+module
+
+public import SchubertCounting.FPFields.KummerExtension
+public import SchubertCounting.FPFields.TowerBlocks
 
 /-!
 # Coded extensions of prime degree
@@ -8,6 +10,8 @@ Use the trace polynomial when the characteristic is the extension degree. At the
 prime degrees use the Kummer subfield polynomial. Both give quotient tables in which the
 old basis is the initial part of the new basis.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

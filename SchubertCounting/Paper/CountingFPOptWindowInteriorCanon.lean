@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOptWindowInteriorEq
-import SchubertCounting.Paper.CountingFPCanonMatrix
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowInteriorEq
+public import SchubertCounting.Paper.CountingFPCanonMatrix
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-!
 # Interior tests on canonical window entries
@@ -9,6 +11,8 @@ The zero test on a canonical free-field code detects the zero skew-field element
 The reduced-basis interior test can therefore be applied directly to the normalized
 coefficient matrices.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

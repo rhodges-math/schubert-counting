@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankChart
-import SchubertCounting.Paper.CountingRankValuationList
+module
+
+public import SchubertCounting.Paper.CountingRankChart
+public import SchubertCounting.Paper.CountingRankValuationList
 
 /-! # Cached integer readings of the standard Monge rows in rank fourteen -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 
@@ -16,7 +20,9 @@ def mongePositions : List (Fin 14 × Fin 14) :=
 /-- The Monge position list has 105 entries. -/
 theorem mongePositions_length : mongePositions.length = 105 := by decide +kernel
 
-private def scalarWord (run off diag : ℕ) : ℤ :=
+/-- The integer `run * 8192 ^ off + 8192 ^ diag`: the base-8192 digits of `run` from place `off`
+and a one-digit at place `diag`. -/
+def scalarWord (run off diag : ℕ) : ℤ :=
   ((run <<< (13 * off)) + (1 <<< (13 * diag)) : ℕ)
 
 /-- The readings consist of one interval of one-digits followed by a diagonal one-digit. -/

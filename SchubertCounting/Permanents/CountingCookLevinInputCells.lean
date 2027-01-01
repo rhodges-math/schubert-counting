@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinInputEval
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInputEval
 
 /-!
 # Fixed prefixes and free suffix cells
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinInputEval
 Appending a witness changes only its declared input-tape cells. Before that segment the fixed
 prefix is unchanged, and after it both equal-length suffixes are followed by blank cells.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

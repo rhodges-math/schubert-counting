@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.PointCotangent
-import SchubertCounting.GroupActions.Varieties.TangentMaps
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointCotangent
+public import SchubertCounting.GroupActions.Varieties.TangentMaps
 
 /-! # Tangent vectors at rational scheme points
 
 A rational point evaluates its local ring in the ground field. Its evaluation kernel
 is the maximal ideal, so stalk cotangent duality agrees with point derivations.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

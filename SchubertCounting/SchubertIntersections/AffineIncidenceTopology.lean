@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.AffineIncidence
-import SchubertCounting.SchubertIntersections.CellIncidenceTopology
-import SchubertCounting.SchubertIntersections.UpperCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.AffineIncidence
+public import SchubertCounting.SchubertIntersections.CellIncidenceTopology
+public import SchubertCounting.SchubertIntersections.UpperCoordinates
 
 /-!
 # Open affine coordinates of the cell incidence
@@ -9,6 +11,8 @@ Reading upper entries embeds the Borel subgroup as its determinant open.
 Products and the sum-index coordinate homeomorphism then identify the full
 cell-incidence coordinate space with an open subset of complex affine space.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSkewSystemsElim
-import SchubertCounting.SkewFields.SystemsBorder
+module
+
+public import SchubertCounting.Paper.CountingSkewSystemsElim
+public import SchubertCounting.SkewFields.SystemsBorder
 
 /-!
 # Linear systems and their bordered matrices
@@ -16,6 +18,8 @@ allowed directly, which covers their replacement by equations `Uᵢ v = u`). Its
 * `LinSystem.elim₁_spec`: after the first phase every row and column of `Q` is pivoted and the
   remaining block is the output `C Q⁻¹ B` in canonical form.
 -/
+
+@[expose] public section
 
 namespace Counting
 

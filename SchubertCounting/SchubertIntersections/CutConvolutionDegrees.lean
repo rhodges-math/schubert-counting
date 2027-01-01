@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.Coefficient
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+module
+
+public import SchubertCounting.SchubertIntersections.Coefficient
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
 
 /-! # Degrees in the cut convolution -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CompactFlags
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+module
+
+public import SchubertCounting.SchubertIntersections.CompactFlags
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
 
 /-!
 # Topology on field-valued coordinate flags
@@ -17,6 +19,8 @@ The unitary matrix flag map is continuous in this topology.
 
 * `continuous_matrixFlag_unitary` gives continuity of the unitary frame projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

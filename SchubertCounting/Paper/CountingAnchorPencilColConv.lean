@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorPencilColPencil
-import SchubertCounting.Paper.CountingOpTransferIncidence
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColPencil
+public import SchubertCounting.Paper.CountingOpTransferIncidence
 
 /-!
 # The operators `x_i 𝐗_i ⊗ Id` and `Id ⊗ y_j 𝐘_jᵀ` and the matrix `𝐌` of (5.34)
@@ -14,6 +16,8 @@ matrix `𝐌` of (5.34) with the two tensor factors interchanged.
 * `colIncidence_apply`: the matrix `𝐌` of the pencil of Lemma 6.10 is `𝐌` of (5.34) at
   `(q, 𝐗, 𝐘)`, with the tensor factors interchanged.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

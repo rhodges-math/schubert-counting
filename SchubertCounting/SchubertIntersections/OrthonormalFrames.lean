@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.ForMathlib.GramSchmidt
-import Mathlib.Topology.Instances.Matrix
+module
+
+public import SchubertCounting.SchubertIntersections.ForMathlib.GramSchmidt
+public import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Continuous orthonormalization of independent frames
@@ -16,6 +18,8 @@ This matrix depends continuously on the original independent frame.
 
 * `continuous_orthonormalFrame` gives continuous orthonormalization.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -69,7 +73,7 @@ theorem continuous_orthonormalFrame : Continuous (orthonormalFrame (𝕜 := 𝕜
       (fun f : {f : Fin n → EuclideanSpace 𝕜 (Fin n) // LinearIndependent 𝕜 f} =>
         InnerProductSpace.gramSchmidtNormed 𝕜 f.val j) :=
     (InnerProductSpace.continuousOn_gramSchmidtNormed j).comp_continuous
-      continuous_subtype_val fun f => f.prop
+      continuous_subtypeVal fun f => f.prop
   exact (PiLp.continuous_apply (p := 2) (β := fun _ : Fin n => 𝕜) i).comp hgj
 
 end SchubertIntersections

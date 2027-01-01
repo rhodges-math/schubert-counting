@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOneExtremeAssignment
-import SchubertCounting.Permanents.ExactlyOneUnusedIndegree
+module
+
+public import SchubertCounting.Permanents.ExactlyOneExtremeAssignment
+public import SchubertCounting.Permanents.ExactlyOneUnusedIndegree
 
 /-! # Satisfying assignments give exactly the extreme target orientations
 
 The canonical assignment directions meet the pair and internal targets automatically.
 The constraint targets are exactly the exactly-one equations, giving a full labelled bijection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

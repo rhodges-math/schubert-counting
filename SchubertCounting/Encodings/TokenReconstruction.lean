@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.TokenStreams
+module
+
+public import SchubertCounting.Encodings.TokenStreams
 
 /-!
 # Reconstructing a validated token stream
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.TokenStreams
 Exact validation of every token determines its consumed prefix. Concatenating the re-encoded
 values and the final unconsumed suffix therefore recovers the original bitstring exactly.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

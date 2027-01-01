@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeCovariance
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeCovariance
 
 /-! # The exact tensor identity for the three flag representatives -/
+
+@[expose] public section
 
 namespace Counting
 

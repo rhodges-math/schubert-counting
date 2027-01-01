@@ -1,6 +1,8 @@
-import SchubertCounting.TorusEquations.Count
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import SchubertCounting.TorusEquations.Count
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # The Jacobian of a monomial system
@@ -16,6 +18,8 @@ At every zero `x` the logarithmic Jacobian is `P` up to invertible row scalings:
 `diagonal u * P * diagonal x⁻¹` (`jacobian_eq`), so that it is invertible when `det P ≠ 0` in
 characteristic zero.
 -/
+
+@[expose] public section
 
 namespace TorusEquations
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicParameters
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicParameters
 
 /-!
 # Evaluating the split cyclic coordinates
@@ -8,6 +10,8 @@ entries. Evaluating those entries in the refined series model gives
 exactly the coefficientwise split image of the corresponding cyclic
 element, including its optional constant term.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

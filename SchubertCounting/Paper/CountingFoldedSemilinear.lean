@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedKernel
-import SchubertCounting.Paper.CountingRankSecondBound
-import SchubertCounting.SkewFields.OrderChange
+module
+
+public import SchubertCounting.Paper.CountingFoldedKernel
+public import SchubertCounting.Paper.CountingRankSecondBound
+public import SchubertCounting.SkewFields.OrderChange
 
 /-! # The determinant order forces the cyclic rank gap -/
+
+@[expose] public section
 
 namespace Counting
 

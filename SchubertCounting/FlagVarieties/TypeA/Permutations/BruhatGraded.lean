@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCovers
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCovers
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
 
 /-!
 # Coxeter length grades strong Bruhat order
@@ -9,6 +11,8 @@ order on finite permutations is graded by inversion length.  The key input is
 the adjacent lifting property.  Keeping this argument local avoids importing
 an abstract Coxeter-group model merely to compare the two concrete notions.
 -/
+
+@[expose] public section
 
 namespace Schubert
 
@@ -180,7 +184,7 @@ theorem length_le_of_strongBruhatLE {u v : FinPermutation n}
     (huv : u ≤ᴮ v) : u.length ≤ v.length := by
   generalize hm : v.length = m
   induction m using Nat.strong_induction_on generalizing u v with
-  | h m ih =>
+  | ind m ih =>
       by_cases hvrefl : v = Equiv.refl (Fin n)
       · subst v
         have hueq : u = Equiv.refl (Fin n) :=
@@ -212,7 +216,7 @@ theorem eq_of_strongBruhatLE_of_length_eq {u v : FinPermutation n}
     (huv : u ≤ᴮ v) (hlength : u.length = v.length) : u = v := by
   generalize hm : v.length = m
   induction m using Nat.strong_induction_on generalizing u v with
-  | h m ih =>
+  | ind m ih =>
       by_cases hvrefl : v = Equiv.refl (Fin n)
       · subst v
         exact strongBruhat_antisymm huv (refl_strongBruhatLE u)

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDeodharWordOpen
-import SchubertCounting.Paper.CountingMarshRietschPositive
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordOpen
+public import SchubertCounting.Paper.CountingMarshRietschPositive
 
 /-! # Lemma 2.24: the positive Deodhar component is an open dense torus
 
@@ -10,6 +12,8 @@ and on points over any coefficient algebra it is the ordered shear product
 `q ↦ (∏_{j ∈ J°} (I + q_j E_{a_j b_j})) P_γ`. Over a division ring this product is a bijection
 from `(Dˣ)^{J°}` onto the Deodhar component of the scan.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -23,7 +27,7 @@ variable {n : ℕ} (k : Type u) [Field k] (D : Type*) [DivisionRing D]
 local notation "cs" => permutationCoxeterSystem n
 
 /-- An omitted position of the scan is an omission of the scanned subexpression. -/
-private theorem mem_subexprOmissions_scan {word : List (Fin (n - 1))} {γ : Equiv.Perm (Fin n)}
+theorem mem_subexprOmissions_scan {word : List (Fin (n - 1))} {γ : Equiv.Perm (Fin n)}
     {x : Fin word.length} (hx : x ∈ omittedPositions word γ) :
     x ∈ subexprOmissions (scanSubexpr word γ) := by
   have h := (List.mem_filter.mp hx).2

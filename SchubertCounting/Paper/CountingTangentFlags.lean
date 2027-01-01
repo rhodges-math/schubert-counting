@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentShear
-import SchubertCounting.Paper.CountingShearsUpper
+module
+
+public import SchubertCounting.Paper.CountingTangentShear
+public import SchubertCounting.Paper.CountingShearsUpper
 
 /-!
 # Multiplication on flags in matrices
@@ -17,6 +19,8 @@ variation `r₀(g κ) g`.
 * `btr_altForm_adjSwap`: the term of the multiplication formula for a selected exchange `P_{s_i}`
   pairs to zero against covectors whose transported entry in the simple lower block `(i + 1, i)`
   vanishes (used with the stabilizer property of the suffix for the tensor of a chart). -/
+
+@[expose] public section
 
 namespace Counting
 

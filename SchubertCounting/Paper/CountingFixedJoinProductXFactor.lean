@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
-import SchubertCounting.Paper.CountingFixedJoinProductXSection
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
+public import SchubertCounting.Paper.CountingFixedJoinProductXSection
 
 /-! # The first-list contraction is recovered from the exact product tables -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

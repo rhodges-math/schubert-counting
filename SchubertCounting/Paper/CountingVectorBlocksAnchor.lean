@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorBlockDecode
-import SchubertCounting.Paper.CountingVectorBlocks
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockDecode
+public import SchubertCounting.Paper.CountingVectorBlocks
 
 /-!
 # The blocks read in the proof of Theorem 6.16
@@ -16,6 +18,8 @@ minimum entry valuation of that block of `A(qZ)⁻¹`, which is `(P P_𝒜⁻¹)
 * `decode_blockOrder_blocks`: its decoding is the minimum valuation of the block of `A(qZ)⁻¹`
   given by Corollary 6.13.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

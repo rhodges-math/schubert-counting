@@ -1,7 +1,21 @@
-import SchubertCounting.Paper.CountingPerturbKonig
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Matrix.Basic
+module
+
+public import SchubertCounting.Paper.CountingPerturbKonig
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.Tactic.DSimpPercent
 
 /-!
 # Least matchings and the block pattern of a permutation
@@ -21,6 +35,8 @@ matching rule:
 * `blockCost_erase`: for a cofactor term (one extra edge adjoined) the value splits as `h - 1`
   full matchings and one matching of the scalar cofactor.
 -/
+
+@[expose] public section
 
 namespace Counting
 

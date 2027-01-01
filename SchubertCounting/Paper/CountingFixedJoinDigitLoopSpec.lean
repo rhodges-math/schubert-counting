@@ -1,10 +1,14 @@
 
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
-import SchubertCounting.Paper.CountingFixedJoinProductNormalizeSpec
-import SchubertCounting.Paper.CountingFixedJoinDigitCorrect
-import SchubertCounting.Paper.CountingFixedJoinProductLaurent
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
+public import SchubertCounting.Paper.CountingFixedJoinProductNormalizeSpec
+public import SchubertCounting.Paper.CountingFixedJoinDigitCorrect
+public import SchubertCounting.Paper.CountingFixedJoinProductLaurent
 
 /-! # Correspondence between the signed state code and its typed order -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

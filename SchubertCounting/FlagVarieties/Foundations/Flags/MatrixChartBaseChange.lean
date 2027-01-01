@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartBaseChange
-import Mathlib.LinearAlgebra.TensorProduct.Pi
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartBaseChange
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-!
 # Entrywise scalar extension in the normalized matrix chart
@@ -10,6 +12,8 @@ of a matrix map to its entrywise algebra-map image. Consequently the
 normalized Grassmannian submodule has the expected matrix after base change.
 No scheme representability or open-cover result is used.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 
@@ -28,7 +32,7 @@ theorem matrix_toLin_baseChange (C : Matrix (Fin d) (Fin c) R) :
   apply TensorProduct.AlgebraTensorModule.ext
   intro b v
   ext i
-  simp [Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Algebra.smul_def,
+  simp [Matrix.mulVec, dotProduct, Algebra.smul_def,
     Finset.sum_mul, mul_assoc]
 
 /-- The canonical identification of scalar-extended selected and remaining

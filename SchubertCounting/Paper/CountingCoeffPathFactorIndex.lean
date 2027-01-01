@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointFactorValue
-import SchubertCounting.Paper.CountingCoeffPathSeeds
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointFactorValue
+public import SchubertCounting.Paper.CountingCoeffPathSeeds
 
 /-!
 # The matrices represented by legal path factor indices
@@ -8,6 +10,8 @@ A nonterminal factor inserts a coefficient between two inverse blocks. A
 terminal factor is an inverse block on its own. Every allowed coefficient and
 copy pair has a corresponding numbered factor.
 -/
+
+@[expose] public section
 
 namespace Counting
 

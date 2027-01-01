@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsInteriorEnlarge
+module
+
+public import SchubertCounting.Paper.CountingDigitsInteriorEnlarge
 
 /-!
 # Tools for the range in trial coordinates
@@ -10,6 +12,8 @@ lattices are contained in `π^{-2sB₁}𝒪^s`.
 
 * `isIntMat_piDiag_inv`: for an integral square `N` with `orddet N = d`, `π^d N⁻¹` is integral.
 -/
+
+@[expose] public section
 
 namespace Counting
 

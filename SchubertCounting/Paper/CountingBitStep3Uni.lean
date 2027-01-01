@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingBitStep3Update
-import SchubertCounting.Paper.CountingBitStep2Bridge
-import SchubertCounting.Paper.CountingBitStep3BoundUni
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Update
+public import SchubertCounting.Paper.CountingBitStep2Bridge
+public import SchubertCounting.Paper.CountingBitStep3BoundUni
 
 /-! # Lemmas 8.16, 8.21 and Proposition 8.23 for the probe tuple of Construction 7.36
 
@@ -18,6 +20,8 @@ with `𝔅_F` free over `𝔅` on elements commuting with `𝔅` (`HasCentralBas
 Proposition 7.48 enters through `outputPreservation_uni`, and Lemma 8.3 through
 `bitBound_uni_at`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

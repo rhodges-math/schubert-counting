@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
 
 /-!
 # Torus normalization of root-support groups
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
 The fixed maximal torus preserves every integrally closed positive-root subgroup.
 Ordered root coordinates compute conjugation by scaling each root parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -48,14 +52,14 @@ theorem rootSubsetPoints_conjugate_mem (R : Set G.rootIndex)
       G.isBorel G.torusSplit G.split_surjective G.split_eq_zero G.reductive G.borelRootMaps
       G.borelRootBasis G.borelRootBasis_tangent G.borelRootMaps_weight hxU
       (G.rootCharacters_closed R hR) l b
-  have hconj : AlgHom.mapDomain G.torusSplit z * u.val *
-      (AlgHom.mapDomain G.torusSplit z)⁻¹ = v.val :=
-    (congrArg (fun q : G.unipotentPoints => AlgHom.mapDomain G.torusSplit z * q.val *
-      (AlgHom.mapDomain G.torusSplit z)⁻¹) ha).symm.trans
+  have hconj : BialgHom.mapDomain G.torusSplit z * u.val *
+      (BialgHom.mapDomain G.torusSplit z)⁻¹ = v.val :=
+    (congrArg (fun q : G.unipotentPoints => BialgHom.mapDomain G.torusSplit z * q.val *
+      (BialgHom.mapDomain G.torusSplit z)⁻¹) ha).symm.trans
         (borelRootSubsetProduct_torus_conj G.borelIdeal G.torusSplit G.split_surjective
           G.borelRootMaps hxU G.borelRootMaps_weight (G.rootCharacters R) l a z)
   apply (congrArg (fun H : Subgroup G.points =>
-    AlgHom.mapDomain G.torusSplit z * u.val * (AlgHom.mapDomain G.torusSplit z)⁻¹ ∈ H)
+    BialgHom.mapDomain G.torusSplit z * u.val * (BialgHom.mapDomain G.torusSplit z)⁻¹ ∈ H)
       (G.rootSubsetPoints_eq R hR)).mpr
   exact Subgroup.mem_map.mpr ⟨v, hv, hconj.symm⟩
 

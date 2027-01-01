@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # The rank-two cut weights
 
@@ -6,6 +8,8 @@ Disjoint roots contribute their cut-indicator product. On three ordered position
 the common-left and middle contributions cancel; common-right and middle contributions
 sum to two exactly when the upper pair crosses the cut.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

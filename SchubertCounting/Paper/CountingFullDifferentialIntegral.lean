@@ -1,8 +1,15 @@
-import Mathlib.RingTheory.Valuation.ValuationSubring
-import SchubertCounting.Paper.CountingFullDifferentialLogSquare
-import SchubertCounting.Paper.CountingValueLatticeField
+module
+
+public import Mathlib.RingTheory.Valuation.ValuationSubring
+public import SchubertCounting.Paper.CountingFullDifferentialLogSquare
+public import SchubertCounting.Paper.CountingValueLatticeField
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.WithTopology
 
 /-! # Integrality of logarithmic derivatives in independently valued coordinates -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

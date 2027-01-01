@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeFrames
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairScheme
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeFrames
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairScheme
 
 /-!
 # Open-scheme tensor modules and associated-sheaf sections
@@ -8,6 +10,8 @@ The coefficient ring used by `ModuleOn` is the global-section ring of the
 open subscheme. Its comparison with sections on the corresponding open is
 the `Scheme.Opens.topIso`, not a definitional identification.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -46,9 +50,9 @@ theorem principal_topIso_algebraMap (r : R) :
   rfl
 
 /-- The top-open ring comparison respects the base coefficient homomorphism. -/
-def principalTopAlgEquiv : RingOn (principalOpen f) ≃ₐ[R] PrincipalRing f where
-  __ := (principalOpen f).topIso.commRingCatIsoToRingEquiv
-  commutes' := principal_topIso_algebraMap f
+def principalTopAlgEquiv : RingOn (principalOpen f) ≃ₐ[R] PrincipalRing f :=
+  AlgEquiv.ofCommutes (principalOpen f).topIso.commRingCatIsoToRingEquiv
+    (principal_topIso_algebraMap f)
 
 /-- The section ring of a principal open is localization away from its defining scalar. -/
 instance principalOpenLocalization : IsLocalization.Away f (RingOn (principalOpen f)) :=

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOptEchelonRank
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonRank
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # First independent rows and reduced column echelon form
@@ -9,6 +11,8 @@ Enumerate the rank increases in order and let `I` be the selected rows. They spa
 prefix, and full column rank makes `B_{I,*}` invertible. Multiplying by its inverse on the
 right gives an identity minor on `I` and zeros above each corresponding pivot.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -33,7 +37,9 @@ private theorem exists_prefix_jump (B : Matrix (Fin n) (Fin k) D) {t j : ℕ}
       change rowPrefixRank B (t + 1) ≤ rowPrefixRank B t + 1 at hstep
       exact ⟨t, by omega, by omega, hj⟩
 
-private theorem rankPivotIdx_spec (B : Matrix (Fin n) (Fin k) D) {j : ℕ}
+/-- For `j` below the rank, the pivot row `rankPivotIdx` is a row at which the prefix rank increases
+from `j`. -/
+theorem rankPivotIdx_spec (B : Matrix (Fin n) (Fin k) D) {j : ℕ}
     (hj : j < rowPrefixRank B n) :
     let i := rankPivotIdx (rowPrefixRank B) n j
     i < n ∧ rowPrefixRank B i = j ∧ j < rowPrefixRank B (i + 1) := by

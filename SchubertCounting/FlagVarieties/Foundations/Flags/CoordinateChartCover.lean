@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateChartNeighborhood
-import Mathlib.Topology.Sets.OpenCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateChartNeighborhood
+public import Mathlib.Topology.Sets.OpenCover
 
 /-!
 # Principal-open covers carrying coordinate quotient presentations
@@ -10,6 +12,8 @@ uses selected coordinates from the original ambient module, with its
 localized quotient map bijective. The normalized matrix presentations on
 such a cover are constructed in `Flags/LocalizedCoordinateChart.lean`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

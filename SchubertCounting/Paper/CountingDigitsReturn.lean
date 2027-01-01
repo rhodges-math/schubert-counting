@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDigitsTrialLemma
-import SchubertCounting.Paper.CountingDigitsStrictUnique
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialLemma
+public import SchubertCounting.Paper.CountingDigitsStrictUnique
 
 /-!
 # The common shift and the doubling
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingDigitsStrictUnique
 * the doubling (`doublingExp`): the least `k` such that the computed pair at `l = 2^k` lies in
   the interior of the window.
 -/
+
+@[expose] public section
 
 namespace Counting
 

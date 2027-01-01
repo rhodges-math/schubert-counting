@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Schubert.BorelUnits
-import SchubertCounting.SchubertIntersections.SchubertBoundaries
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.BorelUnits
+public import SchubertCounting.SchubertIntersections.SchubertBoundaries
 
 /-!
 # Invertible frames of affine Schubert cells
@@ -8,6 +10,8 @@ The normalized cell representative is an invertible matrix. Equality of its
 translated flags is equivalent to upper triangularity of the intervening frame.
 This supplies the two Borel factors in the open-incidence coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

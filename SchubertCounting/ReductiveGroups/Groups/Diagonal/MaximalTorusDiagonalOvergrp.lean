@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorusEnvelope
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorusEnvelope
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import TauCeti.Algebra.AlgebraicGroup.Torus.Maximal
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Maximal Torus Diagonalizable Overgroup
 
 Maximality of the torus identifies its tangent with that of
 every diagonalizable closed overgroup inside the original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,9 +24,9 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
 
 ```lean
 (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient B.obj Q).hom).range =
+      (CommHopfAlgCat.mkQuotient B.obj Q).hom).range =
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom).range
+      (CommHopfAlgCat.mkQuotient B.obj I).hom).range
 ```
 -/
 theorem MaximalTorus.diagonalizableOvergroup_tangentImage
@@ -32,22 +37,22 @@ theorem MaximalTorus.diagonalizableOvergroup_tangentImage
     (hQ : TauCeti.DiagonalizableGroup.groupLikeSpannedProperty K
       (TauCeti.FiniteTypeCommHopfAlgCat.quotient B Q)) :
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient B.obj Q).hom).range =
+      (CommHopfAlgCat.mkQuotient B.obj Q).hom).range =
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
+      (CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
   let H := TauCeti.FiniteTypeCommHopfAlgCat.quotient B Q
-  let qcat := TauCeti.CommHopfAlgCat.mkQuotient B.obj Q
+  let qcat := CommHopfAlgCat.mkQuotient B.obj Q
   let q := qcat.hom
   have hq : Function.Surjective q :=
-    TauCeti.CommHopfAlgCat.mkQuotient_surjective B.obj Q
+    CommHopfAlgCat.mkQuotient_surjective B.obj Q
   let IH : TauCeti.HopfIdeal K H := I.map q
   have hIeq : IH.comapOfSurjective q hq = I := by
-    exact TauCeti.HopfIdeal.comapOfSurjective_map_mkQuotient hQI
+    exact TauCeti.HopfIdeal.comapOfSurjective_map_mkBialgHom hQI
   let ei : TauCeti.FiniteTypeCommHopfAlgCat.quotient B I ≅
       TauCeti.FiniteTypeCommHopfAlgCat.quotient H IH :=
     eqToIso (congrArg (TauCeti.FiniteTypeCommHopfAlgCat.quotient B) hIeq.symm) ≪≫
       ObjectProperty.isoMk _
-        (TauCeti.CommHopfAlgCat.quotientIsoOfSurjective qcat hq IH)
+        (CommHopfAlgCat.Hom.quotientIsoOfSurjective qcat hq IH)
   have hItorus : TauCeti.torusCommHopfAlgProperty K
       (TauCeti.FiniteTypeCommHopfAlgCat.quotient H IH) := by
     exact (TauCeti.torusCommHopfAlgProperty K).prop_of_iso ei
@@ -63,7 +68,7 @@ theorem MaximalTorus.diagonalizableOvergroup_tangentImage
   let ej : TauCeti.FiniteTypeCommHopfAlgCat.quotient B JB ≅
       TauCeti.FiniteTypeCommHopfAlgCat.quotient H JH :=
     ObjectProperty.isoMk _
-      (TauCeti.CommHopfAlgCat.quotientIsoOfSurjective qcat hq JH)
+      (CommHopfAlgCat.Hom.quotientIsoOfSurjective qcat hq JH)
   have hJBtorus : TauCeti.torusCommHopfAlgProperty K
       (TauCeti.FiniteTypeCommHopfAlgCat.quotient B JB) :=
     (TauCeti.torusCommHopfAlgProperty K).prop_of_iso ej.symm hJtorus
@@ -83,7 +88,7 @@ theorem MaximalTorus.diagonalizableOvergroup_tangentImage
       (tangent_mem_hopfQuotient_iff (K := K) (B := B) Q d).mpr hd
     obtain ⟨dH, hde⟩ := hdQ
     have hdHJ : dH ∈ (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient H.obj JH).hom).range := by
+        (CommHopfAlgCat.mkQuotient H.obj JH).hom).range := by
       rw [hJtop]
       trivial
     have hkill : ∀ a ∈ JH, dH a = 0 :=

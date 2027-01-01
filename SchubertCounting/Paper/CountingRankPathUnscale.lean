@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankPathOutputs
-import SchubertCounting.Paper.CountingRankPathCoefficients
+module
+
+public import SchubertCounting.Paper.CountingRankPathOutputs
+public import SchubertCounting.Paper.CountingRankPathCoefficients
 
 /-! # Solving the normalized path equations solves the update system -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

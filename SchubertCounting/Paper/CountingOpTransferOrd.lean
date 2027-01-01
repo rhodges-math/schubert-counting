@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecCoefficientLimit
-import SchubertCounting.Paper.CountingGaussTransferNestedWeights
+module
+
+public import SchubertCounting.Paper.CountingSpecCoefficientLimit
+public import SchubertCounting.Paper.CountingGaussTransferNestedWeights
 
 /-! # The order of vanishing `ord₀` at `H = 0` (proof of Proposition 5.36)
 
@@ -13,6 +15,8 @@ nonzero homogeneous parts of a polynomial; it is the Gauss valuation trivial on 
   every `H`-entry of value `τ`.
 * `combineGaussCosts_gaussCosts`: the joint weights of two families of indeterminates.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

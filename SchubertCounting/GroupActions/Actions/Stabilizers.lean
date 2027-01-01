@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Actions.Orbits
-import SchubertCounting.GroupActions.Varieties.Subvarieties
-import Mathlib.AlgebraicGeometry.Fiber
+module
+
+public import SchubertCounting.GroupActions.Actions.Orbits
+public import SchubertCounting.GroupActions.Varieties.Subvarieties
+public import Mathlib.AlgebraicGeometry.Fiber
 
 /-! # Stabilizers as varieties
 
@@ -18,6 +20,8 @@ as the scheme-theoretic fibre of the orbit morphism.
 * `GroupActions.stabilizerPointsEquiv`: stabilizer-variety points identify with the stabilizer.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
 namespace GroupActions
@@ -29,7 +33,8 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] (H X : Variety K) [GrpObj H.toOver]
   [ModObj H.toOver X.toOver]
 
-private def stabilizerClosed (x : X.points) : Closeds H.scheme :=
+/-- The fibre over `x` of the orbit morphism at `x`, as a closed subset of the acting group. -/
+def stabilizerClosed (x : X.points) : Closeds H.scheme :=
   ⟨(Variety.orbitMorphism H X x).left ⁻¹' {X.pointMap x},
     (X.pointsEquivClosedPoints x).property.preimage (Variety.orbitMorphism H X x).left.continuous⟩
 
@@ -57,7 +62,9 @@ def stabilizerHomeomorph (x : X.points) : (stabilizerVariety H X x).scheme ≃�
   (stabilizerInclusion H X x).left.isEmbedding.toHomeomorph.trans
     (.setCongr (stabilizerInclusion_range H X x))
 
-private theorem stabilizer_point_mem (x : X.points) (p : (stabilizerVariety H X x).points) :
+/-- The image of a rational point of the stabilizer variety of `x` lies in the stabilizer of `x` in
+the rational points of `H`. -/
+theorem stabilizer_point_mem (x : X.points) (p : (stabilizerVariety H X x).points) :
     Variety.mapPoints (stabilizerInclusion H X x) p ∈ MulAction.stabilizer H.points x := by
   have hp : H.pointMap (Variety.mapPoints (stabilizerInclusion H X x) p) ∈
       (Variety.orbitMorphism H X x).left ⁻¹' {X.pointMap x} := by

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffPathOutputSelect
-import SchubertCounting.Paper.CountingCoeffPathOutputSubmatrix
-import SchubertCounting.Paper.CountingCoeffPathBorderSlots
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathOutputSelect
+public import SchubertCounting.Paper.CountingCoeffPathOutputSubmatrix
+public import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 
 /-!
 # Semantics of the consecutive path endpoint selection
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 Only the constant input and output borders change. The state inverse of the
 original path product is also the inverse for its selected output.
 -/
+
+@[expose] public section
 
 namespace Counting
 

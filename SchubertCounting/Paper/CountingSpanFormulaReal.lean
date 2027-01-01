@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSpanRealFormula
-import SchubertCounting.Paper.CountingSpanRealRecovered
-import SchubertCounting.Paper.CountingSpanChartValueSpan
-import SchubertCounting.Paper.CountingFormulaBruhat
+module
+
+public import SchubertCounting.Paper.CountingSpanRealFormula
+public import SchubertCounting.Paper.CountingSpanRealRecovered
+public import SchubertCounting.Paper.CountingSpanChartValueSpan
+public import SchubertCounting.Paper.CountingFormulaBruhat
 
 /-! # The Schubert formula via the real-valued geometric generic fiber -/
+
+@[expose] public section
 
 namespace Counting
 

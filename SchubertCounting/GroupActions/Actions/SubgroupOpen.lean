@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.OrbitOpen
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitOpen
 
 /-! # Openness under subgroup multiplication
 
@@ -10,6 +12,8 @@ morphism to the homogeneous variety.
 
 * `GroupActions.actionFamily_open_of_smooth_mul`: openness of restricted action families.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open CartesianMonoidalCategory MonoidalCategory

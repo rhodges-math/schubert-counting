@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewOps
+module
+
+public import SchubertCounting.Paper.CountingFPSkewOps
 
 /-!
 # Codes of words and of lists of words
@@ -14,6 +16,8 @@ On these codes: the slot values (`Counting.CanonFP.slotS`), the length of a word
 list (`Counting.CanonFP.wordAt`) are polynomial-time and compute the corresponding operations on
 words.
 -/
+
+@[expose] public section
 
 namespace Counting
 

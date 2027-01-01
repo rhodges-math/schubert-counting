@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptWindowInterior
-import SchubertCounting.Paper.CountingFPOptWindowFirst
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowInterior
+public import SchubertCounting.Paper.CountingFPOptWindowFirst
 
 /-!
 # The interior test on window codes
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptWindowFirst
 Read the pivot row of each reduced column and test the entries for zero. A highest-slot
 column must have zeros off its own pivot. Every lowest-slot row must vanish.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

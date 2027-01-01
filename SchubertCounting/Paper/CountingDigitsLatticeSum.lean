@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsFiniteRange
+module
+
+public import SchubertCounting.Paper.CountingDigitsFiniteRange
 
 /-!
 # Sums and intersections of lattices
@@ -14,6 +16,8 @@ identity in `E_l` (`finrank_sup_add_finrank_inf_eq`).
 * `hasVol_latSum_inter`: `vol(V + W) + vol(V ∩ W) = vol V + vol W`;
 * `mem_of_le_latSum`: **Nakayama**: if `V₂ ⊆ V` is a lattice and `V ⊆ V₂ + πV` then `V ⊆ V₂`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilScheme
-import SchubertCounting.SchubertIntersections.PluckerPencilLocus
-import SchubertCounting.SchubertIntersections.ChartPointEvaluation
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilScheme
+public import SchubertCounting.SchubertIntersections.PluckerPencilLocus
+public import SchubertCounting.SchubertIntersections.ChartPointEvaluation
 
 /-! # Evaluation of the common pencil's chart equations
 
@@ -8,6 +10,8 @@ The coefficient structure, inverse translations, and normalized flag frame
 evaluate to their prescribed complex values. Thus the global regular equation
 on a pivot chart evaluates to the common translated Plücker pencil.
 -/
+
+@[expose] public section
 
 noncomputable section
 

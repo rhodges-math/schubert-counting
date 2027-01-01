@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWitnessCount
-import SchubertCounting.Paper.CountingWitnessFPIndex
+module
+
+public import SchubertCounting.Paper.CountingWitnessCount
+public import SchubertCounting.Paper.CountingWitnessFPIndex
 
 /-!
 # Theorem 1.1 for every polynomial-time procedure of Theorem 6.16
@@ -13,6 +15,8 @@ distinct encodings; all other inputs have no accepting witness. All witnesses ha
 `p_wit(|x|) = 3(|x| + 1)^{10}`, so by Theorem 1.5 the number of accepted witnesses is
 `c^w_{u,v}` and `Schubert ∈ #P`.
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

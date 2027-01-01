@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
 
 /-! # Constant initialization and the row-border test -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

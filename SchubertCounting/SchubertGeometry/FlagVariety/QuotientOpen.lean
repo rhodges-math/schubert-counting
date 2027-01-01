@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Quotient
-import Mathlib.RingTheory.Spectrum.Prime.Chevalley
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Quotient
+public import Mathlib.RingTheory.Spectrum.Prime.Chevalley
 
 /-! # Openness of the flag quotient
 
 On each translated big cell the quotient is the open affine product projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 open scoped TensorProduct

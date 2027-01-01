@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingChartsInverseStep
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseStep
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # Removing the last insertion from a flag (recovery of the chart parameters)
@@ -12,6 +14,8 @@ to `y'`, with invertible parameters, and `X'` the identity beyond position `m - 
 description passes to the shorter word (`exists_block_factor`). The letters are removed one at a
 time from the right, clearing row `m` with the record columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 

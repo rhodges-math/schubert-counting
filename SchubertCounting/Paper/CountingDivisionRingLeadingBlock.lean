@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingDivisionRingPivotPrefix
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingPivotPrefix
 
 /-! # Matrix blocks at the first coordinate -/
+
+@[expose] public section
 
 namespace Counting
 namespace LeadingBlock

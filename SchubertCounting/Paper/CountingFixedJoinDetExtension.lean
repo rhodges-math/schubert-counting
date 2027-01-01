@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinDetAlgorithm
-import SchubertCounting.Paper.CountingCoeffPathBorder
-import SchubertCounting.Paper.CountingRankRoundMain
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetAlgorithm
+public import SchubertCounting.Paper.CountingCoeffPathBorder
+public import SchubertCounting.Paper.CountingRankRoundMain
 
 /-! # Extending a full square of tensor blocks -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

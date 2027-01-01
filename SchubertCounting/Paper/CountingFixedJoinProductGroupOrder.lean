@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
-import SchubertCounting.Paper.CountingFixedJoinDigitCorrect
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
+public import SchubertCounting.Paper.CountingFixedJoinDigitCorrect
 
 /-! # Exact normalization of each raw product group update -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

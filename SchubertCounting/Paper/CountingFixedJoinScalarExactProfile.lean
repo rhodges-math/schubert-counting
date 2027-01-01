@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarProfile
-import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarProfile
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
 
 /-! # Scalar entry orders and the invertible initial block -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

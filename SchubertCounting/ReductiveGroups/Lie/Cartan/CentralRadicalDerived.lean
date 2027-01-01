@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralExtensionSplitting
-import SchubertCounting.ReductiveGroups.Lie.Cartan.SplitCentralDerived
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralExtensionSplitting
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.SplitCentralDerived
 
 /-!
 # Central Radical Derived
 
 The derived algebra of a finite-dimensional characteristic-zero Lie
 algebra with central solvable radical is Killing. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

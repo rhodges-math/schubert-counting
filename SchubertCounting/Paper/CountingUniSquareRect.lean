@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareData
-import SchubertCounting.Paper.CountingFoldedDehomogenize
+module
+
+public import SchubertCounting.Paper.CountingUniSquareData
+public import SchubertCounting.Paper.CountingFoldedDehomogenize
 
 /-! # The coded square data realize Construction 7.36
 
@@ -15,6 +17,8 @@ Construction 7.36:
 * `UniSquareData.ofSquare` and `UniSquareData.tuple_ofSquare`: square data with the Frobenius and
   the degrees of Construction 7.36 give a datum of Construction 7.36 with the same tuple.
 -/
+
+@[expose] public section
 
 namespace Counting
 

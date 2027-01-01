@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPreserveRename
-import SchubertCounting.Paper.CountingVectorValuationOrder
+module
+
+public import SchubertCounting.Paper.CountingPreserveRename
+public import SchubertCounting.Paper.CountingVectorValuationOrder
 
 /-! # Outputs, minimum entry orders and initial matrices
 
@@ -15,6 +17,8 @@ Proposition 7.48:
 * `minOrd_eq_of_scaled`, `scaled_of_minOrd`, `initMat_eq`: the minimum entry order `d` and the
   initial matrix `in_π(M) = \overline{π^(-d) M}`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

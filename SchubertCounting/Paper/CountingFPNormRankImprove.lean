@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpRunSpec
-import SchubertCounting.Paper.CountingFPNormRankCycleCode
+module
+
+public import SchubertCounting.Paper.CountingFPImpRunSpec
+public import SchubertCounting.Paper.CountingFPNormRankCycleCode
 
 /-!
 # The code of the first improving sequence
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankCycleCode
 The chain search stores its product in order of application. This is also the order
 used by the cycle substitution.
 -/
+
+@[expose] public section
 
 namespace Counting
 

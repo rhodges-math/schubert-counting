@@ -1,5 +1,9 @@
-import SchubertCounting.Ellipsoid.Polyhedron
-import Mathlib.Analysis.Convex.KreinMilman
+module
+
+public import SchubertCounting.Ellipsoid.Polyhedron
+public import Mathlib.Analysis.Convex.KreinMilman
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
 
 /-!
 # Bounded rational polyhedra are hulls of small vertices
@@ -21,6 +25,8 @@ what lets a nearly optimal point be rounded to the optimal vertex.
   `Ellipsoid.abs_le_of_mem`.
 * `Ellipsoid.norm_sub_le_gap`: sharpness at a unique optimal vertex.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

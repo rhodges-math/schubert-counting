@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinProductFullness
-import SchubertCounting.Paper.CountingFixedJoinProductXUnits
-import SchubertCounting.Paper.CountingFixedJoinProductZeroOutput
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductFullness
+public import SchubertCounting.Paper.CountingFixedJoinProductXUnits
+public import SchubertCounting.Paper.CountingFixedJoinProductZeroOutput
 
 /-! # Specialization model for the signed scalar queries -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

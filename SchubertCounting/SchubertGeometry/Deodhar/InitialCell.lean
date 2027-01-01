@@ -1,11 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.CellChart
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
 
+public import SchubertCounting.SchubertGeometry.Cells.CellChart
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-! # The initial Schubert cell
 
 The identity cell is the spectrum of the base field. Its flag is the identity Borel coset.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 namespace SchubertGeometry
@@ -14,11 +17,13 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K)
 
-private abbrev initialRoots :=
+/-- The positive roots inverted by the identity, indexing the coordinates of the identity cell. -/
+abbrev initialRoots :=
   {r : G.rootIndex // G.rootBase.IsPos r ∧
     r ∈ leftRootInversionIndices G.rootBase (1 : G.weylGroup)}
 
-private instance initialRoots_empty : IsEmpty (initialRoots G) where
+/-- The identity Weyl element inverts no positive root. -/
+instance initialRoots_empty : IsEmpty (initialRoots G) where
   false r := by
     obtain ⟨r, hr⟩ := r
     simpa only [leftRootInversionIndices_one, Set.mem_empty_iff_false] using hr.2

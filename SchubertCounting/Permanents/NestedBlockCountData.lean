@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.NestedBlocks
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SchubertCounting.Permanents.NestedBlocks
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-! # Disjoint block families and successive choices
 
@@ -7,6 +9,8 @@ A bounded family records all chosen blocks at once. Removing its first
 block enlarges the used set and gives the recursive choice data defining
 a nested block run.
 -/
+
+@[expose] public section
 
 noncomputable section
 

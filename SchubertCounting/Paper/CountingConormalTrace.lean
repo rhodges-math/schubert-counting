@@ -1,8 +1,15 @@
-import Mathlib.LinearAlgebra.Trace
-import SchubertCounting.SchubertIntersections.AdaptedFlags
-import SchubertCounting.Paper.CountingConormalNilpotence
+module
+
+public import Mathlib.LinearAlgebra.Trace
+public import SchubertCounting.SchubertIntersections.AdaptedFlags
+public import SchubertCounting.Paper.CountingConormalNilpotence
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.Finiteness.Bilinear
+public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-! # The trace pairing of stabilizers and lowering endomorphisms -/
+
+@[expose] public section
 
 namespace Counting
 

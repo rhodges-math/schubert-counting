@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinSplitPolynomial
-import SchubertCounting.Paper.CountingFixedJoinSchurOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSplitPolynomial
+public import SchubertCounting.Paper.CountingFixedJoinSchurOrder
 
 /-! # Fixed completeness implies ordinary generic completeness after splitting -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeSol
+module
+
+public import SchubertCounting.Paper.CountingLinearizeSol
 
 /-! # Lemma 6.6: the linearized anchors
 
@@ -14,6 +16,8 @@ and `lex(g) = (Inc^𝔄 ∘ (Inc^𝔄_𝒜)⁻¹)(T)`.
 * `sigma_of_isSol`: the final assertion.
 * `linearized_anchors`: **Lemma 6.6**.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

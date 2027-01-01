@@ -1,9 +1,18 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
-import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
-import Mathlib.AlgebraicGeometry.Cover.Open
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
+public import Mathlib.AlgebraicGeometry.Cover.Open
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 
 /-! # Finite-type geometry of the selected quotient scheme -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

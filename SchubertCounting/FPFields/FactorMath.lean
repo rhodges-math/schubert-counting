@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.FixSpace
-import SchubertCounting.FPFields.Berlekamp
+module
+
+public import SchubertCounting.FPFields.FixSpace
+public import SchubertCounting.FPFields.Berlekamp
 
 /-!
 # One step of the irreducible factor algorithm: the mathematics
@@ -15,6 +17,8 @@ field (`FPFields.pickRow` with `B₀ = 1`):
   monic gcd of `rep(a) - s` and `f` is a proper factor (`FPFields.split_of_pick`).
 -/
 
+@[expose] public section
+
 namespace FPFields
 
 open Polynomial FPLinearAlgebra Finset
@@ -29,7 +33,7 @@ theorem exists_algebraMap_of_pow_eq {L : Type*} [Field L] [Algebra (ZMod p) L] {
   push Not at hne
   have hp1 : 1 < p := hp.out.one_lt
   set q : L[X] := X ^ p - X
-  have hq0 : q ≠ 0 := FiniteField.X_pow_card_sub_X_ne_zero L hp1
+  have hq0 : q ≠ 0 := Polynomial.X_pow_sub_X_ne_zero hp1
   set S : Finset L := Finset.univ.image (algebraMap (ZMod p) L)
   have hS : S.card = p := by
     rw [Finset.card_image_of_injective _ (algebraMap (ZMod p) L).injective, Finset.card_univ,
@@ -47,7 +51,7 @@ theorem exists_algebraMap_of_pow_eq {L : Type*} [Field L] [Algebra (ZMod p) L] {
   have h1 := Finset.card_le_card hsub
   rw [Finset.card_insert_of_notMem hxS, hS] at h1
   have h2 := (Multiset.toFinset_card_le q.roots).trans (card_roots' q)
-  rw [FiniteField.X_pow_card_sub_X_natDegree_eq L hp1] at h2
+  rw [Polynomial.natDegree_X_pow_sub_X hp1] at h2
   omega
 
 /-- `K[X]/(f)` is nontrivial for `f` of positive degree. -/

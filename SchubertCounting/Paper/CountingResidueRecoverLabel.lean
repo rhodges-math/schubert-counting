@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueRecoverRows
-import SchubertCounting.Paper.CountingResidueRecoverDet
-import SchubertCounting.Paper.CountingResidueLabelNecessary
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverRows
+public import SchubertCounting.Paper.CountingResidueRecoverDet
+public import SchubertCounting.Paper.CountingResidueLabelNecessary
 
 /-! # Recovery of the unique consistent label -/
+
+@[expose] public section
 
 namespace Counting
 

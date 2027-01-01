@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankLabelProfileRows
-import SchubertCounting.Paper.CountingRankOutputValuations
-import SchubertCounting.Paper.CountingRankMongeCoordinates
-import SchubertCounting.Paper.CountingRankExponentValue
+module
+
+public import SchubertCounting.Paper.CountingRankLabelProfileRows
+public import SchubertCounting.Paper.CountingRankOutputValuations
+public import SchubertCounting.Paper.CountingRankMongeCoordinates
+public import SchubertCounting.Paper.CountingRankExponentValue
 
 /-! # The checked parameter values are the canonical values of the concrete labels -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

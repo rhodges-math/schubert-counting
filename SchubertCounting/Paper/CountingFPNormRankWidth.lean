@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFPNormRankStepCode
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankStepCode
 
 /-!
 # Uniform width for the rank queries
 -/
+
+@[expose] public section
 
 namespace Counting
 

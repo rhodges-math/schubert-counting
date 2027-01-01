@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankEvalRank
+module
+
+public import SchubertCounting.Paper.CountingRankEvalRank
 
 /-!
 # Systems of rational expressions in rings with the kernel criterion
@@ -12,6 +14,8 @@ its system is invertible and its solution has output `x` (`Counting.evalR_realiz
 over a division ring. The bordered square of an inverse is the square of `inv f`; if it is
 invertible, the output of `f` is a unit (`Counting.isUnit_of_realizesR_inv`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

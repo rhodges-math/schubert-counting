@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Classes.ReducedWords
-import SchubertCounting.Permutations.Statistics.Descents
+module
+
+public import SchubertCounting.Permutations.Classes.ReducedWords
+public import SchubertCounting.Permutations.Statistics.Descents
 
 /-! # Length changes at adjacent positions
 
@@ -13,6 +15,8 @@ at a descent and raises it by one at an ascent.
 The finite inversion-count theorem is transported through positive reindexing.
 The ambient bound includes both the permutation support and the adjacent pair.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

@@ -1,15 +1,20 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentCoordinate
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootLogDifferential
-import Mathlib.Algebra.MvPolynomial.Rename
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentCoordinate
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootLogDifferential
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Mathlib.Algebra.MvPolynomial.Equiv
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Ga Product Linear Coefficients
 
 The first-order coefficient of an ordered Ga product at a parameter
 occurring exactly once is the tangent of that Ga factor. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -52,10 +57,6 @@ private theorem specialization_eval
     by_cases hi : i = j
     · subst i
       simp [MvPolynomial.killCompl, f, oneVarInclusion, MvPolynomial.uniqueAlgEquiv]
-      change Polynomial.eval t
-        (MvPolynomial.eval₂ Polynomial.C (fun _ : PUnit.{1} => Polynomial.X)
-          (MvPolynomial.X _)) = t
-      simp
     · have hji : j ≠ i := Ne.symm hi
       simp [MvPolynomial.killCompl, f, oneVarInclusion, hi, hji]
   exact congrArg (fun φ : MvPolynomial ι K →ₐ[K] K => φ p) h

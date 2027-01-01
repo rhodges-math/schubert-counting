@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafPresentation
 
 /-!
 # Recovery of the original coordinate kernel from its associated quotient
@@ -7,6 +9,8 @@ The affine sheaf-to-module construction agrees with the original module
 quotient map through the canonical tilde unit. Consequently it returns
 the identical ambient kernel, not merely an abstract isomorphic quotient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

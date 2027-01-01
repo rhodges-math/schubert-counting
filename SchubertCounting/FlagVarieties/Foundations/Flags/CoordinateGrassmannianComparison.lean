@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
-import SchubertCounting.FlagVarieties.Foundations.Flags.BaseChangeImages
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
+public import SchubertCounting.FlagVarieties.Foundations.Flags.BaseChangeImages
 
 /-!
 # Coordinate base change and the tensor-image description
@@ -8,6 +10,8 @@ The coordinate quotient has precisely the tensor image of the original
 kernel. This comparison uses right exactness, so it also holds for nonflat
 scalar extension.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

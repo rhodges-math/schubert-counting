@@ -1,9 +1,12 @@
-import SchubertCounting.GroupActions.Varieties.AffineMulComplement
-import SchubertCounting.GroupActions.Varieties.AffineMulEtale
-import SchubertCounting.GroupActions.Varieties.AffineQuotientPoints
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import SchubertCounting.GroupActions.Varieties.AffineOpen
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMulComplement
+public import SchubertCounting.GroupActions.Varieties.AffineMulEtale
+public import SchubertCounting.GroupActions.Varieties.AffineQuotientPoints
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import SchubertCounting.GroupActions.Varieties.AffineOpen
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-!
 # The big cell in a reductive group
@@ -23,6 +26,8 @@ points give universal injectivity.
 * `SchubertGeometry.bigCellMorphism_isOpen`: the big-cell open immersion.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry
 open scoped TensorProduct
 
@@ -36,26 +41,33 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
 omit [IsAlgClosed K] [CharZero K] in
+/-- The coordinate algebra of the reductive group is smooth. -/
 private theorem bigCellGroupSmooth : Algebra.Smooth K G.coordinateAlgebra := G.reductive.smooth
+/-- The coordinate algebra of the opposite unipotent subgroup is smooth. -/
 private theorem bigCellUnipotentSmooth : Algebra.Smooth K G.oppositeUnipotentAlgebra :=
   G.oppositeUnipotent_smooth
 omit [CharZero K] in
+/-- The coordinate algebra of the Borel subgroup is smooth. -/
 private theorem bigCellBorelSmooth : Algebra.Smooth K G.borelAlgebra := G.borel_smooth
 
 attribute [local instance] bigCellGroupSmooth bigCellUnipotentSmooth bigCellBorelSmooth
 
-private theorem bigCellProductSmooth :
+/-- The coordinate algebra of the opposite unipotent subgroup times the Borel is smooth. -/
+theorem bigCellProductSmooth :
     Algebra.Smooth K (G.oppositeUnipotentAlgebra ⊗[K] G.borelAlgebra) :=
   Algebra.Smooth.comp K G.oppositeUnipotentAlgebra _
 
 attribute [local instance] bigCellProductSmooth
 
 omit [IsAlgClosed K] [CharZero K] in
+/-- The coordinate algebra of the reductive group is reduced. -/
 private theorem bigCellGroupReduced : IsReduced G.coordinateAlgebra :=
   TauCeti.isReduced_of_smooth K G.coordinateAlgebra
+/-- The coordinate algebra of the opposite unipotent subgroup is reduced. -/
 private theorem bigCellUnipotentReduced : IsReduced G.oppositeUnipotentAlgebra :=
   TauCeti.isReduced_of_smooth K G.oppositeUnipotentAlgebra
-private theorem bigCellProductReduced :
+/-- The coordinate algebra of the opposite unipotent subgroup times the Borel is reduced. -/
+theorem bigCellProductReduced :
     IsReduced (G.oppositeUnipotentAlgebra ⊗[K] G.borelAlgebra) :=
   TauCeti.isReduced_of_smooth K (G.oppositeUnipotentAlgebra ⊗[K] G.borelAlgebra)
 
@@ -65,21 +77,21 @@ attribute [local instance] bigCellGroupReduced bigCellUnipotentReduced bigCellPr
 def bigCellCoordinate : G.coordinateAlgebra →ₐ[K]
     G.oppositeUnipotentAlgebra ⊗[K] G.borelAlgebra :=
   GroupActions.affineMulMap
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeUnipotentIdeal).hom.toAlgHom
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.borelIdeal).hom.toAlgHom
 
 private theorem bigCellCoordinate_etale : (bigCellCoordinate G).toRingHom.Etale := by
   let qI : G.coordinateAlgebra →ₐc[K] G.oppositeUnipotentAlgebra :=
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeUnipotentIdeal).hom
-  let qJ : G.coordinateAlgebra →ₐc[K] G.borelAlgebra := (TauCeti.CommHopfAlgCat.mkQuotient
+  let qJ : G.coordinateAlgebra →ₐc[K] G.borelAlgebra := (CommHopfAlgCat.mkQuotient
     (CommHopfAlgCat.of K G.coordinateAlgebra) G.borelIdeal).hom
   have hbij : Function.Bijective (GroupActions.affineMulTangent qI qJ) :=
     GroupActions.affineMulTangent_bijective_of_isCompl qI qJ
-      (TauCeti.CommHopfAlgCat.mkQuotient_surjective _ _)
-      (TauCeti.CommHopfAlgCat.mkQuotient_surjective _ _) G.oppositeUnipotent_isCompl_borel
+      (CommHopfAlgCat.mkQuotient_surjective _ _)
+      (CommHopfAlgCat.mkQuotient_surjective _ _) G.oppositeUnipotent_isCompl_borel
   exact GroupActions.affineMulMap_etale qI qJ hbij
 
 /-- The affine variety of the opposite unipotent subgroup times the Borel. -/

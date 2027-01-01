@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferNestedFraction
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferNestedFraction
 
 /-! Gauss values are preserved when independent variables of cost zero
 are placed in the coefficient field. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

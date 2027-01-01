@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSchubertTransverseNormal
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseNormal
 
 /-! # Tangent rigidity for partial Schubert normal intersections -/
+
+@[expose] public section
 
 namespace Counting
 

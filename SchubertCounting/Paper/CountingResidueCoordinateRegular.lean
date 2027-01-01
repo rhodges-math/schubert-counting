@@ -1,7 +1,14 @@
-import Mathlib.RingTheory.MvPolynomial.Ideal
-import SchubertCounting.Paper.CountingResidueLaurentFiber
+module
+
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import SchubertCounting.Paper.CountingResidueLaurentFiber
+public import Mathlib.Algebra.MonoidAlgebra.Ideal
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.Ring.Associator
 
 /-! # Regular sequences of powers of polynomial coordinates -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -21,7 +28,7 @@ theorem coordinate_powers_weaklyRegular (m : Fin d → ℕ) :
   let f (i : Fin d) : P := monomial (g i) 1
   have hf (i : Fin d) : f i = (X i : P) ^ m i := X_pow_eq_monomial.symm
   simp only [← hf]
-  apply (isWeaklyRegular_iff_Fin _ _).mpr
+  apply (isWeaklyRegular_iff_fin _ _).mpr
   intro i
   have hi : i.val < d := by simpa using i.isLt
   let l : Fin d := ⟨i.val, hi⟩
@@ -65,7 +72,7 @@ theorem coordinate_powers_weaklyRegular (m : Fin d → ℕ) :
   obtain ⟨_, ⟨a, rfl⟩, ha⟩ := mem_ideal_span_monomial_image.mp hP _ hSupp
   change Finsupp.single (j a) (m (j a)) ≤ b + Finsupp.single l (m l) at ha
   have hne : l ≠ j a := fun h => (Nat.ne_of_lt a.isLt) (congrArg Fin.val h).symm
-  rw [Finsupp.single_le_iff, Finsupp.add_apply, Finsupp.single_eq_of_ne hne.symm, add_zero] at ha
+  rw [Finsupp.single_le_iff, add_apply, Finsupp.single_eq_of_ne hne.symm, add_zero] at ha
   exact ⟨g (j a), ⟨a, rfl⟩, Finsupp.single_le_iff.mpr ha⟩
 
 private noncomputable def coordinateTranslation (t : Fin d → R) :

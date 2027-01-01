@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialFlagTensor
-import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialFlagTensor
+public import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # The common logarithmic tensor in the opposite-diagonal coordinates -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

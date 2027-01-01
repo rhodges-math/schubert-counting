@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionCompatibility
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionCompatibility
 
 /-! # Column changes along the reversing row word over a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

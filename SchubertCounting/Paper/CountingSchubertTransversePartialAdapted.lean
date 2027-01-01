@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
-import SchubertCounting.Paper.CountingShears
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+public import SchubertCounting.Paper.CountingShears
 
 /-! # Complete refinements in partial flag pivot charts -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -62,7 +66,7 @@ theorem exists_partial_adapted_flag_frame (v : Equiv.Perm (Fin n)) (cuts : Finse
     rintro _ ⟨_, ⟨k, hk, rfl⟩, rfl⟩
     have he : Matrix.toLin' G ((Pi.basisFun R (Fin n)) k) = col k := by
       ext r
-      rw [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one]
+      rw [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
       change ((permBlock v : Matrix (Fin n) (Fin n) R) * U) r k = _
       rw [permBlock_mul_apply]
       change col k (v (v.symm r)) = col k r

@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeProjections
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineMorphismUniqueness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeProjections
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineMorphismUniqueness
 
 /-! # The universal quotient at each step of the glued flag scheme -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

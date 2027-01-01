@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartSchemeStructure
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartSchemeStructure
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
 
 /-!
 # Global Grassmannian projections from the glued full-flag scheme
@@ -8,6 +10,8 @@ Each local incidence chart retains its original selected quotient at every
 step. The regular overlap changes preserve the Grassmannian morphism,
 so the local projections glue over the original coefficient base.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

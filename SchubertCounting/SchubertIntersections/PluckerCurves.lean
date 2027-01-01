@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertIntersections.PluckerCoordinates
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
-import Mathlib.Order.Fin.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerCoordinates
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-! # Fundamental-cut coordinates on elementary curves
 
 The first k+1 columns define the coordinate for cut k. A transposition crossing
 that cut has normalized Plücker value t, hence derivative one along its elementary curve.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

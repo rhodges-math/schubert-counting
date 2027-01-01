@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingConsistTerms
-import SchubertCounting.Paper.CountingResidueIndependentCount
+module
+
+public import SchubertCounting.Paper.CountingConsistTerms
+public import SchubertCounting.Paper.CountingResidueIndependentCount
 
 /-! # The minimizing anchor and the lowest term (Lemma 2.42)
 
@@ -14,6 +16,8 @@ consistency at `q`, which `labelConsistentAt_of_graphbounds` provides.
   Definition 2.38 agrees with the Cramer form `LabelConsistentAt` and `Lab_ω(w)` with
   `valuationConsistentLabels`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

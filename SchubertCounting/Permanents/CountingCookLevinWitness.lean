@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinInputCells
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInputCells
 
 /-!
 # Reading the fixed-width witness from free start cells
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinInputCells
 The one-symbol variable at each declared input position records its witness bit. Every satisfied
 free start family is therefore the original start configuration of one exact fixed-width suffix.
 -/
+
+@[expose] public section
 
 noncomputable section
 

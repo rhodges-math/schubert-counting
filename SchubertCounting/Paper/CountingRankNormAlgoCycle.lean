@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankIncreaseRank
+module
+
+public import SchubertCounting.Paper.CountingRankIncreaseRank
 
 /-!
 # The rank increase along a given improving chain
@@ -14,6 +16,8 @@ themselves:
   (`p < l - 1`) with closing direction `ds (l - 1)`, `(C_i ⊗ E_{ab}) x_{l-1} ∉ im M(Y)`, the
   pencil `M(Y ⊗ I_l) + z M(edges(ds))` has rank greater than `l · rank M(Y)` over `E((z))`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

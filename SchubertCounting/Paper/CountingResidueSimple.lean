@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueCount
+module
+
+public import SchubertCounting.Paper.CountingResidueCount
 
 /-! # Unique integral lifts of reduced special points -/
+
+@[expose] public section
 
 namespace Counting
 

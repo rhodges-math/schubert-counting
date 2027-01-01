@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RootParameter
-import SchubertCounting.GroupActions.Varieties.AffineMorphisms
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RootParameter
+public import SchubertCounting.GroupActions.Varieties.AffineMorphisms
 
 /-! # Additive-line trivializations of cell projections
 
 The fixed root parameter identifies the last factor in the root-product cell chart with
 the additive line. The cell projection becomes its first projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 open scoped TensorProduct
@@ -16,15 +20,18 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K) (w : G.weylGroup) (i : G.rootBase.support)
   (hw : G.rootBase.IsPos (G.rootSystem.weylGroupToPerm w i))
 
-private abbrev precedingAlgebra := G.rootSubsetAlgebra
+/-- The coordinate algebra of the root subgroup of left inversions of `w`. -/
+abbrev precedingAlgebra := G.rootSubsetAlgebra
   (leftRootInversionIndices G.rootBase w)
   (LeftRootInversionIndices.isPositiveRootClosed G.rootBase w)
 
+/-- The preceding coordinate algebra tensored with a polynomial ring is a domain. -/
 private theorem gaProductDomain : IsDomain (precedingAlgebra G w ⊗[K] SymmetricAlgebra K K) :=
   GroupActions.isDomain_tensorProduct
 attribute [local instance] gaProductDomain
 
-private theorem gaProductFiniteType :
+/-- The preceding coordinate algebra tensored with a polynomial ring is of finite type. -/
+theorem gaProductFiniteType :
     Algebra.FiniteType K (precedingAlgebra G w ⊗[K] SymmetricAlgebra K K) :=
   Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType K (precedingAlgebra G w))
     (inferInstance : Algebra.FiniteType (precedingAlgebra G w)

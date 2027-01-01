@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Actions.OrbitMap
-import SchubertCounting.GroupActions.Varieties.FiniteDimension
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitMap
+public import SchubertCounting.GroupActions.Varieties.FiniteDimension
+public import Batteries.Linter
 
 /-! # Orbit closures and orbit dimensions
 
@@ -19,6 +21,8 @@ closure of the image of the orbit morphism, and its Krull dimension defines orbi
 * `GroupActions.orbitClosure_eq`: the orbit closure is the closure of the orbit morphism's image.
 * `GroupActions.orbitDim_le`: orbit dimension is bounded by the variety's dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

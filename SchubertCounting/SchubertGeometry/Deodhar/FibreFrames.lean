@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RelativeAction
-import SchubertCounting.GroupActions.Actions.Points
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RelativeAction
+public import SchubertCounting.GroupActions.Actions.Points
 
 /-! # Coordinates of simple-extension fibres
 
 A regular group frame identifies a simple-extension fibre with the additive line.
 At a rational point, the inverse relative chart recovers its chosen simple-root parameter.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups
 open CartesianMonoidalCategory MonoidalCategory

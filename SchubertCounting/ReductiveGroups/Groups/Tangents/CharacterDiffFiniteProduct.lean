@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
 
 /-!
 # Character Differential Finite Product
 
 Finite product character differentiation on a diagonalizable
 group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

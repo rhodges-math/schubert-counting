@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTensorGaussCost
-import SchubertCounting.Paper.CountingCharTwoScalarTest
-import SchubertCounting.Paper.CountingGaussTransferPriority
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussCost
+public import SchubertCounting.Paper.CountingCharTwoScalarTest
+public import SchubertCounting.Paper.CountingGaussTransferPriority
 
 /-! # Lexicographic scalar graph tests over prime fields -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -10,7 +14,8 @@ open MvPolynomial Finset GaussSeries
 
 variable {α σ ι : Type*} {b : ℕ}
 
-private noncomputable def lexMinimum (s : Finset α) (hs : s.Nonempty)
+/-- The lexicographic minimum of the cost vectors of a nonempty finite set. -/
+noncomputable def lexMinimum (s : Finset α) (hs : s.Nonempty)
     (cost : α → Fin b → ℚ) : Fin b → ℚ := ofLex (s.inf' hs (toLex ∘ cost))
 
 private theorem priority_minimum (δ : ℝ) (s : Finset α) (hs : s.Nonempty)

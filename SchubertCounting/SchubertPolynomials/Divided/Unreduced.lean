@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.Independence
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Independence
 
 /-! # Vanishing of unreduced divided-difference words
 
@@ -16,6 +18,8 @@ replaces the preceding expression by one ending in that letter, and square zero 
 
 L. Manivel, *Symmetric functions, Schubert polynomials and degeneracy loci*, Sections 2.3--2.5.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
-import SchubertCounting.ReductiveGroups.Groups.Reductive.CharacterRelations
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.CharacterRelations
 
 /-!
 # Tangents of the fixed simple-root parameters
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Groups.Reductive.CharacterRelations
 The positive and negative maps from the chosen rank-one pairs have nonzero
 tangents in the corresponding simple-root character spaces.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

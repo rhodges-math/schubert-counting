@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedStretch
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingFoldedStretch
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-! # Restrictions of folded rows and the right kernel of their stacked outputs -/
+
+@[expose] public section
 
 namespace Counting
 

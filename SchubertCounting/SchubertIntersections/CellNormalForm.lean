@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.NormalizedEchelon
+module
+
+public import SchubertCounting.SchubertIntersections.NormalizedEchelon
 
 /-!
 # Affine normal form of an upper-triangular flag orbit
@@ -12,6 +14,8 @@ inversion coordinates, giving surjectivity of the affine cell parametrization.
 * `exists_cellFlag_eq_matrixFlag_upper_perm` supplies coordinates for every orbit flag.
 * `cellFlag_eq_upper_perm` realizes each affine cell flag in that orbit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

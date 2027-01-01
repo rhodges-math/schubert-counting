@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankValuationSecondStart
-import SchubertCounting.Paper.CountingRankValuationSecondChoices24
-import SchubertCounting.Paper.CountingRankValuationSecondChoicesRemaining
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondCheck
+module
+
+public import SchubertCounting.Paper.CountingRankValuationSecondStart
+public import SchubertCounting.Paper.CountingRankValuationSecondChoices24
+public import SchubertCounting.Paper.CountingRankValuationSecondChoicesRemaining
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondCheck
 
 /-! # The checked valuation comparisons for the second rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

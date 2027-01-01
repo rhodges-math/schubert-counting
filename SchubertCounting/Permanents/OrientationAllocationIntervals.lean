@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.OrientationIntervalSize
-import SchubertCounting.Permanents.AllocationMatrix
-import SchubertCounting.Permanents.AllocationRelabel
+module
+
+public import SchubertCounting.Permanents.OrientationIntervalSize
+public import SchubertCounting.Permanents.AllocationMatrix
+public import SchubertCounting.Permanents.AllocationRelabel
 
 /-! # Capacity-two intervals with consecutive job labels
 
 The half-open graph intervals become inclusive intervals by subtracting one from the upper
 endpoint. A bijective job numbering preserves their allocation count and its orientation residue.
 -/
+
+@[expose] public section
 
 noncomputable section
 

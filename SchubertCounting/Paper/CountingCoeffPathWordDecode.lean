@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCoeffPathColumnValue
-import SchubertCounting.Paper.CountingCoeffPathFactorIndex
-import SchubertCounting.Paper.CountingCoeffPathWordLegal
-import SchubertCounting.Paper.CountingCoeffPathProjection
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathColumnValue
+public import SchubertCounting.Paper.CountingCoeffPathFactorIndex
+public import SchubertCounting.Paper.CountingCoeffPathWordLegal
+public import SchubertCounting.Paper.CountingCoeffPathProjection
 
 /-!
 # Legal numbered words give mathematical paths
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingCoeffPathProjection
 A column word introduces its joins from left to right. A row word introduces
 its joins from right to left. In both cases there is one fewer join than factors.
 -/
+
+@[expose] public section
 
 namespace Counting
 

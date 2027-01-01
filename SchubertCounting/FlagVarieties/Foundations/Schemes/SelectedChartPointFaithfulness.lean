@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
 
 /-! # The glued charts identify exactly the same presented quotients
 
@@ -7,6 +9,8 @@ intersection of two charts. Equality of scheme maps supplies a map into the
 determinant localization; fullness of `Spec` recovers its ring map. Thus no
 additional quotient identifications arise from gluing.
 -/
+
+@[expose] public section
 
 noncomputable section
 

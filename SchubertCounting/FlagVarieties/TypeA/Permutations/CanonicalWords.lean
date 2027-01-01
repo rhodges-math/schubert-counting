@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
-import Mathlib.Data.List.OfFn
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+public import Mathlib.Data.List.OfFn
 
 /-!
 # Canonical reduced words from the least right descent
@@ -20,6 +22,8 @@ Reversing the removal list gives the prescribed reduced word from the identity.
 * `canonicalSortingWord_spec` proves sorting and exact inversion length.
 * `canonicalReducedWord_product` proves the product is the original permutation.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 
@@ -116,7 +120,7 @@ theorem canonicalSortingWord_spec (w : FinPermutation n) :
       Equiv.refl (Fin n) ∧ (canonicalSortingWord w).length = w.length := by
   generalize hm : w.length = m
   induction m using Nat.strong_induction_on generalizing w with
-  | h m ih =>
+  | ind m ih =>
     by_cases hd : (rightDescentIndices w).Nonempty
     · let a := adjacentPositionOfIndex (leastRightDescent w hd)
       have hdrop := length_rightAdjacentSwap_of_descent w a

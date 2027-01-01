@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAlgebra
-import SchubertCounting.Paper.CountingUniversalTupleAffineTransport
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAlgebra
+public import SchubertCounting.Paper.CountingUniversalTupleAffineTransport
 
 /-! # Fullness over the cyclic coefficient ring with central rational variables -/
+
+@[expose] public section
 
 namespace Counting
 

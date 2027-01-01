@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairSolves
-import SchubertCounting.Paper.CountingProbePairBlocksOrders
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolves
+public import SchubertCounting.Paper.CountingProbePairBlocksOrders
 
 /-! # Lemma 8.31 for a direct sum of two pencils (proof of Proposition 8.35)
 
@@ -14,6 +16,8 @@ hypotheses and conclusions of Lemma 8.31 are those for the blocks.
 * `inverse_fromBlocks_diag`: the inverse of an invertible block diagonal matrix.
 * `two_solves_dsum_column`, `two_solves_dsum_row`: Lemma 8.31 (i), (ii) for the direct sum.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

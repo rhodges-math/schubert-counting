@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartParameters
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartParameters
 
 /-!
 # Evaluating the joint full-flag parameters
@@ -7,6 +9,8 @@ An algebra map out of the joint parameter ring is exactly a family of maps
 out of the original quotient-chart rings. The inverse laws retain every
 labelled coordinate; in particular they can compare regular transition maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

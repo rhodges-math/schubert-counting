@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GrassmannianActionUnitScheme
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GrassmannianActionUnitScheme
 
 /-! Raw-coordinate multiplication of the generic general-linear matrix
 after evaluation in any coefficient algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

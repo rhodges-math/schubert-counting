@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartPos
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartPos
 
 /-!
 # Numberings by keys, as counts
@@ -11,6 +13,8 @@ search (`Counting.PrimeChart.key_symm_eq`). The keys of the incidences are the n
 `(m + G)(n + G)` (`Counting.PrimeChart.primeIncKey_lt`, `Counting.PrimeChart.primeIncKey_img`),
 so the numbering of the incidences is their key.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

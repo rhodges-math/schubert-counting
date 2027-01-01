@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeTargetBridge
-import SchubertCounting.Paper.CountingTensorFactorSpans
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetBridge
+public import SchubertCounting.Paper.CountingTensorFactorSpans
 
 /-! # Full rank and opposition of a Monge target -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotRow
-import SchubertCounting.Paper.CountingFullDifferentialPivotCost
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotRow
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCost
 
 /-! # Support of the logarithmic pivot edges -/
+
+@[expose] public section
 
 namespace Counting
 

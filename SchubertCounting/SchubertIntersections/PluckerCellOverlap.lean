@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryLocal
-import SchubertCounting.PolynomialSystems.NonzeroLocus
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryLocal
+public import SchubertCounting.PolynomialSystems.NonzeroLocus
 
 /-! # Connectedness of the pivot-chart overlap in a Bruhat cell
 
@@ -7,6 +9,8 @@ The product of the pivot-block determinants is a polynomial in the existing cell
 coordinates. Its nonzero locus is exactly the intersection with the selected pivot
 chart. A crossing root curve supplies a point of that locus for a Bruhat cover.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

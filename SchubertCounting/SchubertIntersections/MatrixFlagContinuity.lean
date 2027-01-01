@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.MatrixFlags
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixFlags
 
 /-!
 # Continuity of complex matrix flags
@@ -12,6 +14,8 @@ in the compact analytic topology on complex flags.
 * `unitaryFlag_orthonormalFrame_basis` identifies the flag after normalization.
 * `continuous_matrixFlag` gives continuity on the complex general linear group.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -74,7 +78,7 @@ theorem continuous_matrixFlag (n : ℕ) :
 theorem continuous_unitary_toUnits (n : ℕ) :
     Continuous (Unitary.toUnits : Matrix.unitaryGroup (Fin n) ℂ →
       Matrix.GeneralLinearGroup (Fin n) ℂ) := by
-  exact Continuous.of_coeHom_comp (f := Unitary.toUnits) continuous_subtype_val
+  exact Continuous.of_coeHom_comp (f := Unitary.toUnits) continuous_subtypeVal
 
 /-- The general linear coordinate flag projection is a quotient map. -/
 theorem isQuotientMap_matrixFlag (n : ℕ) :

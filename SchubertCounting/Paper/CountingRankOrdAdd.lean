@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOrdElim
+module
+
+public import SchubertCounting.Paper.CountingRankOrdElim
 
 /-!
 # Additivity of `orddet` and well-defined volumes
@@ -17,6 +19,8 @@ lies in the image of `T_B` once `N ≥ orddet A + orddet B` (`ker_truncMat_shift
 * `IsOrdDet.mul`: **`orddet` is additive on products**;
 * `HasVol.unique`: **the volume exponent of a lattice is well defined**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

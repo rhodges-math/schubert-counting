@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionAlgo
-import SchubertCounting.Paper.CountingFPCanonSort
+module
+
+public import SchubertCounting.Paper.CountingCompletionAlgo
+public import SchubertCounting.Paper.CountingFPCanonSort
 
 /-!
 # Candidate words for the two scans of the completion
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPCanonSort
 A candidate is empty or obtained by adding one letter to an old word. Suffix selection
 adds the letter at the beginning. Prefix retention adds it at the end.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

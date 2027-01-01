@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.PieriNatural
-import SchubertCounting.SchubertHardness.PieriPermutations
-import SchubertCounting.Encodings.FiniteCodeOrder
+module
+
+public import SchubertCounting.SchubertHardness.PieriNatural
+public import SchubertCounting.SchubertHardness.PieriPermutations
+public import SchubertCounting.Encodings.FiniteCodeOrder
 
 /-! # Relating natural Pieri readers to the finite construction
 
 Initial values enumerate the position events, so a bounded natural prefix count is the exact
 finite key rank. The first-crossing search therefore recovers each numbered position's event.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -137,8 +141,9 @@ theorem pieriNaturalKeyAt_eq (row : Fin (pieriRank m)) :
 /-- The uniform natural-index initial reader computes precisely the finite initial permutation. -/
 theorem pieriNaturalInitial_eq (row : Fin (pieriRank m)) :
     pieriNaturalInitial m left right row.val = (pieriInitial a row).val := by
-  rw [pieriNaturalInitial, pieriNaturalKeyAt_eq a left right hleft hright,
-    pieriEventKey_div, pieriEventKey_mod]
+  rw [pieriNaturalInitial, pieriNaturalKeyAt_eq a left right hleft hright]
+  dsimp only
+  rw [pieriEventKey_div, pieriEventKey_mod]
   exact pieriKeyValue_event a ((pieriNumbering a).symm row)
 
 end Sandwich

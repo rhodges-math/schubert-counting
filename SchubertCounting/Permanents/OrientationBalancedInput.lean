@@ -1,9 +1,13 @@
-import SchubertCounting.Permanents.OrientationBalanceAddressSpec
-import SchubertCounting.Permanents.OrientationInputBounds
-import SchubertCounting.Permanents.OrientationNumbering
-import SchubertCounting.Permanents.ExactlyOneSubdivisionBounds
+module
+
+public import SchubertCounting.Permanents.OrientationBalanceAddressSpec
+public import SchubertCounting.Permanents.OrientationInputBounds
+public import SchubertCounting.Permanents.OrientationNumbering
+public import SchubertCounting.Permanents.ExactlyOneSubdivisionBounds
 
 /-! # The numbered, sign-balanced orientation graph -/
+
+@[expose] public section
 
 noncomputable section
 

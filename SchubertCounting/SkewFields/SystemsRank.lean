@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.SystemsPivot
-import SchubertCounting.SkewFields.RightRank
+module
+
+public import SchubertCounting.SkewFields.SystemsPivot
+public import SchubertCounting.SkewFields.RightRank
 
 /-! # Ranks, independent rows and columns from complete elimination
 
@@ -13,6 +15,8 @@ Then:
   every column is a right combination of them;
 * `SkewFields.PivInv.rightRank_eq`: the rank of `O` is the number of pivots.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

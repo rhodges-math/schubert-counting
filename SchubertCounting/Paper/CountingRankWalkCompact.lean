@@ -1,7 +1,11 @@
-import Mathlib.Data.Bool.Basic
-import SchubertCounting.Paper.CountingRankWalkTopology
+module
+
+public import Mathlib.Data.Bool.Basic
+public import SchubertCounting.Paper.CountingRankWalkTopology
 
 /-! # Compact data for checking the rank-fourteen traversal -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

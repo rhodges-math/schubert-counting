@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCotangentAffinePullback
+module
+
+public import SchubertCounting.Paper.CountingCotangentAffinePullback
 
 /-! # Cotangent transitions specified by a ring homomorphism -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory
 

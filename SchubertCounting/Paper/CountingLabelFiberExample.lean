@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingLabelExampleData
-import SchubertCounting.Paper.CountingBlockChartFiber
-import SchubertCounting.Paper.CountingValueLatticePrescribedFiber
-import SchubertCounting.Paper.CountingResidueLabelNecessary
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+module
+
+public import SchubertCounting.Paper.CountingLabelExampleData
+public import SchubertCounting.Paper.CountingBlockChartFiber
+public import SchubertCounting.Paper.CountingValueLatticePrescribedFiber
+public import SchubertCounting.Paper.CountingResidueLabelNecessary
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 
 /-! # The label fiber contains parameters failing the incidence equations -/
+
+@[expose] public section
 
 namespace Counting
 

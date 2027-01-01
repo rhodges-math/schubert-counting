@@ -1,6 +1,8 @@
-import SchubertCounting.Encodings.BoundedPermutations
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SchubertCounting.Encodings.BoundedPermutations
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Polynomial-time inversion counts
@@ -8,6 +10,8 @@ import Mathlib.Algebra.BigOperators.Fin
 One bounded search over the square of the vector length counts increasing pairs of positions
 whose values decrease. Finite row-major reindexing gives the usual inversion-pair cardinality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

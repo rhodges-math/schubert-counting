@@ -1,5 +1,13 @@
-import SchubertCounting.GroupActions.Varieties.ProjectiveSpace
-import Mathlib.RingTheory.MvPolynomial.Ideal
+module
+
+public import SchubertCounting.GroupActions.Varieties.ProjectiveSpace
+public import Mathlib.RingTheory.MvPolynomial.Ideal
+public import Mathlib.Algebra.MonoidAlgebra.Ideal
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+
+@[expose] public section
 
 open MvPolynomial
 noncomputable section

@@ -1,5 +1,24 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Dimension.Localization
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # The rank computed by Gauss–Jordan elimination
@@ -19,6 +38,8 @@ input, and the kernel of a reduced echelon form has the basis of free-column vec
 * `FPLinearAlgebra.mulVec_eq_zero_iff`: the matrix kernel is the homogeneous system.
 * `FPLinearAlgebra.rank_toMat_eq`: **the rank is the number of pivots.**
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 
@@ -63,7 +84,7 @@ theorem rank_eq_of_rowsKill {M N : ℕ → ℕ → K} {m n : ℕ}
     simp only [LinearMap.mem_ker, Matrix.mulVecLin_apply, mulVec_eq_zero_iff, h]
   have h1 := LinearMap.finrank_range_add_finrank_ker (toMat M m n).mulVecLin
   have h2 := LinearMap.finrank_range_add_finrank_ker (toMat N m n).mulVecLin
-  unfold Matrix.rank
+  simp only [← Matrix.finrank_range_mulVecLin]
   rw [hker] at h1
   omega
 
@@ -126,7 +147,7 @@ theorem rank_toMat_eq (M : ℕ → ℕ → K) (m n : ℕ) :
   have h1 := LinearMap.finrank_range_add_finrank_ker (toMat (gjRun m n M) m n).mulVecLin
   rw [finrank_ker_echelon h, Module.finrank_fin_fun] at h1
   have := r_le_n h
-  unfold Matrix.rank
+  simp only [← Matrix.finrank_range_mulVecLin]
   unfold gjRun at h1
   omega
 

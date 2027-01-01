@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseObs
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseObs
 
 /-!
 # Records, levels and lower representatives (recovery of the chart parameters)
@@ -11,6 +13,8 @@ Auxiliary facts for the induction on insertions that inverts the chart:
 * the level states fix the positions not yet inserted (`levelState_apply_of_le`);
 * inverses of lower unitriangular matrices are lower unitriangular (`IsLowerUni.exists_uni_inv`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

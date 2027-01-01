@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralDescents
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralDescents
 
 /-!
 # Reduced common-descent words joined by a formal braid relation
@@ -9,6 +11,8 @@ gives two reduced expressions for the original element. Their
 products agree in the formal presentation by its defining braid identity.
 
 -/
+
+@[expose] public section
 
 noncomputable section
 

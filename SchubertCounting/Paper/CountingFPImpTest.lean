@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpRead
-import SchubertCounting.Paper.CountingFPImpRank
+module
+
+public import SchubertCounting.Paper.CountingFPImpRead
+public import SchubertCounting.Paper.CountingFPImpRank
 
 /-!
 # Rank tests for extending a chain
@@ -8,6 +10,8 @@ The improving test compares the image of a chain under one direction with the im
 extended chain under the current matrix. In the retaining test, the retained span contains the
 kernel of the current matrix, so containment can be tested after mapping by the current matrix.
 -/
+
+@[expose] public section
 
 namespace Counting
 

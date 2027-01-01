@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWitnessTheorem
-import SchubertCounting.Paper.CountingInputCodeHard
-import SchubertCounting.Paper.CountingAnchorPencilAdmissibility
+module
+
+public import SchubertCounting.Paper.CountingWitnessTheorem
+public import SchubertCounting.Paper.CountingInputCodeHard
+public import SchubertCounting.Paper.CountingAnchorPencilAdmissibility
 
 /-!
 # Theorem 1.1 and Corollary 1.2
@@ -12,6 +14,8 @@ proves Theorem 1.1 (`exists_verifier`, `schubert_mem_sharpP`) for `Schubert` on 
 by a polynomial-time parsimonious translation (`Counting.schubertCat_metricHard`),
 Corollary 1.2 follows (`schubert_metricComplete`).
 -/
+
+@[expose] public section
 
 namespace Counting.Witness
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
 
 /-!
 # Descent of quotient comparisons along an open-immersion cover
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEq
 Comparisons on the pullbacks to cover domains identify the quotient kernels
 locally. The epimorphisms then determine a global comparison and its inverse.
 -/
+
+@[expose] public section
 
 noncomputable section
 

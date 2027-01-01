@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
-import SchubertCounting.SchubertGeometry.Cells.RootFactors
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
+public import SchubertCounting.SchubertGeometry.Cells.RootFactors
 
 /-! # Opposite-unipotent frames of rational flags
 
 Opposite Borel points factor into opposite-unipotent and torus points. The torus factor
 can be absorbed into the right Borel coset of a Weyl representative.
 -/
+
+@[expose] public section
 
 open ReductiveGroups TauCeti
 noncomputable section

@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieWeightComparison
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieWeightComparison
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
 
 /-!
 # Character Lie Root Index
 
 Occurring Lie weights for the split torus are exactly the
 differentials of occurring algebraic characters. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -14,7 +18,8 @@ universe u
 variable {K B ι : Type u} [Field K] [CommRing B]
   [HopfAlgebra K B] [Algebra.FiniteType K B]
 
-private abbrev GroupTangent (K B : Type u) [Field K] [CommRing B]
+/-- The tangent space at the identity of the affine group with coordinate Hopf algebra `B`. -/
+abbrev GroupTangent (K B : Type u) [Field K] [CommRing B]
     [HopfAlgebra K B] :=
   Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)
 

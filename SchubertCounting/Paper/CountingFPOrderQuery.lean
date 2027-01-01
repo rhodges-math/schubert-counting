@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOrderSystemFP
+module
+
+public import SchubertCounting.Paper.CountingFPOrderSystemFP
 
 /-!
 # Primary order queries for signed linear systems
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPOrderSystemFP
 The first nonzero terminal coefficient determines the least primary value. A zero series
 returns a one-bit code, and a nonzero series returns the finite value as a signed word.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -41,11 +45,15 @@ theorem canonOrderS_spec {W g D : ℕ} (a : Fin g → ℤ) (X : CanonData (Fin g
   dsimp only
   cases hj : firstTerm X.rep.term with
   | none =>
-    rw [canonOrderS, firstTermS_none X hX hj, uval_canonCode X hX, ite_eq_right (lt_irrefl _)]
+    rw [canonOrderS]
+    dsimp only
+    rw [firstTermS_none X hX hj, uval_canonCode X hX, ite_eq_right (lt_irrefl _)]
     exact Or.inl ⟨full_firstTerm_none a f hf hj, rfl⟩
   | some j =>
     refine Or.inr ⟨wordPot a X.words j, isLeast_valPart f hf hj, ?_⟩
-    rw [canonOrderS, firstTermS_some X hX hj, uval_canonCode X hX, ite_eq_left j.2,
+    rw [canonOrderS]
+    dsimp only
+    rw [firstTermS_some X hX hj, uval_canonCode X hX, ite_eq_left j.2,
       canonWeightS_code a X hX j ((hf.word_length_lt j).le.trans hX)]
 
 /-- The primary order query for a canonical code is polynomial-time. -/

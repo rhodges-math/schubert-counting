@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingJoinMinorIntegral
+module
+
+public import SchubertCounting.Paper.CountingJoinMinorIntegral
 
 /-! # A finite affine system for the coordinates in the chosen minor -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalAmbient
-import SchubertCounting.FlagVarieties.Flag.Proper
-import Mathlib.CategoryTheory.Limits.MorphismProperty
+module
+
+public import SchubertCounting.Paper.CountingConormalAmbient
+public import SchubertCounting.FlagVarieties.Flag.Proper
+public import Mathlib.CategoryTheory.Limits.MorphismProperty
 
 /-! # Separatedness of the flag and endomorphism product -/
+
+@[expose] public section
 
 namespace Counting
 

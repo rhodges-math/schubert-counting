@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingFPOptColumnBasis
-import SchubertCounting.Paper.CountingFPOptEchelon
-import SchubertCounting.Paper.CountingRankRoundSpan
-import SchubertCounting.Paper.CountingFPNormRank
+module
+
+public import SchubertCounting.Paper.CountingFPOptColumnBasis
+public import SchubertCounting.Paper.CountingFPOptEchelon
+public import SchubertCounting.Paper.CountingRankRoundSpan
+public import SchubertCounting.Paper.CountingFPNormRank
 
 /-!
 # The reduced column basis of a rectangular output
@@ -10,6 +12,8 @@ Select the independent columns, then normalize on the first independent rows. If
 output came from a smaller division ring, the selected minor is already invertible there.
 The reduced basis then has the same range over the smaller ring, with the same pivots.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankValuationProjected
-import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
-import SchubertCounting.Paper.CountingRankValuationChoiceCacheFirst
-import SchubertCounting.Paper.CountingRankWalkCacheData
+module
+
+public import SchubertCounting.Paper.CountingRankValuationProjected
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
+public import SchubertCounting.Paper.CountingRankValuationChoiceCacheFirst
+public import SchubertCounting.Paper.CountingRankWalkCacheData
 
 /-! # Scaled Monge and term comparisons 24 through 366 for the first path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

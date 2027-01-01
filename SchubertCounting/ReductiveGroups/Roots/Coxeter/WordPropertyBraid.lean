@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BraidMoves
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BraidMoves
 
 /-! # The common-descent diamond with a braid move -/
+
+@[expose] public section
 
 noncomputable section
 

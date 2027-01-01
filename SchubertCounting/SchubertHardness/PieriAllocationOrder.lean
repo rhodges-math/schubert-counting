@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertHardness.PieriForwardLength
-import SchubertCounting.Permanents.AllocationMatrix
-import Mathlib.Data.Fintype.Sort
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLength
+public import SchubertCounting.Permanents.AllocationMatrix
+public import Mathlib.Data.Fintype.Sort
 
 /-! # A fixed order of the two jobs at each site
 
@@ -8,6 +10,8 @@ Each allocation fibre has cardinality two. Its increasing enumeration gives
 one fixed job order, site by site, without assigning an extra ordering choice
 to the allocation itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 

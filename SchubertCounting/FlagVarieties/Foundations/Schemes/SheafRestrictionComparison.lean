@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafRestriction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafRestriction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
 
 /-!
 # Agreement of the canonical restriction comparisons
@@ -8,6 +10,8 @@ The restriction comparison obtained through pullback agrees with the
 standard restriction-unit comparison and hence with the canonical coproduct
 comparison used for the local universal quotient on selected chart ranges.
 -/
+
+@[expose] public section
 
 noncomputable section
 

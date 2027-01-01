@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbConjMap
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjMap
 
 /-! # The change of chart commutes with the diagonal action
 
@@ -9,6 +11,8 @@ new chart: **`flagChange_diag`** states
 `S ∘ (relative diagonal action on the old chart) = (relative diagonal action on the new chart) ∘
 (S, λ ∘ π⁻¹)` as formal maps (`diagChange`).
 -/
+
+@[expose] public section
 
 universe u
 

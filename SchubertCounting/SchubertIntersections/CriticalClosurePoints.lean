@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
-import SchubertCounting.SchubertIntersections.BoundaryImages
+module
+
+public import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
+public import SchubertCounting.SchubertIntersections.BoundaryImages
 
 /-!
 # Complex points of the algebraic critical closure
@@ -9,6 +11,8 @@ equation at every open-incidence coordinate point. Outside boundary images,
 every complex point of its proper parameter image therefore comes from a
 genuine singular-Jacobian coordinate point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

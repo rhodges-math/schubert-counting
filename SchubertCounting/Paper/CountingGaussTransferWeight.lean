@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbGaussFrac
+module
+
+public import SchubertCounting.Paper.CountingPerturbGaussFrac
 
 /-!
 # Weighted Gauss valuations
@@ -7,6 +9,8 @@ The value of a term is the sum of its coefficient value and its assigned
 monomial weight. Among the terms of least value, the largest exponents in a
 monomial order multiply without cancellation at that least value.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -62,7 +66,8 @@ private theorem gauss_ne_top {f : MvPolynomial σ K} (hf : f ≠ 0) :
   rw [he]
   exact fun hh => (mem_support_iff.mp hm) ((weightedTerm_eq_top v ω).mp hh)
 
-private theorem gauss_one : weightedGauss v ω (1 : MvPolynomial σ K) = 0 := by
+/-- The weighted Gauss value of the constant polynomial `1` is zero. -/
+theorem gauss_one : weightedGauss v ω (1 : MvPolynomial σ K) = 0 := by
   classical
   apply le_antisymm
   · simpa [weightedTerm, coeff_one] using
@@ -74,7 +79,8 @@ private theorem gauss_one : weightedGauss v ω (1 : MvPolynomial σ K) = 0 := by
       simp
     · simp
 
-private theorem gauss_add (f g : MvPolynomial σ K) :
+/-- The weighted Gauss value of a sum is at least the minimum of the values of the summands. -/
+theorem gauss_add (f g : MvPolynomial σ K) :
     min (weightedGauss v ω f) (weightedGauss v ω g) ≤ weightedGauss v ω (f + g) := by
   refine (le_weightedGauss_iff v ω).mpr fun m => ?_
   calc

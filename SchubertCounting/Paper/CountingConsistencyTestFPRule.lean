@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistencyTestFPBase
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestFPBase
 
 /-!
 # The acceptance rule is polynomial-time
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingConsistencyTestFPBase
 * `selRule_fpPred`: **the acceptance rule `SelRule` is a polynomial-time test** when the test at
   one prime is.
 -/
+
+@[expose] public section
 
 namespace Counting
 

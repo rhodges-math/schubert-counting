@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeRow
-import SchubertCounting.Paper.CountingTriangleLatticeRectangles
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeRow
+public import SchubertCounting.Paper.CountingTriangleLatticeRectangles
 
 /-! # The concrete row-column exchange square -/
+
+@[expose] public section
 
 namespace Counting
 

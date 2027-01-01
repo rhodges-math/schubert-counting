@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPairDirs
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPairDirs
 
 /-!
 # The alternating part of `𝒦` on the pair (the differential identity)
@@ -10,6 +12,8 @@ minus that of the chart of `G` on `y` (`kForm_alt_pair`): the blocks of `ΓΓ*` 
 vanish, since the rows act on the left and right factors respectively, and the reversal of `y` in
 `Q` gives the sign.
 -/
+
+@[expose] public section
 
 namespace Counting
 

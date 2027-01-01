@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCompletionGenSys
+module
+
+public import SchubertCounting.Paper.CountingCompletionGenSys
 
 /-!
 # Products, inverses and constant factors of realized matrices
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingCompletionGenSys
   slice, the scalar linear combinations of `H(Y)`);
 * `IsRealized.kron`: `X ⊗ I_h` (`h` copies of the system).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankWalkRoots
+module
+
+public import SchubertCounting.Paper.CountingRankWalkRoots
 
 /-! # Replay the first rank-fourteen walk on its certified compact data -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

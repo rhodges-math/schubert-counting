@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinReadback
-import SchubertCounting.Paper.CountingRankEvalRank
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinReadback
+public import SchubertCounting.Paper.CountingRankEvalRank
 
 /-! # The constant coefficient from the simultaneous join -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

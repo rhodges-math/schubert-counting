@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingPerturbScaledLow
-import SchubertCounting.Paper.CountingIndependenceRepeatDiff
-import SchubertCounting.Paper.CountingDifferentialUnique
-import SchubertCounting.Paper.CountingDifferentialPairDirs
-import SchubertCounting.Paper.CountingPerturbRepeat
+module
+
+public import SchubertCounting.Paper.CountingPerturbScaledLow
+public import SchubertCounting.Paper.CountingIndependenceRepeatDiff
+public import SchubertCounting.Paper.CountingDifferentialUnique
+public import SchubertCounting.Paper.CountingDifferentialPairDirs
+public import SchubertCounting.Paper.CountingPerturbRepeat
 
 /-! # The kernel of the pair tangent map along the scaled family
 
@@ -12,6 +14,8 @@ scalar solution (entrywise), at a point over the power series in `b` if it has a
 lowest-order term of a kernel element lies in the kernel at `b = 0`), and over the fraction field
 if it has over the power series (clearing denominators).
 -/
+
+@[expose] public section
 
 namespace Counting
 

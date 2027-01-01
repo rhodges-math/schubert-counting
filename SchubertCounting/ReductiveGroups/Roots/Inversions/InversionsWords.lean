@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.Inversions
-import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctSimpleWords
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.Inversions
+public import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctSimpleWords
 
 /-!
 # Comparing left inversions with prefix roots
@@ -12,6 +14,8 @@ An omitted simple-root coordinate proves that the next image is positive.
 The simple-reflection inversion update then gives the prefix-root formula by
 last-letter induction, .
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -45,7 +49,7 @@ theorem simpleWeylWord_smul (b : P.Base) (l : List b.support) (x : M) :
   | cons i l ih =>
     simp only [simpleWeylWord, simpleReflectionWord, mul_smul,
       RootPairing.weylGroup.ofIdx_smul, RootPairing.Equiv.reflection_smul,
-      LinearEquiv.mul_apply, ih]
+      mul_apply_eq_comp, ih]
 
 /-- The root permutation and root-space reflection product agree on every root. -/
 theorem simpleWeylWord_root (b : P.Base) (l : List b.support) (i : ι) :

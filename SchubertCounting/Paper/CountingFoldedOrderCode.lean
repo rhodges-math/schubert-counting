@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedOrder
-import SchubertCounting.Paper.CountingFPLeadingInterp
-import SchubertCounting.FPFields.TrialScalars
+module
+
+public import SchubertCounting.Paper.CountingFoldedOrder
+public import SchubertCounting.Paper.CountingFPLeadingInterp
+public import SchubertCounting.FPFields.TrialScalars
 
 /-! # A binary scan finds the first admissible stretch generator -/
+
+@[expose] public section
 
 namespace Counting
 

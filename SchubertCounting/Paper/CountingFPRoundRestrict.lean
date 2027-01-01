@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRank
-import SchubertCounting.Paper.CountingFPRoundTrials
+module
+
+public import SchubertCounting.Paper.CountingFPNormRank
+public import SchubertCounting.Paper.CountingFPRoundTrials
 
 /-!
 # Rank tests on whole-block squares
@@ -8,6 +10,8 @@ Restricting the input and output indices of each coefficient system gives the te
 restricted to the selected whole block columns and rows. The operation just reads entries of
 the coefficient system codes.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

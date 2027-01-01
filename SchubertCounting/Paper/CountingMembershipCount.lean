@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipEncode
-import SchubertCounting.RelativizedClasses.WitnessCardinality
+module
+
+public import SchubertCounting.Paper.CountingMembershipEncode
+public import SchubertCounting.RelativizedClasses.WitnessCardinality
 
 /-!
 # Counting the accepted witnesses (§6.4)
@@ -10,6 +12,8 @@ the witness length onto the pairs `(L, h)` with `L` consistent and `0 ≤ h < |d
 (`decode_injective`, `decode_surjective`), so their number is the right side of (1.6)
 (`card_accepted`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

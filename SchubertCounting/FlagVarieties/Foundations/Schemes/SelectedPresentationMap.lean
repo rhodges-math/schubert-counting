@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientPresentationEquiv
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientPresentationEquiv
 
 /-!
 # The free quotient on each selected matrix chart
@@ -8,6 +10,8 @@ The normalized matrix is written in the original ambient coordinates.
 Its section is the original selected-coordinate inclusion, and its
 kernel is precisely the quotient point used in the chart scheme.
 -/
+
+@[expose] public section
 
 noncomputable section
 

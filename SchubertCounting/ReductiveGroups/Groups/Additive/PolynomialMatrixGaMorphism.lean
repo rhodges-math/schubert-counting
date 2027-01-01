@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.NilpotentMatrixGaMorphism
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.NilpotentMatrixGaMorphism
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
 
 /-!
 # Polynomial Matrix Ga Morphism
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsM
 A polynomial matrix curve with the additive group law gives a
 coordinate morphism from Ga. The nilpotent generator is derived from the
 polynomial group law, rather than assumed. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

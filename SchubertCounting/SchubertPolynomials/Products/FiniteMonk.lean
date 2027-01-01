@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Stability.MonkCoefficients
-import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.MonkCoefficients
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.MonkCovers
 
 /-! # Monk coefficients in a fixed finite symmetric group
 
@@ -7,6 +9,8 @@ One-based extension identifies finite crossing covers with supported finitary
 crossing covers. A crossing transposition cannot leave the finite interval when
 both of its endpoint permutations fix the complement.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -24,7 +28,7 @@ theorem finiteMonkCover_iff {n : ℕ} (cut : Fin (n - 1)) (u w : Equiv.Perm (Fin
       by_contra hnot
       have hfixed := ofFinite_apply_above n w r (by omega)
       have happly := congrArg (fun v : FinitaryPerm ℕ+ => v r) he
-      simp only [mul_apply, swap_apply_right] at happly
+      simp only [FinitaryPerm.mul_apply, swap_apply_right] at happly
       rw [hfixed] at happly
       have hinside := (isSupported_ofFinite n u).apply_le_iff q |>.mpr hqn
       rw [← happly] at hinside

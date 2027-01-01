@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbCompareObs
-import SchubertCounting.Paper.CountingPerturbCyclicLin
-import SchubertCounting.Paper.CountingPerturbThirdFlagObs
-import SchubertCounting.Paper.CountingIndependenceMap
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareObs
+public import SchubertCounting.Paper.CountingPerturbCyclicLin
+public import SchubertCounting.Paper.CountingPerturbThirdFlagObs
+public import SchubertCounting.Paper.CountingIndependenceMap
 
 /-! # Relative observations of a rotated chart (flag changes)
 
@@ -14,6 +16,8 @@ their scalar centers (`rotRep`). **`obs_rot_rel`**: every observation whose pref
 invertible at the center has an invertible prefix square, constant term `o I_h`, and, when `o ≠ 0`,
 integral Taylor coefficients after division by `o`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

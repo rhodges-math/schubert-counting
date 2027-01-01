@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOrdSeries
-import SchubertCounting.SkewFields.RightRank
+module
+
+public import SchubertCounting.Paper.CountingRankOrdSeries
+public import SchubertCounting.SkewFields.RightRank
 
 /-!
 # Truncation modulo `π^N` and the uniqueness of `orddet`
@@ -15,6 +17,8 @@ for large `N`. Here the image modulo `π^N` is described by matrices over `D`:
 * `rightRank_truncMat_diag`: the image of `diag(π^{μ_i})` modulo `π^N` has rank `nN - ∑ μ_i`;
 * `isOrdDet_unique`: **`orddet` is well defined**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

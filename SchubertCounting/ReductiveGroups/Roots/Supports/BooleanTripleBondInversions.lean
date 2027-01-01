@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondPositiveRoots
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondPositiveRoots
 
 /-!
 # Boolean Triple Bond Inversions
 
 The two Boolean inversions that can live on an occupied triple bond. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

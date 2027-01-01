@@ -1,7 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Representatives.CharacterReflection
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.CharacterReflection
 
 /-! # Fixed rank-one parameters in the original reductive group -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

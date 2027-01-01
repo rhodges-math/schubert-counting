@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathBases
-import SchubertCounting.Paper.CountingLetterRankLaurent
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBases
+public import SchubertCounting.Paper.CountingLetterRankLaurent
 
 /-!
 # Reconstructing a reduced pencil from paths of the available pencil
@@ -8,6 +10,8 @@ The selected rows and columns are bases in a reduced presentation. Scalar path
 identities then let the same lists construct the coefficients and both ends in
 the available presentation, without finding the two subspace bases explicitly.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.OrientationInputBounds
-import SchubertCounting.Permanents.OrientationAllocationRead
+module
+
+public import SchubertCounting.Permanents.OrientationInputBounds
+public import SchubertCounting.Permanents.OrientationAllocationRead
 
 /-! # Positive site counts for normalized SAT allocations
 
@@ -7,6 +9,8 @@ The normalized exactly-one formula has a nonempty clause list. Its two
 constraint vertices survive subdivision and balancing, and positive path
 precision therefore yields a positive number of allocation sites.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.Records
+module
+
+public import SchubertCounting.Permutations.Statistics.Records
 
 /-! # Non-records in a suffix
 
@@ -18,6 +20,8 @@ support bound.
 Positions and values are positive integers. The starting position itself is not counted.
 Every counted position lies at most at the positive forward-stability bound.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

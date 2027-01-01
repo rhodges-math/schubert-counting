@@ -1,14 +1,18 @@
-import SchubertCounting.CompactIncidence.DiskWord
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Push
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.BigOperators.Pi
+module
+
+public import SchubertCounting.CompactIncidence.DiskWord
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic.Push
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Pi
 
 /-! # Polar products and the compact incidence map
 
 The source lists all radii, then all rotation angles, then the two terminal diagonal
 angle vectors. Products are in increasing word order, with the adjoint on the right.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -94,7 +98,7 @@ theorem phaseDiagonal_mem_unitaryGroup {n : ℕ} (θ : Fin n → ℝ) :
     simp [phaseDiagonal, Matrix.mul_apply, Matrix.star_apply, Matrix.diagonal_apply]
     exact unitPhase_mul_star (θ i)
   · simp [phaseDiagonal, Matrix.mul_apply, Matrix.star_apply, Matrix.diagonal_apply,
-      hij, (Ne.symm hij)]
+      hij]
 
 /-- A word evaluated in polar radius and angle coordinates. -/
 def polarDiskWord {n : ℕ} (word : List (Fin (n - 1)))

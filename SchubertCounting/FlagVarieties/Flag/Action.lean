@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Flag.Basic
-import SchubertCounting.FlagVarieties.Flag.ActionLaws
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Basic
+public import SchubertCounting.FlagVarieties.Flag.ActionLaws
 
 /-!
 # The action of `GLₙ` on the flag scheme
@@ -13,6 +15,8 @@ import SchubertCounting.FlagVarieties.Flag.ActionLaws
 * `FlagScheme.orbitMap`: the orbit map `π : GLₙ ⟶ Flₙ`, `g ↦ g · E•`, of the standard flag; on
   points `π(g)` is the flag of spans of the initial columns of `g` (`orbitMap_point_step`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

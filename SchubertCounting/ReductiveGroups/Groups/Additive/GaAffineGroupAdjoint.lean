@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
-import SchubertCounting.ReductiveGroups.Lie.Exponential.InjectiveAdjointExponential
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.InjectiveAdjointExponential
 
 /-!
 # Ga Affine Group Adjoint
 
 The adjoint of an additive subgroup is its finite Lie exponential. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -46,13 +50,13 @@ theorem gaAffineGroup_adjoint_eq_exponential
   rw [affineGroupMatrixDifferential_adjoint]
   have hneg :
       TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ
+        (BialgHom.mapDomain ρ
           (gaAffineGroupPoints x (Multiplicative.ofAdd (-t)))) =
       (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ
+        (BialgHom.mapDomain ρ
           (gaAffineGroupPoints x (Multiplicative.ofAdd t))))⁻¹ := by
     change TauCeti.GeneralLinear.pointsMulEquiv n
-      (TauCeti.AlgHom.mapDomain ρ
+      (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x ((Multiplicative.ofAdd t)⁻¹))) = _
     simp only [map_inv]
   rw [← hneg, GaAffineGroupPoints.matrix_eq_exponential,

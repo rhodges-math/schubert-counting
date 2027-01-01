@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.PermutationCodeCorrectness
-import SchubertCounting.Encodings.TokenReconstruction
+module
+
+public import SchubertCounting.Encodings.PermutationCodeCorrectness
+public import SchubertCounting.Encodings.TokenReconstruction
 
 /-!
 # Exact validity of the external triple format
@@ -7,6 +9,8 @@ import SchubertCounting.Encodings.TokenReconstruction
 An accepted stream reconstructs as its positive rank and exactly three positive entry lists.
 Conversely, a complete one-based code with permutation lists passes all of the parser's checks.
 -/
+
+@[expose] public section
 
 noncomputable section
 

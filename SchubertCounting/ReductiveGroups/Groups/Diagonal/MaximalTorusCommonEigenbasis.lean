@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugatedRepresentation
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalEmbedding
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugatedRepresentation
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalEmbedding
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Maximal Torus Common Eigenbasis
 
 A common eigenbasis for the torus and a tangent vector gives
 membership in that same maximal torus's tangent space. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -59,12 +64,12 @@ theorem MaximalTorus.tangent_mem_image_of_common_eigenbasis
     obtain ⟨v, hv⟩ := hdiag p
     refine ⟨v, ?_⟩
     let q : WithConv (B →ₐ[K] K) := WithConv.toConv (p.comp π.toAlgHom)
-    have hq : TauCeti.AlgHom.mapDomain ρ q =
+    have hq : BialgHom.mapDomain ρ q =
         WithConv.toConv (p.comp (π.comp ρ).toAlgHom) := by
       apply WithConv.ofConv_injective
       ext a
       rfl
-    have hq' : TauCeti.AlgHom.mapDomain ρ' q =
+    have hq' : BialgHom.mapDomain ρ' q =
         WithConv.toConv (p.comp (π.comp ρ').toAlgHom) := by
       apply WithConv.ofConv_injective
       ext a

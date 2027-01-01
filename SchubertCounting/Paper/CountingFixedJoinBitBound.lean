@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinGradeBorder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinGradeBorder
 
 /-! # The bit gain of an ordinary affine determinant and its scalar border -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

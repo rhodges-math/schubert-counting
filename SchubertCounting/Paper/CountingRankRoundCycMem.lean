@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankRoundCycDiv
-import SchubertCounting.Paper.CountingRankSecondGalois
-import SchubertCounting.Paper.CountingRankSecondTens
-import SchubertCounting.Paper.CountingRankSecondCentral
+module
+
+public import SchubertCounting.Paper.CountingRankRoundCycDiv
+public import SchubertCounting.Paper.CountingRankSecondGalois
+public import SchubertCounting.Paper.CountingRankSecondTens
+public import SchubertCounting.Paper.CountingRankSecondCentral
 
 /-!
 # The substitution inside the cyclic algebra
@@ -19,6 +21,8 @@ For a cyclic extension `L/K` with generator `σ` of order `h` and `c ∈ Lʰ`:
 * `flatMat_cycBlocks`: the flattened matrix of blocks `∑_i C_i ⊗ cycVz(c_i)` is the affine matrix
   `M(V_low) + z M(V_up)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

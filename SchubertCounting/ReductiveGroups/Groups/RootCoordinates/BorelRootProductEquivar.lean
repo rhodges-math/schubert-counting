@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialConjug
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialConjug
 
 /-!
 # Borel Root Product Equivariance
 
 Adjoint eigenvector equations imply diagonal equivariance of the
 polynomial obtained from the ordered Ga product and logarithm. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -21,12 +25,6 @@ variable (J : HopfIdeal K B)
   (hJ : HopfIdeal.IsBorel K (CommHopfAlgCat.of K B) J)
   (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
   (hπ : Function.Surjective π)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- This is equivariance of the coordinate polynomial. Its
 hypotheses are adjoint equations on the original group and tangent,

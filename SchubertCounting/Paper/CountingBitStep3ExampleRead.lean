@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3Example
-import SchubertCounting.Paper.CountingBitStep3Update
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Example
+public import SchubertCounting.Paper.CountingBitStep3Update
 
 /-! # Example 8.14: the blocks, orders and products
 
@@ -14,6 +16,8 @@ For the pencil `probeExPencil j` of Example 8.14 (`A_0 = 0`, `A_1 = [[π^j, -π^
 * `probeEx_recovery`: the first block row of `A(S)⁻¹_{1,2} = S_1⁻¹` is
   `(V, -V E_{ee} V, -E_{ee} V)`, and `probeRead` returns `C A_1 R` and `C A_0 R = 0`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

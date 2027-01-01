@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFPNormRankSys
-import SchubertCounting.Paper.CountingFPRoundTrials
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSys
+public import SchubertCounting.Paper.CountingFPRoundTrials
 
 /-! # Rank under a matrix representation of a division ring -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathRows
-import SchubertCounting.Paper.CountingCoeffPathShort
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathRows
+public import SchubertCounting.Paper.CountingCoeffPathShort
 
 /-!
 # Basis changes from short paths
@@ -8,6 +10,8 @@ When a system is reachable and observable, its source and target basis changes c
 from short path columns and rows. Joining a chosen row to a chosen column by any
 coefficient matrix gives the corresponding entry of the changed pencil as one scalar path.
 -/
+
+@[expose] public section
 
 namespace Counting
 

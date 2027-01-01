@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.Naturality
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceRelations
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Naturality
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedDifferenceRelations
 
 /-! # Finite divided-difference relations over commutative rings
 
@@ -17,6 +19,8 @@ and distant-commutation relations extend to every commutative coefficient ring.
 Coefficient-one monomials are images of integral monomials under the coefficient
 map. Linearity then extends the integral identities to all polynomials.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

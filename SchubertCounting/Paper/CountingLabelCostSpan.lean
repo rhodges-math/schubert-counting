@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingAdmissible
-import SchubertCounting.Paper.CountingSpanDimension
-import SchubertCounting.Paper.CountingGaussTransferReal
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import SchubertCounting.Paper.CountingSpanDimension
+public import SchubertCounting.Paper.CountingGaussTransferReal
 
 /-! # The combined chart and anchor costs form a basis -/
+
+@[expose] public section
 
 namespace Counting
 

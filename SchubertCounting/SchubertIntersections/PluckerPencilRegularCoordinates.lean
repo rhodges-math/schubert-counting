@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilChartEvaluation
-import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
-import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
-import SchubertCounting.SchubertIntersections.IntersectionFibers
-import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilChartEvaluation
+public import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
+public import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
+public import SchubertCounting.SchubertIntersections.IntersectionFibers
+public import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
 
 /-! # Regular coordinates of an open-stratum pencil point
 
@@ -10,6 +12,8 @@ The ambient pivot chart forces every flag into its open Schubert cell. Its
 regular-function determinant then evaluates to the augmented polynomial
 Jacobian at the corresponding cell and Borel coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Geometry.TriangularPolynomialCoordinates
-import Mathlib.Data.Finsupp.Weight
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import SchubertCounting.ReductiveGroups.Geometry.TriangularPolynomialCoordinates
+public import Mathlib.Data.Finsupp.Weight
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
 
 /-!
 # Positive Weight Triangularity
 
 Positive weighted homogeneity and identity linear terms force strict
 height triangularity of polynomial coordinate changes. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -66,11 +71,11 @@ theorem positiveWeight_vars_sub_X_strict
   have hge : d i ≤ d j := Nat.le_of_not_gt hlt
   obtain ⟨m, hm, hjm⟩ := (mem_vars_iff_mem_support j).mp hj
   have hzero (k : ι) : (p i - X i).coeff (Finsupp.single k 1) = 0 := by
-    rw [coeff_sub, hlinear]
+    rw [AddMonoidAlgebra.coeff_sub, sub_apply, hlinear]
     by_cases hik : i = k
     · subst k
       simp
-    · simp [hik, coeff_X, Finsupp.single_eq_single_iff]
+    · simp [hik, Ne.symm hik, coeff_X, Finsupp.single_eq_single_iff]
   have hmcase := (MvPolynomial.support_sub ι (p i) (X i)) hm
   rcases Finset.mem_union.mp hmcase with hp | hX
   · have heq := positiveWeight_monomial_high_variable d hd p hw i j m hp hjm hge

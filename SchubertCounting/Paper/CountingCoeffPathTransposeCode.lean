@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFPNormRankBord
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankBord
 
 /-! # Transposing a bordered system code -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

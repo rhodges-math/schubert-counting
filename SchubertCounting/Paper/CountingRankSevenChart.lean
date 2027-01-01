@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingIncidenceSchedule
-import SchubertCounting.Paper.CountingFormulaDimension
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+module
+
+public import SchubertCounting.Paper.CountingIncidenceSchedule
+public import SchubertCounting.Paper.CountingFormulaDimension
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 
 /-!
 # The rank-seven triple of Remark 5.26
@@ -9,6 +11,8 @@ The triple `w = (2154376, 1432765; 4571263)`, written with zero-based values. Th
 longest translates `a = w₀u`, `a' = w₀v` at `z = w₀w` have six and five recorded shears, and
 the space `𝒮` has seventeen allowed positions.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

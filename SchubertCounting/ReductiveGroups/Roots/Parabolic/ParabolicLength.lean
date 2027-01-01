@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
 
 /-!
 # Length additivity for minimal right parabolic representatives
@@ -8,6 +10,8 @@ an allowed-letter prefix. Deleting in the prefix contradicts coset
 minimality; deleting in the allowed suffix contradicts its reducedness.
 Consequently each step of a reduced parabolic word increases length.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionProduct
-import SchubertCounting.Paper.CountingCompletionPartial
-import SchubertCounting.Paper.CountingSkewHankel
+module
+
+public import SchubertCounting.Paper.CountingCompletionProduct
+public import SchubertCounting.Paper.CountingCompletionPartial
+public import SchubertCounting.Paper.CountingSkewHankel
 
 /-!
 # The sizes of the least pair
@@ -24,6 +26,8 @@ is at most `oldDimBound s A P₁ = 1 + s (2 + A)(1 + A) s (1 + A)² P₁`.
 The exponents: if every prefix sum `∑_{j ≤ i} d_j` has absolute value at most `B`, then every
 `|d_i| ≤ 2B` (`abs_le_of_prefix`); with `B = 2 P M` this is `|d_i| ≤ 4 P M ≤ 4 P (1 + M)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

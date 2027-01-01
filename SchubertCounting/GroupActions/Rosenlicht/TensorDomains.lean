@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Rosenlicht.TensorPoints
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.TensorPoints
 
 /-!
 # Integral scalar extensions and rational evaluation
@@ -11,6 +13,8 @@ detect a rational equation from the points at which a specified denominator is n
 
 * `isDomain_tensorProduct`: integral scalar extension of an integral affine algebra.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

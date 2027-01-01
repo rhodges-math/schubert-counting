@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueRecoverCosets
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverCosets
 
 /-! # The number and independence of the anchor cosets at a chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

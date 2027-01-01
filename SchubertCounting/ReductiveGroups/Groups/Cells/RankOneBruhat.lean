@@ -1,8 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
-import Mathlib.Topology.Algebra.Monoid.Defs
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import Mathlib.Tactic.IrreducibleDef
 
 /-! # Rank-one Bruhat decompositions and sweeps -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

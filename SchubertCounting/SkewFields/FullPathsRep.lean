@@ -1,7 +1,11 @@
-import SchubertCounting.SkewFields.FullPathsWalk
-import SchubertCounting.SkewFields.CanonicalProj
-import Mathlib.Data.Nat.Nth
-import Mathlib.RingTheory.Noetherian.Basic
+module
+
+public import SchubertCounting.SkewFields.FullPathsWalk
+public import SchubertCounting.SkewFields.CanonicalProj
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.RingTheory.Noetherian.Basic
+public import Mathlib.Data.List.GetD
+public import Mathlib.Order.Interval.Set.Monotone
 
 /-! # Well-ordered support of a represented function
 
@@ -19,6 +23,8 @@ Let `f(w) = α M_w β` be represented over a field, and let each letter `ℓ` ca
   suffixes make the prefixes with nonzero derivative well ordered
   (`SkewFields.wellFounded_of_isPWO`, `SkewFields.wellFounded_rep_of_isPWO`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

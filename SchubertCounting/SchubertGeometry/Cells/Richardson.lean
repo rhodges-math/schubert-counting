@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.Opposite
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Opposite
 
 /-! # Richardson varieties and open Richardson strata
 
 Reduced intersections of Schubert and opposite Schubert strata define Richardson varieties.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
@@ -40,7 +44,8 @@ def richardsonCellSupport (v w : G.weylGroup) : Set (flagVariety G).scheme :=
   Set.range (schubertCellInclusion G w).left ∩
     Set.range (oppositeSchubertCellInclusion G v).left
 
-private theorem richardsonCell_locallyClosed (v w : G.weylGroup) :
+/-- The open Richardson support is locally closed in the flag variety. -/
+theorem richardsonCell_locallyClosed (v w : G.weylGroup) :
     IsLocallyClosed (richardsonCellSupport G v w) := by
   change IsLocallyClosed (Set.range (schubertCellInclusion G w).left ∩
     Set.range (oppositeSchubertCellInclusion G v).left)

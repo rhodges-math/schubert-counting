@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingBitStep3Probe
-import SchubertCounting.Paper.CountingBitStep2Bridge
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
-import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
-import SchubertCounting.Paper.CountingScalarBlocksDefs
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Probe
+public import SchubertCounting.Paper.CountingBitStep2Bridge
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
+public import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
+public import SchubertCounting.Paper.CountingScalarBlocksDefs
 
 /-! # The setting of §8.4: two probe tuples, (8.27), (8.28) and (8.30)
 
@@ -32,6 +34,8 @@ Let `K` be a field, `m_F, m_G ≥ 1` and `s ≥ 1`.
   used there: a ring `𝔅_F ⊇ 𝔅`, free over `𝔅` on elements commuting with `𝔅`, for which the
   conclusion of Proposition 7.40 holds at `T` (`Preserve.SquareTest`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

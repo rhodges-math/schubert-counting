@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitRegrade
-import SchubertCounting.Paper.CountingCompletionProdSeries
+module
+
+public import SchubertCounting.Paper.CountingRankDigitRegrade
+public import SchubertCounting.Paper.CountingCompletionProdSeries
 
 /-!
 # The regrading embedding
@@ -18,6 +20,8 @@ injective; additivity of `ρ` makes it multiplicative.
   `regradeEmb_letter`: `π^{a_i} U_i` maps to the group generator `U_i` with central exponent zero;
 * `regradeDK a`: the restriction to `𝔻_K((π))`, injective.
 -/
+
+@[expose] public section
 
 namespace Counting
 

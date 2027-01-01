@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRecoverHullData
-import SchubertCounting.Paper.CountingLatticeIncidence
-import SchubertCounting.Paper.CountingLatticeDetBound
+module
+
+public import SchubertCounting.Paper.CountingRecoverHullData
+public import SchubertCounting.Paper.CountingLatticeIncidence
+public import SchubertCounting.Paper.CountingLatticeDetBound
 
 /-!
 # The data at one prime
@@ -21,6 +23,8 @@ substitutions `x_i ↦ π^{a_i} U_i` with the `U_i` free letters, gives data
 The rows and columns of `H` and the incidences are numbered by bijections with `Fin s`, `Fin m`,
 and the positions by a bijection with `Fin t`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

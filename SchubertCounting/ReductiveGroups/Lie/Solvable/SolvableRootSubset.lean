@@ -1,11 +1,23 @@
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableSl2Obstruction
-import Mathlib.Algebra.Lie.Weights.Killing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableSl2Obstruction
+public import Mathlib.Algebra.Lie.Weights.Killing
+public import Mathlib.Algebra.Lie.Derivation.Killing
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.Dynamics.Newton
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+public import Mathlib.LinearAlgebra.JordanChevalley
+public import Mathlib.LinearAlgebra.PID
+public import Mathlib.RingTheory.Finiteness.Nilpotent
 
 /-!
 # Solvable Root Subset
 
 A solvable Lie subalgebra of a split Killing Lie algebra cannot contain
 both root spaces for a nonzero root and its opposite. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathWordEncodeLetter
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordEncodeLetter
 
 /-!
 # Encoding every affine path as a legal word
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathWordEncodeLetter
 The word length is one plus the number of joins. Encoding does not depend on
 the entries of the coefficient matrices or the inverse point.
 -/
+
+@[expose] public section
 
 namespace Counting
 

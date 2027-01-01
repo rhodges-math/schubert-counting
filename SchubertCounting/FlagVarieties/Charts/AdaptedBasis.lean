@@ -1,7 +1,138 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.LinearAlgebra.Projection
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.LinearAlgebra.StdBasis
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Count
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Matrix.Reflection
+public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.Vec
+public import Mathlib.Logic.Equiv.Embedding
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.Module.Simple
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Coordinate spans and adapted bases
@@ -19,6 +150,8 @@ Linear algebra over a commutative ring `A` behind the big cells of the flag sche
   `v · u` with `u` lower unitriangular, and the first `j` columns span `Vⱼ`
   (`span_adaptedMatrix_cols`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -72,14 +205,16 @@ theorem map_stdSpan_le_iff (g : Matrix (Fin n) (Fin n) A) :
       (Submodule.subset_span ⟨j, Nat.lt_succ_self _, rfl⟩))
     rw [mem_stdSpan_iff] at hm
     have := hm i (Nat.succ_le_of_lt (Fin.lt_def.mp hji))
-    simpa [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one] using this
+    simpa [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+      Matrix.mulVec_single_one] using this
   · intro hg m
     rw [stdSpan, Submodule.map_span, Submodule.span_le]
     rintro _ ⟨_, ⟨j, hj, rfl⟩, rfl⟩
     change _ ∈ stdSpan A n m
     rw [mem_stdSpan_iff]
     intro i hi
-    simpa [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one] using
+    simpa [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
+      Matrix.mulVec_single_one] using
       hg (show id j < id i from Fin.lt_def.mpr (lt_of_lt_of_le hj hi))
 
 /-- An invertible matrix maps each initial coordinate submodule onto itself exactly when it is
@@ -95,7 +230,8 @@ theorem map_stdSpan_eq_iff (g : Matrix (Fin n) (Fin n) A) [Invertible g] :
       rw [Matrix.invOf_eq_nonsing_inv]
       exact Matrix.blockTriangular_inv_of_blockTriangular hg
     have h2 := Submodule.map_mono (f := Matrix.toLin' g) ((map_stdSpan_le_iff (⅟g)).mpr hinv m)
-    rwa [← Submodule.map_comp, ← Matrix.toLin'_mul, mul_invOf_self, Matrix.toLin'_one,
+    rwa [← Submodule.map_comp, Matrix.toLin'_apply', Matrix.toLin'_apply',
+      ← Matrix.mulVecLin_mul, mul_invOf_self, Matrix.mulVecLin_one,
       Submodule.map_id] at h2
 
 /-- Two invertible matrices have the same initial column spans iff they differ on the right by an
@@ -106,15 +242,15 @@ theorem map_stdSpan_eq_map_iff (g h : Matrix (Fin n) (Fin n) A) [Invertible g] [
   let : Invertible (⅟g * h) := invertibleMul _ _
   rw [← map_stdSpan_eq_iff]
   refine forall_congr' fun m => ?_
-  rw [Matrix.toLin'_mul, Submodule.map_comp]
+  simp only [Matrix.toLin'_apply']
+  rw [Matrix.mulVecLin_mul, Submodule.map_comp]
   constructor
   · intro e
-    rw [← e, ← Submodule.map_comp, ← Matrix.toLin'_mul, invOf_mul_self, Matrix.toLin'_one,
+    rw [← e, ← Submodule.map_comp, ← Matrix.mulVecLin_mul, invOf_mul_self, Matrix.mulVecLin_one,
       Submodule.map_id]
   · intro e
-    conv_lhs => rw [← e, ← Submodule.map_comp, ← Matrix.toLin'_mul, mul_invOf_self,
-      Matrix.toLin'_one,
-      Submodule.map_id]
+    conv_lhs => rw [← e, ← Submodule.map_comp, ← Matrix.mulVecLin_mul, mul_invOf_self,
+      Matrix.mulVecLin_one, Submodule.map_id]
 
 /-! ### Tail spans of a permutation -/
 

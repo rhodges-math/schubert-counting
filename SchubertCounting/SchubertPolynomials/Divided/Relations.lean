@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
 
 /-! # Nil-Coxeter relations on positive polynomial variables
 
@@ -12,6 +14,8 @@ import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
 Each polynomial is lifted to a finite initial variable interval containing both
 operator supports. The finite arbitrary-ring identities then pass through renaming.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

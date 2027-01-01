@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanInsertionWords
-import SchubertCounting.Paper.CountingWordsCoxeter
+module
+
+public import SchubertCounting.Paper.CountingSpanInsertionWords
+public import SchubertCounting.Paper.CountingWordsCoxeter
 
 /-! # The row order at each step of the reversing insertion word -/
+
+@[expose] public section
 
 namespace Counting
 

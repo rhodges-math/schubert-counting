@@ -1,5 +1,9 @@
-import SchubertCounting.Ellipsoid.Vertices
-import Mathlib.NumberTheory.DiophantineApproximation.Basic
+module
+
+public import SchubertCounting.Ellipsoid.Vertices
+public import Mathlib.NumberTheory.DiophantineApproximation.Basic
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.RingTheory.Int.Basic
 
 /-!
 # Recovering a small rational point from a close approximation
@@ -20,6 +24,8 @@ for lower-dimensional polyhedra.
 
 * `Ellipsoid.eq_of_near`, `Ellipsoid.recover_coord`, `Ellipsoid.recover`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

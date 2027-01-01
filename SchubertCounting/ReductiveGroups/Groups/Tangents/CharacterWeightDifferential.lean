@@ -1,10 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
+import all SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
 
 /-!
 # Character Weight Differential
 
 Differentiating the diagonalizable-group adjoint character action. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,8 +31,9 @@ private abbrev D := DualNumber (C (K := K) B)
 /-- The character weight equation differentiated at a dual-number torus point. -/
 theorem bracket_eq_character_derivative
     (π : B →ₐc[K] MonoidAlgebra K M) (α : M)
-    (h : Derivation K (MonoidAlgebra K M) (C (K := K) (MonoidAlgebra K M)))
-    (d : Derivation K B (C (K := K) B))
+    (h : Derivation K (MonoidAlgebra K M)
+      (TauCeti.Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K))
+    (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K))
     (hd : d ∈ affineGroupCharacterWeightSpace π α) :
     ⁅TauCeti.derivationComp (B := K) π h, d⁆ =
       ((TauCeti.Bialgebra.CounitAlgebra.algEquivSelf K (MonoidAlgebra K M) K)
@@ -39,8 +47,8 @@ theorem bracket_eq_character_derivative
     π q.ofConv (1 : D (K := K) (B := B)) hf
   have hc := Derivation.tangentScalarExtensionEquiv_adjointComodule_endOfPoint
     (CommAlgCat.of K (D (K := K) (B := B)))
-    (TauCeti.AlgHom.mapDomain π q) (1 ⊗ₜ[K] f)
-  have hq : TauCeti.AlgHom.mapDomain π q = tangentDualPoint hB := by
+    (BialgHom.mapDomain π q) (1 ⊗ₜ[K] f)
+  have hq : BialgHom.mapDomain π q = tangentDualPoint hB := by
     apply WithConv.ofConv_injective
     apply AlgHom.ext
     intro b
@@ -76,19 +84,19 @@ theorem bracket_eq_character_derivative
     rw [Derivation.mapValue_apply]
     rfl
   have hp : Derivation.pointInCounitAlgebra (D (K := K) (B := B))
-      (TauCeti.AlgHom.mapDomain π q) = tangentDualPoint hB := by
+      (BialgHom.mapDomain π q) = tangentDualPoint hB := by
     apply WithConv.ofConv_injective
     apply AlgHom.ext
     intro b
     change (Derivation.pointInCounitAlgebra (D (K := K) (B := B))
-      (TauCeti.AlgHom.mapDomain π q)).ofConv b =
+      (BialgHom.mapDomain π q)).ofConv b =
       (tangentDualPoint hB).ofConv b
     rw [Derivation.pointInCounitAlgebra_apply, hq]
   have heq : Derivation.tangentScalarExtensionEquiv (R := K) (A := B)
       (B := D (K := K) (B := B))
         ((q.ofConv (MonoidAlgebra.single α 1)) ⊗ₜ[K] f) =
       tangentDualAdjoint hB d := by
-    have hmap : (TauCeti.AlgHom.mapDomain π q).ofConv =
+    have hmap : (BialgHom.mapDomain π q).ofConv =
         q.ofConv.comp (π : B →ₐ[K] MonoidAlgebra K M) := rfl
     rw [hmap, hw, one_mul, hb, hp] at hc
     exact hc

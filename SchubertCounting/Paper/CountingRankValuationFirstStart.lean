@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuationReplay
+module
+
+public import SchubertCounting.Paper.CountingRankValuationReplay
 
 /-! # The first block of the first rank-fourteen valuation replay -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

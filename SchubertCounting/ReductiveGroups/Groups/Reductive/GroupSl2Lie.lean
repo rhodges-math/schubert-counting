@@ -1,5 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import TauCeti.Algebra.Lie.Sl2.Standard
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import TauCeti.Algebra.Lie.Sl2.Standard
+public import TauCeti.LinearAlgebra.Dual.Lemmas
+public import TauCeti.LinearAlgebra.LinearIndependent.Extend
+public import TauCeti.LinearAlgebra.LinearMap.Comp
 
 /-!
 # Lie homomorphisms of simple-root pairs
@@ -7,6 +12,8 @@ import TauCeti.Algebra.Lie.Sl2.Standard
 The chosen positive and negative additive root parameters determine an injective
 homomorphism from the matrix Lie algebra `sl₂` to the tangent Lie algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 

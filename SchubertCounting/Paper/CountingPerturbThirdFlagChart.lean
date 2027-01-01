@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagCenter
-import SchubertCounting.Paper.CountingPerturbLinkConj
-import SchubertCounting.Paper.CountingChartsRecoverMain
-import SchubertCounting.Paper.CountingIndependenceValues
-import SchubertCounting.Paper.CountingChartsUniform
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagCenter
+public import SchubertCounting.Paper.CountingPerturbLinkConj
+public import SchubertCounting.Paper.CountingChartsRecoverMain
+public import SchubertCounting.Paper.CountingIndependenceValues
+public import SchubertCounting.Paper.CountingChartsUniform
 
 /-! # The parameters of the third chart
 
@@ -15,6 +17,8 @@ integral Taylor coefficients and the center lies on the third chart, then every 
 `ζ_j(b)/ζ_j(0)` has integral Taylor coefficients. The valuation of `𝔽` has residue field `ℂ`
 (`complexResidue_val`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

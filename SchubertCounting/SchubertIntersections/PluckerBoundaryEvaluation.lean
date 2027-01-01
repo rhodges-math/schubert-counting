@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilCritical
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
-import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
-import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilCritical
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
+public import SchubertCounting.SchubertIntersections.CriticalEquationEvaluation
 
 /-! # Evaluation of the transverse regular coordinates
 
 The regular coordinate reader gives the cell and Borel coordinates, the
 transverse coordinate, and the chosen pencil parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

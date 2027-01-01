@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.DifferentialMaps
+module
+
+public import SchubertCounting.GroupActions.Varieties.DifferentialMaps
 
 /-! # Derivations at algebra points
 
@@ -10,6 +12,8 @@ a coefficient synonym permits simultaneous derivations at different points of th
 * `GroupActions.PointAlgebra`: a coefficient algebra carrying the scalar action of a point.
 * `GroupActions.pointDerivationPrecomp`: precomposition of point-valued derivations.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

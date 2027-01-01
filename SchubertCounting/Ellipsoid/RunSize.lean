@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Params
+module
+
+public import SchubertCounting.Ellipsoid.Params
 
 /-!
 # Sizes along a run
@@ -13,6 +15,8 @@ word width of the dyadic run.
 
 * `Ellipsoid.run_size`, `Ellipsoid.par_fac`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

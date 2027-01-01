@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.RestrictedFibres
+module
+
+public import SchubertCounting.GroupActions.Varieties.RestrictedFibres
 
 /-! # Dimensions of restricted fibres
 
 Restricting a scheme morphism to open subsets embeds each restricted fibre in the
 corresponding fibre of the original morphism, so its Krull dimension cannot increase.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingSpecAnchorLimit
+module
+
+public import SchubertCounting.Paper.CountingSpecAnchorLimit
 
 /-! # Specializing `P P_𝒜⁻¹`
 
@@ -10,6 +12,8 @@ entries of `P P_𝒜⁻¹` lie in `𝒪_sp` (Cramer's rule, with denominator `de
 * `specialized_anchor_product`: **(5.20)**.
 * `anchor_specialized_min`: **(5.21)**.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

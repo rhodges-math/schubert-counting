@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.AdjacentSorting
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.Encodings.AdjacentSorting
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Bounded least-descent iteration and word queries
@@ -7,6 +9,8 @@ import SchubertCounting.LinearProgramming.Vectors.Loop
 Repeated least-descent swaps use one fixed vector state. Querying a reversed removal word
 requires only the state after the corresponding number of swaps, with no stored history.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

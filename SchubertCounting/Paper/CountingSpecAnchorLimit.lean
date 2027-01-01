@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingSpecAnchorDet
+module
+
+public import SchubertCounting.Paper.CountingSpecAnchorDet
 
 /-! # The anchor minima as `τ → +∞`
 
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingSpecAnchorDet
   `sp(P P_𝒜⁻¹) = Inc^(q) ⊗ Id_r`.
 * `anchor_specialized_min`: **(5.21)**, `lim_{τ→∞} d_p(τ) = min_a {ν^δ(Inc^(q)_{p,a}) + ω_a^δ}`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsFactors
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsFactors
 
 /-! # Increasing paths on disjoint swaps
 
@@ -7,6 +9,8 @@ value could obstruct the opposite first step, a gap blocker at the other endpoin
 would contradict one of the given covers. The common endpoint then determines
 its second cover by inversion length.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

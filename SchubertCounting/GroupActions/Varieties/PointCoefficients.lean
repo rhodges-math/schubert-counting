@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.PointDerivations
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDerivations
 
 /-! # Changing coefficients of point derivations
 
@@ -10,6 +12,8 @@ derivations. This transport commutes with precomposition of coordinate functions
 * `GroupActions.pointCoefficientEquiv`: equivalence of point coefficient modules.
 * `GroupActions.pointDerivCoeffEquiv`: equivalence of point derivation spaces.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

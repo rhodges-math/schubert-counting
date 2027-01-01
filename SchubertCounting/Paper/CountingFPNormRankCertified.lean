@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankLoop
-import SchubertCounting.Paper.CountingFPNormRankBind
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankLoop
+public import SchubertCounting.Paper.CountingFPNormRankBind
 
 /-!
 # The certified normalized rank of the coded substitution
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankBind
 When the system outputs extend the given matrices to the working field, the coded
 rank is the maximum normalized rank `max_{h,K,Y} rank M(Y) / h`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

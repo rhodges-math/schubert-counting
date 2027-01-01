@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.UnipotentPointGaIntegration
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerLogarithm
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.UnipotentPointGaIntegration
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerLogarithm
 
 /-!
 # Ga Matrix Logarithm
 
 Recover the represented tangent of a Ga morphism from
 its matrix at parameter one by a finite logarithmic polynomial. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,18 +28,18 @@ theorem GaAffineGroupTangent.matrix_eq_powerPolynomial_coeff_one
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (r : ℕ)
     (hpow : ((GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ
+      (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x (Multiplicative.ofAdd 1))) :
           Matrix (Fin n) (Fin n) K) - 1) ^ (r + 1) = 0) :
     affineGroupMatrixDifferential n ρ (gaAffineGroupTangent x) =
       (nilpotentPowerPolynomial (K := K) (r + 1)
         ((GeneralLinear.pointsMulEquiv n
-          (AlgHom.mapDomain ρ
+          (BialgHom.mapDomain ρ
             (gaAffineGroupPoints x (Multiplicative.ofAdd 1))) :
               Matrix (Fin n) (Fin n) K) - 1)).coeff 1 := by
   let M : Matrix (Fin n) (Fin n) K :=
     GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ (gaAffineGroupPoints x (Multiplicative.ofAdd 1)))
+      (BialgHom.mapDomain ρ (gaAffineGroupPoints x (Multiplicative.ofAdd 1)))
   let N : Matrix (Fin n) (Fin n) K := M - 1
   have hN : N ^ (r + 1) = 0 := hpow
   let p := nilpotentPowerPolynomial (K := K) (r + 1) N
@@ -96,13 +100,13 @@ theorem GaAffineGroupTangent.matrix_eq_finite_logarithm
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (r : ℕ)
     (hpow : ((GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ
+      (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x (Multiplicative.ofAdd 1))) :
           Matrix (Fin n) (Fin n) K) - 1) ^ (r + 1) = 0) :
     affineGroupMatrixDifferential n ρ (gaAffineGroupTangent x) =
       ∑ k ∈ Finset.range r, ((-1 : K) ^ k / (k + 1 : K)) •
         ((GeneralLinear.pointsMulEquiv n
-          (AlgHom.mapDomain ρ
+          (BialgHom.mapDomain ρ
             (gaAffineGroupPoints x (Multiplicative.ofAdd 1))) :
               Matrix (Fin n) (Fin n) K) - 1) ^ (k + 1) := by
   rw [GaAffineGroupTangent.matrix_eq_powerPolynomial_coeff_one n x ρ r hpow]

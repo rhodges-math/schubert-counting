@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.DyadicOpt
-import SchubertCounting.Ellipsoid.RunSize
+module
+
+public import SchubertCounting.Ellipsoid.DyadicOpt
+public import SchubertCounting.Ellipsoid.RunSize
 
 /-!
 # Sizes along the dyadic run
@@ -16,6 +18,8 @@ kept centre is at most `2^{6p}` in absolute value, where `p = prec d h s`
 
 * `Ellipsoid.h_le_prec`, `Ellipsoid.lexBits_le_prec`, `Ellipsoid.dyOptRun_size`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

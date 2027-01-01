@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedSizes
-import SchubertCounting.FPFields.WorkingField
-import Mathlib.Algebra.Order.Floor.Div
+module
+
+public import SchubertCounting.Paper.CountingFoldedSizes
+public import SchubertCounting.FPFields.WorkingField
+public import Mathlib.Algebra.Order.Floor.Div
 
 /-! # Computing the folded tuple sizes from unary parameters -/
+
+@[expose] public section
 
 namespace Counting
 

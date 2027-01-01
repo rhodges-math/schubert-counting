@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitSecondExpr
-import SchubertCounting.Paper.CountingRankStatementsB
+module
+
+public import SchubertCounting.Paper.CountingRankDigitSecondExpr
+public import SchubertCounting.Paper.CountingRankStatementsB
 
 /-!
 # Generic values of the second pencil (for the second weight bound)
@@ -13,6 +15,8 @@ rescaling all first and all second matrices independently.
 Each entry of `secPoly B` has total degree at most `D + 1` when the words of the `B_f` have length
 at most `D` (`totalDegree_secPoly_le`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -61,7 +65,7 @@ theorem secEmb_C (c : k) :
     secEmb (k := k) (r := r) (ℓ := ℓ) (F := F) (h := h) (C c) =
       algebraMap (MvPolynomial (GVar r ℓ) (GenSecond k F h)) (GenField (GenSecond k F h) r ℓ)
         (C (algebraMap k (GenSecond k F h) c)) := by
-  simp only [secEmb, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
+  simp only [secEmb, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     sumRingEquiv_C, map_C]
   rw [IsScalarTower.algebraMap_apply k (MvPolynomial (F × Fin h × Fin h) k) (GenSecond k F h),
     MvPolynomial.algebraMap_eq]
@@ -197,10 +201,10 @@ theorem totalDegree_prod_polyLetter (w : List (Fin r)) (u v : Fin ℓ) :
     ((w.map (polyLetter (k := k) (F := F) (h := h))).prod u v).totalDegree ≤ w.length := by
   induction w generalizing u with
   | nil =>
-    simp only [List.map_nil, List.prod_nil, one_apply, List.length_nil]
+    simp only [List.map_nil, List.prod_nil, Matrix.one_apply, List.length_nil]
     split_ifs <;> simp
   | cons i w ih =>
-    rw [List.map_cons, List.prod_cons, mul_apply]
+    rw [List.map_cons, List.prod_cons, Matrix.mul_apply]
     refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun t _ => ?_)
     refine (totalDegree_mul _ _).trans ?_
     rw [polyLetter, totalDegree_X, List.length_cons]

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairSolvesSplit
-import SchubertCounting.Paper.CountingTwoListBorder
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolvesSplit
+public import SchubertCounting.Paper.CountingTwoListBorder
 
 /-! # The auxiliary bordered system (8.32) and the residual (8.33)
 
@@ -16,6 +18,8 @@ pencil `OrderMin.borderPencil N Q_J P_I` of size `d + |J|`, in the same variable
 * `border_row_solution`, `border_row_residual`, `border_row_outputs`: the same for the row system
   of item (ii).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

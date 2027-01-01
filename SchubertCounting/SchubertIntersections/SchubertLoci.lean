@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.ZariskiTopology
-import SchubertCounting.FlagVarieties.Schubert.Basic
-import SchubertCounting.SchubertIntersections.ForMathlib.IdealSupport
-import Mathlib.Order.CompleteLattice.Finset
+module
+
+public import SchubertCounting.SchubertIntersections.ZariskiTopology
+public import SchubertCounting.FlagVarieties.Schubert.Basic
+public import SchubertCounting.SchubertIntersections.ForMathlib.IdealSupport
+public import Mathlib.Order.CompleteLattice.Finset
 
 /-!
 # Analytic points of Schubert varieties and their boundaries
@@ -19,6 +21,8 @@ from the continuous map from complex analytic flags to Zariski scheme points.
 
 * `isClosed_schubertSet` and `isClosed_schubertBoundarySet` give analytic closedness.
 -/
+
+@[expose] public section
 
 noncomputable section
 

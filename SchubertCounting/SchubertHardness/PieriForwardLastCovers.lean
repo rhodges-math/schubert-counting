@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriForwardLastValues
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLastValues
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # The prescribed final G,B covers
 
@@ -7,6 +9,8 @@ The G,H value gap is two, with its missing value at the earlier A position.
 The following B,H values are consecutive. Both swaps cross every appended cut
 and have different left endpoints, so each pair is a two-box column step.
 -/
+
+@[expose] public section
 
 noncomputable section
 

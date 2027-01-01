@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Schubert.Basic
-import SchubertCounting.FlagVarieties.Charts.Trivialization
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.Basic
+public import SchubertCounting.FlagVarieties.Charts.Trivialization
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
 /-!
 # Preimages in `GLₙ` and orbit ideals
@@ -14,6 +16,8 @@ import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
   closure of the double coset `B ẇ B`.
 * `FlagVarieties.preimageIdeal_schubertVariety_le`: `π⁻¹(X_w) ⊆ closure(B ẇ B)`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -140,7 +144,7 @@ theorem permRingFlag_eq_matrixFlag (w : Equiv.Perm (Fin n)) (A : Type u) [CommRi
   apply Set.image_congr
   intro i _
   funext r
-  simp [permMatrix_apply, Matrix.toLin'_apply, Pi.basisFun_apply, Pi.single_apply]
+  simp [permMatrix_apply, Pi.basisFun_apply, Pi.single_apply]
 
 /-- Transport of a matrix flag by a matrix equivalence multiplies its defining matrix on the
 left. -/
@@ -150,8 +154,8 @@ theorem matrixFlag_transport {A : Type u} [CommRing A] (g h : Matrix (Fin n) (Fi
     (matrixFlag g hg).transport e = matrixFlag (h * g) hgh := by
   apply RingFlag.ext
   intro j
-  rw [RingFlag.transport_step, matrixFlag_step, matrixFlag_step, Matrix.toLin'_mul,
-    Submodule.map_comp]
+  rw [RingFlag.transport_step, matrixFlag_step, matrixFlag_step, Matrix.toLin'_apply' (h * g),
+    Matrix.mulVecLin_mul, Submodule.map_comp]
   congr 1
   exact LinearMap.ext fun x => congrFun he x
 

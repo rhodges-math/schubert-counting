@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCenterUnique
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterUnique
 
 /-! # Integrality below a degree under composition
 
@@ -10,6 +12,8 @@ integral ("integral below degree `d`").
   below `k + deg e` is integral.
 The rule for the first coefficient of negative value itself is in `CountingPerturbOrderedFirst`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

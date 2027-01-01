@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingValuedChartPath
+module
+
+public import SchubertCounting.Paper.CountingValuedChartPath
 
 /-! # The upper orbit of a distinguished chart path
 
 At each letter the elementary factor lies in the upper double coset of the corresponding
 swap. Along a reduced word these double cosets multiply to the prescribed upper orbit.
 -/
+
+@[expose] public section
 
 namespace Counting
 

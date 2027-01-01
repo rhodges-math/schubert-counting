@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Elements
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Elements
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
 
 /-! # Root parameters of subexpressions
 
 Conjugating the fixed simple-root parameters by signed prefix representatives gives the root
 maps at omitted and decreasing positions. These maps have nonzero tangent vectors.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry
@@ -17,7 +21,9 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
 
 variable {word : List G.rootBase.support} (expression : Subexpression word)
 
-private def sourceMap (j : Fin word.length) :
+/-- The simple-root parameter at position `j`: the simple-root map at decreasing steps and the
+negative simple-root map otherwise. -/
+def sourceMap (j : Fin word.length) :
     G.coordinateAlgebra →ₐc[K] SymmetricAlgebra K K := by
   classical
   exact if j ∈ negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression then

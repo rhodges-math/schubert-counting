@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.OppositeCellTransport
-import SchubertCounting.SchubertIntersections.RankInvariants
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.SchubertIntersections.OppositeCellTransport
+public import SchubertCounting.SchubertIntersections.RankInvariants
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-! # Relative ranks for two opposite reference flags -/
+
+@[expose] public section
 
 noncomputable section
 

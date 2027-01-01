@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffCompressPathCompare
-import SchubertCounting.Paper.CountingCoeffCompressTruncTensor
-import SchubertCounting.Paper.CountingCoeffPathReduction
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressPathCompare
+public import SchubertCounting.Paper.CountingCoeffCompressTruncTensor
+public import SchubertCounting.Paper.CountingCoeffPathReduction
 
 /-!
 # Reduced coefficient systems and their paths
@@ -9,6 +11,8 @@ At a full point of the reduced Laurent pencil, the coefficient truncation can be
 reduced at the same point. Its scalar paths are the degree coefficients of the
 corresponding Laurent paths.
 -/
+
+@[expose] public section
 
 namespace Counting
 

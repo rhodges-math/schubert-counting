@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Gluing
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Gluing
 
 /-!
 # Rational points of the glued flag scheme
@@ -17,6 +19,8 @@ identification of the glued scheme with the flag space.
 * `SchubertGeometry.flagSchemeChartPoints_eq_iff`: equality of chart representatives.
 * `SchubertGeometry.flagSchemePointsEquiv_chart`: compatibility with chart sections.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -78,7 +82,8 @@ private theorem chartPoints_flag (g h : G.points)
   rw [← hu, ← hv]
   exact (flagTransition_flag G g h x).symm
 
-private theorem chartPoints_eq (g h : G.points)
+/-- Two chart points with the same flag give the same rational point of the glued flag scheme. -/
+theorem chartPoints_eq (g h : G.points)
     (u v : (GroupActions.oppositeUnipotentVariety G).points)
     (he : flagChartPoint G g u = flagChartPoint G h v) :
     flagSchemeChartPoints G g u = flagSchemeChartPoints G h v := by
@@ -117,13 +122,16 @@ private theorem chartOneFlag (g : G.points) :
     flagChartPoint G g 1 = flagProjection G g := by
   simp only [flagChartPoint, map_one, OneMemClass.coe_one, mul_one]
 
-private def cosetSection : flagPoints G → flagSchemePoints G :=
+/-- The rational point of the glued flag scheme given by a Borel coset, read in the chart of a
+representative. -/
+def cosetSection : flagPoints G → flagSchemePoints G :=
   Quotient.lift (fun g => flagSchemeChartPoints G g 1) (fun g h he =>
     chartPoints_eq G g h 1 1 (by
       rw [chartOneFlag, chartOneFlag]
       exact Quotient.sound he))
 
-private theorem cosetSection_injective : Function.Injective (cosetSection G) := by
+/-- Distinct Borel cosets give distinct rational points of the glued flag scheme. -/
+theorem cosetSection_injective : Function.Injective (cosetSection G) := by
   intro x y
   refine Quotient.inductionOn₂ x y ?_
   intro g h he
@@ -131,7 +139,8 @@ private theorem cosetSection_injective : Function.Injective (cosetSection G) := 
   have hflag := chartPoints_flag G g h 1 1 he
   simpa only [chartOneFlag] using hflag
 
-private theorem cosetSection_surjective : Function.Surjective (cosetSection G) := by
+/-- Every rational point of the glued flag scheme comes from a Borel coset. -/
+theorem cosetSection_surjective : Function.Surjective (cosetSection G) := by
   intro z
   obtain ⟨g, u, hu⟩ := flagSchemePoints_chart G z
   refine ⟨flagProjection G

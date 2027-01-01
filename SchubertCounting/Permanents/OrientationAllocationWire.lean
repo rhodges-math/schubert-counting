@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.OrientationBalanceWire
+module
+
+public import SchubertCounting.Permanents.OrientationBalanceWire
 
 /-! # Addresses for an interval allocation built from a balanced graph -/
+
+@[expose] public section
 
 namespace Permanents
 

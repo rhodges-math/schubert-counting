@@ -1,8 +1,10 @@
-import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
-import SchubertCounting.FlagVarieties.LineBundle.Model
-import SchubertCounting.FlagVarieties.Flag.Action
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismLocalCharts
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
+public import SchubertCounting.FlagVarieties.LineBundle.Model
+public import SchubertCounting.FlagVarieties.Flag.Action
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismLocalCharts
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
 
 /-!
 # Big cells of the flag scheme
@@ -16,6 +18,8 @@ On the big cell the orbit map has a section (`bigCellSection v`): the universal 
 has an adapted basis `w_k = e_{v(k)} + (lower terms)`, i.e. its basis matrix is `v · u` with `u`
 lower unitriangular, and `π(v · u) = V•`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

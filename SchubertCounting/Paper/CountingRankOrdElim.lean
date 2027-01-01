@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOrdExist
+module
+
+public import SchubertCounting.Paper.CountingRankOrdExist
 
 /-!
 # Gaussian elimination over `D[[π]]`, continued
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingRankOrdExist
 * `exists_diag_fin`, `exists_isOrdDet`: **every invertible square over `D((π))` has a
   determinant order**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

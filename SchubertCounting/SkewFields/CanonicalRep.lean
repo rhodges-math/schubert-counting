@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.CanonicalSet
-import Mathlib.Data.Matrix.Mul
+module
+
+public import SchubertCounting.SkewFields.CanonicalSet
+public import Mathlib.Data.Matrix.Mul
 
 /-! # Full canonical linear representations
 
@@ -16,6 +18,8 @@ the basis of the derivatives at the `pᵢ`. This is `SkewFields.IsFullCanon`.
   the prefixes with nonzero derivative.
 * `SkewFields.IsFullCanon.coord_unique`: the coordinates are unique.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.Run
-import SchubertCounting.Ellipsoid.DetBound
-import SchubertCounting.Ellipsoid.Simplex
+module
+
+public import SchubertCounting.Ellipsoid.Run
+public import SchubertCounting.Ellipsoid.DetBound
+public import SchubertCounting.Ellipsoid.Simplex
 
 /-!
 # A long run finds a nearly optimal point
@@ -24,6 +26,8 @@ of `Ellipsoid.exists_simplex`, so `det A_K ≥ λ^{2d} det(M)²/(4d)^d ≥ λ^{2
 
 * `Ellipsoid.run_finds`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -78,8 +82,8 @@ theorem run_finds (hd : 2 ≤ d) {C : Fin m → Fin d → ℤ} {b : Fin m → �
     intro k hk hak x hx
     have := hno k hk hak
     linarith [hx.2]
-  have hcont := run_contains hd hlam₀ hμ hε hδ hround A a hA₀s hA₀l hstep (fun x hx => hx.1)
-    hS₀ hbetter K le_rfl
+  have hcont := run_contains hd hlam₀ hμ hε hδ hround A a hA₀s hA₀l hstep (S := S)
+    (fun x hx => hx.1) hS₀ hbetter K le_rfl
   obtain ⟨hKs, hKl, hKdet⟩ := run_inv hd hlam₀ hμ hε hδ hround A a hA₀s hA₀l hstep K le_rfl
   have hlamK : 0 < lamRatio d ^ K * (d * R ^ 2) := by
     have := lamRatio_pos hd; positivity

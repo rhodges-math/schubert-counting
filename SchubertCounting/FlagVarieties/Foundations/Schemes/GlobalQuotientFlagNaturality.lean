@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagClassification
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagClassification
 
 /-! # Arbitrary pullback naturality of full flag classification -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

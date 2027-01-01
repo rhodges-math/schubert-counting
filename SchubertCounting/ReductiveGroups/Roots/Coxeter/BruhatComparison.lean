@@ -1,12 +1,20 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyLength
-import TauCeti.GroupTheory.Coxeter.Bruhat
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyLength
+public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+public import Mathlib.Data.List.GetD
+public import Mathlib.GroupTheory.NoncommCoprod
+public import TauCeti.Algebra.Group.Subgroup.ZPowers
+public import TauCeti.GroupTheory.Coxeter.Length
 
 /-! # Root-subword and Coxeter Bruhat order
 
 The comparison is stated apart from the parabolic order, so that the root library does
 not depend on flag varieties.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

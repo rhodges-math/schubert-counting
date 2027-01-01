@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
 
 /-!
 # Ordering a prescribed multiset of positive root summands
@@ -7,6 +9,8 @@ Auxiliary height calculations take place in the integral root span.
 They do not identify it with the full character lattice or assume that roots
 span the ambient module over its scalar ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 

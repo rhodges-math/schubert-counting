@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagAffine
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagAffine
 
 /-!
 # Gluing classifying maps of quotient-sheaf flags
@@ -7,6 +9,8 @@ The local maps agree on full scheme-theoretic intersections because their
 universal flags recover the same original quotient maps there. Compatibility
 is derived, including for nonaffine and nonseparated intersections.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

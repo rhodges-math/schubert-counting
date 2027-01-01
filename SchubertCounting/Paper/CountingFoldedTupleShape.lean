@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedFieldTable
-import SchubertCounting.Paper.CountingFoldedSizesCode
+module
+
+public import SchubertCounting.Paper.CountingFoldedFieldTable
+public import SchubertCounting.Paper.CountingFoldedSizesCode
 
 /-! # Field sequence for the binary fixed tuple -/
+
+@[expose] public section
 
 namespace Counting
 

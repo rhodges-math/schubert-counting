@@ -1,8 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupChevalley
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleScaling
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSl2Lie
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupChevalley
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleScaling
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSl2Lie
 
 /-! # Conjugation and simple-root normalization of Chevalley systems -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.RankInvariants
-import SchubertCounting.SchubertIntersections.FlagRankLoci
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.SchubertIntersections.RankInvariants
+public import SchubertCounting.SchubertIntersections.FlagRankLoci
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-!
 # Closed Bruhat rank bounds on analytic flags
@@ -18,6 +20,8 @@ Every other cell in this locus has strictly smaller dimension.
 * `cellFlag_mem_rankBoundSet_iff` identifies its affine cells by Bruhat comparison.
 * `cell_dimension_lt_of_mem_rankBoundSet` bounds every other cell's dimension.
 -/
+
+@[expose] public section
 
 noncomputable section
 

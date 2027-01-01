@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Words
+module
+
+public import SchubertCounting.SkewFields.Words
 
 /-! # Coefficients of words: deletion and the two groups
 
@@ -10,6 +12,8 @@ import SchubertCounting.SkewFields.Words
   coefficient at `w` is the series `∑_j f([w] z^j) z^j`
   (`SkewFields.CentralCoeffs.coeff_ext_coeffAt`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanLexFibreCard
+module
+
+public import SchubertCounting.Paper.CountingSpanLexFibreCard
 
 /-! # The valuation fibers of lexicographic chart solutions -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransverseClosure
-import SchubertCounting.Paper.CountingSchubertTransverseCellTangent
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseClosure
+public import SchubertCounting.Paper.CountingSchubertTransverseCellTangent
 
 /-! # Transversality of complete Schubert cells in arbitrary characteristic -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -94,7 +98,7 @@ theorem schubert_cells_transverse_of_normal
   refine ⟨A, fun a => ?_⟩
   have hs : Matrix.toLin' (A - d a) ∈ S a := by
     change Matrix.toLin' (LinearMap.toMatrix' B - d a) ∈ S a
-    rw [map_sub, Matrix.toLin'_toMatrix']
+    rw [map_sub, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
     exact (Submodule.Quotient.eq (S a)).mp (congrFun hB a)
   have hr := (schubert_relativePosition_iff_cell (G a) H (hG a) hH (w a)).mpr (hmem a)
   exact (schubert_dual_cell_lift_iff (G a) H (A - d a) (hG a) hH (w a) hr).mpr hs

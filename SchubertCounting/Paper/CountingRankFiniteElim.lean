@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOrdElim
+module
+
+public import SchubertCounting.Paper.CountingRankOrdElim
 
 /-!
 # Gaussian elimination inside a division subring (for evaluation at generic matrices)
@@ -10,6 +12,8 @@ for a division subring `S` of `D((π))` containing `π`, an invertible square wi
 in `S` (`Counting.exists_diag_mem`, `Counting.exists_isOrdDet_mem`). This repeats
 `Counting.exists_diag_fin` while recording membership in `S`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

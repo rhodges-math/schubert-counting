@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateTrunc
-import SchubertCounting.Paper.CountingBitStep3Recover
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateTrunc
+public import SchubertCounting.Paper.CountingBitStep3Recover
 
 /-! # The computation of Proposition 8.35 on truncated tables over `K`
 
@@ -24,6 +26,8 @@ list. It never uses the index sets `I, J` of (8.32).
   (8.37), the new order is `d' = d + e - 2b + ε_0`, and the new list has `k - 3b` coefficients.
 * `someSol` chooses a solution of a coefficient system; every solution gives the same table.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

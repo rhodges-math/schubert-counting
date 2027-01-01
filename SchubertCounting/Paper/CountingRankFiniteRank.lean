@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankFiniteCert
-import SchubertCounting.Paper.CountingRankFiniteMat
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
-import SchubertCounting.Paper.CountingRankRoundSpan
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteCert
+public import SchubertCounting.Paper.CountingRankFiniteMat
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
+public import SchubertCounting.Paper.CountingRankRoundSpan
 
 /-!
 # Leading coefficients and ranks at generic matrices (for evaluation at generic matrices)
@@ -15,6 +17,8 @@ the leading coefficient of `x`, invertible once the inverse of that coefficient 
 entries are computations; their evaluations factor the evaluation of `M` with the same inverses
 (`rank_mul_eq_of_inverses`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

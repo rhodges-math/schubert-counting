@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneOrientations
+module
+
+public import SchubertCounting.Permanents.ExactlyOneOrientations
 
 /-! # Pair labels in the exactly-one variable gadgets
 
 The padded cyclic pairs correspond to occurrences together with the unused variables. This
 bijection makes each pair incident to exactly one clause port or one unused-variable port.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,11 +24,13 @@ theorem occurrencePair_rank (system : ClauseSystem variableCount clauseCount occ
     (system.occurrencePair occurrence).2.val = fibreRank system.var occurrence :=
   fibreRankEquiv_apply system.var (system.var occurrence) ⟨occurrence, rfl⟩
 
-private def occurrenceOrUnused (system : ClauseSystem variableCount clauseCount occurrenceCount) :
+/-- Send an occurrence to its variable pair and an unused variable to its retained endpoint pair. -/
+def occurrenceOrUnused (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     Fin occurrenceCount ⊕ system.UnusedVariable → system.VariablePair :=
   Sum.elim system.occurrencePair system.unusedPair
 
-private theorem occurrenceOrUnused_injective
+/-- Distinct occurrences and unused variables give distinct variable pairs. -/
+theorem occurrenceOrUnused_injective
     (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     Function.Injective (occurrenceOrUnused system) := by
   intro left right h
@@ -55,7 +61,8 @@ private theorem occurrenceOrUnused_injective
           omega
       | inr j => exact congrArg Sum.inr (Subtype.ext hlabel)
 
-private theorem occurrenceOrUnused_surjective
+/-- Every variable pair comes from an occurrence or from an unused variable. -/
+theorem occurrenceOrUnused_surjective
     (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     Function.Surjective (occurrenceOrUnused system) := by
   rintro ⟨var, rank⟩

@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-! # Block-increasing representatives for retained flag ranks -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -26,7 +30,7 @@ theorem partial_inversion_crosses {d : Fin s → Fin (n + 1)} {w : FinPermutatio
   have hinc : ∀ m : ℕ, ∀ r : Fin n, r.val = m → j ≤ r → r ≤ k → w j ≤ w r := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
       intro r hr hjr hrk
       by_cases heq : r = j
       · rw [heq]
@@ -111,7 +115,7 @@ theorem exists_partial_schubert_minimal (d : Fin s → Fin (n + 1)) (w : FinPerm
         PreservesRetainedRanks d b ∧ w = u * b ∧ StrongBruhatLE u w from this _ w rfl
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
     intro v hv
     by_cases hmin : PartialSchubertMinimal d v
     · exact ⟨v, 1, hmin, fun _ _ => Iff.rfl, (mul_one v).symm, fun _ _ => le_rfl⟩

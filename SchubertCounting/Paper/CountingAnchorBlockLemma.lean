@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorBlockCoeff
-import SchubertCounting.Paper.CountingOpCoeffTransfer
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockCoeff
+public import SchubertCounting.Paper.CountingOpCoeffTransfer
 
 /-!
 # Lemma 6.10: the anchor pencil
@@ -16,6 +18,8 @@ position `((a₁, b₁), (a₂, b₂))`, the coefficient of `(T_a)_{a₂ b₂}` 
 * `anchor_input`: **(6.11)**.
 * `anchor_pencil`: **Lemma 6.10**.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

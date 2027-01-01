@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonWord
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
 
 /-!
 # Quotients and dictionary comparison on word codes
@@ -7,6 +9,8 @@ The quotient is written by reversing the first word, inverting its letters, and 
 second word. For words of the same length, dictionary comparison is the comparison of their
 letter numbers at the first differing slot.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -20,7 +24,7 @@ def invSlot (s : ℕ) : ℕ := if s % 2 = 0 then s - 1 else s + 1
 theorem invSlot_letIdx {g : ℕ} (ℓ : Fin g × Bool) :
     invSlot (letIdx ℓ + 1) = letIdx (letterInv ℓ) + 1 := by
   rcases ℓ with ⟨i, _ | _⟩ <;> simp [invSlot, letIdx, letterInv]
-  all_goals omega
+  omega
 
 private theorem slotVal_invRev {g : ℕ} (u : List (Fin g × Bool)) {t : ℕ}
     (ht : t < u.length) :

@@ -1,4 +1,6 @@
-import SchubertCounting.SeriesFields.TowerValuation
+module
+
+public import SchubertCounting.SeriesFields.TowerValuation
 
 /-!
 # The valuation ring of `𝔽` and the residue map
@@ -9,6 +11,8 @@ coefficient at outer exponent `0` is integral in `IterPuiseux n`. Reduction at t
 `IterPuiseux (n + 1)` to those of `IterPuiseux n`; composing these reductions gives the residue
 map to `ℂ`. We show that the integral elements are exactly those of nonnegative value.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

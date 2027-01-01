@@ -1,6 +1,8 @@
-import SchubertCounting.FPFields.FieldEmbedding
-import Mathlib.Algebra.Polynomial.OfFn
-import Mathlib.FieldTheory.Minpoly.Field
+module
+
+public import SchubertCounting.FPFields.FieldEmbedding
+public import Mathlib.Algebra.Polynomial.OfFn
+public import Mathlib.FieldTheory.Minpoly.Field
 
 /-!
 # Reading the minimal polynomial from the powers of its root
@@ -9,6 +11,8 @@ A dependence of the powers through the degree of the minimal polynomial determin
 coefficients. In extension coordinates, the dependence is a system over the prime field,
 using the old basis times the powers as its columns.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

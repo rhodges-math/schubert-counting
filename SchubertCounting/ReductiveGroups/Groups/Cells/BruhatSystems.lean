@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
-import Mathlib.Topology.Algebra.Monoid.Defs
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneBruhat
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneBruhat
 
 /-! # Bruhat systems and iterated sweeps -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

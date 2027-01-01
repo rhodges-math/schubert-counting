@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbTraceFixed
-import SchubertCounting.Paper.CountingPerturbThirdFlagHpre
-import SchubertCounting.Paper.CountingPerturbLink
-import SchubertCounting.Paper.CountingPerturbCompareRead
+module
+
+public import SchubertCounting.Paper.CountingPerturbTraceFixed
+public import SchubertCounting.Paper.CountingPerturbThirdFlagHpre
+public import SchubertCounting.Paper.CountingPerturbLink
+public import SchubertCounting.Paper.CountingPerturbCompareRead
 
 /-! # The pair of fixed flags along the family `g(b)`
 
@@ -12,6 +14,8 @@ fixed. Each `L_j` lies in the linear space of (2.10):
 and `β ∈ B⁺` once the `B_j` have constant term `I_h` (`blkSum_borel`). The family `g(b)` and
 its scaling `b ↦ λ b` are of this form (`scaledTarget_eq_blkSum` in `CountingPerturbTraceRep`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

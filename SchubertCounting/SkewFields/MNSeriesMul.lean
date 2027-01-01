@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.MNSeries
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.SkewFields.MNSeries
+public import Mathlib.Tactic.Group
 
 /-! # Malcev–Neumann series: the ring structure
 
@@ -12,6 +14,8 @@ of the factorizations into three factors.
 Main results: `SkewFields.MNSeries.instRing`, the ring `R((G))`; `SkewFields.MNSeries.C`, the
 constants; `SkewFields.MNSeries.of`, the group elements as monomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -106,7 +110,8 @@ theorem single_mul_single (g h : G) (r s : R) :
   · have : g⁻¹ * a ≠ h := fun h' => ha (by rw [← h']; group)
     simp [ha, this]
 
-private theorem mul_assoc' (f g h : MNSeries G R) : f * g * h = f * (g * h) := by
+/-- Multiplication of Malcev–Neumann series is associative. -/
+theorem mul_assoc' (f g h : MNSeries G R) : f * g * h = f * (g * h) := by
   ext a
   simp only [coeff_mul]
   have e₁ : ∀ y, (∑ᶠ x, f.coeff x * g.coeff (x⁻¹ * y)) * h.coeff (y⁻¹ * a) =
@@ -133,20 +138,24 @@ private theorem mul_assoc' (f g h : MNSeries G R) : f * g * h = f * (g * h) := b
   have h₃ := right_ne_zero_of_mul hxy
   exact ⟨⟨⟨x, h₁, x⁻¹ * y, h₂, by group⟩, h₃⟩, h₁, h₂⟩
 
-private theorem left_distrib' (f g h : MNSeries G R) : f * (g + h) = f * g + f * h := by
+/-- Multiplication of series distributes over addition on the left. -/
+theorem left_distrib' (f g h : MNSeries G R) : f * (g + h) = f * g + f * h := by
   ext a
   simp only [coeff_mul, coeff_add, mul_add]
   exact finsum_add_distrib (finite_mulTerms f g a) (finite_mulTerms f h a)
 
-private theorem right_distrib' (f g h : MNSeries G R) : (f + g) * h = f * h + g * h := by
+/-- Multiplication of series distributes over addition on the right. -/
+theorem right_distrib' (f g h : MNSeries G R) : (f + g) * h = f * h + g * h := by
   ext a
   simp only [coeff_mul, coeff_add, add_mul]
   exact finsum_add_distrib (finite_mulTerms f h a) (finite_mulTerms g h a)
 
-private theorem one_mul' (f : MNSeries G R) : 1 * f = f := by
+/-- The unit series is a left identity for multiplication. -/
+theorem one_mul' (f : MNSeries G R) : 1 * f = f := by
   ext a; rw [one_def, coeff_single_mul]; simp
 
-private theorem mul_one' (f : MNSeries G R) : f * 1 = f := by
+/-- The unit series is a right identity for multiplication. -/
+theorem mul_one' (f : MNSeries G R) : f * 1 = f := by
   ext a; rw [one_def, coeff_mul_single]; simp
 
 /-- Malcev–Neumann series form a ring. -/

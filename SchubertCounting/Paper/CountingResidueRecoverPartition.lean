@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueRecoverAnchors
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverAnchors
 
 /-! # Recovering the partition of a label from a chart solution (Lemma 3.1) -/
+
+@[expose] public section
 
 namespace Counting
 

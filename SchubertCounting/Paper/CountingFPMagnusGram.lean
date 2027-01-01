@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPMagnusMatrix
-import SchubertCounting.LinearProgramming.Matrix.BareissFP
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusMatrix
+public import SchubertCounting.LinearProgramming.Matrix.BareissFP
 
 /-!
 # Gram determinant tests on Magnus column codes
@@ -8,6 +10,8 @@ A basis is written with a slot for each dimension of its ambient space. A candid
 basis if the Gram determinant is nonzero. Fraction-free elimination computes the determinant
 at a width that bounds the squared bordered minors.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

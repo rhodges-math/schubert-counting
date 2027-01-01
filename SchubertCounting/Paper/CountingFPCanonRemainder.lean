@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPCanonPath
-import SchubertCounting.Paper.CountingFPCanonAddOne
-import SchubertCounting.Paper.CountingFPCanonMul
+module
+
+public import SchubertCounting.Paper.CountingFPCanonPath
+public import SchubertCounting.Paper.CountingFPCanonAddOne
+public import SchubertCounting.Paper.CountingFPCanonMul
 
 /-!
 # The normalized remainder for inversion
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPCanonMul
 The first term determines an inverse monomial. Its product with the given representation is
 subtracted from the empty-word indicator and put in canonical form.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -56,7 +60,9 @@ theorem invLeadS_code (hP : IsCanonOf a P x) (hD : P.dim ≤ D) {j : Fin P.dim}
     (hj : firstTerm P.rep.term = some j) :
     invLeadS F z g D (canonCode F z g D P) =
       repCode F z g (D + 1) (LinRep.gRep (P.words j) (P.rep.term j)) := by
-  rw [invLeadS, firstStateS_code P hD j hj, wordAt_canonCode P hD j,
+  rw [invLeadS]
+  dsimp only
+  rw [firstStateS_code P hD j hj, wordAt_canonCode P hD j,
     entAt_term P hD (j.isLt.trans_le hD), padVec, dite_eq_left j.isLt]
   exact invPathS_code (P.words j) ((canonWord_length_lt hP j).le.trans hD) (P.rep.term j)
 
@@ -101,7 +107,9 @@ theorem invRemainderS_spec {cmp : WordCmp} (hP : IsCanonOf a P x) (hD : P.dim �
       exact_mod_cast ht)
   have hQ : filterWidth g ((FreeGroup.invRev w).length + 1 + P.dim) ≤
       filterWidth g (D + 1 + D) := Nat.mul_le_mul_right _ (Nat.add_le_add hM hD)
-  rw [invRemainderS, invLeadS_code hP hD hj, repSFromCanon_code P hD,
+  rw [invRemainderS]
+  dsimp only
+  rw [invLeadS_code hP hD hj, repSFromCanon_code P hD,
     prodRepS_code M P.rep hM hD, show numProdRep M P.rep = Q from rfl, addOneS_code Q hQ true]
   exact canonS_series_spec T (1 - gf) ht hcmp hT hrank
 

@@ -1,6 +1,8 @@
-import SchubertCounting.FPFields.FieldEmbedding
-import SchubertCounting.FPFields.KummerMath
-import SchubertCounting.FPFields.ArtinSchreierStr
+module
+
+public import SchubertCounting.FPFields.FieldEmbedding
+public import SchubertCounting.FPFields.KummerMath
+public import SchubertCounting.FPFields.ArtinSchreierStr
 
 /-!
 # A coded generator of a fixed subfield
@@ -9,6 +11,8 @@ The fixed space of an iterated Frobenius is computed as a kernel over the prime 
 kernel vector with a nonzero coordinate above the base degree gives an element outside the
 base field. For a prime-degree fixed subfield this element generates the subfield.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

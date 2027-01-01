@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.QuadraticStr
+module
+
+public import SchubertCounting.FPFields.QuadraticStr
 
 /-!
 # Working fields by successive quadratic extensions
@@ -7,6 +9,8 @@ Starting with the prime field, square the cardinality at each step until it exce
 trial bound. The degree is the smallest power of two at least the ceiling logarithm of
 the required cardinality. Tables in the loop are padded to the width of the final table.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -76,36 +80,48 @@ private theorem validTab_congr {p p' d : ℕ} [Fact p.Prime] [Fact p'.Prime]
 
 variable (P N : List Bool → ℕ) (hP : UnaryFn P) (hN : UnaryFn N)
 
-private def stepPrime (q : List Bool) : ℕ := P (pairFst (pairFst q))
+/-- The prime of the input context of a step of the extension loop. -/
+def stepPrime (q : List Bool) : ℕ := P (pairFst (pairFst q))
 
-private def stepDeg (q : List Bool) : ℕ :=
+/-- The degree of the current field in a step of the extension loop: `2 ^ i` for the
+step counter `i`, capped by the degree of the working field. -/
+def stepDeg (q : List Bool) : ℕ :=
   min (2 ^ (pairSnd q).length) (workDeg (stepPrime P q) (N (pairFst (pairFst q))))
 
-private theorem stepDeg_pos (q : List Bool) : 0 < stepDeg P N q := by
+/-- The degree in each step of the extension loop is positive. -/
+theorem stepDeg_pos (q : List Bool) : 0 < stepDeg P N q := by
   unfold stepDeg
   exact lt_min (by positivity) (workDeg_pos _ _)
 
 include hP hN in
-private theorem stepDeg_unary : UnaryFn (stepDeg P N) :=
+/-- The degree in each step of the extension loop is polynomial-time. -/
+theorem stepDeg_unary : UnaryFn (stepDeg P N) :=
   (UnaryFn.const 2).powMin UnaryFn.idx ((workDeg_unary hP hN).comp ctx₂_mem_FP)
 
-private def stepTab (q : List Bool) : List Bool :=
+/-- The table of the current field in a step of the extension loop: the input table
+truncated to the width of a table of the step degree. -/
+def stepTab (q : List Bool) : List Bool :=
   (pairSnd (pairFst q)).take (stepDeg P N q ^ 3 * stepPrime P q)
 
 include hP hN in
-private theorem stepTab_FP : stepTab P N ∈ FP :=
+/-- The table in each step of the extension loop is polynomial-time. -/
+theorem stepTab_FP : stepTab P N ∈ FP :=
   take_mem_FP (mem_FP_comp pairFst_mem_FP pairSnd_mem_FP)
     (((stepDeg_unary P N hP hN).pow_const 3).mul (hP.comp ctx₂_mem_FP))
 
 variable [hF : ∀ z, Fact (P z).Prime]
 
-private instance stepFact (q : List Bool) : Fact (stepPrime P q).Prime := hF _
+/-- The prime of each step of the extension loop is prime. -/
+instance stepFact (q : List Bool) : Fact (stepPrime P q).Prime := hF _
 
-private noncomputable def stepField : FieldCode :=
+/-- The field of a step of the extension loop, given by its prime, degree and table. -/
+noncomputable def stepField : FieldCode :=
   robCode (stepPrime P) (stepDeg P N) (stepTab P N) (stepDeg_pos P N) (hP.comp ctx₂_mem_FP)
     (stepDeg_unary P N hP hN) (stepTab_FP P N hP hN)
 
-private noncomputable def workStep (z : List Bool) (i : ℕ) (s : List Bool) : List Bool :=
+/-- One step of the extension loop: the table of the quadratic extension of the current
+field, padded to the width of the final table. -/
+noncomputable def workStep (z : List Bool) (i : ℕ) (s : List Bool) : List Bool :=
   fitTo (workDeg (P z) (N z) ^ 3 * P z)
     (quadTable (stepField P N hP hN) (stepPrime P) (stepDeg P N) (stepTab P N)
       (hP.comp ctx₂_mem_FP) (pair (pair z s) (List.replicate i true)))

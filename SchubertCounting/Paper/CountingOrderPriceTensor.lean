@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankTwoGroup
-import SchubertCounting.Paper.CountingIncidencePencil
-import Mathlib.Data.Matrix.Composition
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTwoGroup
+public import SchubertCounting.Paper.CountingIncidencePencil
+public import Mathlib.Data.Matrix.Composition
 
 /-! # The two-group tensor as a matrix-valued substitution
 
@@ -8,6 +10,8 @@ The first group acts on the last tensor index and the second group acts on the
 middle one. Flattening the matrix-valued evaluation gives the rank theorem's
 tensor pencil, up to association of the tensor indices.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

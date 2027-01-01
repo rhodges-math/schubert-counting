@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedShift
-import SchubertCounting.Paper.CountingRankRoundCycMem
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import SchubertCounting.Paper.CountingFoldedShift
+public import SchubertCounting.Paper.CountingRankRoundCycMem
+public import Mathlib.LinearAlgebra.Vandermonde
 
 /-! # A fixed Vandermonde conjugation gives cyclic diagonals -/
+
+@[expose] public section
 
 namespace Counting
 

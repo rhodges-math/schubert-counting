@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsRecords
+module
+
+public import SchubertCounting.Paper.CountingChartsRecords
 
 /-!
 # Observations of the last insertion block (recovery of the chart parameters)
@@ -11,6 +13,8 @@ the prefix solve through `p` on the rows `y 0, …, y p` has in row `m` of its c
 `λ_p` of the parameters at the omissions among the first `d` letters of the block
 (`solveCols_level`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

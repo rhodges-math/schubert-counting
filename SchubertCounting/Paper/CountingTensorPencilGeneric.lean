@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankMinimum
-import SchubertCounting.Paper.CountingRankEvalDomainGeneric
+module
+
+public import SchubertCounting.Paper.CountingLetterRankMinimum
+public import SchubertCounting.Paper.CountingRankEvalDomainGeneric
 
 /-! # Ordinary and generic two-group tensor pencils
 
@@ -7,6 +9,8 @@ At a tensor point each letter acts only on its own matrix factor. A constant
 point with a full pencil witnesses a nonzero determinant polynomial in the
 generic matrix entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

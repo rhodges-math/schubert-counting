@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
-import Mathlib.Topology.Algebra.Monoid.Defs
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatSubword
+public import Mathlib.Topology.Algebra.Monoid.Defs
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
 
 /-! # Bruhat double cosets, factorization and disjointness -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

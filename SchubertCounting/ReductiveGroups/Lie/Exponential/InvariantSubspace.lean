@@ -1,7 +1,11 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
-import Mathlib.LinearAlgebra.Span.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+public import Mathlib.LinearAlgebra.Span.Basic
 
 /-! # Invariant subspaces of a finite exponential -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,7 @@ theorem endomorphismExponential_preserves {V : Type*} [AddCommGroup V] [Module K
     | zero => intro w hw; simpa using hw
     | succ k ih =>
       intro w hw
-      rw [pow_succ', Module.End.mul_apply, LinearMap.smul_apply]
+      rw [pow_succ', mul_apply_eq_comp, LinearMap.smul_apply]
       exact W.smul_mem t (hW _ (ih w hw))
   obtain ⟨N, hN⟩ := hX.smul t
   change IsNilpotent.exp (t • X) v ∈ W

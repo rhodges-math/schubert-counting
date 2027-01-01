@@ -1,6 +1,10 @@
-import SchubertCounting.BruhatIntervals.Realizations.Reflections
-import SchubertCounting.BruhatIntervals.Order.Interval
-import Mathlib.Combinatorics.SimpleGraph.Maps
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Reflections
+public import SchubertCounting.BruhatIntervals.Order.Interval
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.Data.FunLike.Fintype
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # The labelled Bruhat graph and interval spans
@@ -36,6 +40,8 @@ is required to be finite.
   Sections 2.1 and 4.4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals
 
 variable {Index W V : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -60,7 +66,9 @@ def bruhatGraph : SimpleGraph W where
 
 variable {cs} (realization : Realization cs (V := V))
 
-private noncomputable def edgeRoot (x y : W) (h : (bruhatGraph cs).Adj x y) :
+/-- The positive root whose reflection is `y * x⁻¹`, for an edge of the Bruhat graph from `x` to
+`y`. -/
+noncomputable def edgeRoot (x y : W) (h : (bruhatGraph cs).Adj x y) :
     {root : V // root ∈ realization.positiveRoots} :=
   realization.rootReflectionEquiv.symm ⟨y * x⁻¹, h⟩
 

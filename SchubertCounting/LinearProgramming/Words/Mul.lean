@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Words.Add
+module
+
+public import SchubertCounting.LinearProgramming.Words.Add
 
 /-!
 # Multiplication of words
@@ -25,6 +27,8 @@ Shifting a word up by `k` places multiplies by `2 ^ k` (`LinearProgramming.wshl_
 * `LinearProgramming.wshl_word`, `LinearProgramming.wshl_mem_FP`,
   `LinearProgramming.WordFn.mul_pow`.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

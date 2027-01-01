@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.FullPathsRep
-import SchubertCounting.SkewFields.CostOrder
-import Mathlib.GroupTheory.FreeGroup.Reduce
+module
+
+public import SchubertCounting.SkewFields.FullPathsRep
+public import SchubertCounting.SkewFields.CostOrder
+public import Mathlib.GroupTheory.FreeGroup.Reduce
 
 /-! # The order `≺` on words
 
@@ -17,6 +19,8 @@ words in the free group.
 * On words with distinct products the order is the group order (`SkewFields.wordProd_lt_of_wordLt`);
   reduced words have distinct products in the free group (`SkewFields.wordProd_freeLetter_inj`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

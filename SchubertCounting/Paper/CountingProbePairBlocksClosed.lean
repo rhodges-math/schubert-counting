@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairBlocksLemma
-import SchubertCounting.Paper.CountingProbePairBlocksFit
-import SchubertCounting.Paper.CountingProbePairRunField
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksLemma
+public import SchubertCounting.Paper.CountingProbePairBlocksFit
+public import SchubertCounting.Paper.CountingProbePairRunField
 
 /-! # Lemma 8.29 at the tuples of Construction 7.36
 
@@ -9,6 +11,8 @@ multiple of `h_0 = h_X h_Y`, Lemma 8.29 holds with no further hypotheses: the al
 is that of Proposition 5.31 (`realYAlgebra`), which satisfies the hypotheses of §7.3 at `T_X`
 (`squareFit_realY`), and `𝔅 = K` satisfies them at `T_Y` (`squareFit_field`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

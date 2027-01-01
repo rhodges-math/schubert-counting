@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsWinLattice
+module
+
+public import SchubertCounting.Paper.CountingDigitsWinLattice
 
 /-!
 # Inverse images of shift-stable subspaces and volumes
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingDigitsWinLattice
   a lattice `V` in the range with `vol V = v` has image of dimension `ls - v`. The proof uses the
   rank of truncations (`rank_truncMat_win`, a form of RANK's `rank_truncMat_add`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -85,7 +89,7 @@ theorem exists_redL_ne_zero {P P' : Matrix (Fin s) (Fin s) (Laur D)} (hP : IsInt
   simp only [not_exists, ne_eq, not_not] at hall
   have e := congrFun (congrFun (redMat_mul hP' hP) i) i
   rw [h] at e
-  simp only [redMat, Matrix.map_apply, one_apply_eq, redL_one, mul_apply, hall, zero_mul,
+  simp only [redMat, Matrix.map_apply, one_apply_eq, redL_one, Matrix.mul_apply, hall, zero_mul,
     Finset.sum_const_zero] at e
   exact one_ne_zero e
 

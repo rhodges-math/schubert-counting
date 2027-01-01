@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFPLeadingJoinSpec
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingJoinSpec
 
 /-! # Products in consecutive state order
 
 Renumbering transports the joined inverse and leaves the original input and output indices
 unchanged.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.CriticalClosurePoints
-import SchubertCounting.SchubertIntersections.BoundaryNullity
-import SchubertCounting.SchubertIntersections.ForMathlib.PiVolume
+module
+
+public import SchubertCounting.SchubertIntersections.CriticalClosurePoints
+public import SchubertCounting.SchubertIntersections.BoundaryNullity
+public import SchubertCounting.SchubertIntersections.ForMathlib.PiVolume
 
 /-!
 # The closed null exceptional parameter locus
@@ -9,6 +11,8 @@ The exceptional locus is the union of the boundary images and the
 proper image of the critical closure. Its matrix-entry point set is
 null: outside boundaries its critical points have singular polynomial Jacobian.
 -/
+
+@[expose] public section
 
 noncomputable section
 

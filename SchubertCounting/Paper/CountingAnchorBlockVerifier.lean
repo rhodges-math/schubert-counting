@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilVerifier
-import SchubertCounting.Paper.CountingAnchorBasisPack
-import SchubertCounting.Paper.CountingVectorBlocksCorollary
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilVerifier
+public import SchubertCounting.Paper.CountingAnchorBasisPack
+public import SchubertCounting.Paper.CountingVectorBlocksCorollary
 
 /-!
 # The test of Theorem 6.16
@@ -19,6 +21,8 @@ rational coordinates in binary (`b`), the test
 * at every nonanchor position `p`, accepts when (5.37) holds, comparing these packed values with
   `λ(ω_p) - λ(ω_a)` (`BlockTestAccepts`).
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

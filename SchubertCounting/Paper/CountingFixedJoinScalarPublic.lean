@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
-import SchubertCounting.Paper.CountingFixedJoinDetBinarySpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
+public import SchubertCounting.Paper.CountingFixedJoinDetBinarySpec
 
 /-! # The public signed scalar-order statement -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

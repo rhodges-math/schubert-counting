@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
 
 /-!
 # Connected Support Leaf
 
 A connected finite simple-root support has a leaf. The proof uses
 root sums and integral Cartan pairings, without Dynkin classification. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

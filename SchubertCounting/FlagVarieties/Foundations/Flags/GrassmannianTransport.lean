@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
 
 /-!
 # Coordinate transport of the quotient Grassmannian
@@ -7,6 +9,8 @@ The submodule is mapped by the given linear equivalence. Its quotient
 is unchanged up to the induced quotient equivalence, preserving finite
 projectivity and stalk rank. This supplies coordinate changes for charts.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations
 

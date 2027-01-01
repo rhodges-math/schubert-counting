@@ -1,7 +1,11 @@
-import SchubertCounting.GroupActions.Varieties.CoordinateInversion
-import SchubertCounting.GroupActions.Varieties.AdditiveOpens
+module
+
+public import SchubertCounting.GroupActions.Varieties.CoordinateInversion
+public import SchubertCounting.GroupActions.Varieties.AdditiveOpens
 
 /-! # Rational images in additive product charts -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 

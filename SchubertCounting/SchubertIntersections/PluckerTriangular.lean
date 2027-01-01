@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerCurves
-import SchubertCounting.FlagVarieties.Schubert.BorelAbsorption
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerCurves
+public import SchubertCounting.FlagVarieties.Schubert.BorelAbsorption
 
 /-! # Change of basis for a fundamental Plücker coordinate
 
@@ -7,6 +9,8 @@ Right multiplication by an upper triangular matrix acts on the initial column mi
 by its initial diagonal product. For an invertible upper matrix this product is nonzero,
 so its vanishing depends only on the flag represented by the frame.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

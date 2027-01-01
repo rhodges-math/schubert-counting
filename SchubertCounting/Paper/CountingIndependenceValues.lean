@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWeights
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.Paper.CountingWeights
+public import SchubertCounting.SeriesFields.Main
 
 /-!
 # Values in the proof of independence at every solution
@@ -15,6 +17,8 @@ solution, in the form "integral" (`0 ≤ ν`) and "reduces to zero" (`0 < ν`).
   independent rows is a unit (a square matrix is a unit if it is integral with invertible
   reduction).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -119,7 +123,7 @@ theorem exists_integral_inv {d : ℕ} (L : Matrix (Fin d) (Fin d) (IterPuiseux m
   set Lo : Matrix (Fin d) (Fin d) (integers m) := fun k i => ⟨L k i, hL k i⟩
   have hmap : Lo.map (integers m).subtype = L := by ext k i; rfl
   have hΩd : Ω.det ≠ 0 :=
-    ((Matrix.isUnit_iff_isUnit_det Ω).1 (Matrix.linearIndependent_rows_iff_isUnit.1 hΩ)).ne_zero
+    ((Matrix.isUnit_iff_isUnit_det Ω).1 (linearIndependent_row_iff_isUnit.1 hΩ)).ne_zero
   have hres' : residue m Lo.det ≠ 0 := by
     rw [RingHom.map_det]
     have : (residue m).mapMatrix Lo = (Rat.castHom ℂ).mapMatrix Ω := by

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingConormalChartIdeal
-import SchubertCounting.Paper.CountingDeodharRichardsonFrames
+module
+
+public import SchubertCounting.Paper.CountingConormalChartIdeal
+public import SchubertCounting.Paper.CountingDeodharRichardsonFrames
 
 /-! # Conormal equations are invariant under a change of pivot frame -/
+
+@[expose] public section
 
 namespace Counting
 

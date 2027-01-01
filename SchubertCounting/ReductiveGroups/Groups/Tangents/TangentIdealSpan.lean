@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
 
 /-!
 # Tangent Ideal Span
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
 A tangent derivation annihilates an ideal in the augmentation ideal
 exactly when it annihilates a set of ideal generators. Dual-number points
 keep the Leibniz and augmentation conditions together in a kernel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,15 +28,16 @@ theorem tangent_vanishes_idealSpan_iff
   · intro hd b hb
     exact hd b (Ideal.subset_span hb)
   · intro hd
-    have hker : Ideal.span S ≤ RingHom.ker (tangentDualPoint d).ofConv := by
+    have hker : Ideal.span S ≤ RingHom.ker (tangentDualPoint d).ofConv.toRingHom := by
       apply Ideal.span_le.mpr
       intro b hb
       apply RingHom.mem_ker.mpr
+      change (tangentDualPoint d).ofConv b = 0
       apply TrivSqZeroExt.ext
       · simpa only [tangentDualPoint_fst, TrivSqZeroExt.fst_zero] using hS b hb
       · simpa only [tangentDualPoint_snd, TrivSqZeroExt.snd_zero] using hd b hb
     intro b hb
-    have hz := RingHom.mem_ker.mp (hker hb)
+    have hz : (tangentDualPoint d).ofConv b = 0 := RingHom.mem_ker.mp (hker hb)
     have hs := congrArg TrivSqZeroExt.snd hz
     simpa only [tangentDualPoint_snd, TrivSqZeroExt.snd_zero] using hs
 

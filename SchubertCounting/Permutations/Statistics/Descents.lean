@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.Inversions
+module
+
+public import SchubertCounting.Permutations.Statistics.Inversions
 
 /-! # Adjacent descents
 
@@ -11,6 +13,8 @@ import SchubertCounting.Permutations.Statistics.Inversions
 
 Descent positions are positive integers and lie strictly below every support bound.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

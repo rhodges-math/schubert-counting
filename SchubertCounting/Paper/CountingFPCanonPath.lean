@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonArithCode
+module
+
+public import SchubertCounting.Paper.CountingFPCanonArithCode
 
 /-!
 # The leading monomial on codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPCanonArithCode
 Read the first nonzero terminal entry and its state word. The inverse monomial has a single
 path labelled by the inverse word, with its coefficient inverted.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

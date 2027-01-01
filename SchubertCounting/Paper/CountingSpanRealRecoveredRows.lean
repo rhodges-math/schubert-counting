@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanRealAnchors
-import SchubertCounting.Paper.CountingFormulaLabel
+module
+
+public import SchubertCounting.Paper.CountingSpanRealAnchors
+public import SchubertCounting.Paper.CountingFormulaLabel
 
 /-! # Recovering the bounded exponent rows of a real-valued chart point
 -/
+
+@[expose] public section
 
 namespace Counting
 

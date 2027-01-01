@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionIndex
-import SchubertCounting.FlagVarieties.Foundations.TypeA.PivotMatrix
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionIndex
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.PivotMatrix
 
 /-!
 # Inserting the bottom pivot into a permutation matrix
@@ -8,6 +10,8 @@ The existing `pivotMatrix` convention sends a column `j` to its pivot
 row `w j`.  The extended permutation sends the new pivot column `c` to
 the bottom row and preserves the order of all other row/column labels.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

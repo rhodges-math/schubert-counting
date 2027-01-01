@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidenceBatch
-import SchubertCounting.Paper.CountingIncidenceOperator
+module
+
+public import SchubertCounting.Paper.CountingIncidenceBatch
+public import SchubertCounting.Paper.CountingIncidenceOperator
 
 /-!
 # Shear products from the numbered incidence updates
@@ -8,6 +10,8 @@ A row batch is multiplication on the left. A column batch is multiplication
 on the right in the opposite ring. The lower triangular support is preserved
 throughout both products.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

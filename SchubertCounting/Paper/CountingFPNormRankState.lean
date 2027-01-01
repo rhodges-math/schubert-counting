@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankSubst
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSubst
 
 /-!
 # Fixed-width substitution states
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPNormRankSubst
 The header stores the current tensor size. Each body holds the coefficients of the
 substitution, padded to the width for the largest permitted size.
 -/
+
+@[expose] public section
 
 namespace Counting
 

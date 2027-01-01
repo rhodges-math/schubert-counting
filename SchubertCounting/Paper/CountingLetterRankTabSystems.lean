@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankTabField
-import SchubertCounting.Paper.CountingFPNormRankWidth
-import SchubertCounting.Paper.CountingFPRoundBridge
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabField
+public import SchubertCounting.Paper.CountingFPNormRankWidth
+public import SchubertCounting.Paper.CountingFPRoundBridge
 
 /-! # Represented coefficient systems over the working field
 
@@ -8,6 +10,8 @@ Extend each coefficient of a coded affine system by padding its coordinates in
 the working field. The original rank loop's uniform state bound controls the
 canonical calculations after this scalar extension.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank.TabRankShape
 

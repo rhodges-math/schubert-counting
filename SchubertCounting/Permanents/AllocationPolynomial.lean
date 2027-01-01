@@ -1,13 +1,22 @@
-import SchubertCounting.Permanents.AllocationSlots
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
+public import Lean.Compiler.IR.CompilerM
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Support
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-! # Allocation counts as coefficients
 
 Each labelled job contributes the sum of the variables of its allowed sites. Multiplying these
 factors records assignments, and the coefficient of a capacity monomial counts allocations.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -32,8 +41,8 @@ omit [Fintype S] in
 /-- Evaluating an assignment's exponent gives the cardinality of that site's job fibre. -/
 theorem assignmentExponent_apply (assignment : J → S) (site : S) :
     assignmentExponent assignment site = Nat.card {job // assignment job = site} := by
-  rw [assignmentExponent, Finsupp.finsetSum_apply]
-  simp only [Finsupp.single_apply]
+  rw [assignmentExponent, sum_apply]
+  simp only [Finsupp.single_apply, eq_comm (a := site)]
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.sum_boole]
   rfl
 
@@ -90,7 +99,8 @@ theorem allocationPolynomial_coeff (allowed : J → S → Prop) (capacity : S �
     have hfilled := assignmentExponent_eq_capacity assignment capacity
     simp only [Nat.card_eq_fintype_card, Fintype.card_subtype] at hfilled
     rw [MvPolynomial.coeff_monomial]
-    exact if_congr (hfilled.trans ⟨fun hsite => ⟨h, hsite⟩, fun hboth => hboth.2⟩) rfl rfl
+    exact if_congr (eq_comm.trans <| hfilled.trans
+      ⟨fun hsite => ⟨h, hsite⟩, fun hboth => hboth.2⟩) rfl rfl
   · rw [ite_eq_right h]
     have hfalse : ¬((∀ job, allowed job (assignment job)) ∧
         ∀ site, (Finset.univ.filter fun job => assignment job = site).card = capacity site) :=

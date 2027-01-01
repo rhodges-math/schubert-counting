@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.CanonicalTest
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import SchubertCounting.SkewFields.CanonicalTest
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-! # Completeness of the test for full canonical representations
 
@@ -11,6 +13,8 @@ the `pᵢ` identify rows with the independent derivatives; `M_ℓ M_{ℓ⁻¹} =
 `α M_p M_ℓ M_{ℓ⁻¹} M_s β = 0` for every prefix and suffix, and the unit rows at the `pᵢ` and the
 full suffix span force the product itself to be zero (the converse of soundness).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

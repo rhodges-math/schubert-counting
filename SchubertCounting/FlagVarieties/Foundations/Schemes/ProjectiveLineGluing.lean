@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineGluingData
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineGluingData
 
 /-!
 # Gluing ordered-pair morphisms on a source open cover
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineGluingDa
 Local ordered pairs define a unique morphism to the projective-line scheme.
 Their common-unit relations imply equality of the morphisms on overlaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

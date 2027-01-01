@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantResidue
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantResidue
+public import SchubertCounting.Paper.CountingSpanValue
 
 /-! # Normalizing a polynomial at scaled valued parameters -/
+
+@[expose] public section
 
 namespace Counting
 

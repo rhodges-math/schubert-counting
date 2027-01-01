@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Rosenlicht.ActionFields
-import SchubertCounting.GroupActions.Varieties.Dimension
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.ActionFields
+public import SchubertCounting.GroupActions.Varieties.Dimension
 
 /-!
 # Point sections of products
@@ -17,6 +19,8 @@ projection.
 
 * `Variety.pointSection_snd`: a point section is a right inverse of the second projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 

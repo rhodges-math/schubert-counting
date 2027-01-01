@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptWindowBasisRows
-import SchubertCounting.Paper.CountingDigitsStrict
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowBasisRows
+public import SchubertCounting.Paper.CountingDigitsStrict
 
 /-!
 # Recovering strictly normalized bases from window pivots
@@ -9,6 +11,8 @@ zero. The lifted columns realize the least orders in the lattice and have no coe
 at or above the later-coordinate pivots. Dividing by their diagonal powers gives the strictly
 normalized basis of the lattice.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

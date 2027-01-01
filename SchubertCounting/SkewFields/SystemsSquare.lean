@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.SystemsPivot
+module
+
+public import SchubertCounting.SkewFields.SystemsPivot
 
 /-! # The entries of elimination as entries of inverses
 
@@ -15,6 +17,8 @@ letters with constant coefficients when `A` is (`SkewFields.bordSq_affine`,
 `SkewFields.pivSq_affine`), so the Hankel rank bound for the entries of an inverse bounds the ranks
 of these entries.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -114,17 +118,18 @@ theorem PivInv.bordSq_inv (h : PivInv A X S) {i : ρ} {j : κ} (hi : i ∉ pivRo
   refine ⟨Qi, hQ, by rw [← hu]; exact u.inv_mul, ?_⟩
   set v : Option (Option S) → E := fun c => Qi c none
   have r0 := congrFun (congrFun hQ none) none
-  simp only [mul_apply, sum_option_option, bordSq, of_apply, one_mul, zero_mul,
+  simp only [Matrix.mul_apply, sum_option_option, bordSq, of_apply, one_mul, zero_mul,
     Finset.sum_const_zero, add_zero, one_apply_eq] at r0
   have rx : ∀ x ∈ S, ∑ y ∈ S, A x.1 y.2 * extPiv (fun y => v (some (some y))) y = A x.1 j := by
     intro x hx
     have := congrFun (congrFun hQ (some (some ⟨x, hx⟩))) none
-    simp only [mul_apply, sum_option_option, bordSq, of_apply, r0, mul_one, zero_mul, add_zero,
+    simp only [Matrix.mul_apply, sum_option_option, bordSq, of_apply, r0, mul_one, zero_mul,
+        add_zero,
       one_apply_ne (Option.some_ne_none _)] at this
     rw [sum_extPiv]
     exact (neg_add_eq_zero.1 this).symm
   have rz := congrFun (congrFun hQ (some none)) none
-  simp only [mul_apply, sum_option_option, bordSq, of_apply, r0, mul_one, one_mul,
+  simp only [Matrix.mul_apply, sum_option_option, bordSq, of_apply, r0, mul_one, one_mul,
     one_apply_ne (Option.some_ne_none _)] at rz
   obtain ⟨c, hc1, hc2⟩ := h.rowComb i hi
   set w := extPiv (fun y => v (some (some y)))
@@ -167,7 +172,7 @@ theorem PivInv.pivSq_inv_new (h : PivInv A X S) {p : ρ × κ} (hi : p.1 ∉ piv
           (pivSq A (insert p S) * Qi) ⟨x, hx⟩ P := rfl
       _ = (1 : Matrix (insert p S : Finset (ρ × κ)) (insert p S : Finset (ρ × κ)) E)
           ⟨x, hx⟩ P := by rw [hQ]
-      _ = if x = p then 1 else 0 := by simp [one_apply, P, Subtype.ext_iff]
+      _ = if x = p then 1 else 0 := by simp [Matrix.one_apply, P, Subtype.ext_iff]
   obtain ⟨c₀, hc₀1, hc₀2⟩ := h.rowComb p.1 hi
   have hp1 : ∑ y ∈ insert p S, A p.1 y.2 * w y = 1 := by
     rw [hrow p (mem_insert_self p S)]; simp

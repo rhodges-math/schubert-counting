@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeBackstepSolutions
-import SchubertCounting.Paper.CountingPerturbConjRich
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeBackstepSolutions
+public import SchubertCounting.Paper.CountingPerturbConjRich
 
 /-! # The Richardson incidence of the inverse frame -/
+
+@[expose] public section
 
 namespace Counting
 

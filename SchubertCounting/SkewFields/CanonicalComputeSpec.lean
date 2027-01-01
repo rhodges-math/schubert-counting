@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.CanonicalCompute
-import Mathlib.Data.Set.List
+module
+
+public import SchubertCounting.SkewFields.CanonicalCompute
+public import Mathlib.Data.Set.List
 
 /-! # Correctness of the canonical-form computation
 
@@ -9,6 +11,8 @@ listed and the order is well founded on the prefixes with nonzero derivative. Th
 the first independent derivatives within each length bound (`SkewFields.canonRounds_spec`), and
 `R` rounds reach the canonical words, whose reached rows are independent in `K^R`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

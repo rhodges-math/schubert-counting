@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareFrac
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAlgebra
+module
+
+public import SchubertCounting.Paper.CountingUniSquareFrac
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionAlgebra
 
 /-! # Localization commutes with extension of scalars
 
@@ -9,6 +11,8 @@ center, then `E₂(ν) = ⊕_j u_j e(𝔅(ν))` (`frac_basis_bijective`). The ce
 on `E₂`, `E₂` is finite-dimensional over it, and every element of `E₂(ν)` is a fraction with
 denominator in `Cent(𝔅)[ν]` (Lemma 5.28), which is the proof in Proposition 7.40.
 -/
+
+@[expose] public section
 
 namespace Counting.UniSquare
 

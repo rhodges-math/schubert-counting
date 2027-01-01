@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafProjectiveGluing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafProjectiveGluing
 
 /-!
 # Global quotient-line morphism: uniqueness, independence, and the base
@@ -9,6 +11,8 @@ independence from arbitrary affine frame covers. A base morphism
 `X → Spec A` supplies the coefficient homomorphism and the construction is
 proved to lie over that same base morphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPivotReversalSchedule
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
+module
+
+public import SchubertCounting.Paper.CountingPivotReversalSchedule
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
 
 /-! # The exchange tensor on the original row labels -/
+
+@[expose] public section
 
 namespace Counting
 

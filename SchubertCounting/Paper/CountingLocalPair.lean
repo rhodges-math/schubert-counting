@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLocalSolve
-import SchubertCounting.Paper.CountingDifferentialInvert
-import SchubertCounting.Paper.CountingFormulaSpace
+module
+
+public import SchubertCounting.Paper.CountingLocalSolve
+public import SchubertCounting.Paper.CountingDifferentialInvert
+public import SchubertCounting.Paper.CountingFormulaSpace
 
 /-!
 # The tangent isomorphism for the pair `(F, G)`
@@ -13,6 +15,8 @@ for every `N` by hypothesis (the tangents of a family of solutions), and they ar
 stabilizer `{N lower : N M ∈ M 𝔟⁺} = X 𝒮 X⁻¹` (`gA = X P_z`) has dimension `m`, so the count
 `ℓ(a) - ℓ(z) + ℓ(a') - ℓ(z) + m = N` of (2.10) applies (`eq_of_solution_of_finrank_le`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,25 @@
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Valuation bounds for the anchor solve
@@ -11,6 +29,8 @@ inverse of the anchor square. Bounds on matrix entries pass through this
 product. They bound the scalar anchor determinant above and exclude the
 disappearance of an invertible square under endpoint specialization.
 -/
+
+@[expose] public section
 
 namespace Counting
 

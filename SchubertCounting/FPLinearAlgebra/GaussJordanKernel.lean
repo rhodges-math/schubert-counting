@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
 
 /-!
 # Kernel bases from the reduced echelon form
@@ -23,6 +25,8 @@ and there are `n - r` free columns.
 * `FPLinearAlgebra.rowsKill_kerVec`, `FPLinearAlgebra.eq_sum_kerVec`,
   `FPLinearAlgebra.card_free`: a basis of the kernel.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

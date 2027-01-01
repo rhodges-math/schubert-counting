@@ -1,10 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.PointConjugation
 
 /-! # Conjugation automorphisms of reductive varieties
 
 The coordinate Hopf-algebra inner automorphism induces the usual conjugation on group points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry TauCeti
 

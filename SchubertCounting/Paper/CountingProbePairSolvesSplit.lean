@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3Uni
-import SchubertCounting.Paper.CountingBitStep2Split
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Uni
+public import SchubertCounting.Paper.CountingBitStep2Split
 
 /-! # The generic second list inside a division algebra (proof of Lemma 8.31)
 
@@ -17,6 +19,8 @@ can be evaluated at `𝖸` over `E(π)`; splitting `E` carries `N(𝖸)` to the 
 * `isIntMat_genOut_of_letters`, `genOut_eq_zero_of_letters`: an integral (zero) element of
   `E(π)` splits to an integral (zero) block (Proposition 5.29(i) for these blocks).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

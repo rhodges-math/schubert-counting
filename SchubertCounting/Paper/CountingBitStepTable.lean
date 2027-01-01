@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepProducts
+module
+
+public import SchubertCounting.Paper.CountingBitStepProducts
 
 /-! # The products are integral and read from the table
 
@@ -6,6 +8,8 @@ If `A(𝖦)` is invertible and `f(𝖦)` is integral, Proposition 7.48 makes `f(
 `S ∈ 𝒯`; then `η_r R`, `C η_c` and `C A_i R` are integral, equal to explicit expressions in the
 table `(f(S))_{S ∈ 𝒯}`, and their reductions modulo `π^k` are read from the table modulo `π^k`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeLiftBridge
-import SchubertCounting.Paper.CountingTriangleLatticeTarget
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeLiftBridge
+public import SchubertCounting.Paper.CountingTriangleLatticeTarget
 
 /-! # The intrinsic target exchange tensor is the normal-form lift translation -/
+
+@[expose] public section
 
 namespace Counting
 

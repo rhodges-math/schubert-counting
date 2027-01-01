@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingConormalCriterion
-import SchubertCounting.Paper.CountingConormalOpen
+module
+
+public import SchubertCounting.Paper.CountingConormalCriterion
+public import SchubertCounting.Paper.CountingConormalOpen
 
 /-! # Generic surjectivity of the complete and partial Schubert normal maps -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -35,7 +39,8 @@ theorem exists_schubert_normal_open_over [PerfectField K] :
   have hC (b : ι) : Matrix.toLin' (G b * (ξ b)ᵀ) = C b := by
     dsimp only [ξ]
     rw [Matrix.transpose_transpose, Matrix.mul_nonsing_inv_cancel_left (G b) _
-      ((Matrix.isUnit_iff_isUnit_det _).mp (hG b)), Matrix.toLin'_toMatrix']
+      ((Matrix.isUnit_iff_isUnit_det _).mp (hG b)), Matrix.toLin'_apply',
+          LinearMap.mulVecLin_toMatrix']
   have hξ : FrameConormal G ξ := (frameConormal_iff G ξ hG).mpr (by
     simpa only [hC] using And.intro hE (And.intro hsum hw))
   have hzero := hopen L G hG hqeval ξ hξ

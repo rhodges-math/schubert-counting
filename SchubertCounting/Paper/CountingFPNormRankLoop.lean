@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankStepSpec
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankStepSpec
 
 /-!
 # The rank loop on codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPNormRankStepSpec
 From the size-one zero substitution, run the fixed-width step at most one more time
 than the matrix size. Read the resulting whole-block rank by one last rank query.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -127,7 +131,9 @@ theorem normRankAlgoS_eq :
     intro i _
     obtain ⟨hh, hcur⟩ := hInv i
     exact normRankStepS_eq O z sys Qi h₁ h₂ C hC hB ts hts hR hD _ hh hcur hBnd)
-  rw [normRankAlgoS, zeroSubS_eq]
+  rw [normRankAlgoS]
+  dsimp only
+  rw [zeroSubS_eq]
   change loopN (fun _ => step) (n + 1) (enc start) = enc (normRankAlgo A n)
   rw [hloop]
   exact congrArg enc (loopN_normRankStep_eq_run A (n + 1) start)
@@ -146,7 +152,9 @@ theorem normRankAlgoTS_eq :
   change out.1 ≤ normRankAlgoValue A n + 1 at hh
   have ht : normRankAlgoValue A n ≤ n := normRankFloor_le hA out
   have hU : out.1 ≤ algoCapacity n := (show out.1 ≤ n + 1 by omega).trans (le_algoCapacity n)
-  rw [normRankAlgoTS, normRankAlgoS_eq O z sys Qi h₁ h₂ C hC hB ts hts hR hD hBnd]
+  rw [normRankAlgoTS]
+  dsimp only
+  rw [normRankAlgoS_eq O z sys Qi h₁ h₂ C hC hB ts hts hR hD hBnd]
   change normRankS O z _ e m n (subSizeS (packSubS F z e (algoCapacity n) out.1 _))
     (subDataS F z e (algoCapacity n) (subSizeS (packSubS F z e (algoCapacity n) out.1 _))
       (packSubS F z e (algoCapacity n) out.1 (subCode F z e out.1 out.2))) /

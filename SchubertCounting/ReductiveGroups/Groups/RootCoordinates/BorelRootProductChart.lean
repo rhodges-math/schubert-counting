@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductLinearCoeffs
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductLinearCoeffs
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootProductLogarithm
 
 /-!
 # Borel Root Product Chart
 
 A conditional polynomial chart on the quotient coordinate ring
 of the original Borel's Ga-only closed subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,12 +23,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   {κ : Type v}
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- The original ordered Ga product factors through the original Ga-only
 closed subgroup coordinate quotient over the full polynomial value algebra. -/

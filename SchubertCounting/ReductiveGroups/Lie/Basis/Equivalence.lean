@@ -3,9 +3,12 @@ Copyright (c) 2026 Oliver Nash. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Oliver Nash
 -/
-import SchubertCounting.ReductiveGroups.Lie.Cartan.IdealDetection
-import Mathlib.Algebra.Lie.Basis.Basic
-import Mathlib.Algebra.Lie.Prod
+
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.IdealDetection
+public import Mathlib.Algebra.Lie.Basis.Basic
+public import Mathlib.Algebra.Lie.Prod
 
 /-! # Equivalences from bases of split Killing Lie algebras
 
@@ -13,6 +16,8 @@ The paired-generator construction and its Cartan comparison follow the
 proof in `Mathlib.Algebra.Lie.Basis.Prod`. Cartan detection of ideals permits
 the projection argument for split Killing algebras.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -31,7 +36,7 @@ variable {R : Type*} [CommRing R]
 
 /-- A distinguished subalgebra of the product of two based Lie algebras with equivalent indexing
 sets. -/
-private def prod :
+def prod :
     LieSubalgebra R (L₁ × L₂) :=
   .lieSpan _ _ <|
     {(b₁.h i, b₂.h (eι i)) | i : ι₁} ∪
@@ -39,7 +44,7 @@ private def prod :
     {(b₁.f i, b₂.f (eι i)) | i : ι₁}
 
 /-- Interchanging the two based algebras identifies the paired-generator subalgebras. -/
-private def prodSymmEquiv : prod eι.symm b₂ b₁ ≃ₗ⁅R⁆ (prod eι b₁ b₂) :=
+def prodSymmEquiv : prod eι.symm b₂ b₁ ≃ₗ⁅R⁆ (prod eι b₁ b₂) :=
   have : (prod eι.symm b₂ b₁).map (LieEquiv.prodComm R L₂ L₁) = (prod eι b₁ b₂) := by
     rw [prod, prod, map_lieSpan]; congr; ext; aesop
   (LieEquiv.lieSubalgebraMap (prod eι.symm b₂ b₁) (LieEquiv.prodComm _ _ _)).trans
@@ -169,7 +174,8 @@ private def basisProd (hA : b₁.A.reindex eι eι = b₂.A) :
     have hij' : eι i ≠ eι j := by aesop
     simp [Subtype.ext_iff, b₁.lie_e_f_ne i j hij, b₂.lie_e_f_ne _ _ hij']
 
-private lemma surjective_fst_prod :
+/-- The paired-generator algebra projects onto its first factor. -/
+lemma surjective_fst_prod :
     Surjective ((LieHom.fst R L₁ L₂).comp (prod eι b₁ b₂).incl) := by
   set L : LieSubalgebra R (L₁ × L₂) := (prod eι b₁ b₂)
   set p₁ : L →ₗ⁅R⁆ L₁ := (LieHom.fst R L₁ L₂).comp L.incl
@@ -216,7 +222,7 @@ private lemma lie_snd_eq_zero_of_mem_prodCartan
   rw [prodCartan, map_lieSpan] at hy
   rw [prodCartan]
   convert hy
-  ext; simp; grind
+  simp; grind
 
 end CommRing
 
@@ -233,7 +239,7 @@ variable {K : Type*} [Field K] [CharZero K]
 
 include hA in
 /-- The first projection has no ideal invisible to the paired Cartan. -/
-private theorem basisProd_fst_injective :
+theorem basisProd_fst_injective :
     Injective ((LieHom.fst K L₁ L₂).comp ((prod eι b₁ b₂)).incl) := by
   let P := (prod eι b₁ b₂)
   let p₁ : P →ₗ⁅K⁆ L₁ := (LieHom.fst K L₁ L₂).comp P.incl
@@ -286,7 +292,7 @@ private theorem basisProd_fst_injective :
   rw [← p₁.ker_eq_bot, hdisj.eq_bot_of_le hle]
 
 /-- The paired-generator algebra projects isomorphically to its first factor. -/
-private def killingProdEquivLeft : (prod eι b₁ b₂) ≃ₗ⁅K⁆ L₁ :=
+def killingProdEquivLeft : (prod eι b₁ b₂) ≃ₗ⁅K⁆ L₁ :=
   LieEquiv.ofBijective ((LieHom.fst K L₁ L₂).comp ((prod eι b₁ b₂)).incl)
     ⟨basisProd_fst_injective eι b₁ b₂ hA, surjective_fst_prod eι b₁ b₂⟩
 

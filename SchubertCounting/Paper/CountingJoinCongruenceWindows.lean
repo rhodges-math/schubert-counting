@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinAssembly
-import SchubertCounting.Paper.CountingJoinCongruence
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinAssembly
+public import SchubertCounting.Paper.CountingJoinCongruence
 
 /-! # Coefficient windows for the fixed-join update -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

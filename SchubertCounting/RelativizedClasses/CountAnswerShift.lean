@@ -1,7 +1,11 @@
-import SchubertCounting.RelativizedClasses.CountEncoding
-import SchubertCounting.Encodings.IntEncode
+module
+
+public import SchubertCounting.RelativizedClasses.CountEncoding
+public import SchubertCounting.Encodings.IntEncode
 
 /-! # Dividing a binary count by a polynomial-time power of two -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

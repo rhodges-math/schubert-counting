@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
 
 /-!
 # Root support factorization
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
 Disjoint closed positive-root supports give a unique ordered factorization of rational
 points. The factors lie in the closed root-subgroup coordinate quotients.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

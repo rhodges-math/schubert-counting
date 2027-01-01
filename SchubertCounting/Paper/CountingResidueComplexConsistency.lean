@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueLabelCount
-import SchubertCounting.Paper.CountingSpanRealLowest
-import SchubertCounting.Paper.CountingVectorsCostsInt
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelCount
+public import SchubertCounting.Paper.CountingSpanRealLowest
+public import SchubertCounting.Paper.CountingVectorsCostsInt
 
 /-! # Compatibility of the complex graph tests with the valued chart equations -/
+
+@[expose] public section
 
 namespace Counting
 

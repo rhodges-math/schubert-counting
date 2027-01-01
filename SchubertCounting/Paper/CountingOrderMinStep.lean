@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderMinCode
-import SchubertCounting.Paper.CountingScalarBlocksLemma
+module
+
+public import SchubertCounting.Paper.CountingOrderMinCode
+public import SchubertCounting.Paper.CountingScalarBlocksLemma
 
 /-!
 # One step of the deletion algorithm is correct
@@ -15,6 +17,8 @@ and column `r` (`detOrder_deletePencil`).
 * `OrderMinInv`: the invariant after `j` steps.
 * `orderMinInv_step`: one step keeps it.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

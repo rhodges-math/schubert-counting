@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicPathEndpoint
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicPathEndpoint
 
 /-!
 # Scalar incidence at the cyclic endpoint
@@ -7,6 +9,8 @@ After all increments are set to zero, the two chart matrices have scalar
 blocks. The split tensor incidence is the scalar incidence tensored with
 the identity on the packed matrix coordinates.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -34,7 +38,9 @@ local notation "Cols" => (AllowedPos z × BIdx)
 private noncomputable def endpointEvaluation : P →+* RF₀ :=
   (algebraMap P₀ RF₀).comp (killCompl he).toRingHom
 
-private noncomputable def endpointMonomial (i : Idx) : RF₀ :=
+/-- The variable of the parameter or anchor `i`, as a rational function in the retained
+variables. -/
+noncomputable def endpointMonomial (i : Idx) : RF₀ :=
   algebraMap P₀ RF₀ (X (Sum.inl i))
 
 omit [Fintype c] [DecidableEq c] in

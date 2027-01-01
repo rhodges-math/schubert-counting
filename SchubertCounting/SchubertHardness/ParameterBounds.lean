@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.DiscrepancyParameters
-import Mathlib.Tactic.Positivity
+module
+
+public import SchubertCounting.SchubertHardness.DiscrepancyParameters
+public import Mathlib.Tactic.Positivity
 
 /-! # Integer bit budgets for the sampling parameters
 
 Elementary power-of-two bounds control the coefficient slots, derivative constant and
 scalar precision factors without evaluating any transcendental value.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

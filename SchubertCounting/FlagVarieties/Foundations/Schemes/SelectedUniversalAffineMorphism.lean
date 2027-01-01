@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedAffineClassification
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedAffineClassification
 
 /-!
 # The universal quotient on every incoming affine morphism
@@ -9,6 +11,8 @@ from an arbitrary morphism over the coefficient base. The pullback
 of the universal sheaf is its associated quotient, with the original
 labelled source preserved.
 -/
+
+@[expose] public section
 
 noncomputable section
 

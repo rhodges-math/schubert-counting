@@ -1,11 +1,15 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsTriple
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamondBack
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsTriple
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamondBack
 
 /-! # Increasing paths and column crossings on a three-cycle
 
 A fixed three-position endpoint has its middle path and exactly one other path.
 Cut crossing and different left endpoints then select precisely the common-right path.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

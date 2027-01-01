@@ -1,7 +1,16 @@
-import Mathlib.Data.ZMod.Basic
-import SchubertCounting.FPFields.TabBasis
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import SchubertCounting.FPFields.TabBasis
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+public import Mathlib.Logic.Equiv.Sigma
 
 /-! # Putting the identity first in a binary field basis -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -25,7 +34,8 @@ theorem binaryUnitShear_twice {n : ℕ} (p : Fin n) (c v : Fin n → ZMod 2) :
     rw [binaryUnitShear, ite_eq_right hi, hp, binaryUnitShear, ite_eq_right hi,
       add_assoc, binary_add_self, add_zero]
 
-private def binaryUnitShearEquiv {n : ℕ} (p : Fin n) (c : Fin n → ZMod 2) :
+/-- The coordinate change `FPFields.binaryUnitShear` as a linear involution of `Fin n → ZMod 2`. -/
+def binaryUnitShearEquiv {n : ℕ} (p : Fin n) (c : Fin n → ZMod 2) :
     (Fin n → ZMod 2) ≃ₗ[ZMod 2] Fin n → ZMod 2 where
   toFun := binaryUnitShear p c
   invFun := binaryUnitShear p c
@@ -46,7 +56,9 @@ private def binaryUnitShearEquiv {n : ℕ} (p : Fin n) (c : Fin n → ZMod 2) :
 
 variable {n : ℕ} {R : Type*} [Field R] [Algebra (ZMod 2) R]
 
-private noncomputable def binaryUnitBasisAt (b : Module.Basis (Fin n) (ZMod 2) R) (p : Fin n) :
+/-- The basis of `R` whose coordinates are those of `b` changed by `FPFields.binaryUnitShear` at the
+pivot `p`; it replaces `b p` by `1` when the `p`-th coordinate of `1` is one. -/
+noncomputable def binaryUnitBasisAt (b : Module.Basis (Fin n) (ZMod 2) R) (p : Fin n) :
     Module.Basis (Fin n) (ZMod 2) R :=
   Module.Basis.ofEquivFun (b.equivFun.trans (binaryUnitShearEquiv p (b.equivFun 1)))
 

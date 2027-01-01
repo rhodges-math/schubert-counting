@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingIndependenceCore
-import SchubertCounting.Paper.CountingIndependenceSetup
-import SchubertCounting.Paper.CountingFormulaBruhat
+module
+
+public import SchubertCounting.Paper.CountingIndependenceCore
+public import SchubertCounting.Paper.CountingIndependenceSetup
+public import SchubertCounting.Paper.CountingFormulaBruhat
 
 /-!
 # Independence at every solution
@@ -31,6 +33,8 @@ IterPuiseux m` (values `ω ∈ ℚ^m`): with `m` Euler derivations, `L_g` has an
 inverse. `ParamIndependenceAt m`, `paramIndependenceAt` are the forms in `m` variables;
 `ParamIndependence`, `paramIndependence` are the case `m = N`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

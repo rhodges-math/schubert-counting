@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXSection
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXSection
 
 /-! # Affine pencils in the passive letters after the first factor is fixed -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -46,7 +50,7 @@ theorem evalDivisionPencil_passiveXCoeffs {D : Type} [DivisionRing D] [Algebra E
       Option.map_none,
     Option.map_some, hH, map_add, map_sum, map_mul]
   by_cases hab : a = b <;> simp [hab, Matrix.one_apply, φ, mapL_C]
-  all_goals abel
+  abel
 
 /-- The passive affine coefficients give the original product pencil at any second-list point. -/
 theorem letterTensorLaur_passiveXCoeffs
@@ -78,6 +82,6 @@ theorem letterTensorLaur_passiveXCoeffs
   rw [hX, hY]
   by_cases hac : a = c <;> by_cases hbd : f b = f d <;>
     simp [X, Y, Matrix.one_apply, Prod.ext_iff, hac, hbd]
-  all_goals abel
+  abel
 
 end Counting.FixedJoin

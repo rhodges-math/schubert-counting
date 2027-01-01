@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarRunSpec
-import SchubertCounting.Paper.CountingFixedJoinProductDigitCodeSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarRunSpec
+public import SchubertCounting.Paper.CountingFixedJoinProductDigitCodeSpec
 
 /-! # Correctness of the packed signed run on encoded fixed tuples -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

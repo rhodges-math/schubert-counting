@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
 
 /-!
 # Descent of source-preserving comparisons of quotient sheaves
@@ -7,6 +9,8 @@ Two epimorphic quotients of one module sheaf are isomorphic if their
 restrictions to an open cover are isomorphic compatibly with the source.
 The epimorphisms force compatibility on overlaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

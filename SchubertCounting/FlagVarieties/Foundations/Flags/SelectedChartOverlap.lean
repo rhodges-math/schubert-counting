@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedCoordinateChart
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartTransition
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedCoordinateChart
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartTransition
 
 /-!
 # Selected-coordinate chart overlaps
@@ -8,6 +10,8 @@ For two selections in the same ambient coordinate module, applicability of
 the second chart is the unit-determinant condition on its selected quotient
 block. The normalized transition presents the same original quotient.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +72,8 @@ theorem selectedMatrix_transition_eq
     rw [hC, selectedCoordinateChange_transport]
   rw [← he]
   apply Module.Grassmannian.ext
-  simp only [matrixGrassmannianChartEquiv_submodule, Matrix.toLin'_toMatrix',
+  simp only [matrixGrassmannianChartEquiv_submodule, Matrix.toLin'_apply',
+    LinearMap.mulVecLin_toMatrix',
     grassmannianTransport_submodule]
   exact normalizedMap_transition_ker _ _ h
 

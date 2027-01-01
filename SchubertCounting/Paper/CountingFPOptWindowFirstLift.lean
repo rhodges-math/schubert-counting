@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptWindowFirst
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowFirst
 
 /-!
 # Lifting the computed window pivots
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPOptWindowFirst
 Interior gives a pivot in every coordinate. Selecting the first such pivot in the
 numbered row order and lifting its column gives the required strict basis.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

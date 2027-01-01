@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieWeightComparison
-import Mathlib.Algebra.Lie.Weights.Cartan
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieWeightComparison
+public import Mathlib.Algebra.Lie.Weights.Cartan
 
 /-!
 # Torus Zero Weight
@@ -8,6 +10,8 @@ The zero character weight is the ordinary centralizer of the torus
 tangent image. Equality with that image is the Cartan property
 `reductive_maximalTorus_coordinateTangent_isCartan`
 (`Groups/MaximalTorusLieCartan.lean`). -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

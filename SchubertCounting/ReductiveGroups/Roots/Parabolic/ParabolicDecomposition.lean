@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicLength
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicLength
 
 /-!
 # Unique right parabolic decomposition
@@ -7,6 +9,8 @@ The projection selects the unique ordinary minimum of a right coset.
 Length additivity and uniqueness are consequences of exchange.
 The equivalent simple-descent criterion is proved after this construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

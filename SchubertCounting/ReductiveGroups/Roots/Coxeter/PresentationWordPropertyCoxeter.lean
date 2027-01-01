@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordPropertyNormalization
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordPropertyNormalization
 
 /-!
 # The Coxeter system on the Weyl group
@@ -9,6 +11,8 @@ the canonical presentation map. Together with simple generation it
 constructs the Coxeter system, whose generators and word evaluation are
 identified explicitly with the existing simple reflections.
 -/
+
+@[expose] public section
 
 noncomputable section
 

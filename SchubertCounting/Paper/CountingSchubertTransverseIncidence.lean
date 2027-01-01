@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingDifferentialExistLift
-import SchubertCounting.Paper.CountingPerturbScaledUnique
+module
+
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingDifferentialExistLift
+public import SchubertCounting.Paper.CountingPerturbScaledUnique
 
 /-! # Ring-valued incidence and fixed-target tangent lifts of a Richardson pair -/
+
+@[expose] public section
 
 namespace Counting
 

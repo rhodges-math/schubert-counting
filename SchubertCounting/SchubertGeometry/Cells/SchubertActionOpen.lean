@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Actions.SubgroupOpen
-import SchubertCounting.SchubertGeometry.FlagVariety.BorelProduct
-import SchubertCounting.SchubertGeometry.Cells.OppositeActions
+module
+
+public import SchubertCounting.GroupActions.Actions.SubgroupOpen
+public import SchubertCounting.SchubertGeometry.FlagVariety.BorelProduct
+public import SchubertCounting.SchubertGeometry.Cells.OppositeActions
 
 /-! # Open action families on Schubert varieties
 
 Multiplication of the two Borel factors is smooth. The stability of each Schubert closure
 under its defining Borel makes the other Borel action family open onto the flag variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace ReductiveGroups GroupActions
 open CartesianMonoidalCategory MonoidalCategory

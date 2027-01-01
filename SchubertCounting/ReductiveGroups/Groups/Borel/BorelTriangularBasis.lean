@@ -1,13 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
-import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Borel.PointBasis
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
+public import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Borel.PointBasis
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-! # Triangularizing a Borel tangent algebra and its root-unipotent subgroup -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent
@@ -65,6 +71,7 @@ theorem torusTangentImage_le_borelTangentImage
   apply (tangent_mem_hopfQuotient_iff J d).mpr
   intro a ha
   obtain ⟨t, rfl⟩ := hd
+  simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
   change t (π a) = 0
   rw [(hker a).mpr (hJI ha), map_zero]
 
@@ -81,7 +88,7 @@ theorem torusPoint_pointBasisMatrix_upper
         (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range,
       matrixUpperGap 0 (matrixBasisConj b (affineGroupMatrixDifferential n ρ d)))
     (t : WithConv (MonoidAlgebra K M →ₐ[K] K)) :
-    matrixUpperGap 0 (pointBasisMatrix n ρ b (AlgHom.mapDomain π t)) := by
+    matrixUpperGap 0 (pointBasisMatrix n ρ b (BialgHom.mapDomain π t)) := by
   have htri : ∀ h : Derivation K (MonoidAlgebra K M)
       (Bialgebra.CounitAlgebra K (MonoidAlgebra K M) K),
       matrixUpperGap 0 (LinearMap.toMatrix b b
@@ -98,7 +105,7 @@ theorem torusPoint_pointBasisMatrix_upper
     rw [hcomp]
     exact hb _ hz
   have hp := torusMatrixPoint_upper_of_tangents_upper (π.comp ρ) b htri t
-  rw [AlgHom.mapDomain_comp] at hp
+  rw [BialgHom.mapDomain_comp] at hp
   exact hp
 
 /-- Borel root Ga points are upper triangular in a triangular basis
@@ -163,16 +170,16 @@ theorem BorelTorusUnipotentFlag.exists_pointBasisMatrix_diag_characters
         (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range,
       matrixUpperGap 0 (matrixBasisConj b (affineGroupMatrixDifferential n ρ d))) :
     ∃ χ : Fin n → M, ∀ (t : WithConv (MonoidAlgebra K M →ₐ[K] K)) (k : Fin n),
-      pointBasisMatrix n ρ b (AlgHom.mapDomain π t) k k =
+      pointBasisMatrix n ρ b (BialgHom.mapDomain π t) k k =
         t.ofConv (MonoidAlgebra.single (χ k) 1) := by
   have hup := torusPoint_pointBasisMatrix_upper I J hJI π hker n ρ b hb
   have hk : ∀ k : Fin n, ∃ χ : M, ∀ t : WithConv (MonoidAlgebra K M →ₐ[K] K),
-      pointBasisMatrix n ρ b (AlgHom.mapDomain π t) k k =
+      pointBasisMatrix n ρ b (BialgHom.mapDomain π t) k k =
         t.ofConv (MonoidAlgebra.single χ 1) := by
     intro k
     let F : MonoidAlgebra K M := π (pointBasisEntry n ρ b k k)
     have hF (t : WithConv (MonoidAlgebra K M →ₐ[K] K)) :
-        t.ofConv F = pointBasisMatrix n ρ b (AlgHom.mapDomain π t) k k := by
+        t.ofConv F = pointBasisMatrix n ρ b (BialgHom.mapDomain π t) k k := by
       rw [← pointBasisEntry_apply]
       rfl
     have hmul : ∀ s t : WithConv (MonoidAlgebra K M →ₐ[K] K),

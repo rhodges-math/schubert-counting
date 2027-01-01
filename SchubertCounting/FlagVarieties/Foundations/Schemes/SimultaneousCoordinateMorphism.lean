@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousFlagCoordinateGlue
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousFlagCoordinateGlue
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
 
 /-!
 # Global flag-scheme morphism of a coordinate RingFlag
@@ -8,6 +10,8 @@ The compatible local incidence-chart maps glue over their proved common
 principal-open cover. Every global Grassmannian projection is the intrinsic
 morphism of the corresponding original quotient step.
 -/
+
+@[expose] public section
 
 noncomputable section
 

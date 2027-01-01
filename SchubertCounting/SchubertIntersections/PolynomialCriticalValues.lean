@@ -1,8 +1,31 @@
-import SchubertCounting.PolynomialSystems.SimpleRoots
-import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.MeasureTheory.Function.Jacobian
+module
+
+public import SchubertCounting.PolynomialSystems.SimpleRoots
+public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.MeasureTheory.Function.Jacobian
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+public import Mathlib.Data.Matrix.Reflection
+public import Mathlib.GroupTheory.Complement
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+public import Mathlib.SetTheory.Cardinal.ENNReal
+public import Mathlib.Topology.Algebra.Group.Compact
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.MetricSpace.CantorScheme
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.Separation.CountableSeparatingOn
 
 /-!
 # Null critical values of complex polynomial systems
@@ -11,6 +34,8 @@ The shared formal Jacobian is the strict complex derivative. A vector in its
 kernel remains a kernel vector after restriction to real scalars, so Mathlib's
 fixed-dimensional Sard theorem applies directly, including empty coordinate spaces.
 -/
+
+@[expose] public section
 
 noncomputable section
 

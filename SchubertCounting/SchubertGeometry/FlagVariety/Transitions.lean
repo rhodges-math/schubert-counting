@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.TranslatedCharts
-import SchubertCounting.SchubertGeometry.FlagVariety.Charts
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.TranslatedCharts
+public import SchubertCounting.SchubertGeometry.FlagVariety.Charts
 
 /-!
 # Changes of opposite unipotent chart coordinates
@@ -18,6 +20,8 @@ that the two transitions are inverse and that self-transitions are identities.
 * `SchubertGeometry.flagTransition_inv`: opposite transitions are inverse.
 * `SchubertGeometry.flagOverlap_self`: the self-overlap is the whole chart.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -91,7 +95,8 @@ private theorem overlapCoordinate_mem (g h : G.points)
         (GroupActions.borelPointsMulEquiv G b : G.points)⁻¹ := by rw [he]
     _ = _ := by group
 
-private theorem overlapCoordinate_image (g h : G.points)
+/-- The overlap coordinate of a point of the `g`, `h` chart overlap lies in the `h`, `g` overlap. -/
+theorem overlapCoordinate_image (g h : G.points)
     (x : (flagOverlapVariety G g h).points) :
     GroupActions.Variety.mapPoints (flagOverlapCoordinate G g h) x ∈
       Set.range (GroupActions.Variety.mapPoints (flagOverlapInclusion G h g)) := by

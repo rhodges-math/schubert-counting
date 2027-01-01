@@ -1,14 +1,18 @@
-import SchubertCounting.GroupActions.Varieties.RootLine
-import SchubertCounting.SchubertGeometry.Deodhar.CellProjection
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTangent
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootLine
+public import SchubertCounting.SchubertGeometry.Deodhar.CellProjection
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTangent
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
 
 /-! # A fixed additive parameter on the added root
 
 Conjugating the chosen simple-root map by a Weyl representative gives a nonzero additive
 parameter on the new root line of an increasing cell extension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups TauCeti
 namespace SchubertGeometry
@@ -22,7 +26,8 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
 def rankOneGaMap : G.coordinateAlgebra →ₐc[K] SymmetricAlgebra K K :=
   (G.simpleRootMap i).comp (affineGroupConjugationBialgHom (G.weylPoint w))
 
-private theorem rankOneGa_ne_zero : gaAffineGroupTangent (rankOneGaMap G w i) ≠ 0 := by
+/-- The tangent vector of the conjugated simple-root parameter is nonzero. -/
+theorem rankOneGa_ne_zero : gaAffineGroupTangent (rankOneGaMap G w i) ≠ 0 := by
   intro hz
   rw [rankOneGaMap, gaTangent_comp_conjugation] at hz
   apply G.simpleRootMap_tangent_ne_zero i
@@ -42,7 +47,9 @@ private theorem rankOneGa_mem : gaAffineGroupTangent (rankOneGaMap G w i) ∈
     Submodule.mem_map.mpr ⟨_, G.simpleRootMap_tangent_mem i, rfl⟩
   rwa [G.weylPoint_rootWeightSpace] at hm
 
-private theorem rankOneGa_kills : ∀ b ∈ G.rootSubsetIdeal (rankOneRootSet G w i)
+/-- The tangent vector of the conjugated simple-root parameter vanishes on the Hopf ideal of the
+rank-one root subgroup. -/
+theorem rankOneGa_kills : ∀ b ∈ G.rootSubsetIdeal (rankOneRootSet G w i)
     (rankOneRoot_closed G w i hw), gaAffineGroupTangent (rankOneGaMap G w i) b = 0 := by
   apply (tangent_mem_hopfQuotient_iff _ _).mp
   change gaAffineGroupTangent (rankOneGaMap G w i) ∈

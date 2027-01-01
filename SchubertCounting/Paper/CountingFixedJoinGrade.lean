@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankDigitWeight
-import SchubertCounting.Paper.CountingPerturbGauss
-import Mathlib.RingTheory.HahnSeries.Valuation
+module
+
+public import SchubertCounting.Paper.CountingRankDigitWeight
+public import SchubertCounting.Paper.CountingPerturbGauss
+public import Mathlib.RingTheory.HahnSeries.Valuation
 
 /-! # Multidegree shifts and the one-sided change in Gauss order -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -38,11 +42,11 @@ theorem coeff_gradeScale (w : σ → ℤ) (P : MvPolynomial σ (LaurentSeries k)
   · rw [Finset.sum_eq_single_of_mem m hm]
     · rw [gradeScale_monomial, coeff_monomial, ite_eq_left rfl]
     · intro j _ hj
-      rw [gradeScale_monomial, coeff_monomial, ite_eq_right hj]
+      rw [gradeScale_monomial, coeff_monomial, ite_eq_right (Ne.symm hj)]
   · rw [notMem_support_iff.mp hm, mul_zero]
     refine Finset.sum_eq_zero fun j hj => ?_
     have hjm : j ≠ m := fun h => hm (h ▸ hj)
-    rw [gradeScale_monomial, coeff_monomial, ite_eq_right hjm]
+    rw [gradeScale_monomial, coeff_monomial, ite_eq_right (Ne.symm hjm)]
 
 /-- When the affine constant is scaled too, factor that scaling out and subtract its
 exponent from all the active variable shifts. -/

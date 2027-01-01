@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagClassification
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagClassification
 
 /-!
 # Local classifying maps of flags on arbitrary scheme bases
@@ -7,6 +9,8 @@ An affine morphism to the base pulls back the quotient-sheaf flag.
 The map to Spec R determines its scalar structure, its local classifying
 morphism, and the comparisons of quotient targets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

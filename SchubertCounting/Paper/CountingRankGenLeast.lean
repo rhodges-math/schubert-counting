@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingDigitsNakayama
-import SchubertCounting.Paper.CountingDigitsBounded
-import SchubertCounting.Paper.CountingRankOptExist
-import SchubertCounting.Paper.CountingCompletionStrictImage
-import SchubertCounting.Paper.CountingRankDigitBorder
+module
+
+public import SchubertCounting.Paper.CountingDigitsNakayama
+public import SchubertCounting.Paper.CountingDigitsBounded
+public import SchubertCounting.Paper.CountingRankOptExist
+public import SchubertCounting.Paper.CountingCompletionStrictImage
+public import SchubertCounting.Paper.CountingRankDigitBorder
 
 /-!
 # The least maximizing pair and its block splitting
@@ -23,6 +25,8 @@ variables mapped into `R_*` by every `A_f`, form maximizing pairs.
 * `OptData.exists_isLeastMaxPair`: the least maximizing pair;
 * `OptData.IsLeastMaxPair.split`: block splitting.
 -/
+
+@[expose] public section
 
 namespace Counting
 

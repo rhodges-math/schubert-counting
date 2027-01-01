@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathStable
-import SchubertCounting.Paper.CountingRankRoundBlocks
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathStable
+public import SchubertCounting.Paper.CountingRankRoundBlocks
 
 /-!
 # Observable path rows
@@ -8,6 +10,8 @@ Transposition over the opposite ring turns left path rows into right path column
 the list of matrix-unit joins. A full tuple becomes a full transposed tuple. Thus the
 observable row span, like the reachable column span, is independent of the full tuple.
 -/
+
+@[expose] public section
 
 namespace Counting
 

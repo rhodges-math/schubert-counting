@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSkewSystemsOps
-import SchubertCounting.SkewFields.HankelInverse
+module
+
+public import SchubertCounting.Paper.CountingSkewSystemsOps
+public import SchubertCounting.SkewFields.HankelInverse
 
 /-!
 # Gaussian elimination on canonical forms
@@ -20,6 +22,8 @@ canonical form. `elimLoop` repeats steps at the first admissible pivot
   Hankel rank of an inverse. So every canonical form in the elimination has polynomial dimension,
   independently of the number of preceding steps (`sizeInv_step`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilZeroRegular
-import SchubertCounting.SchubertIntersections.PluckerPencilIncidence
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilZeroRegular
+public import SchubertCounting.SchubertIntersections.PluckerPencilIncidence
 
 /-! # Finitely many exceptional values of the generic Plücker pencil
 
@@ -7,6 +9,8 @@ The generic zero member is regular, so the closed bad image on the affine
 parameter line is proper. A proper closed subset of that line has only
 finitely many complex evaluation points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

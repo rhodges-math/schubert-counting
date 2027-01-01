@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathObservable
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathObservable
 
 /-!
 # Invariant pairs invisible to the output
@@ -7,6 +9,8 @@ A source and target of the same dimension that are compatible with the coefficie
 are carried to one another by a full tensor evaluation. If the output kills the source,
 every path row kills that target.
 -/
+
+@[expose] public section
 
 namespace Counting
 

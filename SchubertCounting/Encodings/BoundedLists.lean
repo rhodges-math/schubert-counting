@@ -1,7 +1,9 @@
-import SchubertCounting.Encodings.Parse
-import SchubertCounting.LinearProgramming.Vectors.Blocks
-import Complexitylib.Classes.P.DataEncode
-import Mathlib.Data.List.GetD
+module
+
+public import SchubertCounting.Encodings.Parse
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
+public import Complexitylib.Classes.P.DataEncode
+public import Mathlib.Data.List.GetD
 
 /-!
 # Bounded natural-list parsing
@@ -9,6 +11,8 @@ import Mathlib.Data.List.GetD
 Binary entries are capped at a unary bound before any unary computation. This keeps every
 malformed or oversized numeral polynomially bounded, while valid bounded lists decode exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

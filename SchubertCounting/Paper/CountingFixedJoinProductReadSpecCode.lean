@@ -1,7 +1,11 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductTableSpec
 
 /-! # Exact packed reads for the two product joins -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -10,7 +14,8 @@ open FPLinearAlgebra Matrix
 variable (F : FieldCode)
 variable {z : List Bool} {l r hX hY N : ℕ}
 
-private def mapStoredJoinWindows {ι : Type*} {E K : Type} {h N : ℕ}
+/-- Apply a map to every entry of the stored base, individual and simultaneous join windows. -/
+def mapStoredJoinWindows {ι : Type*} {E K : Type} {h N : ℕ}
     (f : E → K) (S : StoredJoinWindows ι E N h) : StoredJoinWindows ι K N h :=
   ⟨S.base.map f, fun p => (S.individual p).map f, S.simultaneous.map f⟩
 

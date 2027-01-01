@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.Paper.CountingDifferentialSystem
+module
+
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.Paper.CountingDifferentialSystem
 
 /-!
 # Repeating a scalar solution in blocks
@@ -14,6 +16,8 @@ scalar matrices on either side (`matEntry_mul_scalar`, `matEntry_scalar_mul`), h
 chart differentials (`matEntry_chartDiff`). This is the bookkeeping behind "at a repeated
 scalar solution the differential is tensored with the identity on `Mat_h`".
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingValuedChartUniqueHead
+module
+
+public import SchubertCounting.Paper.CountingValuedChartUniqueHead
 
 /-! # Uniqueness of a distinguished chart path over a division ring -/
+
+@[expose] public section
 
 namespace Counting
 

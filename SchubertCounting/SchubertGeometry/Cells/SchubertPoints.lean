@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.Schubert
-import SchubertCounting.GroupActions.Varieties.BruhatPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Schubert
+public import SchubertCounting.GroupActions.Varieties.BruhatPoints
 
 /-! # Rational points of Schubert cells
 
 The Borel orbit description agrees with Bruhat double cosets modulo the Borel.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry
 noncomputable section

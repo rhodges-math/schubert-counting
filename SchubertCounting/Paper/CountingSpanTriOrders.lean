@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSpanUpperCompat
-import SchubertCounting.Paper.CountingSpanPermTranslate
-import SchubertCounting.Paper.CountingGenericDeodharCover
+module
+
+public import SchubertCounting.Paper.CountingSpanUpperCompat
+public import SchubertCounting.Paper.CountingSpanPermTranslate
+public import SchubertCounting.Paper.CountingGenericDeodharCover
 
 /-! # Compatibility of lifts in the triangular orders
 
@@ -8,6 +10,8 @@ Along a reduced permutation word, positivity of an upper support at the two ends
 positivity at every preceding stage. This extends the adjacent compatibility to any
 permutation whose conjugate of the upper factor is upper.
 -/
+
+@[expose] public section
 
 namespace Counting
 

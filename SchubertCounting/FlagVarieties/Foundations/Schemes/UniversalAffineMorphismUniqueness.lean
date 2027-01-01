@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineUniversalClassification
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineUniversalClassification
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
 
 /-!
 # Uniqueness of affine maps from their universal quotient
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesP
 Two affine maps over the coefficient base agree when their universal
 quotient pullbacks are isomorphic over the original labelled free source.
 -/
+
+@[expose] public section
 
 noncomputable section
 

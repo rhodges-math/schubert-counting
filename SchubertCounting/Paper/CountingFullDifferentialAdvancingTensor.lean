@@ -1,8 +1,16 @@
-import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
-import SchubertCounting.Paper.CountingFullDifferentialPivotCost
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCost
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-! # The determinant-one tensor along the advancing target rows -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

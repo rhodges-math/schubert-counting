@@ -1,8 +1,13 @@
-import Mathlib.Data.List.OfFn
-import Mathlib.RingTheory.Regular.RegularSequence
-import SchubertCounting.Paper.CountingTorusBinomialLength
+module
+
+public import Mathlib.Data.List.OfFn
+public import Mathlib.RingTheory.Regular.RegularSequence
+public import SchubertCounting.Paper.CountingTorusBinomialLength
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
 
 /-! # Regularity of the full-rank torus binomial equations -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -130,7 +135,7 @@ theorem torus_binomial_weaklyRegular (A : Matrix (Fin d) (Fin d) ℤ) (hA : A.de
   let χ := torusExponentChar t
   have hχ (i : Fin d) : χ (g i) = b i := congrFun ht i
   change IsWeaklyRegular S (List.ofFn f)
-  apply (isWeaklyRegular_iff_Fin _ _).mpr
+  apply (isWeaklyRegular_iff_fin _ _).mpr
   intro i
   have hi : i.val < d := by simpa using i.isLt
   let l : Fin d := ⟨i.val, hi⟩

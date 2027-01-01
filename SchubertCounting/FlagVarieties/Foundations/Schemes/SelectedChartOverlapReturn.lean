@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapMap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapMap
 
 /-!
 # Return maps on selected-coordinate overlaps
@@ -8,6 +10,8 @@ ambient coordinates. The regular transition presents that quotient in
 the new coordinates. Consequently its reverse determinant is a unit and
 the reverse transition recovers the original polynomial evaluation map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbEquivariant
-import SchubertCounting.Paper.CountingPerturbTaylor
-import SchubertCounting.Paper.CountingPerturbTaylorObs
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariant
+public import SchubertCounting.Paper.CountingPerturbTaylor
+public import SchubertCounting.Paper.CountingPerturbTaylorObs
 
 /-! # Observed blocks are Gauss units
 
@@ -18,6 +20,8 @@ the field `K(b)` of rational functions in the entries of `b`.
   (`det_observation_mul`), so it has Gauss value `0` when the two prefix determinants have equal
   finite values.
 -/
+
+@[expose] public section
 
 namespace Counting
 

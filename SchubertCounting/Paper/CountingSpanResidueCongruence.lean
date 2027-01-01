@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanResidueLift
+module
+
+public import SchubertCounting.Paper.CountingSpanResidueLift
 
 /-! # Evaluation preserves congruences in the completed unit ball -/
+
+@[expose] public section
 
 namespace Counting
 

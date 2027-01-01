@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingValueLatticeAnchorExpansion
-import SchubertCounting.Paper.CountingResidueAnchorMinimum
-import SchubertCounting.Paper.CountingResidueLabelCount
-import SchubertCounting.Paper.CountingResidueRecoverUnique
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeAnchorExpansion
+public import SchubertCounting.Paper.CountingResidueAnchorMinimum
+public import SchubertCounting.Paper.CountingResidueLabelCount
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
 
 /-! # Test consistency by the values of one anchored incidence output -/
+
+@[expose] public section
 
 namespace Counting
 

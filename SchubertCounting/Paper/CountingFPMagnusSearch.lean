@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPMagnusBasis
-import SchubertCounting.SkewFields.MagnusCompare
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusBasis
+public import SchubertCounting.SkewFields.MagnusCompare
 
 /-!
 # Least-degree detection in the Magnus expansion
@@ -8,6 +10,8 @@ The first row is tested on the column bases at successive positive degrees. Test
 a prefix use the row reached by that prefix. The arithmetic width is large enough to distinguish
 each nonzero coefficient from zero.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -72,7 +76,9 @@ theorem magHasS_code {g D m : ℕ} (x : List (Fin g × Bool)) (hx : x.length ≤
   let n := x.length + 1
   let W := magWidth n
   have hB : B.length ≤ n := length_colBasis_le _ _
-  rw [Bool.eq_iff_iff, magHasS, magBasisS_code x hx (by omega), magBasisSize_code _ B hB,
+  rw [Bool.eq_iff_iff, magHasS]
+  dsimp only
+  rw [magBasisS_code x hx (by omega), magBasisSize_code _ B hB,
     decide_eq_true_eq, firstIdx_lt_iff, degTest, List.any_eq_true]
   have he (i : ℕ) (hi : i < B.length) :
       magWordNZ (intDotS W n (vecStr W (padVec (magRow x p)) n)
@@ -98,7 +104,9 @@ def magFirstS (g D : ℕ) (x : List Bool) : ℕ :=
 theorem magFirstS_code {g D : ℕ} (x : List (Fin g × Bool)) (hx : x.length ≤ D) :
     magFirstS g D (wordCode g D x) =
       firstIdx (fun i => degTest x (firstRow x) (i + 1) = true) x.length := by
-  rw [magFirstS, wlenS_wordCode x hx, magFirstRow_code]
+  rw [magFirstS]
+  dsimp only
+  rw [wlenS_wordCode x hx, magFirstRow_code]
   refine firstIdx_congr fun i hi => ?_
   have h := magHasS_code x hx [] (m := i + 1) (by simp; omega)
   rw [magRow_nil] at h

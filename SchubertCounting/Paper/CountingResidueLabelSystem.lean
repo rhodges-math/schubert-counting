@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFormulaLiftData
-import SchubertCounting.Paper.CountingResidueChartEquations
-import SchubertCounting.Paper.CountingResidueScaling
+module
+
+public import SchubertCounting.Paper.CountingFormulaLiftData
+public import SchubertCounting.Paper.CountingResidueChartEquations
+public import SchubertCounting.Paper.CountingResidueScaling
 
 /-! # The normalized square system of a label over any valued field -/
+
+@[expose] public section
 
 namespace Counting
 

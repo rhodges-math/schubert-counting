@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingShearsChart
-import SchubertCounting.Paper.CountingLabelPositions
+module
+
+public import SchubertCounting.Paper.CountingShearsChart
+public import SchubertCounting.Paper.CountingLabelPositions
 
 /-!
 # The matrix `M(q)` of §2.6
@@ -15,6 +17,8 @@ orders of the positions (lexicographic, as in Definition 2.15; the columns are `
 * `mul_spaceElem_mul_apply`: `(X S Y⁻¹)_e = (M s)_e`.
 * `paramMatrix_map`: `M` commutes with ring homomorphisms (evaluation of the parameters).
 -/
+
+@[expose] public section
 
 namespace Counting
 

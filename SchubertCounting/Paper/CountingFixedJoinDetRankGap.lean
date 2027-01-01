@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinDetCorrect
-import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetCorrect
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
 
 /-! # The rank gap for the active pencil over the passive coefficient division ring -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

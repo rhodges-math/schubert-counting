@@ -1,6 +1,9 @@
-import SchubertCounting.SkewFields.MNSeriesMul
-import Mathlib.GroupTheory.FreeGroup.Reduce
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.SkewFields.MNSeriesMul
+public import Mathlib.GroupTheory.FreeGroup.Reduce
+public import Mathlib.Tactic.Group
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
 /-! # Deleting a final letter
 
@@ -17,6 +20,8 @@ deletion identity, `SkewFields.deleteLast_letter_mul`:
 where `f(w)` is the part of `f` over the free group element `w` (`SkewFields.restrictFree`),
 which lies in the central factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

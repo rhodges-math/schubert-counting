@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
 
 /-! # Lemma 4.12: pivot valuations under triangular and permutation factors -/
+
+@[expose] public section
 
 namespace Counting
 

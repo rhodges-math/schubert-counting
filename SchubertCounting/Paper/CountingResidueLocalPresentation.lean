@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-import Mathlib.RingTheory.Localization.Away.AdjoinRoot
-import SchubertCounting.Paper.CountingResidueLocalFinite
+module
+
+public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
+public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+public import SchubertCounting.Paper.CountingResidueLocalFinite
 
 /-! # A finite presentation at an isolated special-fiber point -/
+
+@[expose] public section
 
 namespace Counting
 

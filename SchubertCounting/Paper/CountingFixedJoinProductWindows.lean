@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingJoinCongruenceFinite
-import SchubertCounting.Paper.CountingLatticeFinite
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceFinite
+public import SchubertCounting.Paper.CountingLatticeFinite
 
 /-! # Product coefficient tables at the base and both kinds of constant joins -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

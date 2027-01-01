@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingProbePairCodeRun
-import SchubertCounting.Paper.CountingProbePairRunDouble
-import SchubertCounting.Paper.CountingProbePairRunInit
-import SchubertCounting.Paper.CountingProbePairRunDigits
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeRun
+public import SchubertCounting.Paper.CountingProbePairRunDouble
+public import SchubertCounting.Paper.CountingProbePairRunInit
+public import SchubertCounting.Paper.CountingProbePairRunDigits
 
 /-!
 # Tables and windows
@@ -19,6 +21,8 @@ those on tables.
 * `initWindow_eq`, `initBlock_eq`: the initial window is that of `initTable`, and the blocks are
   `pqBlock`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

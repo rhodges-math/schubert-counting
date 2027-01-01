@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptFormula
+module
+
+public import SchubertCounting.Paper.CountingRankOptFormula
 
 /-!
 # Right `𝒪`-spans of columns
@@ -12,6 +14,8 @@ ring `D`, `rSpan S` is the right `𝒪`-span of a set `S` of columns over `D((π
 * `rSpan_image_mulVec`: matrices commute with right `𝒪`-spans; `rSpan_famImg` for families;
 * `latOf_eq_rSpan`: the lattice of a basis is the right `𝒪`-span of its columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 

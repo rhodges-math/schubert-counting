@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonArithCode
+module
+
+public import SchubertCounting.Paper.CountingFPCanonArithCode
 
 /-!
 # The cancellation matrix on codes
@@ -7,6 +9,8 @@ For each signed letter, multiply the current rectangular matrix by the letter ma
 first representation on the left and that of the inverse letter of the second representation on
 the right. Add the outer product of the first terminal column and the second start row.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

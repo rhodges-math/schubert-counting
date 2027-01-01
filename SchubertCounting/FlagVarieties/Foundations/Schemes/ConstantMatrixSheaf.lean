@@ -1,8 +1,13 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChangeScalar
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChangeScalar
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Algebra.Star.Pi
 
 /-! The constant matrix action on the labelled finite free sheaf. -/
+
+@[expose] public section
 
 noncomputable section
 

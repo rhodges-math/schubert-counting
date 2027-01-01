@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
 
 /-!
 # The unipotent subgroup of a chosen Borel subgroup
@@ -17,6 +19,8 @@ the corresponding Hopf ideal.
 
 * `ReductiveGroups.ReductiveGroupData.unipotent_le_borel`: containment in the Borel subgroup.
 -/
+
+@[expose] public section
 
 noncomputable section
 

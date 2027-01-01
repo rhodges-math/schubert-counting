@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLaurentFiber
+module
+
+public import SchubertCounting.Paper.CountingResidueLaurentFiber
 
 /-! # Polynomial equation algebras under reduction of coefficients -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -14,7 +18,7 @@ noncomputable def polynomialResidue : MvPolynomial ι R →ₐ[R] MvPolynomial �
   mapAlgHom (Algebra.ofId R (ResidueField R))
 
 /-- Its kernel is the extension of the base maximal ideal. -/
-theorem polynomialResidue_ker : RingHom.ker (polynomialResidue R (ι := ι)) =
+theorem polynomialResidue_ker : RingHom.ker (polynomialResidue R (ι := ι)).toRingHom =
     specialFiberIdeal R (MvPolynomial ι R) := by
   classical
   let P := MvPolynomial ι R

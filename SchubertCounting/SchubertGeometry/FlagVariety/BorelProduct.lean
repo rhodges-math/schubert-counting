@@ -1,9 +1,12 @@
-import SchubertCounting.GroupActions.Varieties.AffineMulSmooth
-import SchubertCounting.GroupActions.Varieties.TensorMultiplication
-import SchubertCounting.GroupActions.Varieties.BorelPoints
-import SchubertCounting.GroupActions.Varieties.OppositeBorelPoints
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMulSmooth
+public import SchubertCounting.GroupActions.Varieties.TensorMultiplication
+public import SchubertCounting.GroupActions.Varieties.BorelPoints
+public import SchubertCounting.GroupActions.Varieties.OppositeBorelPoints
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-! # Smooth multiplication of opposite Borel subgroups
 
@@ -12,6 +15,8 @@ unipotent tangent complements the chosen Borel tangent. Restricted multiplicatio
 is therefore smooth in either order and is universally open. The pair formulas
 identify these morphisms on points valued in every scheme over the base field.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open GroupActions ReductiveGroups TauCeti

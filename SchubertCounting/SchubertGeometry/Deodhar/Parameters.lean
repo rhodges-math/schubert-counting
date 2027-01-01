@@ -1,16 +1,20 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
-import SchubertCounting.BruhatIntervals.Words.Subexpression
-import SchubertCounting.GroupActions.Varieties.CoordinateOpens
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
-import SchubertCounting.GroupActions.Varieties.OpenPoints
-import SchubertCounting.GroupActions.Varieties.AffineDimension
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
+public import SchubertCounting.GroupActions.Varieties.CoordinateOpens
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
+public import SchubertCounting.GroupActions.Varieties.AffineDimension
 
 /-! # Geometric Deodhar parameter varieties
 
 Omitted and decreasing positions index affine coordinates. The open subset where omitted
 coordinates are nonzero is the parameter variety, with its coordinate inclusion and dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions GroupActions.Variety BruhatIntervals
 noncomputable section
@@ -32,13 +36,15 @@ abbrev deodharIndex := ULift.{u} {position : Fin word.length //
   position ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
     negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression}
 
-private def parameterPositions : Finset (deodharIndex G expression) := by
+/-- The coordinate positions at the omitted steps of the subexpression. -/
+def parameterPositions : Finset (deodharIndex G expression) := by
   classical
   letI : Fintype (deodharIndex G expression) := Fintype.ofFinite _
   exact Finset.univ.filter (fun j : deodharIndex G expression =>
     j.down.val ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression)
 
-private def parameterPolynomial : MvPolynomial (deodharIndex G expression) K :=
+/-- The product of the coordinates at the omitted steps. -/
+def parameterPolynomial : MvPolynomial (deodharIndex G expression) K :=
   ∏ j ∈ parameterPositions G expression, MvPolynomial.X j
 
 /-- The Deodhar parameter open requires nonzero coordinates at omitted positions. -/

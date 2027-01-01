@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
 
 /-!
 # Matrix Coordinate Conjugation
 
 A change of matrix basis is a coordinate Hopf representation
 of the same original affine group, with the conjugated differential. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

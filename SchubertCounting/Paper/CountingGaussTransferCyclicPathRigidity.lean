@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicPath
-import SchubertCounting.Paper.CountingGaussTransferCyclicRigidity
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicPath
+public import SchubertCounting.Paper.CountingGaussTransferCyclicRigidity
 
 /-!
 # Rigidity for the symbolic cyclic interpolation
@@ -9,6 +11,8 @@ realization of the symbolic tensor path at each common cost. Their fixed
 primary weights and exact split block formulas verify the hypotheses of
 cyclic graph rigidity.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -29,11 +33,15 @@ local notation "RF" => FractionRing (MvPolynomial Vars F)
 local notation "AIdx" => (AllowedPos z × CIdx)
 local notation "RIdx" => (LowerPos n × CIdx)
 
-private noncomputable def symbolicLeftChart (φ : D →+* Matrix c c F) (b : CIdx → D) :
+/-- The first chart factor `shearX a z` at the symbolic split blocks of the first
+parameters. -/
+noncomputable def symbolicLeftChart (φ : D →+* Matrix c c F) (b : CIdx → D) :
     Matrix (Fin n) (Fin n) (Matrix c c RF) :=
   shearX a z (extendParams fun i => cyclicPathBlock φ b 1 (Sum.inl i : Idx))
 
-private noncomputable def symbolicRightChart (φ : D →+* Matrix c c F) (b : CIdx → D) :
+/-- The second chart factor `shearXInv a′ z` at the symbolic split blocks of the second
+parameters. -/
+noncomputable def symbolicRightChart (φ : D →+* Matrix c c F) (b : CIdx → D) :
     Matrix (Fin n) (Fin n) (Matrix c c RF) :=
   shearXInv a′ z (extendParams fun i => cyclicPathBlock φ b 1 (Sum.inr (Sum.inl i) : Idx))
 

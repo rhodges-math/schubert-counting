@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextSplitValue
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextSplitValue
 
 /-! # The determinant bound (5.30)
 
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCyclicTextSplitValue
   so `ν(det M) ≥ card c · min_{ij} ν(M_ij)`.
 * `generic_det_bound`: **(5.30)**, `ν(det(A_ij)) ≥ h min ν(A_ij) ≥ h ν(A)` for `A ∈ 𝒟(z)`.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

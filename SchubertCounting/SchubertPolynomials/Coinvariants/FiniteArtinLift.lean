@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRemainder
-import SchubertCounting.SchubertPolynomials.Basis.Finite
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRemainder
+public import SchubertCounting.SchubertPolynomials.Basis.Finite
 
 /-! # Finite-variable lifts of Artin polynomials
 
@@ -11,6 +13,8 @@ basis as its positive-indexed polynomial representatives.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

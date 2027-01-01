@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingRectDivSubst
-import SchubertCounting.Paper.CountingRectDivObstruction
-import SchubertCounting.Paper.CountingRectVanishingPoly
-import SchubertCounting.Paper.CountingRectObstruction
-import SchubertCounting.Paper.CountingCoeffPathBasisRank
+module
+
+public import SchubertCounting.Paper.CountingRectDivSubst
+public import SchubertCounting.Paper.CountingRectDivObstruction
+public import SchubertCounting.Paper.CountingRectVanishingPoly
+public import SchubertCounting.Paper.CountingRectObstruction
+public import SchubertCounting.Paper.CountingCoeffPathBasisRank
 
 /-! # The row space of a kernel matrix and its interpolants
 
@@ -19,6 +21,8 @@ interpolant `fᵢ = ∑ⱼ zⱼ L_{i,j}` ranges over `Vᵢ` (`rectDivSpaceAt`); 
 * by (7.7), evaluation on `𝒮_out` maps `V` onto the image of the map (7.21)
   `ℛ^m → E^{1×br}`, `(rᵢ) ↦ ∑ᵢ rᵢ Hᵢᵀ` (`rectDivRowOutput`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

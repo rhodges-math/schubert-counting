@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonSort
-import SchubertCounting.Paper.CountingFPCanonCoord
+module
+
+public import SchubertCounting.Paper.CountingFPCanonSort
+public import SchubertCounting.Paper.CountingFPCanonCoord
 
 /-!
 # The full canonical representation on codes
@@ -11,6 +13,8 @@ the coordinates of the derivatives at the empty word and at the words followed b
 of words `T` it is the code of the representation `Counting.CanonFP.canonX` built from the
 sorted words (`Counting.CanonFP.outS_listCode`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
-import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+public import TauCeti.Algebra.AlgebraicGroup.Representation.Embedding
+public import TauCeti.CategoryTheory.Yoneda
 
 /-!
 # Finite Type Affine Group Differential
 
 Finite-dimensional faithful tangent representations of the original
 finite-type affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpanGenericValuation
-import Mathlib.Tactic.FieldSimp
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericValuation
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Realizing rational combinations of the target values
@@ -8,6 +10,8 @@ The algebraic generic field contains all the roots needed to divide a
 coordinate value by a positive integer. Products of these scaled
 coordinates realize every member of the rational value span.
 -/
+
+@[expose] public section
 
 namespace Counting
 

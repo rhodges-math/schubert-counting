@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import SchubertCounting.BruhatIntervals.Words.Subexpression
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
-import Mathlib.Algebra.BigOperators.Group.List.Defs
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+public import Mathlib.Algebra.BigOperators.Group.List.Defs
 
 /-! # Deodhar root elements and signed prefixes
 
@@ -9,6 +11,8 @@ The root factors at omitted and decreasing positions are multiplied with the pre
 simple representatives. Moving these representatives to the right conjugates each root
 element by the representative of its preceding prefix.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry
 noncomputable section

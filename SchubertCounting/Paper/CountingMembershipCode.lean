@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFormulaMain
-import SchubertCounting.Encodings.PermutationCode
-import SchubertCounting.RelativizedClasses.WitnessCounts
+module
+
+public import SchubertCounting.Paper.CountingFormulaMain
+public import SchubertCounting.Encodings.PermutationCode
+public import SchubertCounting.RelativizedClasses.WitnessCounts
 
 /-!
 # The codes of §6.4 and Theorem 6.16 for the basis (6.18)
@@ -20,6 +22,8 @@ order, then the rows of `𝓔` in nonanchor order.
 * `ConsistencyInP`: Theorem 6.16 for the basis (6.18) on these codes.
 * `numParams_eq_length`: the parameter count is `ℓ(w)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

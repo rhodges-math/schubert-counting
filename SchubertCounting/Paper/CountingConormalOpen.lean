@@ -1,8 +1,13 @@
-import SchubertCounting.Paper.CountingConormalGeneric
-import SchubertCounting.Paper.CountingConormalProjection
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.Paper.CountingConormalGeneric
+public import SchubertCounting.Paper.CountingConormalProjection
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Polynomial
 
 /-! # An open set of frames avoiding nonzero conormal tuples -/
+
+@[expose] public section
 
 namespace Counting
 

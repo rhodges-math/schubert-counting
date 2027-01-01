@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
 
 /-! # The exact coded congruence algorithm on finite matrices -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

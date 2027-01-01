@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankStatements
-import SchubertCounting.Paper.CountingLatticeOptimizer
+module
+
+public import SchubertCounting.Paper.CountingRankStatements
+public import SchubertCounting.Paper.CountingLatticeOptimizer
 
 /-!
 # Weight changes, the optimum formula and the least maximizing pair (statements)
@@ -30,6 +32,8 @@ The data `P : OptData k r s F` are those of the lattice optimization problem:
 `V_l = ∑_{i,j} K_{ij} R_l`, `R_{l+1} = R_0 + ∑_f A_f V_l`, and contains every
   `(V_l, R_l)`; and the lattices split over blocks on which the `A_f` are supported.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -114,7 +118,8 @@ def kronId {α : Type*} [Zero α] {n h : ℕ} (G : Matrix (Fin n) (Fin n) α) :
     Matrix (Fin n × Fin h) (Fin n × Fin h) α := fun p q => if p.2 = q.2 then G p.1 q.1 else 0
 
 /-- The extension of a set of columns to `𝔻_K((π))`: the right `𝒪_K`-span of its image. -/
-def extendSet (K : Type*) [Field K] [Algebra k K] (V : Set (Fin s → Laur (SkewD k r))) :
+noncomputable def extendSet (K : Type*) [Field K] [Algebra k K]
+    (V : Set (Fin s → Laur (SkewD k r))) :
     Set (Fin s → Laur (SkewD K r)) :=
   rSpan ((fun x => fun i => extendL K r (x i)) '' V)
 

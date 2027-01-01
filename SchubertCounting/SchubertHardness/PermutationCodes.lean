@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertHardness.VerifierEncoding
-import SchubertCounting.SchubertIntersections.Coefficient
-import SchubertCounting.Encodings.PermutationCodeCorrectness
-import SchubertCounting.Encodings.PermutationCodeValidation
+module
+
+public import SchubertCounting.SchubertHardness.VerifierEncoding
+public import SchubertCounting.SchubertIntersections.Coefficient
+public import SchubertCounting.Encodings.PermutationCodeCorrectness
+public import SchubertCounting.Encodings.PermutationCodeValidation
 
 /-! # Every permutation triple has its prescribed input code
 
@@ -9,6 +11,8 @@ Canonical binary list encoding recovers the rank and every permutation value.
 The coefficient of the parsed triple is therefore the original coefficient,
 including degree-incompatible inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

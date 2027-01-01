@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingOmissionReflections
-import SchubertCounting.Paper.CountingThreeMatrixIdentity
-import SchubertCounting.Paper.CountingSpanChartForm
-import SchubertCounting.Paper.CountingSpanUpperCompat
+module
+
+public import SchubertCounting.Paper.CountingOmissionReflections
+public import SchubertCounting.Paper.CountingThreeMatrixIdentity
+public import SchubertCounting.Paper.CountingSpanChartForm
+public import SchubertCounting.Paper.CountingSpanUpperCompat
 
 /-! # Column exchanges along a word over a valued division ring
 
@@ -12,6 +14,8 @@ identity-order pivot valuations at the end, obtained from those at the start by 
 reflections `R_{ν(q_j)}` at the omitted letters. The sum of the identity-order edge
 contributions is the pairing of the omission values with the second increments.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Dimension
-import SchubertCounting.GroupActions.Varieties.AffineVariety
-import Mathlib.RingTheory.KrullDimension.Polynomial
+module
+
+public import SchubertCounting.GroupActions.Varieties.Dimension
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 /-! # Dimensions of affine varieties and affine spaces
 
@@ -12,6 +14,8 @@ Affine space with finitely many coordinates has dimension the number of its coor
 * `GroupActions.dim_affineVariety`: dimension of the spectrum of a coordinate ring.
 * `GroupActions.dim_affineSpaceVariety`: dimension of affine space.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

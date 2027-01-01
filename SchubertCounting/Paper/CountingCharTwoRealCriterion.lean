@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCharTwoRealRows
-import SchubertCounting.Paper.CountingCharTwoGeometry
-import SchubertCounting.Paper.CountingLabelCostSpan
+module
+
+public import SchubertCounting.Paper.CountingCharTwoRealRows
+public import SchubertCounting.Paper.CountingCharTwoGeometry
+public import SchubertCounting.Paper.CountingLabelCostSpan
 
 /-! # Equivalence of the scalar test and the real Cramer criterion -/
+
+@[expose] public section
 
 namespace Counting
 

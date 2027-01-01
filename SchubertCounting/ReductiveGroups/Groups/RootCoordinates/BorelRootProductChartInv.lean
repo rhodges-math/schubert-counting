@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChart
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedPointClosure
-import TauCeti.RingTheory.FiniteType.PointSeparation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChart
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedPointClosure
+public import TauCeti.RingTheory.FiniteType.PointSeparation
 
 /-!
 # Borel Root Product Chart Inverse
@@ -9,6 +11,8 @@ The ordered Ga product quotient coordinate is an algebra
 isomorphism from the original Ga-only closed subgroup coordinate quotient
 onto a polynomial algebra, whenever its logarithm pullback is realized by
 a polynomial automorphism. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -21,12 +25,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   {κ : Type v}
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 private theorem borelRootUnipotentQuotient_isReduced
     (J : HopfIdeal K B) (π : B →ₐc[K] MonoidAlgebra K M)

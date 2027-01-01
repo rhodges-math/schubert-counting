@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSquareTestPencil
-import SchubertCounting.Paper.CountingFoldedPadded
+module
+
+public import SchubertCounting.Paper.CountingSquareTestPencil
+public import SchubertCounting.Paper.CountingFoldedPadded
 
 /-! # The cyclic deformation and its Frobenius relation ((7.26), (7.29))
 
@@ -18,6 +20,8 @@ the conjugate `M = V_α Y V_α⁻¹` (`foldedConjugate`) therefore satisfies `J_
   `cycSquare_frobenius_at` and `cycSquare_frobenius_frac` are (7.29) after these maps, and
   `cycSquare_at` identifies `A_sq(x)` with `∑_i A_i ⊗ Q_i(x)` for `Q_i(x)` over `M`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

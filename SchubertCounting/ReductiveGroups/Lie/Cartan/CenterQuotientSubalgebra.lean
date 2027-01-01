@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientRootSpaces
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientRootSpaces
 
 /-!
 # Center Quotient Subalgebra
 
 Membership and root-space containment are faithfully detected in the
 center quotient for subalgebras containing the original Cartan. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

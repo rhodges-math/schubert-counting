@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapLift
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapLift
 
 /-! # The two full-flag determinant overlap rings are isomorphic -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

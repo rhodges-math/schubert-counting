@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.PointDifferentials
-import SchubertCounting.GroupActions.Varieties.PointCoefficients
-import Mathlib.RingTheory.Jacobson.Ring
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDifferentials
+public import SchubertCounting.GroupActions.Varieties.PointCoefficients
+public import Mathlib.RingTheory.Jacobson.Ring
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-! # Differential criteria at rational points
 
@@ -14,6 +16,8 @@ precomposition of derivations valued at rational points.
 * `GroupActions.smooth_of_surjective_rationalDerivs`: rational tangent maps detect smoothness.
 * `GroupActions.etale_of_bijective_rationalDerivs`: rational tangent maps detect etaleness.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

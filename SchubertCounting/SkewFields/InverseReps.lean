@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseMain
+module
+
+public import SchubertCounting.SkewFields.InverseMain
 
 /-! # Elementary representations
 
@@ -9,6 +11,8 @@ import SchubertCounting.SkewFields.InverseMain
 
 All of them preserve or have positive cycles.
 -/
+
+@[expose] public section
 
 noncomputable section
 

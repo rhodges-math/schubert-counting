@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinProductWindows
-import SchubertCounting.Paper.CountingJoinCongruenceBlocked
-import SchubertCounting.Paper.CountingFixedJoinOrderReadSpec
-import SchubertCounting.Paper.CountingFixedJoinSignedCosts
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductWindows
+public import SchubertCounting.Paper.CountingJoinCongruenceBlocked
+public import SchubertCounting.Paper.CountingFixedJoinOrderReadSpec
+public import SchubertCounting.Paper.CountingFixedJoinSignedCosts
 
 /-! # The coefficient solves for the two lists of a tensor pencil -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -15,11 +19,13 @@ section Target
 
 variable {β : Type*} [DecidableEq β] {h q : ℕ}
 
-private def joinDomainIndex (eβ : Fin q ≃ β) :
+/-- Row-major enumeration of `(Fin h × β) × Fin N`, through `eβ` on the middle factor. -/
+def joinDomainIndex (eβ : Fin q ≃ β) :
     Fin ((h * q) * N) ≃ (Fin h × β) × Fin N :=
   coefficientProductIndex (coefficientProductIndex (Equiv.refl _) eβ) (Equiv.refl _)
 
-private def joinRangeIndex (eβ : Fin q ≃ β) : Fin (q * N) ≃ β × Fin N :=
+/-- Row-major enumeration of `β × Fin N`, through `eβ` on the first factor. -/
+def joinRangeIndex (eβ : Fin q ≃ β) : Fin (q * N) ≃ β × Fin N :=
   coefficientProductIndex eβ (Equiv.refl _)
 
 /-- The finite congruence has a solution, and every solution gives the specified readback. -/

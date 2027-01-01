@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanAdjRows
+module
+
+public import SchubertCounting.Paper.CountingSpanAdjRows
 
 /-! # The two pivot values at an adjacent exchange -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankDigitWeight
-import Mathlib.LinearAlgebra.Matrix.Adjugate
-import Mathlib.LinearAlgebra.Matrix.MvPolynomial
+module
+
+public import SchubertCounting.Paper.CountingRankDigitWeight
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 
 /-!
 # Group degrees of polynomials in generic matrices (for the weight-change bounds)
@@ -18,6 +20,8 @@ first matrix `U_i` by an independent scalar indeterminate `λ_i`, `grpDeg i m` i
 * `nearDeg_det_genPoly`, `nearDeg_adj_genPoly`, `nearDeg_genDelta`: the determinant and the
   adjugate of a generic matrix and `Δ = ∏_i det X_i` are homogeneous of the expected degrees.
 -/
+
+@[expose] public section
 
 namespace Counting
 

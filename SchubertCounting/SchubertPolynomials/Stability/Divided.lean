@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Stability.Extraction
-import SchubertCounting.SchubertPolynomials.Stability.Simple
-import SchubertCounting.Permutations.Statistics.AdjacentLength
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Extraction
+public import SchubertCounting.SchubertPolynomials.Stability.Simple
+public import SchubertCounting.Permutations.Statistics.AdjacentLength
 
 /-! # Adjacent divided differences of Schubert polynomials
 
@@ -14,6 +16,8 @@ its right adjacent swap at a descent, and to zero at an ascent.
 Complementary relative lengths and the nil-Coxeter composition rule prove both
 cases directly from the inverse-relative-longest construction over any commutative ring.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

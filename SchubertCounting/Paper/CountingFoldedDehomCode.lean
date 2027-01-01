@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedConjugateCode
-import SchubertCounting.Paper.CountingFoldedDehomogenize
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingFoldedConjugateCode
+public import SchubertCounting.Paper.CountingFoldedDehomogenize
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-! # Coded dehomogenization of the fixed affine tuple -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -10,7 +14,8 @@ open Complexity LinearProgramming FPLinearAlgebra Matrix
 
 variable (F : FieldCode)
 
-private def foldedFirstCode (z H : List Bool) (n : ℕ) : List Bool :=
+/-- The row-major code of the first matrix `Y_0` of a coded substitution of size `n`. -/
+def foldedFirstCode (z H : List Bool) (n : ℕ) : List Bool :=
   foldedMatrixCode n n fun i j => FPNormRank.ryS F z H n 0 i j
 
 private theorem foldedFirstCode_FP {Z H : List Bool → List Bool} {N : List Bool → ℕ}

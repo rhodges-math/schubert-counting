@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep3Recover
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Recover
 
 /-! # Example 8.14: recovering the products from the probe tuple
 
@@ -21,6 +23,8 @@ The pencil in one variable of size `a = 2` with `A_0 = 0` and
 The text computes `A(𝖦)⁻¹_{1,2} = 𝖦_1⁻¹` over the centre of `𝔅(𝖦)`; the same computation is
 carried out here at the tuples `T` and `S` over `K`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

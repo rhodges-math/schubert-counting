@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinOneDigitProfile
-import SchubertCounting.Paper.CountingFixedJoinProductYOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinOneDigitProfile
+public import SchubertCounting.Paper.CountingFixedJoinProductYOrder
 
 /-! # First-list functional comparisons over the passive coefficient division ring -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

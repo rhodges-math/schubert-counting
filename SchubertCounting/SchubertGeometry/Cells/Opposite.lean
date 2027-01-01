@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.SchubertClosure
-import SchubertCounting.GroupActions.Varieties.OppositeBorelPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.SchubertClosure
+public import SchubertCounting.GroupActions.Varieties.OppositeBorelPoints
 
 /-! # Opposite Schubert cells and varieties
 
 Opposite Borel orbits and their reduced closures define the opposite Schubert strata.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open scoped CategoryTheory.MonObj

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPSkewElimS
-import SchubertCounting.Paper.CountingFPSkewElim
+module
+
+public import SchubertCounting.Paper.CountingFPSkewElimS
+public import SchubertCounting.Paper.CountingFPSkewElim
 
 /-!
 # Correctness of elimination on codes
@@ -13,6 +15,8 @@ of the entries, of the pivot inverse and of the products met stay within the cod
 (`Counting.SkewFP.CanonOps.stepS_rel`); so a phase on codes represents a phase on series
 (`Counting.SkewFP.CanonOps.runS_rel`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

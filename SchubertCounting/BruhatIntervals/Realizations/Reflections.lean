@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Realizations.Inversions
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Inversions
 
 /-!
 # Positive roots and reflections
@@ -29,6 +31,8 @@ The length criterion is proved using reduced inversion sequences.
   Section 4.4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals.Realization
 
 variable {Index W V : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -45,10 +49,12 @@ theorem action_conjugate_simple (w : W) (i : Index) (y : V) :
     have h := realization.action_form w (realization.simpleRoot i) (realization.action (w⁻¹) y)
     rw [realization.action_action_inv] at h
     exact h.symm
-  rw [map_mul, map_mul, LinearEquiv.mul_apply, LinearEquiv.mul_apply,
+  rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp,
     realization.action_simple, map_sub, map_smul, realization.action_action_inv, hpair]
 
-private theorem exists_reflection_action {x : V} (hx : x ∈ realization.roots) :
+/-- Every root `x` is the root of a reflection `t` of the Coxeter system, which acts by
+`y ↦ y - (2 * form x y) • x`. -/
+theorem exists_reflection_action {x : V} (hx : x ∈ realization.roots) :
     ∃ t : W, cs.IsReflection t ∧
       ∀ y : V, realization.action t y = y - (2 * realization.form x y) • x := by
   obtain ⟨w, i, rfl⟩ := hx

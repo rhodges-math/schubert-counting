@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSpecialize
-import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSpecialize
+public import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
 
 /-! # Integrality agrees between the split passive model and the final tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

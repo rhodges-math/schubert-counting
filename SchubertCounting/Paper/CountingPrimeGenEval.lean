@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankDigitSecondExpr
+module
+
+public import SchubertCounting.Paper.CountingRankDigitSecondExpr
 
 /-!
 # Values of the second pencil at generic first matrices
@@ -10,6 +12,8 @@ size `ℓ` over `K` (the letters `U_i ↦ π^{a_i} X_i` of the evaluation at gen
 `Counting.eval_secondExpr_genK`). This is the matrix whose determinant is compared with the
 product bounds in the test at one prime.
 -/
+
+@[expose] public section
 
 namespace Counting
 

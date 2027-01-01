@@ -1,6 +1,17 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.Algebra.Category.Ring.LinearAlgebra
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 
 /-!
 # The affine closed incidence chart for a complete flag
@@ -10,6 +21,8 @@ equations is a closed subscheme of the joint affine parameter
 space. The quotient ring carries the original nested selected-chart
 kernels, with the zero and full endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

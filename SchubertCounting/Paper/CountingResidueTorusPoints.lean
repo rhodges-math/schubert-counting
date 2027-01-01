@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLaurentFiber
+module
+
+public import SchubertCounting.Paper.CountingResidueLaurentFiber
 
 /-! # Points of the Laurent chart and its equation algebras -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -19,8 +23,8 @@ theorem polynomialToLaurentTorus_isLocalization :
   let _ : Algebra (MvPolynomial ι R) A := (polynomialToLaurent R).toRingHom.toAlgebra
   let _ : Algebra (MvPolynomial ι R) B := (polynomialToLaurentTorus R).toRingHom.toAlgebra
   let e : A ≃ₐ[MvPolynomial ι R] B :=
-    { __ := AddMonoidAlgebra.toMultiplicativeAlgEquiv R R (ι → ℤ)
-      commutes' := fun _ => rfl }
+    AlgEquiv.ofCommutes (AddMonoidAlgebra.toMultiplicativeAlgEquiv R R (ι → ℤ)).toRingEquiv
+      fun _ => rfl
   let _ := polynomialToLaurent_isLocalization (ι := ι) R
   exact IsLocalization.isLocalization_of_algEquiv _ e
 
@@ -97,7 +101,7 @@ noncomputable def laurentEquationPointsEquiv {d : ℕ} (f : Fin d → MvPolynomi
       change F (f i) ∈ List.ofFn (F ∘ f)
       exact List.mem_ofFn.mpr ⟨i, rfl⟩
     rw [Ideal.Quotient.eq_zero_iff_mem.mpr hi, map_zero]⟩
-  let hZero (x : Y) : I ≤ RingHom.ker (e.symm x.val) := by
+  let hZero (x : Y) : I ≤ RingHom.ker (e.symm x.val : L →+* S) := by
     apply Ideal.span_le.mpr
     intro y hy
     change y ∈ List.ofFn (F ∘ f) at hy

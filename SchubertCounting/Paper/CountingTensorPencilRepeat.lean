@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTensorPencilFull
+module
+
+public import SchubertCounting.Paper.CountingTensorPencilFull
 
 /-! # Repeating tensor factors
 
@@ -6,6 +8,8 @@ Repeating each factor by an identity produces an ordinary direct sum after a
 permutation of indices. Thus one full tensor point yields full generic points
 at every componentwise multiple of its two sizes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

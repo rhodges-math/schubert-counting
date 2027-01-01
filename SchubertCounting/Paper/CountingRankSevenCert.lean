@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMinorCancellationConsistency
-import SchubertCounting.Paper.CountingFormula
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationConsistency
+public import SchubertCounting.Paper.CountingFormula
 
 /-!
 # Consistency of a label from a monomial incidence matrix
@@ -12,6 +14,8 @@ becomes the finite test that `R_p < R_a` for every anchor `a ≠ a(p)` with `C_{
 `isConsistent_of_monomialCert` proves consistency from this test, with `C` given by an integral
 matrix `N` and a nonzero scalar `δ` such that `M N = δ C` on the anchor rows.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

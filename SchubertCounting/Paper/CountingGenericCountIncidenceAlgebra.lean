@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGenericCountIncidence
-import SchubertCounting.Paper.CountingIndependenceMap
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.FiniteType
+module
+
+public import SchubertCounting.Paper.CountingGenericCountIncidence
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.FiniteType
 
 /-! # The affine scheme of tuples of distinct normalized intersection flags -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.AllocationSlots
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
+public import Mathlib.Data.Fintype.BigOperators
 
 /-! # Indegree-constrained orientations of labelled edges
 
 An edge direction chooses one of its two endpoints as its head. Distinct parallel edges retain
 separate labels, and the indegree is the number of labelled edges choosing a vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 

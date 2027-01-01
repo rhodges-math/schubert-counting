@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockInsertion
+module
+
+public import SchubertCounting.Paper.CountingBlockInsertion
 
 /-! # The insertion word of an opposite block sum -/
+
+@[expose] public section
 
 namespace Counting
 

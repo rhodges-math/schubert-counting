@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathPointCode
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointCode
 
 /-!
 # Numeric affine slots and borders
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathPointCode
 Path factor writers use numeric letter slots and flattened state indices. These
 formulas identify each constant or signed slot and the two ends of a system.
 -/
+
+@[expose] public section
 
 namespace Counting
 

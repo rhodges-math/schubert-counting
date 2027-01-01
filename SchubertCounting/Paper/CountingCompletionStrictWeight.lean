@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCompletionStrictPair
-import SchubertCounting.Paper.CountingCompletionStrictField
-import SchubertCounting.Paper.CountingCompletionStrictPhiEval
-import SchubertCounting.Paper.CountingDigitsStrictUnique
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictPair
+public import SchubertCounting.Paper.CountingCompletionStrictField
+public import SchubertCounting.Paper.CountingCompletionStrictPhiEval
+public import SchubertCounting.Paper.CountingDigitsStrictUnique
 
 /-!
 # The strictly normalized basis of the least pair is defined over `𝔻`
@@ -14,6 +16,8 @@ fixes the extension of `W`, so by uniqueness of strictly normalized bases it fix
 `ρ_a(w) = t` (`strict_coeff_weight`). Then `L°_{ij} = ∑_t π^t f_t` with `f_t ∈ 𝔻` homogeneous of
 weight `t`, which is the image under `φ_a` of `∑_t f_t`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

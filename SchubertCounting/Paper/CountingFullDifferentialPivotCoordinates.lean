@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialAdvancingCorners
-import SchubertCounting.Paper.CountingFullDifferentialCornerJacobian
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialAdvancingCorners
+public import SchubertCounting.Paper.CountingFullDifferentialCornerJacobian
 
 /-! # The target logarithmic tensor in the paper's corner-pivot coordinates -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -84,7 +88,9 @@ noncomputable def strictLowerReversalEquiv (n : ℕ) :
       have hcv : c.val = j.val - 1 - t.val := rfl
       omega)
 
-private def diagonalStrictLowerEquiv (n : ℕ) :
+/-- The lower positions are the diagonal positions, indexed by their rows, together with
+the strictly lower positions. -/
+def diagonalStrictLowerEquiv (n : ℕ) :
     (Fin n ⊕ {e : LowerPos n // e.col < e.row}) ≃ LowerPos n where
   toFun := Sum.elim insertionDiagPos Subtype.val
   invFun := fun e => if h : e.col < e.row then Sum.inr ⟨e, h⟩ else Sum.inl e.row

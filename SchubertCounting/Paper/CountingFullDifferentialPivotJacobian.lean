@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogJacobian
-import SchubertCounting.Paper.CountingFullDifferentialIntegral
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogJacobian
+public import SchubertCounting.Paper.CountingFullDifferentialIntegral
 
 /-! # Integral triangular logarithmic change to a sequence of corner pivots -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

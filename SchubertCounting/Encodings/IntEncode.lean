@@ -1,14 +1,20 @@
-import SchubertCounting.Encodings.Parse
-import SchubertCounting.Encodings.Instances
-import Mathlib.Data.List.GetD
-import Mathlib.Data.Nat.Bitwise
-import SchubertCounting.LinearProgramming.Words.Add
+module
+
+public import SchubertCounting.Encodings.Parse
+public import SchubertCounting.Encodings.Instances
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.Nat.Bitwise
+public import SchubertCounting.LinearProgramming.Words.Add
+public import Batteries.Data.Nat.Bitwise
+public import Init.Data.Nat.Bitwise.Basic
 
 /-!
 # Binary word operations
 
 The operations compute binary sizes and complement bitstrings in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

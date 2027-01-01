@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriEventOrder
+module
+
+public import SchubertCounting.SchubertHardness.PieriEventOrder
 
 /-! # Numbering the single-cycle Pieri positions
 
 The increasing enumeration of the event keys is the position scan of Section 2.2. Job marks,
 site cuts and the appended cuts are selected from this one numbering.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -17,13 +21,15 @@ open scoped Classical
 def pieriKeyRange {m : ℕ} (a : AllocationIntervals m) : Finset ℕ :=
   Finset.univ.image (pieriEventKey a)
 
-private theorem card_pieriKeyRange {m : ℕ} (a : AllocationIntervals m) :
+/-- The construction has exactly `pieriRank m` position keys. -/
+theorem card_pieriKeyRange {m : ℕ} (a : AllocationIntervals m) :
     (pieriKeyRange a).card = pieriRank m := by
   rw [pieriKeyRange, Finset.card_image_of_injective _ (pieriEventKey_injective a),
     Finset.card_univ]
   exact (Fintype.card_congr (pieriEventValues m)).trans (Fintype.card_fin _)
 
-private def eventKeyRangeEquiv {m : ℕ} (a : AllocationIntervals m) :
+/-- Events of the construction correspond bijectively to their position keys. -/
+def eventKeyRangeEquiv {m : ℕ} (a : AllocationIntervals m) :
     PieriEvent m ≃ ↥(pieriKeyRange a) :=
   Equiv.ofBijective
     (fun event => ⟨pieriEventKey a event, Finset.mem_image.mpr

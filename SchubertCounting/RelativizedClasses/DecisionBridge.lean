@@ -1,5 +1,7 @@
-import Complexitylib.Classes.P
-import SchubertCounting.RelativizedClasses.DecisionMachine
+module
+
+public import Complexitylib.Classes.P
+public import SchubertCounting.RelativizedClasses.DecisionMachine
 
 /-!
 # Boolean outputs and deterministic decision
@@ -8,13 +10,15 @@ A machine computing a single Boolean output already decides the corresponding la
 Conversely, normalizing a deterministic decider's output computes its Boolean characteristic flag.
 -/
 
+@[expose] public section
+
 namespace RelativizedClasses
 
 open Complexity
 open scoped Classical
 
 /-- A polynomial-time Boolean flag decides its language in the machine class `P`. -/
-theorem mem_P_of_fpPred {language : Language} (h : FPPred language) : language ∈ P := by
+theorem mem_P_of_fpPred {language : Language} (h : FPPred (· ∈ language)) : language ∈ P := by
   obtain ⟨verdict, hflag, hcorrect⟩ := h
   obtain ⟨degree, tapes, machine, time, htime, hpoly⟩ := hflag
   refine Set.mem_iUnion.mpr ⟨degree, ?_⟩
@@ -34,10 +38,11 @@ theorem mem_P_of_fpPred {language : Language} (h : FPPred language) : language �
     simpa [Γ.ofBool, hfalse] using hfirst
 
 /-- Every language in the machine class `P` has a polynomial-time Boolean flag. -/
-theorem fpPred_of_mem_P {language : Language} (h : language ∈ P) : FPPred language := by
+theorem fpPred_of_mem_P {language : Language} (h : language ∈ P) :
+    FPPred (· ∈ language) := by
   obtain ⟨degree, hdegree⟩ := Set.mem_iUnion.mp h
   obtain ⟨tapes, machine, time, hdecides, hpoly⟩ := hdegree
-  refine ⟨(fun x => decide (x ∈ language)), ?_, fun x => by simp; rfl⟩
+  refine ⟨(fun x => decide (x ∈ language)), ?_, fun x => by simp⟩
   exact ⟨degree, tapes, decisionFlagMachine machine, (fun m => 2 * time m + 5),
     decisionFlagMachine_computes machine hdecides,
     BigO.add (BigO.const_mul_left 2 hpoly) (BigO.const_le_pow 5 degree)⟩

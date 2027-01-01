@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.MatrixCNFGates
-import SchubertCounting.Permanents.CountingCookLevinEmit
-import SchubertCounting.Permanents.ValiantFormulaFields
+module
+
+public import SchubertCounting.Permanents.MatrixCNFGates
+public import SchubertCounting.Permanents.CountingCookLevinEmit
+public import SchubertCounting.Permanents.ValiantFormulaFields
 
 /-! # Polynomial-time emission of Boolean clauses
 
 Signs are one-bit outputs and variable positions have unary budgets. The same emitter writes
 the matching constraints and the fixed-size clauses for an OR gate.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

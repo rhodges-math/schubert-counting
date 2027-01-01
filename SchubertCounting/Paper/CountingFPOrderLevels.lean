@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOrderWeight
-import SchubertCounting.Paper.CountingFPSkewElimSpec
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPOrderWeight
+public import SchubertCounting.Paper.CountingFPSkewElimSpec
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Start, transition and terminal coefficients at each level
@@ -8,6 +10,8 @@ import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 Each coefficient in the leveled system is read from the canonical form. Comparing the
 primary values and the level indices determines whether it contributes.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -60,7 +64,9 @@ theorem layerTermS_eq (i : Fin X.dim) (s d : Fin (L + 1))
     (hfit : Fits W ((d.val : ℤ) - ((s.val : ℤ) + (wordPot a X.words i - m)))) :
     layerTermS F z W g D (vecStr W (padVec a) g) (canonCode F z g D X) (word W m) i s d =
       F.enc z (-((layerSys a X.words X.rep.start X.rep.term X.rep.trans m L).B (i, s) d)) := by
-  rw [layerTermS, canonWeightS_code a X hX i (hw i), wsub_word, wadd_word, wsub_word,
+  rw [layerTermS]
+  dsimp only
+  rw [canonWeightS_code a X hX i (hw i), wsub_word, wadd_word, wsub_word,
     entAt_term X hX (i.2.trans_le hX), padVec, dite_eq_left i.2, F.negC_enc]
   have ht : magWordNZ (word W ((d.val : ℤ) - ((s.val : ℤ) + (wordPot a X.words i - m)))) = true ↔
       (d.val : ℤ) ≠ (s.val : ℤ) + (wordPot a X.words i - m) := by
@@ -85,7 +91,9 @@ theorem layerTransS_eq (l : Fin g × Bool) (i j : Fin X.dim) (s t : Fin (L + 1))
   rw [h₁, h₂, h₃, padTrans, dite_eq_left hl, letOf_letIdx, padMat, dite_eq_left ⟨i.2, j.2⟩]
     at hread
   simp only [Fin.eta] at hread
-  rw [layerTransS, canonWeightS_code a X hX i (hw i), canonWeightS_code a X hX j (hw j),
+  rw [layerTransS]
+  dsimp only
+  rw [canonWeightS_code a X hX i (hw i), canonWeightS_code a X hX j (hw j),
     letterWeightS_code a hl, letOf_letIdx, wadd_word, wsub_word, wsub_word, wsub_word, hread,
     F.negC_enc]
   have ht : magWordNZ (word W (loss a (wordPot a X.words) i l j - ((t.val : ℤ) - s.val))) =

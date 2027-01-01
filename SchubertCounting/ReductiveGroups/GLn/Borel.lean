@@ -1,9 +1,32 @@
-import SchubertCounting.ReductiveGroups.GLn.Points
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularQuotient
-import SchubertCounting.ReductiveGroups.GLn.SolvableOvergroup
-import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
-import TauCeti.Algebra.AlgebraicGroup.Smooth.AlgebraicallyClosed
-import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.Points
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularQuotient
+public import SchubertCounting.ReductiveGroups.GLn.SolvableOvergroup
+public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
+public import TauCeti.Algebra.AlgebraicGroup.Smooth.PerfectField
+public import TauCeti.Algebra.AlgebraicGroup.GeometricallyReduced.CommHopfAlgCat
+public import TauCeti.Algebra.AlgebraicGroup.Connected.AlgebraicallyClosed
+public import Mathlib.Data.Nat.Dist
+public import Mathlib.GroupTheory.Commutator.Finite
+public import Mathlib.GroupTheory.IndexNormal
+public import Mathlib.GroupTheory.Perm.Cycle.PossibleTypes
+public import Mathlib.GroupTheory.QuotientGroup.Simple
+public import Mathlib.Tactic.NthRewrite
+public import TauCeti.Combinatorics.Enumerative.Partition.Basic
+public import TauCeti.Data.Multiset.Replicate
+public import TauCeti.Data.Nat.Pow
+public import TauCeti.GroupTheory.Index.Two
+public import TauCeti.GroupTheory.Perm.Cycle.Colouring
+public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+public import TauCeti.GroupTheory.Perm.ProdCongr
+public import TauCeti.GroupTheory.QuotientGroup.Index
+public import TauCeti.Order.MinMax
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.BaseChange
+import all TauCeti.Algebra.AlgebraicGroup.FiniteType.BaseChange
+import all TauCeti.Algebra.AlgebraicGroup.Borel.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Solvable.Basic
 
 /-!
 # The upper-triangular subgroup is a Borel subgroup of `GL_n`
@@ -35,6 +58,8 @@ algebraically
 * T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §6.2.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups.GLn
 
@@ -49,11 +74,11 @@ variable (L : Type u) [Field L] [IsAlgClosed L] (n : ℕ)
 
 /-- The upper-triangular subgroup is smooth, connected and solvable. -/
 theorem upperTriangular_isBorelCandidate :
-    HopfIdeal.IsBorelCandidate L (finiteTypeCoordinateHopfAlgebra L n)
+    HopfIdeal.IsBorelCandidate L (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n))
       (upperTriangularIdeal L n) := by
   let _ := isDomain_upperTriangularQuotient L n
   refine HopfIdeal.IsBorelCandidate.mk ?_ ?_ ?_
-  · apply (smoothCommHopfAlgProperty_iff_isReduced_of_isAlgClosed L _).mpr
+  · apply (smoothCommHopfAlgProperty_iff_isReduced_of_perfectField L _).mpr
     change IsReduced (coordinateHopfAlgebra L n ⧸ (upperTriangularIdeal L n).toIdeal)
     infer_instance
   · apply (geometricallyConnectedCommHopfAlgProperty_iff_connectedSpace L _).mpr
@@ -70,7 +95,8 @@ theorem upperTriangular_isBorelCandidate :
 /-- Every smooth, connected, solvable closed subgroup containing the upper-triangular subgroup
 equals it. -/
 theorem upperTriangular_le_of_isBorelCandidate (Q : HopfIdeal L (coordinateHopfAlgebra L n))
-    (hQ : HopfIdeal.IsBorelCandidate L (finiteTypeCoordinateHopfAlgebra L n) Q)
+    (hQ : HopfIdeal.IsBorelCandidate L
+      (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n)) Q)
     (hle : Q ≤ upperTriangularIdeal L n) : upperTriangularIdeal L n ≤ Q := by
   let F := AlgebraicClosure L
   have hsolv : Group.IsSolvable
@@ -83,7 +109,7 @@ theorem upperTriangular_le_of_isBorelCandidate (Q : HopfIdeal L (coordinateHopfA
   obtain ⟨c, hc0, hc⟩ := exists_sq_ne_one (F := F)
   have hS := le_upperTriangularGroup_of_isSolvable (matrixPoints Q F) hUT hc0 hc
   have hred : IsReduced (coordinateHopfAlgebra L n ⧸ Q.toIdeal) :=
-    (smoothCommHopfAlgProperty_iff_isReduced_of_isAlgClosed L _).mp hQ.smooth
+    (smoothCommHopfAlgProperty_iff_isReduced_of_perfectField L _).mp hQ.smooth
   have hrad : Q.toIdeal.IsRadical := (Ideal.isRadical_iff_quotient_reduced _).mpr hred
   intro x hx
   rw [← HopfIdeal.mem_toIdeal]
@@ -99,7 +125,7 @@ theorem upperTriangular_le_of_isBorelCandidate (Q : HopfIdeal L (coordinateHopfA
 /-- **The upper-triangular subgroup of `GL_n` is a Borel subgroup over an algebraically closed
 field.** -/
 theorem upperTriangular_isBorelOverAlgClosed :
-    HopfIdeal.IsBorelOverAlgClosed L (finiteTypeCoordinateHopfAlgebra L n)
+    HopfIdeal.IsBorelOverAlgClosed L (FiniteTypeCommHopfAlgCat.of L (coordinateHopfAlgebra L n))
       (upperTriangularIdeal L n) :=
   ⟨inferInstance, upperTriangular_isBorelCandidate L n,
     fun Q hQ hle => upperTriangular_le_of_isBorelCandidate L n Q hQ hle⟩

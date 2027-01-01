@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbBoundRefine
+module
+
+public import SchubertCounting.Paper.CountingPerturbBoundRefine
 
 /-! # The cost comparisons and consistency in the refined order
 
@@ -19,6 +21,8 @@ order the least monomial of `Δ₀` and of every numerator is the one for `W`;
 in column `j(e)` the least exponents differ by `α_e` (independence), so the
 cost part of the value of `Ĝ_{e j(e)}` vanishes; in the other columns (b) makes it positive.
 -/
+
+@[expose] public section
 
 namespace Counting
 

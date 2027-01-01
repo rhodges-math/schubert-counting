@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinConstant
-import SchubertCounting.Paper.CountingDigitsReturn
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinConstant
+public import SchubertCounting.Paper.CountingDigitsReturn
 
 /-! # Assembly of the updated pencil from the contracted coefficients -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

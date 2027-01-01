@@ -1,10 +1,14 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
 
 /-! # Reversing two-step Bruhat intervals
 
 Complementing permutation values reverses upward covers. Reversing the path at a fixed
 endpoint carries the second cyclic orientation to the first orientation.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

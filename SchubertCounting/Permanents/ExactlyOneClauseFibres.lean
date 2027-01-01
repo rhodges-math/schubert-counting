@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ValiantFormulaCount
-import SchubertCounting.Permanents.ExactlyOneOrientations
+module
+
+public import SchubertCounting.Permanents.ValiantFormulaCount
+public import SchubertCounting.Permanents.ExactlyOneOrientations
 
 /-! # Clause occurrences form consecutive blocks in the incidence stream
 
 A fibre of the clause label is the contiguous block of literal occurrences of that
 clause. Its numbering preserves variable values and signs.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,14 +20,17 @@ open Complexity.SAT
 variable {n : ℕ} (before after : CNF) (clause : Clause)
 variable (h : ∀ c ∈ before ++ clause :: after, ∀ l ∈ c, l.var < n)
 
-private abbrev clauseIndex : Fin (before ++ clause :: after).length :=
+/-- The position of the distinguished clause in the formula `before ++ clause :: after`. -/
+abbrev clauseIndex : Fin (before ++ clause :: after).length :=
   ⟨before.length, by simp⟩
 
-private abbrev clauseFibre :=
+/-- The literal occurrences of the formula that belong to the distinguished clause. -/
+abbrev clauseFibre :=
   {j : Fin (before ++ clause :: after).flatten.length //
     (cnfClauseSystem n (before ++ clause :: after) h).clause j = clauseIndex before after clause}
 
-private def clauseFibreIndex (i : Fin clause.length) : clauseFibre before after clause h := by
+/-- The occurrence of the formula at a given position of the distinguished clause. -/
+def clauseFibreIndex (i : Fin clause.length) : clauseFibre before after clause h := by
   let j : Fin (before ++ clause :: after).flatten.length :=
     ⟨before.flatten.length + i.val, by
       have hi := i.isLt
@@ -41,7 +48,8 @@ private def clauseFibreIndex (i : Fin clause.length) : clauseFibre before after 
 private theorem clauseFibreIndex_val (i : Fin clause.length) :
     (clauseFibreIndex before after clause h i).val.val = before.flatten.length + i.val := rfl
 
-private theorem clauseFibreIndex_surj :
+/-- Every occurrence in the distinguished clause comes from a position of that clause. -/
+theorem clauseFibreIndex_surj :
     Function.Surjective (clauseFibreIndex before after clause h) := by
   intro j
   obtain ⟨bc, ac, bl, al, l, hformula, hindex⟩ :=

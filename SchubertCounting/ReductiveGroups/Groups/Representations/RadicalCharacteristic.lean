@@ -1,7 +1,10 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RadicalCharacteristic
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
-import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RadicalCharacteristic
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Basic
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Conjugation
 
 /-!
 # Adjoint Radical Characteristic
@@ -9,12 +12,16 @@ import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Adjoint.Basic
 The original affine group's point adjoint action preserves the solvable
 radical and its bracket with the tangent Lie algebra. -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups
 
 variable {K B : Type*} [Field K] [CommRing B] [HopfAlgebra K B]
 
-private abbrev affineTangent :=
+/-- The tangent Lie algebra at the identity of the affine group with coordinate Hopf algebra
+`B`: the `K`-derivations of `B` into `K` along the counit. -/
+abbrev affineTangent :=
   Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)
 
 /-- An ordinary group point acts by a Lie automorphism on the
@@ -34,13 +41,13 @@ def affineGroupAdjointLieEquiv (g : WithConv (B →ₐ[K] K)) :
     intro d
     change affineGroupAdjointRepresentation g⁻¹
       (affineGroupAdjointRepresentation g d) = d
-    rw [← Module.End.mul_apply, ← map_mul]
+    rw [← mul_apply_eq_comp, ← map_mul]
     simp
   right_inv := by
     intro d
     change affineGroupAdjointRepresentation g
       (affineGroupAdjointRepresentation g⁻¹ d) = d
-    rw [← Module.End.mul_apply, ← map_mul]
+    rw [← mul_apply_eq_comp, ← map_mul]
     simp
 
 /-- The equality is

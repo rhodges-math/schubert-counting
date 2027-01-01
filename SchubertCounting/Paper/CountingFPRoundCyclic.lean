@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPRoundSolve
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPRoundSolve
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Assembling a cyclic substitution from its coefficients
@@ -7,6 +9,8 @@ import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 The coefficient vector gives the entries at the specialization `1`. The wrapped entries
 acquire the extra scalar at any other specialization.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 
@@ -103,7 +107,9 @@ theorem roundCycS_eq {K : Type*} [Field K] {F : FieldCode} {z : List Bool}
     refine F.sumC_enc z fun l hl => ?_
     rw [hd, F.blockOf_vecEnc z x (roundSlot_lt f.isLt (p - q).isLt hl),
       FieldCode.ent_matEnc q.isLt hl, F.mul_enc]
-  rw [roundCycEntS, hu, yAt, dite_eq_left ⟨f.isLt, p.isLt, q.isLt⟩, roundCycAt]
+  rw [roundCycEntS]
+  dsimp only
+  rw [hu, yAt, dite_eq_left ⟨f.isLt, p.isLt, q.isLt⟩, roundCycAt]
   by_cases hp : p < q
   · rw [ite_eq_left (show p.val < q.val from hp), ite_eq_left hp, F.mul_enc]
   · rw [ite_eq_right (show ¬ p.val < q.val from hp), ite_eq_right hp]

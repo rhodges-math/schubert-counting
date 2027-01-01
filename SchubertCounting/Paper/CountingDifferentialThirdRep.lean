@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialThirdParts
-import SchubertCounting.Paper.CountingDifferentialThirdBook
+module
+
+public import SchubertCounting.Paper.CountingDifferentialThirdParts
+public import SchubertCounting.Paper.CountingDifferentialThirdBook
 
 /-!
 # The upper-side representative (the differential identity, the third flag)
@@ -10,6 +12,8 @@ of the pair. Over a field it has a representative `μ` with `tr (μ N U) = zPull
 and `gA⁻¹ U μ gA` strictly upper (`exists_upperRep`); the diagonal action shows `diag (U μ) = 0`
 (`upperRep_diag`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

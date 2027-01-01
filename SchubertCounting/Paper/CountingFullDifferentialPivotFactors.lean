@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotValues
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotValues
 
 /-! # The exact tail identities along logarithmic traces -/
+
+@[expose] public section
 
 namespace Counting.LowerBruhatForm
 

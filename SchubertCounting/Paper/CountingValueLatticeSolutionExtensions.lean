@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionSeparable
-import SchubertCounting.Paper.CountingValueLatticeSolutionValuationLabels
-import SchubertCounting.Paper.CountingWeightFormulaAllFields
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionSeparable
+public import SchubertCounting.Paper.CountingValueLatticeSolutionValuationLabels
+public import SchubertCounting.Paper.CountingWeightFormulaAllFields
 
 /-! # The consistent labels enumerate the normalized valuation extensions -/
+
+@[expose] public section
 
 namespace Counting
 

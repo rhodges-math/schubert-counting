@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Dimension
-import SchubertCounting.GroupActions.Varieties.Factorization
-import SchubertCounting.GroupActions.Varieties.Subvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.Dimension
+public import SchubertCounting.GroupActions.Varieties.Factorization
+public import SchubertCounting.GroupActions.Varieties.Subvarieties
 
 /-! # Reduced closures of images
 
@@ -8,6 +10,8 @@ Every morphism of varieties factors dominantly through its reduced closed image.
 The construction retains the original ambient inclusion and is irreducible when
 the source is irreducible.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
@@ -40,7 +44,8 @@ theorem imageClosureInclusion_range (f : X.toOver ⟶ Y.toOver) :
     Set.range (imageClosureInclusion f).left = closure (Set.range f.left) :=
   Y.closedInclusion_range (imageClosureSet f)
 
-private theorem imageClosure_subset (f : X.toOver ⟶ Y.toOver) :
+/-- The image of a morphism lies in the range of the inclusion of its reduced closed image. -/
+theorem imageClosure_subset (f : X.toOver ⟶ Y.toOver) :
     Set.range f.left ⊆ Set.range (imageClosureInclusion f).left := by
   rw [imageClosureInclusion_range]
   exact subset_closure

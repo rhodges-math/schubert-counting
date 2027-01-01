@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Constants
+module
+
+public import SchubertCounting.SkewFields.Constants
 
 /-!
 # Series with coefficients in a subring
@@ -15,6 +17,8 @@ with parameters in which, after removing each leading term, the geometric invers
 and products and the inverse of the retained coefficient, and the corresponding step of the proof
 of evaluation at generic matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

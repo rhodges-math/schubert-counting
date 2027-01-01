@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.Systems
-import Mathlib.Algebra.Polynomial.OfFn
+module
+
+public import SchubertCounting.SkewFields.Systems
+public import Mathlib.Algebra.Polynomial.OfFn
 
 /-! # Bounded-degree polynomial columns for right fractions
 
@@ -8,6 +10,8 @@ has degree at most 2s − 2 and the denominator has degree at most 2s. Fullness 
 the at an invertible specialization forces the denominator to be nonzero when evaluation
 preserves nonzero bounded-degree column entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductYSection
-import SchubertCounting.Paper.CountingFixedJoinEvaluation
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductYSection
+public import SchubertCounting.Paper.CountingFixedJoinEvaluation
 
 /-! # Exact table readback for a scalar section of the second-list update -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

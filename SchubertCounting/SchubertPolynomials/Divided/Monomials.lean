@@ -1,6 +1,15 @@
-import SchubertCounting.SchubertPolynomials.Divided.Exponents
-import Mathlib.RingTheory.MvPolynomial.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Exponents
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-! # Polynomial divided differences on monomials
 
@@ -19,6 +28,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 The construction is valid over any commutative ring and any variable carrier.
 Distinctness of the indexed variables is required for the quotient identity.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

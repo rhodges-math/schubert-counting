@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamond
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamond
 
 /-! # Thinness for the three-position diamond
 
@@ -6,6 +8,8 @@ A common-left or common-right increasing path forces the middle path to be incre
 The endpoint value order makes these two alternatives mutually exclusive, giving the
 complete rank-two label classification in one cyclic orientation.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

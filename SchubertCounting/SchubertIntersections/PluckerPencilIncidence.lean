@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.PencilSchubertSupport
-import SchubertCounting.SchubertIntersections.MonkShortIncidences
+module
+
+public import SchubertCounting.SchubertIntersections.PencilSchubertSupport
+public import SchubertCounting.SchubertIntersections.MonkShortIncidences
 
 /-! # Comparison of the complex and algebraic pencil incidences -/
+
+@[expose] public section
 
 noncomputable section
 

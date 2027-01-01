@@ -1,6 +1,18 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.TriangularRelations
-import Mathlib.RingTheory.MvPolynomial.Groebner
-import Mathlib.Order.Fin.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.TriangularRelations
+public import Mathlib.RingTheory.MvPolynomial.Groebner
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.ComputeDegree
 
 /-! # Monic leading terms of complete tail relations
 
@@ -13,6 +25,8 @@ remainders of monic multivariate division by the triangular relations.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

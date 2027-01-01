@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.CentralCut
-import SchubertCounting.Ellipsoid.Rounding
+module
+
+public import SchubertCounting.Ellipsoid.CentralCut
+public import SchubertCounting.Ellipsoid.Rounding
 
 /-!
 # One rounded step of the ellipsoid method
@@ -26,6 +28,8 @@ These are the invariants of the rounded central-cut method (Grötschel, Lovász 
 
 * `Ellipsoid.roundStep`: the four properties of the rounded step.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

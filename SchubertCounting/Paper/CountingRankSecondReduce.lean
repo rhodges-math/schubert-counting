@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankRoundMain
+module
+
+public import SchubertCounting.Paper.CountingRankRoundMain
 
 /-!
 # Size reduction
@@ -12,6 +14,8 @@ whole blocks loses `ρ` rows and `ρ` columns, so the rank of the smaller substi
 * `tensMat_dropLast`: deleting the last row and column of each `Y_i`;
 * `rank_reduce`: **size reduction**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

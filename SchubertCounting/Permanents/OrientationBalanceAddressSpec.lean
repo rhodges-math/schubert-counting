@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.OrientationBalanceWire
-import SchubertCounting.Permanents.SignBalancedAddresses
+module
+
+public import SchubertCounting.Permanents.OrientationBalanceWire
+public import SchubertCounting.Permanents.SignBalancedAddresses
 
 /-! # Address correspondence after inserting the optional edge -/
+
+@[expose] public section
 
 namespace Permanents
 

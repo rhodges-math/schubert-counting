@@ -1,14 +1,20 @@
-import SchubertCounting.Permanents.ExactlyOneGateFP
-import SchubertCounting.Permanents.ExactlyOneCNFReduction
-import SchubertCounting.Permanents.ExactlyOneIncidenceCount
+module
+
+public import SchubertCounting.Permanents.ExactlyOneGateFP
+public import SchubertCounting.Permanents.ExactlyOneCNFReduction
+public import SchubertCounting.Permanents.ExactlyOneIncidenceCount
 
 /-! # The polynomial-time exactly-one instance -/
+
+@[expose] public section
 
 namespace Permanents
 
 open Complexity Complexity.SAT
 
-private def appendTrueUnitCode (wire : List Bool) : List Bool :=
+/-- On an encoded bounded formula, declare one fresh variable and add a positive unit clause on
+it. -/
+def appendTrueUnitCode (wire : List Bool) : List Bool :=
   let width := (pairFst wire).length
   pair (List.replicate (width + 1) true) (pairSnd wire ++ (CNF.encode [[⟨true, width⟩]]))
 

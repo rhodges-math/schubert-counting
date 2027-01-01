@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
 
 /-!+# Compatible maps from affine quotient presentations
 
@@ -6,6 +8,8 @@ Two normalized coordinate presentations of the same quotient determine
 the same scheme morphism into the glued chart scheme. This is an equality of
 scheme morphisms over arbitrary commutative base algebras, not only field points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

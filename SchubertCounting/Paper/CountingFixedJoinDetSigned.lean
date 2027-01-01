@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinDetModel
-import SchubertCounting.Paper.CountingFixedJoinProductScalarCorrect
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetModel
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarCorrect
 
 /-! # Exact signed determinant order at the fixed product tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

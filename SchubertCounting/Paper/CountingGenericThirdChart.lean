@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGenericThirdEntries
-import SchubertCounting.Paper.CountingFormulaBruhat
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingGenericThirdEntries
+public import SchubertCounting.Paper.CountingFormulaBruhat
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # The third chart at a general target (Theorem 4.5 (i))
@@ -13,6 +15,8 @@ independent (`algebraicIndependent_of_mem_adjoin`, `mem_adjoin_of_factor`), so t
 transcendence-degree count `pairSolution_mem_charts` applies to it. Along the way, a nonempty
 `R_{a,z}` forces `z ≤ a` (`bruhatLE_of_inRichardson`, by the subword property).
 -/
+
+@[expose] public section
 
 namespace Counting
 

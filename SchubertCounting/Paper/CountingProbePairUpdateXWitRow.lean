@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXWitCol
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXWitCol
 
 /-! # The second witness after substituting `S_Y` (proof of Proposition 8.35, (8.39))
 
@@ -10,6 +12,8 @@ Lemma 8.21 over `E` gives an integral `y` with `y (C ⊗ Id_p) = π^b (e_r^T ⊗
 integral solution of the second equation of (8.22) for `π^d A_α(·, S_Y)` at `T_X`
 (`x_witness_row`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

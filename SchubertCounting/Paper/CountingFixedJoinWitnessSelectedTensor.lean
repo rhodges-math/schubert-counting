@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSpecialize
-import SchubertCounting.Paper.CountingFixedJoinWitnessEvaluation
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSpecialize
+public import SchubertCounting.Paper.CountingFixedJoinWitnessEvaluation
 
 /-! # Integral selected-minor outputs at the final passive tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingOpTransferPath
-import SchubertCounting.Paper.CountingOpTransferMap
-import SchubertCounting.Paper.CountingGenRealValuation
-import SchubertCounting.Paper.CountingGaussTransferNestedWeights
-import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
+module
+
+public import SchubertCounting.Paper.CountingOpTransferPath
+public import SchubertCounting.Paper.CountingOpTransferMap
+public import SchubertCounting.Paper.CountingGenRealValuation
+public import SchubertCounting.Paper.CountingGaussTransferNestedWeights
+public import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
 
 /-! # The field `K(q, H, T)` of Proposition 5.31 in the proof of Proposition 5.36
 
@@ -17,6 +19,8 @@ Apply Proposition 5.31 with the scalars `q` and the matrices `Z = (H_i)_i ∪ (T
   `K(𝐗, 𝐘)` of Corollary 5.8.
 * `pathEmb_psi`, `statEmb_psi`: both carry `Ψ^(h)_𝒜` to the same `Ψ^(h)_𝒜` over `K(q, H, T)`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

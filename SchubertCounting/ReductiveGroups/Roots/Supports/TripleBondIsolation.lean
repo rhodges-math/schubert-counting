@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveCartanVector
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveCartanVector
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportRoot
 
 /-!
 # Isolation of a triple Cartan bond
@@ -8,6 +10,8 @@ The finite positive root form rules out a third vertex attached to either
 endpoint of a bond with Cartan entries `-3` and `-1`. We use three-coordinate nonnegative vectors,
 without asserting that those vectors are themselves roots.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

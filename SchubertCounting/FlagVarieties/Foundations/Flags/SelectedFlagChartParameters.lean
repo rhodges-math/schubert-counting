@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEndpoints
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidencePolynomial
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEndpoints
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidencePolynomial
 
 /-!
 # Joint affine parameters for every step of a full flag
@@ -9,6 +11,8 @@ Every flag step retains its selected quotient chart and original ambient
 coordinates. Variables are disjoint across steps, and the rank of the j-th
 quotient is exactly n-j, as in the existing RingFlag definition.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

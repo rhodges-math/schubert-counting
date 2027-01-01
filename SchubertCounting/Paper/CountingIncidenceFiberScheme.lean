@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingIncidenceFiberFlags
-import SchubertCounting.Paper.CountingResidueTorusPoints
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+module
+
+public import SchubertCounting.Paper.CountingIncidenceFiberFlags
+public import SchubertCounting.Paper.CountingResidueTorusPoints
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
 
 /-! # The incidence fibre in the Deodhar parameter torus -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 
@@ -54,7 +58,9 @@ theorem chartIncidenceEquation_aeval {S : Type*} [CommRing S] [Algebra k S]
   have hX : φ ∘ MvPolynomial.X = q := funext (aeval_X q)
   rw [chartIncidenceConjugate_map, Matrix.map_map, hC, hX]
 
-private def chartIncidenceEquationAt (T : Matrix (Fin n) (Fin n) k)
+/-- The incidence equations on the chart, numbered by an enumeration of the excluded
+positions. -/
+def chartIncidenceEquationAt (T : Matrix (Fin n) (Fin n) k)
     (i : Fin (Fintype.card (IncidenceExcludedPos z))) : Pol :=
   chartIncidenceEquation a a' z T ((Fintype.equivFin (IncidenceExcludedPos z)).symm i)
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbTaylorReg
-import SchubertCounting.Paper.CountingPerturbFactorConj
-import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
+module
+
+public import SchubertCounting.Paper.CountingPerturbTaylorReg
+public import SchubertCounting.Paper.CountingPerturbFactorConj
+public import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
 
 /-! # The perturbed target over rational functions regular at `0`
 
@@ -13,6 +15,8 @@ Taylor expansions have nonzero constant terms (by the block matching rule;
 third flag, its prefix determinants and its observations can be computed there and then read
 either as Taylor series or as rational functions.
 -/
+
+@[expose] public section
 
 namespace Counting
 

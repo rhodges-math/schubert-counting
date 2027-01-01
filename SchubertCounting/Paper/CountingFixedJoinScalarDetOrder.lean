@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinDetSigned
-import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
-import Mathlib.Algebra.Order.AddGroupWithTop
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetSigned
+public import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
+public import Mathlib.Algebra.Order.AddGroupWithTop
 
 /-! # Determinant interpretation of signed scalar replies -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

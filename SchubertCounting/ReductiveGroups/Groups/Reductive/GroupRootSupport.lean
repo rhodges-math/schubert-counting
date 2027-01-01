@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
 
 /-!
 # Root tangent spaces inside closed root-support groups
@@ -8,6 +10,8 @@ A supported chosen root map takes every parameter into its closed subgroup.
 Its tangent is nonzero in the corresponding one-dimensional root space,
 so that whole root space lies in the subgroup tangent image.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

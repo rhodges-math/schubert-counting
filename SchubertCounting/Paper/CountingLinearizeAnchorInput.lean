@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeAnchorLemma
+module
+
+public import SchubertCounting.Paper.CountingLinearizeAnchorLemma
 
 /-! # (6.11) and Lemma 6.10
 
@@ -11,6 +13,8 @@ basis of matrix units this is the column of `P P_𝒜⁻¹` at `(a, (k, l))`.
 * `lin_anchor_coeff`: **(6.11)**, entry by entry.
 * `lin_anchor_pencil`: **Lemma 6.10** for the pencil `A` of `Lin(Σ)`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

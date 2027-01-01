@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneOrientations
+module
+
+public import SchubertCounting.Permanents.ExactlyOneOrientations
 
 /-! # Size and target balance of the exactly-one orientation graph
 
 Padding each empty occurrence fibre by one pair accounts precisely for unused variables.
 The resulting vertex targets sum to the number of labelled edges before subdivision.
 -/
+
+@[expose] public section
 
 noncomputable section
 

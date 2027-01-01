@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanGenericFiber
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import SchubertCounting.Paper.CountingGaussTransferNorm
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericFiber
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import SchubertCounting.Paper.CountingGaussTransferNorm
 
 /-! # The real-valued Gauss valuation on the geometric generic target -/
+
+@[expose] public section
 
 namespace Counting
 

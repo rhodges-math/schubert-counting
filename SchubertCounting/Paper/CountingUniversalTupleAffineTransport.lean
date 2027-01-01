@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicCoeffs
 
 /-! # Coefficient transport for the fixed affine tuple -/
+
+@[expose] public section
 
 namespace Counting.FoldedSquareData
 

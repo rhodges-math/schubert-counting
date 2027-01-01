@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMatrixAction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMatrixAction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafNaturality
 
 /-! The constant matrix flag action respects arbitrary geometric pullback. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

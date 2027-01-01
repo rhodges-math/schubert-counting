@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathSeeds
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathSeeds
 
 /-!
 # Legal path words and the encoded guard
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathSeeds
 A legal word ends with one terminal inverse block; every earlier factor is an
 inverse block and a coefficient of the pencil.
 -/
+
+@[expose] public section
 
 namespace Counting
 

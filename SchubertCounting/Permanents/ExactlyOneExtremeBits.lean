@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.ExactlyOneLastIndegree
-import SchubertCounting.Permanents.ExactlyOneInternalLevels
+module
+
+public import SchubertCounting.Permanents.ExactlyOneLastIndegree
+public import SchubertCounting.Permanents.ExactlyOneInternalLevels
 
 /-! # The forced bits of an extreme orientation
 
@@ -7,6 +9,8 @@ When no path has one forward edge per segment, its directions are all forward or
 The target-two equations force the exterior bits and propagate the same variable value around
 the cyclic list of occurrence pairs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

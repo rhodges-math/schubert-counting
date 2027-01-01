@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneDirections
+module
+
+public import SchubertCounting.Permanents.ExactlyOneDirections
 
 /-! # The target-one vertex for an unused variable
 
 Only its two labelled exterior incidences can enter an unused-variable vertex.
 Their complementary assignment directions give its target one without fixing the variable.
 -/
+
+@[expose] public section
 
 noncomputable section
 

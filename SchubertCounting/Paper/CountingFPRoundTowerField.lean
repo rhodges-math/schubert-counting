@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.TowerFrobenius
+module
+
+public import SchubertCounting.FPFields.TowerFrobenius
 
 /-!
 # The tower data needed by the rounding callback
@@ -6,6 +8,8 @@ import SchubertCounting.FPFields.TowerFrobenius
 Expose the certified scalar embedding and relative basis with the requested positive
 degree, together with both coordinate transfers.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

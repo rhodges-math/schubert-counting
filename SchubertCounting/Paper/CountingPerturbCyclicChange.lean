@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCyclicLeast
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicLeast
 
 /-! # The relative change of target
 
@@ -15,6 +17,8 @@ position `e = (i, j)` is
 `x = i - j`, the formal map of the target change. It has no constant term
 (`constantCoeff_rotChange`) and integral coefficients (`rotChange_mem`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

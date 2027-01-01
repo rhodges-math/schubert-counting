@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingRectDivHat
-import SchubertCounting.Paper.CountingRectDivRowDegree
-import SchubertCounting.Paper.CountingRectVanishingPoly
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import SchubertCounting.Paper.CountingRectDivHat
+public import SchubertCounting.Paper.CountingRectDivRowDegree
+public import SchubertCounting.Paper.CountingRectVanishingPoly
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Vandermonde
 
 /-! # The folded Wronskian
 
@@ -16,6 +18,8 @@ with pairwise distinct degrees `dᵢ < d` and leading coefficients `cᵢ ≠ 0`
 `γ^{d₁}, …, γ^{d_t}`, which is (7.12). It is invertible, whence (7.13): `det M̂(x) ≠ 0` and
 `deg det M̂(x) = r ∑ᵢ dᵢ ≤ r t (d - 1)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -53,13 +57,13 @@ theorem rectDiv_echelon {d : ℕ} (V : Submodule E E[X]) (hV : V ≤ degreeLT E 
   rw [hq] at ht hspan
   let g : Fin t → E[X] := fun i => ∑ c : Fin d, monomial c (p i c)
   have hcoeff (i : Fin t) (n : ℕ) : (g i).coeff n = if h : n < d then p i ⟨n, h⟩ else 0 := by
-    simp only [g, finsetSum_coeff, coeff_monomial]
+    simp only [g, finsetSum_coeff, coeff_monomial, Finsupp.single_apply]
     split_ifs with h
     · rw [Finset.sum_eq_single ⟨n, h⟩ (fun c _ hc => ?_) (by simp)]
       · simp
       · simp only [ite_eq_right_iff]
         intro he
-        exact absurd (Fin.ext he) hc
+        exact absurd (Fin.ext he).symm hc
     · refine Finset.sum_eq_zero fun c _ => ?_
       simp only [ite_eq_right_iff]
       intro he

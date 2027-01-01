@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressTruncEnds
-import SchubertCounting.Paper.CountingCoeffPathTensor
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressTruncEnds
+public import SchubertCounting.Paper.CountingCoeffPathTensor
 
 /-!
 # Fullness of coefficient truncation at a full reduction point
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathTensor
 At a full point of the reduced pencil the specialized Laurent inverse is integral.
 Truncation commutes with tensor evaluation, after exchanging the two copy indices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

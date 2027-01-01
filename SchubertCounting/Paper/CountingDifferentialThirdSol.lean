@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialUpperDirs
+module
+
+public import SchubertCounting.Paper.CountingDifferentialUpperDirs
 
 /-!
 # The third flag in chart coordinates (the differential identity)
@@ -8,6 +10,8 @@ The factorization (4.3) `g = U P_{w₀} τ V` determines the variation `δU` of 
 and `ζ`-parts of `D δg` from `N = δU U⁻¹` (`LinTangent.xz_parts`). For every upper `N` its unique
 solution is `upperSol`, additive in `N`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

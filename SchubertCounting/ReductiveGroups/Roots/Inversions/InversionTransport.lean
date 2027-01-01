@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
-import SchubertCounting.ReductiveGroups.RootClosure.Equivariance
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
+public import SchubertCounting.ReductiveGroups.RootClosure.Equivariance
 
 /-!
 # Weyl transport of inversion cones
@@ -12,6 +14,8 @@ Positivity of the transported image under length additivity is
 `Roots/InversionProduct.lean`; the comparison with the root characters of a
 reductive group is `Groups/BorelRootSystemBridge.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ProjectiveSpace
-import Mathlib.RingTheory.Localization.Away.Basic
+module
+
+public import SchubertCounting.GroupActions.Varieties.ProjectiveSpace
+public import Mathlib.RingTheory.Localization.Away.Basic
+
+@[expose] public section
 
 open HomogeneousLocalization MvPolynomial
 noncomputable section
@@ -24,14 +28,18 @@ inverse map through ordinary localization.
 namespace GroupActions
 variable (R ι : Type u) [CommRing R]
 
-private abbrev ChartRing (j : ι) :=
+/-- The coordinate ring of the `j`-th standard chart of projective space: the degree-zero part of
+the localization of the polynomial ring at `X j`. -/
+abbrev ChartRing (j : ι) :=
   HomogeneousLocalization.Away (homogeneousSubmodule ι R) (X j)
 
-private def chartCoeff (j : ι) : R →+* ChartRing R ι j :=
+/-- The inclusion of the coefficients into the ring of the `j`-th chart. -/
+def chartCoeff (j : ι) : R →+* ChartRing R ι j :=
   (fromZeroRingHom (homogeneousSubmodule ι R) (Submonoid.powers (X j))).comp
     (projectiveZeroIso R ι).toRingHom
 
-private def ratio (j i : ι) : ChartRing R ι j :=
+/-- The coordinate ratio `X i / X j` in the ring of the `j`-th chart. -/
+def ratio (j i : ι) : ChartRing R ι j :=
   Away.isLocalizationElem (isHomogeneous_X R j) (isHomogeneous_X R i)
 
 private theorem ratio_self (j : ι) : ratio R ι j j = 1 := by
@@ -40,10 +48,14 @@ private theorem ratio_self (j : ι) : ratio R ι j j = 1 := by
   exact Localization.mk_self (S := Submonoid.powers (X j : MvPolynomial ι R))
     ⟨X j ^ 1, ⟨1, rfl⟩⟩
 
-private def homogenize (j : ι) : MvPolynomial {i : ι // i ≠ j} R →+* ChartRing R ι j :=
+/-- The map from polynomials in the coordinates other than `j` to the ring of the `j`-th chart
+sending `X i` to the ratio `X i / X j`. -/
+def homogenize (j : ι) : MvPolynomial {i : ι // i ≠ j} R →+* ChartRing R ι j :=
   eval₂Hom (chartCoeff R ι j) (fun i => ratio R ι j i.val)
 
-private def dehomogenize (j : ι) : MvPolynomial ι R →+* MvPolynomial {i : ι // i ≠ j} R :=
+/-- Setting the `j`-th coordinate to one, from polynomials in all coordinates to polynomials in the
+others. -/
+def dehomogenize (j : ι) : MvPolynomial ι R →+* MvPolynomial {i : ι // i ≠ j} R :=
   by
     classical
     exact eval₂Hom C (fun i => if h : i = j then 1 else X ⟨i, h⟩)
@@ -52,12 +64,15 @@ private theorem dehomogenize_self (j : ι) : dehomogenize R ι j (X j) = 1 := by
   classical
   simp [dehomogenize]
 
-private def dehomogenizeAway (j : ι) :
+/-- Setting the `j`-th coordinate to one on the localization at `X j`. -/
+def dehomogenizeAway (j : ι) :
     Localization.Away (X j : MvPolynomial ι R) →+* MvPolynomial {i : ι // i ≠ j} R :=
   IsLocalization.Away.lift (g := dehomogenize R ι j) (X j)
     (by rw [dehomogenize_self R ι j]; exact isUnit_one)
 
-private def chartInverse (j : ι) : ChartRing R ι j →+* MvPolynomial {i : ι // i ≠ j} R :=
+/-- The map from the ring of the `j`-th chart to polynomials in the other coordinates that sets
+`X j` to one. -/
+def chartInverse (j : ι) : ChartRing R ι j →+* MvPolynomial {i : ι // i ≠ j} R :=
   (dehomogenizeAway R ι j).comp (algebraMap _ _)
 
 private theorem inverse_mk (j : ι) (n : ℕ) (p : MvPolynomial ι R)
@@ -84,7 +99,8 @@ private theorem inverse_coeff (j : ι) (r : R) :
   apply (IsLocalization.lift_mk'_spec _ _ _ _).mpr
   simp [dehomogenize]
 
-private theorem left_inverse (j : ι) :
+/-- Setting `X j` to one undoes `homogenize`. -/
+theorem left_inverse (j : ι) :
     Function.LeftInverse (chartInverse R ι j) (homogenize R ι j) := by
   intro p
   have h : (chartInverse R ι j).comp (homogenize R ι j) = RingHom.id _ := by
@@ -135,7 +151,8 @@ private theorem fraction_prod [Fintype ι] (j : ι) (a : ℕ) (ai : ι → ℕ)
     simp only [SubmonoidClass.coe_pow,
       ← pow_mul, one_mul, Finset.prod_pow_eq_pow_sum, h]
 
-private theorem homogenize_surjective [Finite ι] (j : ι) :
+/-- Every element of the ring of the `j`-th chart is a polynomial in the ratios `X i / X j`. -/
+theorem homogenize_surjective [Finite ι] (j : ι) :
     Function.Surjective (homogenize R ι j) := by
   classical
   let : Fintype ι := Fintype.ofFinite ι

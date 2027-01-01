@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingPerturbCyclicRot
-import SchubertCounting.Paper.CountingPerturbConjRich
-import SchubertCounting.Paper.CountingPerturbFactorMap
-import SchubertCounting.Paper.CountingGenericThirdChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicRot
+public import SchubertCounting.Paper.CountingPerturbConjRich
+public import SchubertCounting.Paper.CountingPerturbFactorMap
+public import SchubertCounting.Paper.CountingGenericThirdChart
 
 /-! # Rotating the valued target and its pair of flags -/
+
+@[expose] public section
 
 namespace Counting
 

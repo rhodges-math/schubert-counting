@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.Euclid
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SchubertCounting.Ellipsoid.Euclid
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Euclidean algorithm computes the convergents
@@ -18,6 +20,8 @@ remainder becomes zero, `aₖ/bₖ` is an integer and all later convergents are 
 
 * `Ellipsoid.convergent_eq_euRun`, `Ellipsoid.den_euRun`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferIncidence
-import SchubertCounting.Paper.CountingSpecAnchorGauss
+module
+
+public import SchubertCounting.Paper.CountingOpTransferIncidence
+public import SchubertCounting.Paper.CountingSpecAnchorGauss
 
 /-! # `Ψ^(h)_𝒜` under field homomorphisms
 
@@ -9,6 +11,8 @@ A homomorphism of fields `f : F → F'` commutes with `𝓜`, `𝓜_𝒜`, the f
 * `opOutput_map`, `opFree_map`, `opPsi_map`: naturality.
 * `isUnit_opAnchor_map_iff`: `𝓜_𝒜` is invertible over `F` exactly when its image over `F'` is.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

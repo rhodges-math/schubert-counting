@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFoldedRowData
-import Mathlib.LinearAlgebra.Lagrange
+module
+
+public import SchubertCounting.Paper.CountingFoldedRowData
+public import Mathlib.LinearAlgebra.Lagrange
 
 /-! # The rectangular substitution
 
@@ -15,6 +17,8 @@ The Lagrange basis polynomial `L_{i,j}` has degree below `b + h`, takes the valu
 `α_r` and vanishes on `S_i`; the matrix `Hᵢ` has entries `(Hᵢ)_{rj} = L_{i,j}(β_r)`. It is the
 folded rectangular matrix `foldedRectFamily γ i`, and it is injective.
 -/
+
+@[expose] public section
 
 namespace Counting
 

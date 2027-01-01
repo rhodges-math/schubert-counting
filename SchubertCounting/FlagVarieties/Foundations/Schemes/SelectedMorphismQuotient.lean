@@ -1,10 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismQuotientFrames
-import SchubertCounting.FlagVarieties.Foundations.Flags.LocalQuotientProjectivity
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.LocalProperties.Submodule
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismQuotientFrames
+public import SchubertCounting.FlagVarieties.Foundations.Flags.LocalQuotientProjectivity
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.LocalProperties.Submodule
 
 /-!
 # The quotient recovered from an affine scheme morphism
@@ -14,6 +16,8 @@ quotient frames prove finite projectivity and the required stalk rank.
 The induced scheme map is the original incoming map, so injectivity also
 proves independence of every choice in the recovery.
 -/
+
+@[expose] public section
 
 noncomputable section
 

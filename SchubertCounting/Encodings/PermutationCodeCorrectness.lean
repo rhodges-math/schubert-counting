@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.PermutationCode
+module
+
+public import SchubertCounting.Encodings.PermutationCode
 
 /-!
 # Correctness of external permutation parsing
@@ -6,6 +8,8 @@ import SchubertCounting.Encodings.PermutationCode
 Token-prefix consumption recovers every one-based entry at its original position. Component
 serialization then subtracts one from each entry without changing any of the three list lengths.
 -/
+
+@[expose] public section
 
 noncomputable section
 

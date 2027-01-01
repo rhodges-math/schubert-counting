@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
 
 /-! # Serialized evaluation of signed scalar inverse-output orders -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -10,7 +14,9 @@ open Complexity FPLinearAlgebra LinearProgramming
 
 variable (F : FieldCode)
 
-private def productZeroPointS (z C X Y u v : List Bool) (d : ProductJoinCodeShape) (s N x y : ℕ) :
+/-- The window at the coded pair of points `x` and `y`: the constant coefficients of the
+initial output in degree zero, and zero coefficients in every other degree. -/
+def productZeroPointS (z C X Y u v : List Bool) (d : ProductJoinCodeShape) (s N x y : ℕ) :
     List Bool :=
   let n := joinPointSizeS d.secondSize y
   let m := joinPointSizeS d.firstSize x

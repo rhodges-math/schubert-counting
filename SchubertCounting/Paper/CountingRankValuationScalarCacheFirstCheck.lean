@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSound
-import SchubertCounting.Paper.CountingRankFirstRows
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSound
+public import SchubertCounting.Paper.CountingRankFirstRows
 
 /-! # Scalar profile cache verification for the first rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

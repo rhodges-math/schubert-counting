@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPair
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPair
 
 /-!
 # Flag covectors and the upper variable (the differential identity, the third flag)
@@ -10,6 +12,8 @@ vanishing. On the upper unitriangular `U`, replacing `ν` by `ν + G U⁻¹` wit
 tensor only through the diagonal of `G` (`btr_altForm_upper`); for `G = -(μ U)_≥` the two cross
 terms cancel (`btr_altForm_shift`): this is the cancellation of `ρρ*` and `-ρρ*`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

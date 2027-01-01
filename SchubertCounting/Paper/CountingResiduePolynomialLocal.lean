@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResiduePolynomialComparison
+module
+
+public import SchubertCounting.Paper.CountingResiduePolynomialComparison
 
 /-! # The localized polynomial special fiber -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -14,7 +18,7 @@ the coefficients agrees with localizing the residual polynomial ring. -/
 theorem localizedPolynomialSpecialFiber_model
     (p : Ideal (MvPolynomial ι (ResidueField R))) [p.IsPrime] :
     let P := MvPolynomial ι R
-    let q := p.comap (polynomialResidue R (ι := ι))
+    let q := p.comap (polynomialResidue R (ι := ι)).toRingHom
     let A := Localization.AtPrime q
     ∃ e : (A ⧸ specialFiberIdeal R A) ≃+* Localization.AtPrime p,
       ∀ f : P, e (Ideal.Quotient.mk _ (algebraMap P A f)) =
@@ -24,7 +28,7 @@ theorem localizedPolynomialSpecialFiber_model
   let P₀ := MvPolynomial ι (ResidueField R)
   let J := specialFiberIdeal R P
   let e := polynomialSpecialFiberEquiv R (ι := ι)
-  let q := p.comap (polynomialResidue R (ι := ι))
+  let q := p.comap (polynomialResidue R (ι := ι)).toRingHom
   let p' := p.comap e.toRingHom
   let A := Localization.AtPrime q
   let A₀ := Localization.AtPrime p
@@ -53,11 +57,11 @@ theorem localized_polynomial_residue_regular
     (p : Ideal (MvPolynomial ι (ResidueField R))) [p.IsPrime] (f : List (MvPolynomial ι R))
     (h : IsWeaklyRegular (Localization.AtPrime p)
       ((f.map (polynomialResidue R)).map (algebraMap _ (Localization.AtPrime p)))) :
-    let q := p.comap (polynomialResidue R (ι := ι))
+    let q := p.comap (polynomialResidue R (ι := ι)).toRingHom
     let A := Localization.AtPrime q
     let J := specialFiberIdeal R A
     IsWeaklyRegular (A ⧸ J) ((f.map (algebraMap _ A)).map (Ideal.Quotient.mk J)) := by
-  let q := p.comap (polynomialResidue R (ι := ι))
+  let q := p.comap (polynomialResidue R (ι := ι)).toRingHom
   let A := Localization.AtPrime q
   let J := specialFiberIdeal R A
   obtain ⟨e, he⟩ := localizedPolynomialSpecialFiber_model R p

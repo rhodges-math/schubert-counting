@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafGenerators
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafPullback
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafGenerators
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafPullback
 
 /-!
 # Local universal quotients on the selected-chart scheme
@@ -12,6 +14,8 @@ constructs the local quotient of the global coordinate free sheaf.
 Compatibility on overlaps is proved in `Schemes/SelectedUniversalOverlap.lean`
 and `Schemes/SelectedUniversalTransition.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilClearing
-import SchubertCounting.SchubertIntersections.IncidenceJacobian
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilClearing
+public import SchubertCounting.SchubertIntersections.IncidenceJacobian
 
 /-! # Polynomial equations and critical determinants for a Plücker pencil
 
@@ -7,6 +9,8 @@ The incidence projection is polynomial in its cell and upper-entry coordinates.
 Adjoining the pencil parameter and its cleared equation gives a square polynomial
 map when the original incidence has relative dimension one.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -121,7 +125,8 @@ def pencilIncidenceJacobian {n : ℕ} (u v w a b : Equiv.Perm (Fin n))
     MvPolynomial (PencilSourceIndex u v w) ℂ :=
   systemJacobianPolynomial (pencilIncidenceSquarePolynomials u v w a b cut hb)
 
-private local instance pencilSourceDecEq {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
+/-- Classical decidable equality on the cell-incidence and pencil-parameter coordinates. -/
+local instance pencilSourceClassicalDecEq {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
     DecidableEq (PencilSourceIndex u v w) := Classical.decEq _
 
 attribute [local irreducible] pencilIncidenceSquarePolynomials pencilIncidenceJacobian

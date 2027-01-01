@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidence
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidence
 
 /-! # The polynomial system at a boundary endpoint of the pencil
 
@@ -6,6 +8,8 @@ The balanced cell-incidence coordinates acquire a normal variable and the
 pencil parameter. Their matrix projection, cleared equation and parameter
 form a square polynomial system on that same coordinate space.
 -/
+
+@[expose] public section
 
 noncomputable section
 

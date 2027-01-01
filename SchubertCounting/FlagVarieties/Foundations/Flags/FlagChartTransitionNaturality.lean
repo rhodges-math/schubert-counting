@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransition
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartTransitionNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransition
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartTransitionNaturality
 
 /-! # Full-flag transitions commute with arbitrary scalar maps -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

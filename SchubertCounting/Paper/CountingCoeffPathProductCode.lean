@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPLeadingJoinProd
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import SchubertCounting.Paper.CountingPrimeDescStr
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingJoinProd
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import SchubertCounting.Paper.CountingPrimeDescStr
 
 /-!
 # Coded products along paths
@@ -9,6 +11,8 @@ A sequence of square matrix systems is multiplied by chaining its state spaces.
 The state count grows linearly with the path length. Padding the intermediate
 codes to the final width keeps the iteration polynomial-time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

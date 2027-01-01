@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingJoinCongruenceCopies
-import SchubertCounting.Paper.CountingDetOrderBlocks
-import SchubertCounting.Paper.CountingRankDigitBorder
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceCopies
+public import SchubertCounting.Paper.CountingDetOrderBlocks
+public import SchubertCounting.Paper.CountingRankDigitBorder
 
 /-! # The bit congruence in terms of the stored tables -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

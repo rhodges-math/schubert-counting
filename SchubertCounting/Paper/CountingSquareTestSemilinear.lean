@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFoldedKernel
+module
+
+public import SchubertCounting.Paper.CountingFoldedKernel
 
 /-! # The semilinear map on the kernel of a Frobenius-covariant matrix
 
@@ -9,6 +11,8 @@ central, and let `J` be a square matrix fixed by `ψ` with `J^h = z Id`. If `ψ(
 of `V`, `φ` is `x ↦ C ψ(x)` and (7.34) `C ψ(C) ⋯ ψ^{h-1}(C) = z Id_r` (`sqKernel_coordinates`).
 These are the two claims of the divisibility step in the proof of Lemma 7.27.
 -/
+
+@[expose] public section
 
 namespace Counting
 

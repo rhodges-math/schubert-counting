@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCotangentDenseOpen
-import SchubertCounting.Paper.CountingConormalChartDimension
-import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+module
+
+public import SchubertCounting.Paper.CountingCotangentDenseOpen
+public import SchubertCounting.Paper.CountingConormalChartDimension
+public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 
 /-! # Transport of the cotangent and conormal dimension bounds along open charts -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory Topology KaehlerDifferential GroupActions
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinUniqueness
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinUniqueness
 
 /-!
 # Uniqueness of tableau cells and heads
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinUniqueness
 Representation supplies a common true symbol and head position on each tape. Exactly-one clauses
 then determine all cell and head bits, so equal initial words and choices determine every used slot.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

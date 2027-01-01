@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelUnipotent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelUnipotent
 
 /-!
 # Levi Borel Center
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelUnipotent
 The central diagonalizable subgroup `Z_I` of the standard Levi subgroup, on characters:
 Borel root characters in `Φ_I^+` are trivial on `Z_I`, and every other Borel
 root character takes the value `2` at some point of `Z_I`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

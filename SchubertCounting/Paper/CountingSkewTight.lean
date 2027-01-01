@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightFull
+module
+
+public import SchubertCounting.SkewFields.TightFull
 
 /-!
 # Series in full canonical form lie in `𝔻`
@@ -11,6 +13,8 @@ For costs `a`, `𝔻` is the rational closure of `k` and the letters in `k((F))`
 * `tight_mem`: a series in full canonical form belongs to `𝔻`, and it equals
   `α (I - ∑_ℓ M_ℓ [ℓ])⁻¹ β`, the inverse being the matrix of path sums, with entries in `𝔻`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

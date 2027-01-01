@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousFlagCoordinateCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousFlagCoordinateCover
 
 /-!
 # Original flag quotients on a simultaneous principal refinement
@@ -7,6 +9,8 @@ Each product localization receives the selected presentation of every
 original quotient step. In particular, the selected coordinate map is
 bijection on that same principal open for every step at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

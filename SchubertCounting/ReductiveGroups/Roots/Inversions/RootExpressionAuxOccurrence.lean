@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
-import SchubertCounting.ReductiveGroups.Roots.Supports.MinimalIrreducibleExpression
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
+public import SchubertCounting.ReductiveGroups.Roots.Supports.MinimalIrreducibleExpression
 
 /-!
 # Root Expression Auxiliary Occurrence
@@ -8,6 +10,8 @@ A distinct simple word has independent inversion roots. Thus a
 different inversion root cannot be expressed using only distinguished
 inversions; an admissible expression must contain an auxiliary occurrence.
 Occurrences are retained in a multiset, including repeated root indices. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

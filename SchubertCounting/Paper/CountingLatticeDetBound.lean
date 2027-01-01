@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAdmissible
-import SchubertCounting.Paper.CountingWeights
-import Mathlib.Algebra.Order.Group.PiLex
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import SchubertCounting.Paper.CountingWeights
+public import Mathlib.Algebra.Order.Group.PiLex
 
 /-!
 # The determinant bound (statement)
@@ -22,6 +24,8 @@ The perturbed anchor system: `x_i ↦ x_i (I_ℓ + ξ_i)` on the left,
 * `CostComparisons κ τ`: the cost comparisons (a)–(c), with (a) in the form of a unique cost-least
   monomial; the other form of (a) is `CostCompare`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

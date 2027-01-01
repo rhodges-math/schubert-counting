@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRecoverOpt
+module
+
+public import SchubertCounting.Paper.CountingRecoverOpt
 
 /-!
 # Numbering positions and coordinates
@@ -15,6 +17,8 @@ In these numbers:
   (`Counting.VecVer.omegaI_eq`).
 These are the forms in which the verifier of an integer vector computes them.
 -/
+
+@[expose] public section
 
 namespace Counting.VecVer
 

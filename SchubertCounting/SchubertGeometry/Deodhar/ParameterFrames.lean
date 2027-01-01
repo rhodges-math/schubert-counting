@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixLifts
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixProducts
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterSelectedPoints
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterStepPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixLifts
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixProducts
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterSelectedPoints
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterStepPoints
 
 /-! # Group frames for parameter steps
 
@@ -9,6 +11,8 @@ A prefix parameter point determines one raw parameter tuple on the full word.
 At each step, the two adjacent regular group lifts use the corresponding ordered products,
 and a selected new coordinate gives the parameter at the appended word position.
 -/
+
+@[expose] public section
 
 open CategoryTheory BruhatIntervals ReductiveGroups GroupActions GroupActions.Variety
 open SchubertGeometry

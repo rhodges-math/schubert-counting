@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingDeodharWordReadPolynomials
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordReadPolynomials
 
 /-! # Rank-one correctness of the denominator-free readback step -/
+
+@[expose] public section
 
 namespace Counting
 

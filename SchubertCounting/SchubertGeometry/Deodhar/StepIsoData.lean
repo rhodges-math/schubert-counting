@@ -1,15 +1,20 @@
-import SchubertCounting.SchubertGeometry.Deodhar.StepMapFlags
-import SchubertCounting.SchubertGeometry.Deodhar.StepMapFibres
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.GroupActions.Varieties.SmoothProducts
-import SchubertCounting.GroupActions.Varieties.ProductImmersions
-import TauCeti.AlgebraicGeometry.Group.Smooth
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.StepMapFlags
+public import SchubertCounting.SchubertGeometry.Deodhar.StepMapFibres
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.GroupActions.Varieties.SmoothProducts
+public import SchubertCounting.GroupActions.Varieties.ProductImmersions
+public import Mathlib.AlgebraicGeometry.Group.Smooth
+public import TauCeti.AlgebraicGeometry.Geometrically.Reduced
 
 /-! # Component charts from coordinate images
 
 Coordinate maps with the same reduced image give component isomorphisms.
 -/
+
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry
 open CartesianMonoidalCategory MonoidalCategory
@@ -65,9 +70,10 @@ private theorem cancel_factor {C : Type*} [Category C] {A B F R Y : C}
     (e ≫ z ≫ r.inv) ≫ (r.hom ≫ m) = (e ≫ z) ≫ m := by
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
 
-private theorem additive_smooth {K : Type u} [Field K] [IsAlgClosed K] :
+/-- The additive group variety is smooth over the base field. -/
+theorem additive_smooth {K : Type u} [Field K] [IsAlgClosed K] :
     Smooth (additiveVariety K).toSpec :=
-  TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced
+  AlgebraicGeometry.smooth_of_grpObj
     (additiveVariety K).toSpec
 
 /-- The additive group product is a reduced finite-type variety. -/
@@ -76,7 +82,8 @@ def additiveProduct {K : Type u} [Field K] [IsAlgClosed K]
   have := additive_smooth (K := K)
   exact smoothProductVariety (additiveVariety K) X
 
-private def productSwap {C : Type*} [Category C] [CartesianMonoidalCategory C] (X Y : C) :
+/-- The symmetry isomorphism `X ⊗ Y ≅ Y ⊗ X` of a Cartesian monoidal category. -/
+def productSwap {C : Type*} [Category C] [CartesianMonoidalCategory C] (X Y : C) :
     X ⊗ Y ≅ Y ⊗ X where
   hom := lift (snd X Y) (fst X Y)
   inv := lift (snd Y X) (fst Y X)

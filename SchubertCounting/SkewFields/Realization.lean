@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Systems
+module
+
+public import SchubertCounting.SkewFields.Systems
 
 /-! # Realization of rational expressions by systems
 
@@ -9,6 +11,8 @@ invertible (`SkewFields.RatExpr.exists_eval_iff_good`), and a
 defined expression vanishes exactly when its bordered system is singular
 (`SkewFields.RatExpr.eval_eq_zero_iff`): the Schur complement of the bordered square is the output.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

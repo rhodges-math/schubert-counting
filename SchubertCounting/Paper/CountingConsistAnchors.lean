@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistTerms
+module
+
+public import SchubertCounting.Paper.CountingConsistTerms
 
 /-! # Prescribed anchor entries for a consistent label (Corollary 2.44)
 
@@ -11,6 +13,8 @@ The setting of `CountingConsistDef`.
 * `isConsistentLabel_congr_valuation`, `consistentLabelsWrt_congr_valuation`: `Lab_ω(w)` does not
   depend on the extension of `ν_ω` to `K`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankBord
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankBord
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Coding the kernel projector system
@@ -7,6 +9,8 @@ import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 Copy the original square and the selected input and output entries. The identity states
 give the original input to the correction equations and to the output.
 -/
+
+@[expose] public section
 
 namespace Counting
 

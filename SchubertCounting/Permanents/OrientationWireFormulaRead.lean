@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationGraphWire
-import SchubertCounting.Permanents.ExactlyOneCNFCode
+module
+
+public import SchubertCounting.Permanents.OrientationGraphWire
+public import SchubertCounting.Permanents.ExactlyOneCNFCode
 
 /-! # Formula fields in the orientation graph wire
 
 The bounded clause code and unary path length recover the finite clause-system parameters.
 The occurrence readers agree with the same finite variable, clause and sign functions.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

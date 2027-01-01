@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPRoundStages
+module
+
+public import SchubertCounting.Paper.CountingFPRoundStages
 
 /-!
 # Correctness of rounding in the coded tower
@@ -7,6 +9,8 @@ After the cyclic coefficient replacements, the affine block pencil lies in the c
 division ring. Growing the square, specializing it, and replacing its ordinary entries
 gives a full-rank square defined over the base field.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

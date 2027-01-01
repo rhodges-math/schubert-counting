@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.ExtField
-import Mathlib.Algebra.Algebra.Equiv
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtField
+public import Mathlib.Algebra.Algebra.Equiv
 
 /-!
 # Structure constants of an algebra with a basis
@@ -10,6 +12,8 @@ The coordinates of a product are given by them (`FPFields.crd_mul_tab`), and two
 bases having the same structure constants and with `1` as basis vector `0` are isomorphic by the
 map preserving coordinates (`FPFields.tabEquiv`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -43,7 +47,7 @@ theorem crd_bv {i : ℕ} (hi : i < N) (k : ℕ) : crd b (bv b i) k = if k = i th
   · rw [dite_eq_left hk, Module.Basis.repr_self, Finsupp.single_apply]
     by_cases hki : k = i
     · subst hki; simp
-    · rw [ite_eq_right (fun h => hki (congrArg Fin.val h).symm), ite_eq_right hki]
+    · rw [ite_eq_right (fun h => hki (Fin.mk.inj h)), ite_eq_right hki]
   · rw [dite_eq_right hk, ite_eq_right (by omega)]
 
 /-- Elements with the same coordinates are equal. -/
@@ -129,9 +133,9 @@ theorem crdEquiv_bv (i : ℕ) : crdEquiv b b' (bv b i) = bv b' i := by
 
 /-- **Bases with the same structure constants**, both with `1` as basis vector `0`, give an
 isomorphism of algebras preserving coordinates. -/
-noncomputable def tabEquiv (h1 : bv b 0 = 1) (h1' : bv b' 0 = 1)
+noncomputable def tabEquiv (_h1 : bv b 0 = 1) (_h1' : bv b' 0 = 1)
     (ht : ∀ i < N, ∀ j < N, ∀ k < N, tabOf b i j k = tabOf b' i j k) : R ≃ₐ[F₀] R' :=
-  AlgEquiv.ofLinearEquiv (crdEquiv b b') (by rw [← h1, crdEquiv_bv b b' 0, h1'])
+  AlgEquiv.ofLinearEquiv (crdEquiv b b')
     fun x y => eq_of_crd b' fun k hk => by
       rw [crd_crdEquiv, crd_mul_tab, crd_mul_tab]
       refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingExchangePivotValuation
-import SchubertCounting.Paper.CountingPivotMoves
+module
+
+public import SchubertCounting.Paper.CountingExchangePivotValuation
+public import SchubertCounting.Paper.CountingPivotMoves
 
 /-! # The two lists of tensor factors of a Monge-generic matrix (Lemma 4.21)
 
@@ -10,6 +12,8 @@ the entries recorded so far, so replacing each `b₂` by `ξ = b₂ - a₁` or b
 unitriangular change of basis over `ℤ`. Hence the two lists of tensor factors in (4.18) are
 `ℤ`-bases of `Γ₀`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

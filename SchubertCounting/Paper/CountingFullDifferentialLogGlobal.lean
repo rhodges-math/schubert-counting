@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotLocal
-import SchubertCounting.Paper.CountingTriangleLatticeGlobal
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotLocal
+public import SchubertCounting.Paper.CountingTriangleLatticeGlobal
 
 /-! # The logarithmic exchange tensor under a column swap -/
+
+@[expose] public section
 
 namespace Counting
 

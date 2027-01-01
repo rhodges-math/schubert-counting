@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPRoundSquareCode
-import SchubertCounting.Paper.CountingFPRoundTrials
-import SchubertCounting.Paper.CountingFPRoundAffine
+module
+
+public import SchubertCounting.Paper.CountingFPRoundSquareCode
+public import SchubertCounting.Paper.CountingFPRoundTrials
+public import SchubertCounting.Paper.CountingFPRoundAffine
 
 /-!
 # Correctness of the whole-block search
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPRoundAffine
 Each successful trial gives an invertible square over the cyclic division ring. The
 Schur-complement extension and the specialization bound guarantee a next successful trial.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

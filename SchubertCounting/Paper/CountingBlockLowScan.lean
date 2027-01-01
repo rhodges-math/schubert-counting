@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockHighScan
-import SchubertCounting.Paper.CountingBlockCrossingScan
+module
+
+public import SchubertCounting.Paper.CountingBlockHighScan
+public import SchubertCounting.Paper.CountingBlockCrossingScan
 
 /-! # The low state after scanning the high blocks and their crossings -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.FlagVarieties.Schubert.BorelFlat
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCodimensionOne
-import SchubertCounting.SchubertIntersections.MonkBruhat
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
-import SchubertCounting.SchubertIntersections.PluckerPencilPoint
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.BorelFlat
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCodimensionOne
+public import SchubertCounting.SchubertIntersections.MonkBruhat
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
+public import SchubertCounting.SchubertIntersections.PluckerPencilPoint
 
 /-! # Schubert support at complex points of a pencil fiber -/
+
+@[expose] public section
 
 noncomputable section
 

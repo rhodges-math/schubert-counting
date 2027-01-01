@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsStrict
+module
+
+public import SchubertCounting.Paper.CountingDigitsStrict
 
 /-!
 # Uniqueness of the strictly normalized basis
@@ -12,6 +14,8 @@ For a lower unitriangular basis `L° D_0` of a lattice `W` (`D_0 = diag(π^{d_i}
   `j` that first differ in row `i`, since their difference would be a lattice vector zero before
   `i` with coordinate `i` of order less than `d_i`; thus the strictly normalized basis is unique.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelFiniteRootGenerators
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelPositiveChamber
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDiffFiniteProduct
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootHeightLinearForm
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelFiniteRootGenerators
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelPositiveChamber
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDiffFiniteProduct
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootHeightLinearForm
 
 /-!
 # Borel Root Character Heights
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Lie.Roots.RootHeightLinearForm
 Monomial relations among the original Borel root characters are
 relations among positive root heights, for the base selected by the
 original Borel in the root system of the center quotient. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

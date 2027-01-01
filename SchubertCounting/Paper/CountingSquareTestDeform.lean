@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSquareTestCyclic
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.FieldTheory.PrimitiveElement
+module
+
+public import SchubertCounting.Paper.CountingSquareTestCyclic
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.FieldTheory.PrimitiveElement
 
 /-! # The cyclic deformation
 
@@ -14,6 +16,8 @@ deformation `T(z) = ∑_j diag_σ(v_j) J_z^j` over `L[z]` (`sqDeform`), with
 `sqDeform_frobenius_ratFunc`). For a finite field and its Frobenius, a generator `α` has pairwise
 distinct conjugates (`frobenius_conjugates_injective`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

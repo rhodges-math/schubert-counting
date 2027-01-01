@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPivotFirstRows
-import SchubertCounting.Paper.CountingPivotTensorExchange
+module
+
+public import SchubertCounting.Paper.CountingPivotFirstRows
+public import SchubertCounting.Paper.CountingPivotTensorExchange
 
 /-! # Pivot values in the manuscript's rank-three reversal -/
+
+@[expose] public section
 
 namespace Counting
 

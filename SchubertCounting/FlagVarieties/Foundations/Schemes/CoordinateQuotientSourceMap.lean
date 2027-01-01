@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientNormalization
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientNormalization
 
 /-!
 # Labelled coordinate source of the affine quotient base-change comparison
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientNorm
 The associated quotient sheaf comparison is compatible with the source
 normalization used by the universal quotient's pullback map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

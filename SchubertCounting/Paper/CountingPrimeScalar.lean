@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeCost
-import SchubertCounting.Paper.CountingFormulaLiftData
+module
+
+public import SchubertCounting.Paper.CountingPrimeCost
+public import SchubertCounting.Paper.CountingFormulaLiftData
 
 /-!
 # The scalar determinant and the scaled numerators at the costs
@@ -20,6 +22,8 @@ Laurent polynomial in `π`, written as a finitely supported map `ℤ →₀ ℤ`
   the numerators have distinct costs, ordered as their values, so the least monomial survives
   the substitution and every comparison of Definition 2.38 is a comparison of orders.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -52,6 +56,7 @@ theorem costPoly_apply (κ : Fin d → ℤ) (c : ℤ) (f : MvPolynomial (Fin d) 
   rw [Finsupp.sum_apply]
   refine Finset.sum_congr rfl fun m _ => ?_
   simp only [Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- **The least monomial survives**: if `m₀` is the unique monomial of least cost, the order of
 the substitution is its cost plus `c`, with coefficient `f_{m₀}`. -/

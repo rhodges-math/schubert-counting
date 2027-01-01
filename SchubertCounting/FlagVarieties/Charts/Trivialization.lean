@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
 
 /-!
 # Trivialization of the orbit map over a big cell
@@ -7,6 +9,8 @@ The inverse image of a big cell under the orbit map is an affine determinant-ope
 coordinate ring is isomorphic to the tensor product of the big-cell coordinate ring and the
 Borel coordinate ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 

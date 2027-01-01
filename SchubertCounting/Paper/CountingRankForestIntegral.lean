@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForestConsistency
+module
+
+public import SchubertCounting.Paper.CountingRankForestConsistency
 
 /-! # The integral square determined by the normalized path orders -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ForestReduction
 

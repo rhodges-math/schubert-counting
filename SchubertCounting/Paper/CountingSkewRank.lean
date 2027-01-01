@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Main
+module
+
+public import SchubertCounting.SkewFields.Main
 
 /-!
 # The rank of an affine pencil
@@ -11,6 +13,8 @@ of rational expressions (`SkewFields.mem_rationalClosure_iff`). For costs `a` th
 * `affineRank_formula`: for `A = B₀ + ∑ᵢ Bᵢ Uᵢ` with `n`
   columns, `rank_𝔻 A = n - max_L (dim L - dim ∑ᵢ Bᵢ L)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

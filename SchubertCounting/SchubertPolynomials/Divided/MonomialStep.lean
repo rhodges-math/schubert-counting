@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Basic
 
 /-! # A one-step divided difference on monomials
 
@@ -12,6 +14,8 @@ lowers that first exponent to the second and leaves all other exponents unchange
 The variable carrier and commutative coefficient ring are arbitrary. The geometric
 sum consists of one term, so no nonvanishing or domain assumption is needed.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

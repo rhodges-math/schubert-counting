@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaSl2Reflection
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
-import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaSl2Reflection
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
 
 /-!
 # Reductive Root Reflection Point
 
 A root reflection acting on the original maximal-torus tangent is realized
 by three points of the reductive affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

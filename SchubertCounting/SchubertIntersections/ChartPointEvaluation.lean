@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.ChartCriticalFunction
-import SchubertCounting.SchubertIntersections.IncidenceImages
-import SchubertCounting.SchubertIntersections.CellEmbedding
+module
+
+public import SchubertCounting.SchubertIntersections.ChartCriticalFunction
+public import SchubertCounting.SchubertIntersections.IncidenceImages
+public import SchubertCounting.SchubertIntersections.CellEmbedding
 
 /-!
 # Evaluation of regular adapted frames at complex points
@@ -9,6 +11,8 @@ Global regular matrices evaluate to the matrices classified by their complex
 points. On each existing pivot-chart section this is exactly the carried
 adapted matrix, rather than an independently chosen representative.
 -/
+
+@[expose] public section
 
 noncomputable section
 

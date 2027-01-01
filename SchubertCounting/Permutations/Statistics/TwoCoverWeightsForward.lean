@@ -1,10 +1,14 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
 
 /-! # The weighted identity for a forward three-cycle
 
 Thinness reduces a nonempty interval to the common-left or common-right case. If
 the middle path is absent, every candidate path and every column step are absent.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

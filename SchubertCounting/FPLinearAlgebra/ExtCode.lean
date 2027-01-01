@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeEnc
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeEnc
 
 /-!
 # Inverses on codes of the finite fields `𝔽_p[X]/(q)`
@@ -10,6 +12,8 @@ computed by solving the linear system of multiplication by `a` over `𝔽_p` wit
 `FPLinearAlgebra.FieldCode.solveS` for `FPLinearAlgebra.zmodCode`
 (`FPLinearAlgebra.invS_extEnc`).
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

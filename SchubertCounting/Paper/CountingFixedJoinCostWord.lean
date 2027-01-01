@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingFixedJoinSignedCosts
-import SchubertCounting.LinearProgramming.Vectors.Blocks
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSignedCosts
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
 
 /-! # Direct reads of the two's-complement costs in the signed bit loop -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

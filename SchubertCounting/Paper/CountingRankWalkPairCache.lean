@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankWalkCacheData
+module
+
+public import SchubertCounting.Paper.CountingRankWalkCacheData
 
 /-! # The vertex pairs used by the topology replay -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

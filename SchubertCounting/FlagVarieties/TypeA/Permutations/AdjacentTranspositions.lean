@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwaps
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwaps
 
 /-!
 # Bruhat ranks under adjacent permutation swaps
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwaps
 An adjacent swap changes one Bruhat rank column or row. The rank formulas give Bruhat
 inequalities for swaps at descents.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

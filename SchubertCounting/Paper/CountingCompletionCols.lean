@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.CanonicalCompute
-import SchubertCounting.SkewFields.CanonicalSet
+module
+
+public import SchubertCounting.SkewFields.CanonicalCompute
+public import SchubertCounting.SkewFields.CanonicalSet
 
 /-!
 # The first independent suffix columns
@@ -17,6 +19,8 @@ As in the full canonical form algorithm the list is computed by successive lengt
 letters to the previous list and including `ε` (`Counting.colRounds`); the facts (a) and (b) of
 the rounds are `Counting.colUpTo_succ_cases` and `Counting.mem_firstIndep_iff_colUpTo`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

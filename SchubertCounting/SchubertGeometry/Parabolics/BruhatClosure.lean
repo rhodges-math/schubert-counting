@@ -1,16 +1,20 @@
-import SchubertCounting.GroupActions.Varieties.BruhatPointClosure
-import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
-import SchubertCounting.SchubertGeometry.FlagVariety.PointTopology
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
-import SchubertCounting.GroupActions.Varieties.OpenPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.BruhatPointClosure
+public import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
+public import SchubertCounting.SchubertGeometry.FlagVariety.PointTopology
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatClosure
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
 
 /-! # Bruhat order and Schubert closures
 
 Rank-one root curves and closed sweeps identify the closure of each Bruhat double coset.
 Passing to flags gives the decomposition of a Schubert variety into its lower cells.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

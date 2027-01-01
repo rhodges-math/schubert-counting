@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3Factors
-import SchubertCounting.Paper.CountingBitStepExample
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Factors
+public import SchubertCounting.Paper.CountingBitStepExample
 
 /-! # Proposition 8.23, (8.24) and (8.25): one bit update at the probe tuple
 
@@ -16,6 +18,8 @@ invertible and `f(𝖦) = (Id ⊗ η_r) A(𝖦)⁻¹ (Id ⊗ η_c)` integral (th
 * **(8.25)** `probe_answer`: every integral solution `x` gives
   `π^b (η_r R ⊗ Id_p) x ≡ π^{2b} f_ε(S) (mod π^k)` (multiplication by `y` of Lemma 8.21).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

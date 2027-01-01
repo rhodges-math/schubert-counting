@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.SignBalancedGraph
+module
+
+public import SchubertCounting.Permanents.SignBalancedGraph
 
 /-! # Degree and target bounds after adding the forced edge -/
+
+@[expose] public section
 
 noncomputable section
 

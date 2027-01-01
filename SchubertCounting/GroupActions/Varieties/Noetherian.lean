@@ -1,6 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 
 /-! # Finiteness properties of varieties
 
@@ -17,6 +26,8 @@ same field is of finite type and has constructible image.
 
 * Stacks Project, Tags 054J and 054K, Chevalley's theorem.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.FreeExtensionMap
-import Mathlib.LinearAlgebra.LinearIndependent.Defs
+module
+
+public import SchubertCounting.SkewFields.FreeExtensionMap
+public import Mathlib.LinearAlgebra.LinearIndependent.Defs
 
 /-!
 # Independence of extended constants
@@ -8,6 +10,8 @@ Extracting a coefficient at each of the two free groups reduces a
 linear dependence over the original division ring to a linear dependence
 of constants over the original ground field.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

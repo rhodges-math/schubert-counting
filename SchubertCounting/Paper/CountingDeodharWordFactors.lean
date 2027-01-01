@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPerturbCompareShear
-import SchubertCounting.Paper.CountingDeodharTorusMap
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareShear
+public import SchubertCounting.Paper.CountingDeodharTorusMap
 
 /-! # Ordered Deodhar shear factors for any reduced word -/
+
+@[expose] public section
 
 namespace Counting
 

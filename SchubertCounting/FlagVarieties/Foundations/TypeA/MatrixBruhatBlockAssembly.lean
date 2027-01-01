@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatBlockInsert
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatBlockInsert
 
 /-!
 # Reassembling the isolated pivot and an inductive factorization
@@ -7,6 +9,8 @@ The block equalities use the old permutation matrix and concrete
 matrix multiplication.  They supply the algebraic induction step; no
 rank or orbit predicate is used to define the factors.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

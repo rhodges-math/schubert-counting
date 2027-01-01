@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarRun
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
-import SchubertCounting.Paper.CountingFixedJoinDigitFlagsCode
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarRun
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
+public import SchubertCounting.Paper.CountingFixedJoinDigitFlagsCode
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
 
 /-! # Signed product loop correspondence and accumulator bound -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

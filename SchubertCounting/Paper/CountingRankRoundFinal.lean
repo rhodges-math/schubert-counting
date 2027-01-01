@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankRoundMain
+module
+
+public import SchubertCounting.Paper.CountingRankRoundMain
 
 /-!
 # Rounding the rank, the proof
@@ -15,6 +17,8 @@ from `L` to `K`, one at a time, preserving this square by the same specializatio
   invertible square of whole blocks over the cyclic division algebra is taken at once
   from a rank factorization (`exists_block_square`) instead of being grown one block at a time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.BruhatIntervals.Permutations.RankRecursion
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.RankRecursion
 
 /-! # Adjacent descent recurrences for permutation rank inequalities -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

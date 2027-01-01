@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverOverlap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverOverlap
 
 /-!
 # A scheme morphism from every finite-projective coordinate quotient
@@ -10,6 +12,8 @@ The converse classification of scheme morphisms by quotients is
 `Schemes/SelectedAffineClassification.lean` (affine sources) and
 `Schemes/GlobalLocallyFreeQuotient.lean` (arbitrary schemes).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankParam
+module
+
+public import SchubertCounting.Paper.CountingRankParam
 
 /-!
 # The common domain with parameters
@@ -15,6 +17,8 @@ Applying the argument to a direct sum gives the common domain assertion with par
 * `CommonDomainParam`: the first assertion of the common domain over these fields, which follows
   from `CommonPencilParam` exactly as over a finite field.
 -/
+
+@[expose] public section
 
 namespace Counting
 

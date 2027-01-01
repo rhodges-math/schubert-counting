@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingScalarBlocksCode
-import SchubertCounting.Paper.CountingScalarBlocksDefs
-import SchubertCounting.Paper.CountingVectorValuationPencil
+module
+
+public import SchubertCounting.Paper.CountingScalarBlocksCode
+public import SchubertCounting.Paper.CountingScalarBlocksDefs
+public import SchubertCounting.Paper.CountingVectorValuationPencil
 
 /-!
 # Theorem 6.12: the minimum entry orders of all blocks
@@ -18,6 +20,8 @@ neither the invertibility nor the minima.
 * `isUnit_scalarOrdinarySquare_cost_iff`: the substitution `Z_i ↦ π^{a_i} Z_i` preserves
   invertibility.
 -/
+
+@[expose] public section
 
 namespace Counting.ScalarBlocks
 

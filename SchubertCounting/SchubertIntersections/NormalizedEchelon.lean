@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.BorelBigCell
-import SchubertCounting.SchubertIntersections.ForMathlib.UpperElimination
+module
+
+public import SchubertCounting.SchubertIntersections.BorelBigCell
+public import SchubertCounting.SchubertIntersections.ForMathlib.UpperElimination
 
 /-!
 # Normalized echelon representatives of upper-triangular orbits
@@ -13,6 +15,8 @@ descending elimination proves precisely those additional zero entries.
 * `eq_cellMatrix_of_normalized` recovers a normalized matrix from its inversion entries.
 * `upper_orbit_normalized_zero` proves the required zero entries by triangular elimination.
 -/
+
+@[expose] public section
 
 noncomputable section
 

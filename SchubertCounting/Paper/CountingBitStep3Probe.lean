@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepSetup
+module
+
+public import SchubertCounting.Paper.CountingBitStepSetup
 
 /-! # Construction 8.12: the probe tuple, (8.18) and invertibility at the probe tuple
 
@@ -18,6 +20,8 @@ and zero elsewhere (`probeBlock`).
 * `outMat_single_apply`: the output for `η_r = e_r^T`, `η_c = e_c` is the block
   `A(S)⁻¹_{r,c}` of (8.2).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

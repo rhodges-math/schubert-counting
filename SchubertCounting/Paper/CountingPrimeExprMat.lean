@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeGenEval
-import SchubertCounting.Paper.CountingLatticeLeading
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenEval
+public import SchubertCounting.Paper.CountingLatticeLeading
 
 /-!
 # Matrices of computations
@@ -11,6 +13,8 @@ of computations
 (`Counting.rawExpr`, `Counting.obsExpr`, `Counting.sigmaExpr`), with values the matrices
 themselves in `𝔻((π))` and `π^{b_f} B_f((π^{a_i} X_i)_i)`, … at the generic matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

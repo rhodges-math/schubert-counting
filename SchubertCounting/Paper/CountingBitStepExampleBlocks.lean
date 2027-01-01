@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepPole
+module
+
+public import SchubertCounting.Paper.CountingBitStepPole
 
 /-! # Example 8.26: the products of the pole example
 
@@ -6,6 +8,8 @@ For `A(𝖦) = π^{2j} 𝖦_1`, `η_r = η_c = π^j` and `V = T_1⁻¹` with row
 `c = V_{·,e}`: `R = π^{-j} r`, `C = π^{-j} c`, hence `η_r R = r`, `C η_c = c`, `C A_1 R = c r`,
 and the upper-right block of `f(S)` at the join with `B_1 = P` is `-c r`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

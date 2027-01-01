@@ -1,5 +1,20 @@
-import Mathlib.LinearAlgebra.Matrix.Vec
-import SchubertCounting.Paper.CountingGaussTransferAnchor
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Vec
+public import SchubertCounting.Paper.CountingGaussTransferAnchor
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Tensor action and independent anchor coordinates
@@ -8,6 +23,8 @@ In row order the second tensor factor acts by its transpose on the right.
 Splitting each anchor into independent scalar coordinates preserves the
 entrywise Gauss lower bounds for the anchor-to-target blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

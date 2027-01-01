@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsStabilizerCore
+module
+
+public import SchubertCounting.Paper.CountingChartsStabilizerCore
 
 /-!
 # The third flag
@@ -12,6 +14,8 @@ is unique (`thirdFlag_factorization_unique`).
 
 `B⁺` is a group: `InUpperBorel.exists_inv`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

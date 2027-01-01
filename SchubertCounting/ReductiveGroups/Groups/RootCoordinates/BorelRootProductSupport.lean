@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
-import SchubertCounting.ReductiveGroups.Geometry.DiagonalPolynomialWeights
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
+public import SchubertCounting.ReductiveGroups.Geometry.DiagonalPolynomialWeights
 
 /-!
 # Borel Root Product Support
@@ -9,6 +11,8 @@ Support control for arbitrary ordered products of weight Ga
 points inside the Borel's Ga-only subgroup. Every monomial of a
 dual root coordinate of the logarithm of the product is a monomial
 character relation. Factors may repeat and occur in any order. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -20,12 +24,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 omit [IsAlgClosed K] [CharZero K] [Algebra.FiniteType K B] [Finite ι] in
 private theorem splitTorus_point_finsupp_prod'
@@ -70,7 +68,7 @@ theorem borelRootProductLogarithm_support_prod
     (fun t => t.ofConv (MonoidAlgebra.single i.val 1)) _ m hm t
   intro t a
   exact BorelRootProductLogarithm.diagonal_equivariant J hJ π hπ y hyU l
-    (e.coord i) (AlgHom.mapDomain π t)
+    (e.coord i) (BialgHom.mapDomain π t)
     (borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t)
     (fun k => t.ofConv (MonoidAlgebra.single (r k) 1))
     (t.ofConv (MonoidAlgebra.single i.val 1))

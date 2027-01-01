@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingUniSquareFull
-import SchubertCounting.Paper.CountingUniSquareGeneric
-import SchubertCounting.Paper.CountingRectDivTest
+module
+
+public import SchubertCounting.Paper.CountingUniSquareFull
+public import SchubertCounting.Paper.CountingUniSquareGeneric
+public import SchubertCounting.Paper.CountingRectDivTest
 
 /-! # The universal square test (Proposition 7.40)
 
@@ -13,6 +15,8 @@ The cycle is (i) ⇒ (iii) by Lemma 7.38 (`not_generic_of_loss`), (iii) ⇒ (ii)
 Proposition 7.16 (`rectDiv_test`) and `UniSquareData.tuple_of_rect`, and (ii) ⇒ (i) by block
 repetition and the splitting argument (`generic_of_tuple`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

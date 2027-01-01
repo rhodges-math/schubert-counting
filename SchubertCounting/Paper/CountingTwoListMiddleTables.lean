@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTwoListMiddleProfile
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
+module
+
+public import SchubertCounting.Paper.CountingTwoListMiddleProfile
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinary
 
 /-!
 # Lemma 8.29 for the middle matrices `A_α(S_X, Y)`, `S_X ∈ 𝒯_X`
@@ -19,6 +21,8 @@ fullness of `T_X` and of its joins over that division algebra.
 * `joinTuple`: the point of `𝒯_X` at a join point, as a tuple of square matrices.
 -/
 
+@[expose] public section
+
 namespace Counting.OrderMin
 
 open CentralMultivar Complexity GaussSeries Matrix SkewFields FixedJoin
@@ -28,7 +32,8 @@ noncomputable section
 attribute [local irreducible] cycS
 attribute [local instance] scalarCoordinateOrder scalarCoordinateWF
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance twoListMiddleCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 

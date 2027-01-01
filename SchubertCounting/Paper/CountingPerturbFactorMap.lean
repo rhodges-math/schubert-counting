@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbFactor
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.Paper.CountingChartsSolve
-import SchubertCounting.Paper.CountingPerturbThirdFlagRow
+module
+
+public import SchubertCounting.Paper.CountingPerturbFactor
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.Paper.CountingChartsSolve
+public import SchubertCounting.Paper.CountingPerturbThirdFlagRow
 
 /-! # (4.3), the third flag and prefix solves under ring homomorphisms
 
@@ -14,6 +16,8 @@ two ring homomorphisms that agree on `g` and on `X` agree on every such observat
 (`obsH_eq_of_map`). This is how the solves respect conjugation, and how the constructions over
 rational functions and over power series are compared, in the bound on the prefix fractions.
 -/
+
+@[expose] public section
 
 namespace Counting
 

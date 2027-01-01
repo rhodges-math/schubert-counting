@@ -1,7 +1,11 @@
-import SchubertCounting.FPFields.TowerCoordinateBlocks
-import SchubertCounting.FPFields.TrialScalars
+module
+
+public import SchubertCounting.FPFields.TowerCoordinateBlocks
+public import SchubertCounting.FPFields.TrialScalars
 
 /-! # Binary coordinate tables for the fixed field tower -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanPivotSum
-import SchubertCounting.Paper.CountingSpanSwapTensor
+module
+
+public import SchubertCounting.Paper.CountingSpanPivotSum
+public import SchubertCounting.Paper.CountingSpanSwapTensor
 
 /-! # The three-row braid for the tensor correction -/
+
+@[expose] public section
 
 namespace Counting
 

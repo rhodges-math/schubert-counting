@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockLabelWeights
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SchubertCounting.Paper.CountingBlockLabelWeights
+public import Mathlib.SetTheory.Cardinal.Finite
 
 /-! # Passing a product of chart solutions to its labels and valuation fibers -/
+
+@[expose] public section
 
 namespace Counting
 

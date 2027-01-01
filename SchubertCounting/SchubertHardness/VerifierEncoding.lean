@@ -1,9 +1,11 @@
-import SchubertCounting.SchubertHardness.Parameters
-import SchubertCounting.SchubertHardness.ParameterFP
-import SchubertCounting.SchubertHardness.SchubertInput
-import SchubertCounting.Encodings.UnaryEncoding
-import SchubertCounting.Encodings.PermutationCodeFP
-import SchubertCounting.RelativizedClasses.SeedPadding
+module
+
+public import SchubertCounting.SchubertHardness.Parameters
+public import SchubertCounting.SchubertHardness.ParameterFP
+public import SchubertCounting.SchubertHardness.SchubertInput
+public import SchubertCounting.Encodings.UnaryEncoding
+public import SchubertCounting.Encodings.PermutationCodeFP
+public import SchubertCounting.RelativizedClasses.SeedPadding
 
 /-!
 # The canonical raw verifier wire
@@ -12,6 +14,8 @@ An input pairs the rank-prefixed positive integer stream with unary accuracy. A 
 context pairs that input with its seed/witness pair. Valid triples are translated to the
 internal permutation encoding of the evaluator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedConjugateCode
-import SchubertCounting.Paper.CountingFPRoundGal
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingFoldedConjugateCode
+public import SchubertCounting.Paper.CountingFPRoundGal
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-! # Building the coded homogeneous tuple from the fixed field data -/
+
+@[expose] public section
 
 namespace Counting
 

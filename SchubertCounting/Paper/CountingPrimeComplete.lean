@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeInt
-import SchubertCounting.Paper.CountingCompletionStrictWeight
+module
+
+public import SchubertCounting.Paper.CountingPrimeInt
+public import SchubertCounting.Paper.CountingCompletionStrictWeight
 
 /-!
 # Completeness of the test at one prime for the data over a prime field
@@ -15,6 +17,8 @@ orders of `H`, `E_0`), every least maximizing pair `(V_*, R_*)` of the maximum `
 the lattice optimizer (`LatticeOptimizer`). The integrality passes from the generators
 `(H⁻¹A_{f_r}) ⋯ (H⁻¹A_{f_1}) H⁻¹ Σ e_j` to their right `𝒪`-span (`Counting.isIntL_mulVec_rSpan`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Charts.BigCell
-import SchubertCounting.FlagVarieties.Charts.Unipotent
-import SchubertCounting.FlagVarieties.Flag.Stabilizer
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCell
+public import SchubertCounting.FlagVarieties.Charts.Unipotent
+public import SchubertCounting.FlagVarieties.Flag.Stabilizer
 
 /-!
 # Points of the big cells
@@ -12,6 +14,8 @@ import SchubertCounting.FlagVarieties.Flag.Stabilizer
 * `FlagVarieties.bigCellMatrix_eq_of_perm_mul`: the matrix `ẇ u` (`u` lower unitriangular) with
   a given flag is unique; it is the adapted matrix `bigCellMatrix`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -108,7 +112,7 @@ theorem matrixFlag_bigCellMatrix {v : Equiv.Perm (Fin n)} {P : CoordinateFlag A 
   apply Set.image_congr
   intro k _
   funext i
-  simp [bigCellMatrix, adaptedMatrix, Matrix.toLin'_apply, Pi.basisFun_apply]
+  simp [bigCellMatrix, adaptedMatrix, Pi.basisFun_apply]
 
 /-- The adapted matrix is the unique `ẇ u` (`u` lower unitriangular) with the given flag. -/
 theorem bigCellMatrix_eq_of_perm_mul {v : Equiv.Perm (Fin n)}
@@ -139,8 +143,9 @@ theorem matrixFlag_mul_of_upper (g b : Matrix (Fin n) (Fin n) A) (hg : IsUnit g.
   let : Invertible b := b.invertibleOfIsUnitDet hb
   apply RingFlag.ext
   intro j
-  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_mul, Submodule.map_comp,
-    (map_stdSpan_eq_iff b).mpr hup]
+  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_apply' (g * b), Matrix.mulVecLin_mul,
+    Submodule.map_comp, ← Matrix.toLin'_apply' b, (map_stdSpan_eq_iff b).mpr hup]
+  rfl
 
 /-- If `ẇ u b = ẇ u' b'` with `u, u'` lower unitriangular and `b, b'` invertible upper triangular,
 then `u = u'`. -/

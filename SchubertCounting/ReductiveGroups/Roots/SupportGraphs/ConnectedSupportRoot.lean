@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportExtension
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Data.Finset.Powerset
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportExtension
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.FunLike.Fintype
 
 /-!
 # Connected support with coefficients all one
@@ -9,6 +12,8 @@ The graph below is the underlying simple Dynkin graph on the base
 support: adjacency means a nonzero integral Cartan pairing. Multiple bond
 decorations are forgotten, but not any vertices or edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.AffinePoints
-import Mathlib.AlgebraicGeometry.Pullbacks
-import Mathlib.RingTheory.TensorProduct.Maps
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffinePoints
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.RingTheory.TensorProduct.Maps
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Topology.UniformSpace.Compact
 
 /-! # Points of affine products
 
@@ -16,6 +24,8 @@ with pairs of rational points. This identification commutes with the two scheme 
 
 * `GroupActions.affineProductPointsEquiv_pullback`: compatibility with the scheme fiber product.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondTens
+module
+
+public import SchubertCounting.Paper.CountingRankSecondTens
 
 /-!
 # The cycle substitution (increasing the normalized rank)
@@ -15,6 +17,8 @@ scalar `z`. For `1 ≤ p ≤ l`, if the direction at step `p` is `C_i ⊗ E_{ab}
   `(i, a, b)` at step `p`;
 * `tensMat_add_smul`: `M(Y + α Y') = M(Y) + α M(Y')`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

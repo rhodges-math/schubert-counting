@@ -1,9 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
-import Mathlib.GroupTheory.Solvable
-import Mathlib.GroupTheory.Commutator.Basic
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+public import Mathlib.GroupTheory.Solvable
+public import Mathlib.GroupTheory.Commutator.Basic
+public import Mathlib.Tactic.NoncommRing
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
 
 /-!
 # The group of invertible upper-triangular matrices is solvable
@@ -26,6 +35,8 @@ for `d ≥ 1`), because `ghg⁻¹h⁻¹ - 1 = (gh - hg)g⁻¹h⁻¹` and `gh - h
 * J. E. Humphreys, *Linear Algebraic Groups* (1975), §17.1.
 * T. A. Springer, *Linear Algebraic Groups*, 2nd ed. (1998), §6.1.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 
@@ -131,7 +142,7 @@ def gapSubgroup (d : ℕ) : Subgroup (GL (Fin n) F) where
     exact matrixUpperGap_zero'
   inv_mem' := by
     intro g hg
-    have hinv : (upperTriangularGroup F n).carrier g⁻¹ :=
+    have hinv : g⁻¹ ∈ (upperTriangularGroup F n).carrier :=
       (upperTriangularGroup F n).inv_mem hg.1
     refine ⟨hinv, ?_⟩
     have hsplit : ((g⁻¹ : GL (Fin n) F) : Matrix (Fin n) (Fin n) F) - 1 =
@@ -209,7 +220,7 @@ theorem commutator_mem_gapSubgroup_succ {d : ℕ} {g h : GL (Fin n) F}
 
 /-- The `k`-th derived subgroup of the upper-triangular group lies in `U_k`. -/
 theorem derivedSeries_le_gapSubgroup (k : ℕ) :
-    ∀ x ∈ derivedSeries (upperTriangularGroup F n) k,
+    ∀ x ∈ Subgroup.derivedSeries (upperTriangularGroup F n) k,
       (x : GL (Fin n) F) ∈ gapSubgroup F n k := by
   induction k with
   | zero =>
@@ -217,9 +228,9 @@ theorem derivedSeries_le_gapSubgroup (k : ℕ) :
       exact upperTriangularGroup_le_gapSubgroup_zero x.2
   | succ k ih =>
       intro x hx
-      rw [derivedSeries_succ] at hx
-      have hle : ⁅derivedSeries (upperTriangularGroup F n) k,
-          derivedSeries (upperTriangularGroup F n) k⁆ ≤
+      rw [Subgroup.derivedSeries_succ] at hx
+      have hle : ⁅Subgroup.derivedSeries (upperTriangularGroup F n) k,
+          Subgroup.derivedSeries (upperTriangularGroup F n) k⁆ ≤
           (gapSubgroup F n (k + 1)).comap (upperTriangularGroup F n).subtype := by
         rw [Subgroup.commutator_le]
         intro a ha b hb

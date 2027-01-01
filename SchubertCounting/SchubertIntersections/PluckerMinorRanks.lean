@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerMinorVanishing
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerMinorVanishing
 
 /-! # Southwest rank obstructions for Plücker minors
 
@@ -6,6 +8,8 @@ An upper triangular minor vanishes when too many of its rows lie above a fixed
 threshold for its selected columns. On an initial column set these counts are
 the southwest ranks defining the Bruhat order.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

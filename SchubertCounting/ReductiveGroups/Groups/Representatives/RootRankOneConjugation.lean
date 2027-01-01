@@ -1,7 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneReflection
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectionConjug
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
-import TauCeti.RingTheory.FiniteType.PointSeparation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneReflection
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectionConjug
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+public import TauCeti.RingTheory.FiniteType.PointSeparation
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Root Rank One Conjugation
@@ -20,6 +23,8 @@ torus tangent image onto itself (finite dimension); then `dβ ∘ Ad(g) = dα` o
 it, so `Ad(g)` maps the `α⁻¹` space into the `β⁻¹` space. One-dimensionality
 gives `Ad(g) dx_α = c dx_β`, `Ad(g) dy_α = c' dy_β`, and the `sl₂` relations
 force `c c' = 1`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -86,7 +91,7 @@ theorem TorusIdeal.conjugation_mem_of_torusPoints_conj_mem
   apply TauCeti.eq_of_forall_algHom_apply_eq (k := K) (A := MonoidAlgebra K M) (K := K)
   intro τ
   rw [map_zero]
-  let D : WithConv (B →ₐ[K] K) := TauCeti.AlgHom.mapDomain π (WithConv.toConv τ)
+  let D : WithConv (B →ₐ[K] K) := BialgHom.mapDomain π (WithConv.toConv τ)
   have hD := hg D (mapDomain_mem_torusPoints I π hπ hker _)
   rw [CommHopfAlgCat.mem_quotientPointsSubgroup_iff] at hD
   have hDa := hD a ha
@@ -225,8 +230,8 @@ theorem RootRankOneConjugation.eq_rootReflectionPointAt
       affineGroupCharacterWeightSpace π β⁻¹) ≠ 0 := by
     intro hz
     exact hpβ.partner_tangent_ne_zero (congrArg Subtype.val hz)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hxβ0).mp hfinβ ⟨_, hgx⟩
-  obtain ⟨c', hc'⟩ := (finrank_eq_one_iff_of_nonzero' _ hyβ0).mp hfinβinv ⟨_, hgy⟩
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hxβ0).mp hfinβ ⟨_, hgx⟩
+  obtain ⟨c', hc'⟩ := (finrank_eq_one_iff_of_ne_zero' _ hyβ0).mp hfinβinv ⟨_, hgy⟩
   have hcx : affineGroupAdjointRepresentation g (gaAffineGroupTangent xα) =
       c • gaAffineGroupTangent xβ := (congrArg Subtype.val hc).symm
   have hcy : affineGroupAdjointRepresentation g (gaAffineGroupTangent yα) =

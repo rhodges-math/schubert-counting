@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingCyclicKernelValuation
-import SchubertCounting.Paper.CountingDetOrderLemma
-import SchubertCounting.Paper.CountingRankSecondMove
-import SchubertCounting.Paper.CountingRankRoundBlocks
-import SchubertCounting.Paper.CountingRankSecondCentral
+module
+
+public import SchubertCounting.Paper.CountingCyclicKernelValuation
+public import SchubertCounting.Paper.CountingDetOrderLemma
+public import SchubertCounting.Paper.CountingRankSecondMove
+public import SchubertCounting.Paper.CountingRankRoundBlocks
+public import SchubertCounting.Paper.CountingRankSecondCentral
 
 /-! # The rank of the deformation at `z = 1` and over `E(z)` ((7.28), (7.31), (7.32))
 
@@ -19,6 +21,8 @@ Let `H_0, …, H_{ℓ-1}` be `k × b_c` matrices over `K` (`k = m + 1`, the text
   `ord_{z-1}` with invertible reduction, which has determinant order zero by Lemma 7.25 and is
   therefore invertible.
 -/
+
+@[expose] public section
 
 namespace Counting
 

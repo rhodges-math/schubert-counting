@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanChartForm
-import SchubertCounting.Paper.CountingSpanDimension
-import SchubertCounting.Paper.CountingFormulaDimension
+module
+
+public import SchubertCounting.Paper.CountingSpanChartForm
+public import SchubertCounting.Paper.CountingSpanDimension
+public import SchubertCounting.Paper.CountingFormulaDimension
 
 /-! # The dimension calculation for the three lists of flag values -/
+
+@[expose] public section
 
 namespace Counting
 

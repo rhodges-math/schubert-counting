@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXSection
-import SchubertCounting.Paper.CountingOrderPriceTensor
-import SchubertCounting.Paper.CountingLetterRankMinimum
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXSection
+public import SchubertCounting.Paper.CountingOrderPriceTensor
+public import SchubertCounting.Paper.CountingLetterRankMinimum
 
 /-! # Exchanging the two groups in the ordinary determinant minimum -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

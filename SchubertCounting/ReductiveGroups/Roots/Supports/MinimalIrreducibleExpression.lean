@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
-import Mathlib.Data.Multiset.Sum
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+public import Mathlib.Data.Multiset.Sum
 
 /-!
 # Minimal and irreducible root expressions
@@ -8,6 +10,8 @@ The multiset records occurrences, so repeated summands remain distinct.
 The auxiliary and distinguished sets consist of root indices;
 all equations are equations of the original root vectors.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

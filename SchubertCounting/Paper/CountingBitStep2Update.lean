@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep2Orders
-import SchubertCounting.Paper.CountingBitStepUpdate
+module
+
+public import SchubertCounting.Paper.CountingBitStep2Orders
+public import SchubertCounting.Paper.CountingBitStepUpdate
 
 /-! # The product readback, Lemma 8.21 and Proposition 8.23 for pencils of size `1 ≤ a ≤ s`
 
@@ -8,6 +10,8 @@ The tuple `T` satisfies the conclusion of Proposition 7.48 for the size bound `s
 the output orders at `𝖦`, `T` and the constant joins (`OutputOrders`, from Proposition 7.48 by
 the block triangular form of `A(T(B))`) and Lemma 8.3 (`bit_bound_le`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

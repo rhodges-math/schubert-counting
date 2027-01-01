@@ -1,12 +1,18 @@
-import SchubertCounting.FPPolynomials.Degree
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import SchubertCounting.FPPolynomials.Degree
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-! # Recovering the polynomials of the leading-data test by interpolation
 
 Given distinct sample points and the values of a polynomial, solve the Vandermonde system
 for its coefficients. Its size is one more than the polynomial degree bound.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 

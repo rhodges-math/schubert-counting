@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Varieties.BigCellPoints
-import SchubertCounting.GroupActions.Varieties.OpenPoints
-import SchubertCounting.GroupActions.Varieties.IrreduciblePoints
-import Mathlib.Topology.Algebra.Group.Basic
+module
+
+public import SchubertCounting.GroupActions.Varieties.BigCellPoints
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
+public import SchubertCounting.GroupActions.Varieties.IrreduciblePoints
+public import Mathlib.Topology.Algebra.Group.Basic
 
 /-! # Generation by the opposite unipotent subgroup and Borel
 
 A subgroup containing the nonempty open big cell is all of the irreducible group.
 -/
+
+@[expose] public section
 
 open AlgebraicGeometry Topology
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionScan
-import SchubertCounting.Paper.CountingFPImpRows
+module
+
+public import SchubertCounting.Paper.CountingCompletionScan
+public import SchubertCounting.Paper.CountingFPImpRows
 
 /-!
 # Bounded scans of word lists for the completion
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPImpRows
 Scan the candidates in order, appending exactly those that pass the test against
 the current encoded list. The list uses a fixed number of slots throughout the loop.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

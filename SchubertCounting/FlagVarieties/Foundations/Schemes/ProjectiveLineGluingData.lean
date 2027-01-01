@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineNaturality
 
 /-!
 # Local ordered-pair data on open subschemes
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineNaturali
 Each pair is globally coprime on its open. On every intersection, a common
 unit relates the two pairs of pulled-back coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialRows
+module
+
+public import SchubertCounting.Paper.CountingDifferentialRows
 
 /-!
 # The infinitesimal diagonal action (the differential identity)
@@ -8,6 +10,8 @@ For block diagonal `L = diag(l)`, `R = diag(r)`, replacing `g` by `L g R⁻¹` c
 `Γ(l, r)` as its right logarithmic variations: `linTangent_gam` checks the linearized system for it,
 so `D (l g - g r) = Γ(l, r)` by uniqueness.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -29,7 +33,7 @@ theorem ChartPoint.outX_gam (p : ChartPoint R n h a a' z)
   by_cases hk : k < paramCount a z
   · have hk' : k < p.rowsX.length := by rw [p.rowsX_length]; exact hk
     simp only [hk, hk', ↓reduceDIte, ChartPoint.gam, diagAct, p.rows_xIdx]
-    try rfl
+    rfl
   · have hk' : ¬ k < p.rowsX.length := by rw [p.rowsX_length]; exact hk
     simp only [hk, hk', ↓reduceDIte]
 
@@ -42,7 +46,7 @@ theorem ChartPoint.outY_gam (p : ChartPoint R n h a a' z)
   by_cases hk : k < paramCount a' z
   · have hk' : k < p.rowsY.length := by rw [p.rowsY_length]; exact hk
     simp only [hk, hk', ↓reduceDIte, ChartPoint.gam, diagAct, p.rows_yIdx]
-    try rfl
+    rfl
   · have hk' : ¬ k < p.rowsY.length := by rw [p.rowsY_length]; exact hk
     simp only [hk, hk', ↓reduceDIte]
 
@@ -55,7 +59,7 @@ theorem ChartPoint.outZ_gam (p : ChartPoint R n h a a' z)
   by_cases hk : k < paramCount a (Fin.revPerm * a')
   · have hk' : k < p.rowsZ.length := by rw [p.rowsZ_length]; exact hk
     simp only [hk, hk', ↓reduceDIte, ChartPoint.gam, diagAct, p.rows_zIdx]
-    try rfl
+    rfl
   · have hk' : ¬ k < p.rowsZ.length := by rw [p.rowsZ_length]; exact hk
     simp only [hk, hk', ↓reduceDIte]
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.MagnusSearch
-import SchubertCounting.SkewFields.FullFree
+module
+
+public import SchubertCounting.SkewFields.MagnusSearch
+public import SchubertCounting.SkewFields.FullFree
 
 /-! # The computable comparison `≺` at integer costs
 
@@ -16,6 +18,8 @@ then dictionary order gives the decision procedure `SkewFields.wordPrecDecide a`
 decision procedures of one relation are equal, every result on
 the algorithms on linear representations stated with the classical instance holds for this one.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,8 +1,13 @@
-import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
-import SchubertCounting.Permutations.Finitary.Finite
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Algebra.BigOperators.Intervals
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
+public import SchubertCounting.Permutations.Finitary.Finite
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Tactic.Zify
 
 /-!
 # Finite coordinates for Artin exponents
@@ -26,6 +31,8 @@ extends a finite coordinate function by zero beyond the ambient size.
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
 
+@[expose] public section
+
 namespace SchubertPolynomial
 
 noncomputable section
@@ -35,7 +42,8 @@ open scoped BigOperators
 /-- Finite exponent coordinates with staircase bounds, indexed from zero. -/
 abbrev ArtinCoordinates (n : ℕ) := (i : Fin n) → Fin (n - i.val)
 
-private def coordinateExponent (n : ℕ) (b : ArtinCoordinates n) : ℕ+ →₀ ℕ :=
+/-- The exponent with entry `b (j - 1)` at each position `j ≤ n` and zero beyond. -/
+def coordinateExponent (n : ℕ) (b : ArtinCoordinates n) : ℕ+ →₀ ℕ :=
   Finsupp.onFinset (FinitaryPerm.positions n)
     (fun j => if hj : (j : ℕ) ≤ n then
       (b ⟨(j : ℕ) - 1, by have := PNat.pos j; omega⟩).val else 0) fun j hj => by
@@ -48,7 +56,8 @@ private theorem coordinateExponent_apply (n : ℕ) (b : ArtinCoordinates n) (j :
     coordinateExponent n b j = if hj : (j : ℕ) ≤ n then
       (b ⟨(j : ℕ) - 1, by have := PNat.pos j; omega⟩).val else 0 := rfl
 
-private theorem coordinateExponent_bounded (n : ℕ) (b : ArtinCoordinates n) :
+/-- The exponent of staircase coordinates is Artin-bounded. -/
+theorem coordinateExponent_bounded (n : ℕ) (b : ArtinCoordinates n) :
     IsArtinExponent n (coordinateExponent n b) := by
   intro j
   rw [coordinateExponent_apply]

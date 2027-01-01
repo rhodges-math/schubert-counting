@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilColCode
-import SchubertCounting.Paper.CountingAnchorPencilColPencil
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColCode
+public import SchubertCounting.Paper.CountingAnchorPencilColPencil
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
 
 /-!
 # The written pencil is the pencil of Lemma 6.10
@@ -13,6 +15,8 @@ two, of its rows `ρ_p` (for the lower positions in order) and of its column `σ
 * `colBit_inner`, `colBit_last_col`, `colBit_last_row`: the coefficient bits of `A` inside the
   update square, in the column of `D` and in the equation prescribing `D`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

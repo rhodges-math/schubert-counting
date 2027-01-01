@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankFullBase
-import SchubertCounting.Paper.CountingRankSecondTens
+module
+
+public import SchubertCounting.Paper.CountingLetterRankFullBase
+public import SchubertCounting.Paper.CountingRankSecondTens
 
 /-! # Restriction of scalars (Lemma 7.35)
 
@@ -13,6 +15,8 @@ is uniquely `∑_j u_j e(v_j)`. For `E₁ = E ⊗_K K₁` this is the decomposit
 `∑_i A_i ⊗ ρ(X_i)` is invertible over `E`; `restriction_scalars` is Lemma 7.35 for affine
 pencils `L(X) = A_0 ⊗ Id + ∑_i A_i ⊗ X_i`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -45,7 +49,7 @@ theorem sqRegular_one (u : Basis (Fin d) K K₁) :
   simp only [Equiv.apply_eq_iff_eq, Prod.ext_iff]
   by_cases hpq : p = q
   · subst q
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   · simp [hpq]
 
 /-- The `E₁`-vector with `E`-coordinates `w` in the right basis `u_j`. -/

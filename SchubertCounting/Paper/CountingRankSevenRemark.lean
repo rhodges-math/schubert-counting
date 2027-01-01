@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankSevenStd
-import SchubertCounting.Paper.CountingRankSevenQuad
-import SchubertCounting.Paper.CountingRankSevenCount
-import SchubertCounting.Paper.CountingResidueComplexFormula
+module
+
+public import SchubertCounting.Paper.CountingRankSevenStd
+public import SchubertCounting.Paper.CountingRankSevenQuad
+public import SchubertCounting.Paper.CountingRankSevenCount
+public import SchubertCounting.Paper.CountingResidueComplexFormula
 
 /-!
 # Remark 5.26: the consistent labels depend on the basis
@@ -16,6 +18,8 @@ basis the weights of the consistent labels sum to `c_{u,v}^w = 3`, and the liste
 already reach this sum.
 -/
 
+@[expose] public section
+
 namespace Counting.RankSeven
 
 open Classical SchubertIntersections
@@ -28,7 +32,7 @@ private theorem eq_of_subset_of_sum {α : Type*} (S T : Finset α) (f : α → �
   have h0 : ∑ x ∈ S \ T, f x = 0 := by omega
   have he : S \ T = ∅ := by
     by_contra hne
-    obtain ⟨x, hx⟩ := Finset.nonempty_iff_ne_empty.2 hne
+    obtain ⟨x, hx⟩ := Finset.ne_empty_iff_nonempty.1 hne
     have := (Finset.sum_eq_zero_iff.1 h0) x hx
     exact (hpos x (Finset.mem_sdiff.1 hx).1).ne' this
   exact le_antisymm (Finset.sdiff_eq_empty_iff_subset.1 he) hT

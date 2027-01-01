@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantPolyEq
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantPolyEq
 
 /-! # Equivariant rational matrices
 
@@ -21,6 +23,8 @@ nonzero equivariant rational matrix over `ℂ(b)` (`Counting.gaussFun_det_of_pol
 writes it as `P / D` with `P` and `D` normalized to Gauss value zero), and it is invertible by
 the cyclic division algebra (`Counting.det_ne_zero_of_poly`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.TorusVariety
-import SchubertCounting.GroupActions.Varieties.AffineGroup
-import SchubertCounting.ReductiveGroups.Groups.Reductive.TorusData
+module
+
+public import SchubertCounting.GroupActions.Varieties.TorusVariety
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.TorusData
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational points of torus varieties
 
@@ -11,6 +15,8 @@ group points annihilating its defining Hopf ideal.
 
 * `GroupActions.torusPointsMulEquiv`: the rational-point subgroup identification.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

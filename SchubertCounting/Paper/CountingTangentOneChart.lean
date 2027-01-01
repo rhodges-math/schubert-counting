@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTangentChart
+module
+
+public import SchubertCounting.Paper.CountingTangentChart
 
 /-!
 # The tensor of a chart
@@ -17,6 +19,8 @@ factor at a time with the multiplication formula (`altForm_mul_flag`).
   block space fixes the suffix flag (`btr_altForm_adjSwap`); the rest of the
   tensor is transported with the diagonal indices relabeled by the exchange.
 -/
+
+@[expose] public section
 
 namespace Counting
 

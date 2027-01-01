@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinDetOrderCode
-import SchubertCounting.Paper.CountingFixedJoinDetPrefixRead
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetOrderCode
+public import SchubertCounting.Paper.CountingFixedJoinDetPrefixRead
 
 /-! # Exact packed determinant steps with a scalar order encoding contract -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

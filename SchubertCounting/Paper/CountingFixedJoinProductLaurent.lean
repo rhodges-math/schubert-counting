@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinProductInitial
-import SchubertCounting.Paper.CountingCoeffPathTensor
-import SchubertCounting.Paper.CountingGaussTransferCyclicLaurBasis
-import SchubertCounting.Paper.CountingPerturbCornerTau
-import SchubertCounting.Paper.CountingOrderInterpStarWeighted
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductInitial
+public import SchubertCounting.Paper.CountingCoeffPathTensor
+public import SchubertCounting.Paper.CountingGaussTransferCyclicLaurBasis
+public import SchubertCounting.Paper.CountingPerturbCornerTau
+public import SchubertCounting.Paper.CountingOrderInterpStarWeighted
 
 /-! # Laurent evaluation and normalization of the exact product output -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

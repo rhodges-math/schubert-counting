@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
 
 /-! # Strong Bruhat order in rank-matrix form -/
+
+@[expose] public section
 
 namespace Schubert
 

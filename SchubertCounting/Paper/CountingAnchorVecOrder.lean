@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorBlocksRunCorrect
-import SchubertCounting.Paper.CountingVectorBlocksAnchor
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksRunCorrect
+public import SchubertCounting.Paper.CountingVectorBlocksAnchor
 
 /-!
 # Corollary 6.13 for the pencil of Lemma 6.10
@@ -20,6 +22,8 @@ which Corollary 6.13 returns.
   valuation of the block of `A(qZ)⁻¹` in row `g_p` and column `g_a = T_a`, and `+∞` if `p`
   never holds an unknown.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

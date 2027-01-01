@@ -1,5 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialInverse
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixLinearFormExtension
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialInverse
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixLinearFormExtension
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Logarithm Coordinates
@@ -7,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixLinearFormExtension
 Finite logarithms are coordinate functions of the original
 affine group. On the Borel's unipotent subgroup they recover every linear
 form in the represented inverse tangent. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -32,10 +38,10 @@ theorem affineGroupLogarithmMatrix_point (n : ℕ)
     (g : WithConv (B →ₐ[K] K)) :
     (affineGroupLogarithmMatrix n ρ).map g.ofConv =
       ∑ k ∈ Finset.range n, ((-1 : K) ^ k / (k + 1 : K)) •
-        ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+        ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
           Matrix (Fin n) (Fin n) K) - 1) ^ (k + 1) := by
   have hmatrix : ((GeneralLinear.genericMatrix K n).map ρ).map g.ofConv =
-      (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+      (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K) := by
     rw [Matrix.map_map]
     exact GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear n

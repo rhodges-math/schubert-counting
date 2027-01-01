@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
 
 /-!
 # Left Tangent Linearity
 
 Additivity of the first-factor coordinate operator. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

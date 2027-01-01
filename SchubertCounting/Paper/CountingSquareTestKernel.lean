@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingSquareTestRatSeries
-import SchubertCounting.Paper.CountingSquareTestSemilinear
-import SchubertCounting.Paper.CountingSquareTestCyclic
-import SchubertCounting.Paper.CountingFoldedSemilinear
-import SchubertCounting.Paper.CountingFoldedTensorBlocks
+module
+
+public import SchubertCounting.Paper.CountingSquareTestRatSeries
+public import SchubertCounting.Paper.CountingSquareTestSemilinear
+public import SchubertCounting.Paper.CountingSquareTestCyclic
+public import SchubertCounting.Paper.CountingFoldedSemilinear
+public import SchubertCounting.Paper.CountingFoldedTensorBlocks
 
 /-! # Divisibility of the kernel dimension (proof of Lemma 7.27)
 
@@ -13,6 +15,8 @@ extended to `D(z)` by fixing the central indeterminate `z` (`mapCoeffs σ`), and
 `z`-adic valuation, which is the order of the expansion `D(z) → D((z))`; the statement over
 `D((z))` is `kernel_divisibility_laurent`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

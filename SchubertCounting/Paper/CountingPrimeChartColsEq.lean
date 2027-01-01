@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeChartCols
-import SchubertCounting.Paper.CountingPrimeInputDefs
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartCols
+public import SchubertCounting.Paper.CountingPrimeInputDefs
 
 /-!
 # The computed column system on the input of a triple
@@ -8,6 +10,8 @@ On the input of a triple `(u, v; w)`, with `(a', z) = (w₀v, w₀w)`:
 * the steps of `chartCols a' z` are the computed ones (`Counting.PrimeChart.chartSteps_get_of`);
 * the supports of the current versions are the bits `csSt` (`Counting.PrimeChart.mem_colSupp_of`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

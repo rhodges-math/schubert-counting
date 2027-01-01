@@ -1,8 +1,45 @@
-import SchubertCounting.SchubertIntersections.SchubertRankMinors
-import SchubertCounting.SchubertIntersections.SchubertLoci
-import SchubertCounting.SchubertIntersections.MatrixSchemePoints
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
-import Mathlib.Analysis.Complex.Polynomial.Basic
+module
+
+public import SchubertCounting.SchubertIntersections.SchubertRankMinors
+public import SchubertCounting.SchubertIntersections.SchubertLoci
+public import SchubertCounting.SchubertIntersections.MatrixSchemePoints
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Algebra.TransferInstance
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.BoxIntegral.DivergenceTheorem
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
+public import Mathlib.Analysis.Oscillation
+public import Mathlib.Analysis.Polynomial.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import Mathlib.Analysis.SpecialFunctions.NonIntegrable
+public import Mathlib.Combinatorics.Enumerative.InclusionExclusion
+public import Mathlib.GroupTheory.Complement
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.AffineSpace.Ordered
+public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
+public import Mathlib.MeasureTheory.Function.StronglyMeasurable.ENNReal
+public import Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus
+public import Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.Order.Filter.AtTopBot.Floor
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.SetTheory.Cardinal.ENNReal
+public import Mathlib.Topology.Algebra.Group.Compact
+public import Mathlib.Topology.Algebra.IsUniformGroup.Order
+public import Mathlib.Topology.Algebra.Order.Floor
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+public import Mathlib.Topology.MetricSpace.CantorScheme
+public import Mathlib.Topology.MetricSpace.CauSeqFilter
+public import Mathlib.Topology.Order.ExtendFrom
+public import Mathlib.Topology.Order.Rolle
+public import Mathlib.Topology.Separation.CountableSeparatingOn
 
 /-!
 # Evaluating the Schubert pullback equations
@@ -16,6 +53,8 @@ pullback in the general linear group, where the pullback ideal vanishes.
 * `glPoint_eval_eq_zero_of_mem_ideal` evaluates arbitrary pullback equations.
 * `schubert_minor_eq_zero` gives the southwest rank minors on Schubert points.
 -/
+
+@[expose] public section
 
 noncomputable section
 

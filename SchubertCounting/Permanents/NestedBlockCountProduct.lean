@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.NestedBlockCount
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SchubertCounting.Permanents.NestedBlockCount
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-! # The descending binomial formula
 
@@ -7,6 +9,8 @@ Unfolding the recursive block count subtracts exactly the capacities of
 the sites already filled. Reversing the indices expresses these as the
 strictly later sites in the original deadline order.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTensorGaussLeading
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussLeading
 
 /-! # A full leading coefficient for a cleared fraction
 
@@ -6,6 +8,8 @@ If the numerator and denominator both have full first coefficient matrices, a
 cleared identity determines the lower value and first coefficient of their
 right quotient.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

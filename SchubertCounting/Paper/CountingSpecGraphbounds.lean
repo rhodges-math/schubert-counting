@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingSpecAnchorGauss
-import SchubertCounting.Paper.CountingGenericCountGraphEval
-import SchubertCounting.Paper.CountingValueLatticeField
-import SchubertCounting.Paper.CountingLabelCostSpan
-import Mathlib.Algebra.Order.Module.Equiv
-import SchubertCounting.Paper.CountingConsistTermsMin
+module
+
+public import SchubertCounting.Paper.CountingSpecAnchorGauss
+public import SchubertCounting.Paper.CountingGenericCountGraphEval
+public import SchubertCounting.Paper.CountingValueLatticeField
+public import SchubertCounting.Paper.CountingLabelCostSpan
+public import Mathlib.Algebra.Order.Module.Equiv
+public import SchubertCounting.Paper.CountingConsistTermsMin
 
 /-! # Consistency over an algebraic closure (Proposition 5.5)
 
@@ -22,6 +24,8 @@ with nonzero entries and `ν_ω(g_p) = ω_p` for a basis `ω`, and `r ∈ Par_ω
   `(r, g_𝒜)` identifies the Gauss valuation with `ν_ω`, and passes from `𝕜` to `K` by
   `isConsistentOver_congr_field`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

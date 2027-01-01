@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingValuedRootRescale
+module
+
+public import SchubertCounting.Paper.CountingValuedRootRescale
 
 /-! # The diagonal pairings in the simple-root rescaling -/
+
+@[expose] public section
 
 namespace Counting
 

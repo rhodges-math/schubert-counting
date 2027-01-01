@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafAffineFrameCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientSheafAffineFrameCover
 
 /-!
 # Global Proj morphisms from ordered quotient line sheaves
@@ -8,6 +10,8 @@ local sheaf frames. Affine exactness gives coprimality, and
 comparison of sheaf frames gives the common-unit overlap
 relations. Scheme descent then gives a global morphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

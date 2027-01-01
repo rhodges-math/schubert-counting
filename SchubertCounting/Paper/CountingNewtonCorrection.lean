@@ -1,6 +1,26 @@
-import SchubertCounting.Paper.CountingNormedTaylor
-import Mathlib.Analysis.Normed.Group.Constructions
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingNormedTaylor
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # Newton correction at the integral center
@@ -9,6 +29,8 @@ The fixed Jacobian inverse is integral when its determinant has norm one.
 On a closed ball of radius at most one the Taylor estimate then bounds the
 difference of two Newton corrections by the radius times their distance.
 -/
+
+@[expose] public section
 
 namespace Counting.RealHensel
 

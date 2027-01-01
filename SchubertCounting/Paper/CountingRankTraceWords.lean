@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankLastDescent
-import SchubertCounting.Paper.CountingRankInterval
-import SchubertCounting.Paper.CountingRecoverDigits
+module
+
+public import SchubertCounting.Paper.CountingRankLastDescent
+public import SchubertCounting.Paper.CountingRankInterval
+public import SchubertCounting.Paper.CountingRecoverDigits
 
 /-!
 # Permutation words in the rank-fourteen recurrence
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRecoverDigits
 Each value occupies one base-sixteen digit. The transposition, cover test,
 last-descent test and internal inversion count operate on these digits.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 
@@ -100,10 +104,12 @@ theorem lastDescent_of_word (p : Permutation 14) (r s : Position)
   simpa only [Fin.lt_def] using
     LastDescent.mk h.1.1.1 h.1.1.2 h.1.2 h.2
 
-private def wordIntervalPositions (a b : ℕ) : List Position :=
+/-- The positions lying in the half-open interval `[a, b)`. -/
+def wordIntervalPositions (a b : ℕ) : List Position :=
   (List.finRange 14).filter fun i => decide (a ≤ i.val ∧ i.val < b)
 
-private def wordInversion (word : ℕ) (e : Position × Position) : Bool :=
+/-- Whether a pair of positions is an inversion of a packed permutation word. -/
+def wordInversion (word : ℕ) (e : Position × Position) : Bool :=
   decide (e.1 < e.2 ∧ wordValue word e.2 < wordValue word e.1)
 
 /-- Count the inversions whose two positions lie in the indicated half-open interval. -/

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
-import SchubertCounting.SchubertIntersections.ExceptionalPolynomial
+module
+
+public import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
+public import SchubertCounting.SchubertIntersections.ExceptionalPolynomial
 
 /-!
 # Path connectedness of the good parameter base
@@ -8,6 +10,8 @@ Each good point has a principal polynomial neighborhood avoiding the bad
 locus. Two such neighborhoods meet because their product is nonzero; joining
 through their intersection connects every pair of good parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 

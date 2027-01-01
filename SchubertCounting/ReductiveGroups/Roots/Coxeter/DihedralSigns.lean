@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
 
 /-!
 # Root signs in a two-simple-root integral span
@@ -8,6 +10,8 @@ nonnegative coefficients on those roots. Hence a Weyl element sending both
 simples negative sends every such positive root negative. Crystallographic
 reflection formulas keep all two-letter prefix roots in this integral span.
 -/
+
+@[expose] public section
 
 noncomputable section
 

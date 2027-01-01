@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.WorkingField
+module
+
+public import SchubertCounting.FPFields.WorkingField
 
 /-!
 # Trial scalars in finite fields
@@ -6,6 +8,8 @@ import SchubertCounting.FPFields.WorkingField
 The base-`p` digits of a trial index are its coordinates in the working field. This lists
 distinct scalars as long as the indices are less than the field cardinality.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

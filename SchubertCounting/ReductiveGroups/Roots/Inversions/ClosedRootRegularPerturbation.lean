@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootFunctionalBase
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootFunctionalBase
 
 /-!
 # Closed Root Regular Perturbation
 
 A rational functional positive on finitely many roots can be made regular
 without losing any required positive signs. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

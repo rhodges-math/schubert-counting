@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.IncidenceDimension
-import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
-import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import SchubertCounting.SchubertIntersections.IncidenceDimension
+public import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
+public import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Polynomial extension of the cell incidence projection
@@ -11,6 +13,8 @@ Consequently the two incidence parameters are polynomial in all affine cell
 and upper-entry coordinates, even when the upper factors are singular. On
 the invertible upper-coordinate open they are the incidence projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

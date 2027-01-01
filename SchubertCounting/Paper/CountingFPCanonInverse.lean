@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonRemainder
-import SchubertCounting.Paper.CountingFPCanonGeom
+module
+
+public import SchubertCounting.Paper.CountingFPCanonRemainder
+public import SchubertCounting.Paper.CountingFPCanonGeom
 
 /-!
 # The inverse in full canonical form
@@ -8,6 +10,8 @@ For the normalized remainder, collect the restart representation with its return
 and apply the reduction filter. Add the empty word and multiply by the inverse monomial.
 If the remainder vanishes, the inverse monomial already represents the inverse.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

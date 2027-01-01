@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWordsScan
+module
+
+public import SchubertCounting.Paper.CountingWordsScan
 
 /-!
 # The forward reading and the roots of the shears
@@ -11,6 +13,8 @@ subexpression. At an omission with letters `p, c` in positions `i, i + 1`, recor
 (`shearRoots`), one for each omission, and every root has `p < c` (`shearRoot_lt`). There are
 `ℓ(a) - ℓ(z)` shears (`length_shearRoots`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharAffinePoints
-import Mathlib.RingTheory.Localization.Away.AdjoinRoot
+module
+
+public import SchubertCounting.Paper.CountingDeodharAffinePoints
+public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 
 /-! # A geometric-point criterion for a prescribed readback on a principal open -/
+
+@[expose] public section
 
 namespace Counting
 

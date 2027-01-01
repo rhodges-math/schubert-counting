@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
-import SchubertCounting.Paper.CountingValueLatticeLabel
-import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetRank
+public import SchubertCounting.Paper.CountingValueLatticeLabel
+public import SchubertCounting.Paper.CountingFullDifferentialCoefficientChange
 
 /-! # Integral factor bases of an intrinsic target tensor -/
+
+@[expose] public section
 
 namespace Counting
 

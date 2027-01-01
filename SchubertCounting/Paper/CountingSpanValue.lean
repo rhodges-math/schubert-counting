@@ -1,7 +1,28 @@
-import SchubertCounting.Paper.CountingLabelPositions
-import Mathlib.RingTheory.Valuation.Basic
+module
+
+public import SchubertCounting.Paper.CountingLabelPositions
+public import Mathlib.RingTheory.Valuation.Basic
+public import Lean.Meta.CompletionName
+public import Lean.Meta.Transform
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.ToFun
 
 /-! # Finite values of elements in a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

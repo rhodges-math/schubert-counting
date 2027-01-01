@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessCascade
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCascade
 
 /-! # Transferring exact witness identities through the passive split tube -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

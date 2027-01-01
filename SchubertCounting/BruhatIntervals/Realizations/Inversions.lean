@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Realizations.Sign
-import Mathlib.Data.Set.Card
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Sign
+public import Mathlib.Data.Set.Card
 
 /-!
 # Positive roots and inversion sets
@@ -28,6 +30,8 @@ inversion set is proved together with its cardinality by length induction.
   Section 4.4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals.Realization
 
 variable {Index W V : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -50,7 +54,7 @@ private theorem eq_simple_of_neg_action (i : Index) {x : V}
     · subst j
       simp only [Finsupp.single_eq_same]
     have hcoord := congrArg (fun coefficients : Index →₀ ℝ => coefficients j) hsum
-    simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hji] at hcoord ⊢
+    simp only [add_apply, Finsupp.single_eq_of_ne hji] at hcoord ⊢
     have hfj := hfnonneg j
     have hgj := hgnonneg j
     linarith
@@ -115,7 +119,7 @@ theorem inversionRoots_mul_simple (w : W) (i : Index)
   ext x
   have hinv : realization.action ((w * cs.simple i)⁻¹) x =
       realization.action (cs.simple i) (realization.action (w⁻¹) x) := by
-    rw [mul_inv_rev, cs.inv_simple, map_mul, LinearEquiv.mul_apply]
+    rw [mul_inv_rev, cs.inv_simple, map_mul, mul_apply_eq_comp]
   constructor
   · intro hx
     change x ∈ realization.positiveRoots ∧
@@ -155,7 +159,7 @@ private theorem inversionRoots_finite_card (w : W) :
     h (cs.length w) w rfl
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro w hlen
     by_cases hw : w = 1
     · subst w

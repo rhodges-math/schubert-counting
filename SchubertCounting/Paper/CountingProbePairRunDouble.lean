@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingProbePairBlocksSetup
-import SchubertCounting.Paper.CountingProbePairUpdateTrunc
-import SchubertCounting.Paper.CountingOrderDigitDouble
-import SchubertCounting.Paper.CountingOrderInterpStarWeighted
-import SchubertCounting.Paper.CountingBitStepWitness
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksSetup
+public import SchubertCounting.Paper.CountingProbePairUpdateTrunc
+public import SchubertCounting.Paper.CountingOrderDigitDouble
+public import SchubertCounting.Paper.CountingOrderInterpStarWeighted
+public import SchubertCounting.Paper.CountingBitStepWitness
 
 /-!
 # The substitution `π ↦ π²` (step (i) of the proof of Theorem 6.12)
@@ -20,6 +22,8 @@ stored coefficient.
 * `minOrd_eq_iff_coeff`: a matrix has minimum entry order `d` exactly when its coefficients
   below `π^d` vanish and its coefficient of `π^d` does not.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

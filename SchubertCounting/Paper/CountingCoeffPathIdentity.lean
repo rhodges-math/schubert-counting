@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathConstant
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathConstant
 
 /-!
 # Equality of affine outputs at common full points
@@ -7,6 +9,8 @@ The difference of two affine outputs is the output of their direct sum, with the
 second output map negated. The bordered-rank criterion transfers its vanishing
 to a common full tensor point.
 -/
+
+@[expose] public section
 
 namespace Counting
 

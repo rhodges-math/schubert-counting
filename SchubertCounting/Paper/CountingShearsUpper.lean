@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingShears
+module
+
+public import SchubertCounting.Paper.CountingShears
 
 /-!
 # The upper orbit condition for the factor product
@@ -16,6 +18,8 @@ for invertible `q`), and `P_{s_i} B⁺ P_τ ⊆ B⁺ P_{s_i τ} B⁺` when `s_i 
 parameters, the factor product lies in `B⁺ P_a B⁺` for every choice of selections and every block
 size (`inUpperOrbit_factorProd`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

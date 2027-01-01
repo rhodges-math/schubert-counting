@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialProjection
-import SchubertCounting.Paper.CountingSchubertTransverseComplete
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialProjection
+public import SchubertCounting.Paper.CountingSchubertTransverseComplete
 
 /-! # Partial Schubert orbit closures and their complete flag lifts -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankCode
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankCode
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Zero substitutions and principal corners on codes
@@ -7,6 +9,8 @@ import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 The rank algorithm starts at the zero substitution and reduces the size of a substitution
 by taking the same leading principal corner of each of its matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

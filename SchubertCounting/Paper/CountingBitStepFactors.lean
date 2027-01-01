@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepWitness
+module
+
+public import SchubertCounting.Paper.CountingBitStepWitness
 
 /-! # Lemma 8.21: integral factors of the updated inverse
 
@@ -6,6 +8,8 @@ The identities (8.22) `π^b A'(S)⁻¹ (Id_p ⊗ η_c) = (Id_p ⊗ R) x` and
 `π^b (Id_p ⊗ η_r) A'(S)⁻¹ = y (Id_p ⊗ C)` with integral `x`, `y`, block by block from Lemma 8.19,
 including the choice of blocks `x_J = R_{I,J}⁻¹ z_I` (zero off `J`) and its row analogue.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

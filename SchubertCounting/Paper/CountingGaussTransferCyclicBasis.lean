@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankRoundSpan
-import SchubertCounting.Paper.CountingGaussTransferBounds
+module
+
+public import SchubertCounting.Paper.CountingRankRoundSpan
+public import SchubertCounting.Paper.CountingGaussTransferBounds
 
 /-!
 # A split cyclic coordinate basis
@@ -11,6 +13,8 @@ diagonal and applying the invertible coordinate matrices gives a linear
 equivalence. A valuation trivial on the change of basis measures the same
 least entry value in either coordinate family.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -30,7 +34,9 @@ def cyclicCoordinateEval (G : Matrix (Fin (m + 1)) (Fin (m + 1)) F) (z : Fˣ)
     Matrix (Fin (m + 1)) (Fin (m + 1)) F :=
   fun p q => (cyclicWrapFactor z p q : F) * (G *ᵥ x (p - q)) q
 
-private def cyclicStrip (z : Fˣ) (x : Matrix (Fin (m + 1)) (Fin (m + 1)) F)
+/-- The cyclic diagonal `d` of a matrix with the wrap undone: entry `q` is `x (d + q) q`
+divided by its wrap factor. -/
+def cyclicStrip (z : Fˣ) (x : Matrix (Fin (m + 1)) (Fin (m + 1)) F)
     (d : Fin (m + 1)) : Fin (m + 1) → F :=
   fun q => (↑((cyclicWrapFactor z (d + q) q)⁻¹) : F) * x (d + q) q
 

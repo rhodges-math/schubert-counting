@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentWordLength
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
-import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
-import Mathlib.Data.Fin.Rev
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentWordLength
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # Inversion length under permutation operations
@@ -9,6 +11,8 @@ import Mathlib.Data.Fin.Rev
 Inversion length is invariant under inversion and is subadditive under composition. Relative
 longest permutations determine descending words with the corresponding length.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

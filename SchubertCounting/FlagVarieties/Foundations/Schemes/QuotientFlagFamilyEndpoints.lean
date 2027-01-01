@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafLocalQuotientComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamily
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafLocalQuotientComparison
 
 /-!
 # The rank-zero endpoint of a quotient-sheaf flag
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafLocalQuotientComp
 Local frames of rank zero force the final target to be the zero sheaf.
 The identity and zero morphisms agree on an open cover and hence globally.
 -/
+
+@[expose] public section
 
 noncomputable section
 

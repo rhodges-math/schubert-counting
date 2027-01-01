@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingConormalFlags
+module
+
+public import SchubertCounting.Paper.CountingConormalFlags
 
 /-! # Joint nilpotence and common lowering flags -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -83,7 +87,7 @@ theorem exists_flag_of_zero_products (A : ι → Module.End K V)
     ∃ F : CompleteFlag K n, ∀ a, LowersFlag (A a) F := by
   have hk := loweringSpace_le_ker A n 1 (fun w hw => by rw [one_mul, h w hw])
   have hW : loweringSpace A n = ⊥ := le_bot_iff.mp fun _ hx =>
-    by simpa only [Submodule.mem_bot, Module.End.one_apply] using LinearMap.mem_ker.mp (hk hx)
+    by simpa only [Submodule.mem_bot, one_apply_eq_self] using LinearMap.mem_ker.mp (hk hx)
   have hchain : IsChain (· ≤ ·) (Set.range fun i : Fin (n + 1) => loweringSpace A i) := by
     rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ _
     rcases le_total i j with h | h

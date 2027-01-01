@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingUniversalTupleAffineTransport
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleAffineTransport
 
 /-! # The same working-field tuple works with cyclic division coefficients -/
+
+@[expose] public section
 
 namespace Counting.FoldedSquareData
 

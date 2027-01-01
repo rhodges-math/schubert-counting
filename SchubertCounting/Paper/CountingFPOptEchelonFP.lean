@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptEchelon
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelon
 
 /-!
 # Computing the echelon pivots from rank queries
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPOptEchelon
 The row of pivot `j` is found by a bounded search for prefix rank `j` followed by a
 rank increase. The predicate needs two calls to the prefix-rank query.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

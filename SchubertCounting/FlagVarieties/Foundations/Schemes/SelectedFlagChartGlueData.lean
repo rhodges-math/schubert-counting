@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagTripleOverlapMaps
-import Mathlib.AlgebraicGeometry.Gluing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagTripleOverlapMaps
+public import Mathlib.AlgebraicGeometry.Gluing
 
 /-!
 # Gluing the full-flag incidence charts
@@ -11,6 +13,8 @@ are constructed here. Flag families are classified in
 `Schemes/FlagAffineRingClassification.lean` (affine sources) and
 `Schemes/GlobalQuotientFlagDescent.lean` (arbitrary schemes).
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

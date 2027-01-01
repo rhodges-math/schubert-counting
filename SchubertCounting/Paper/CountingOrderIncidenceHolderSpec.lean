@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingOrderIncidenceRecords
-import SchubertCounting.Paper.CountingOrderIncidenceReverse
-import SchubertCounting.Paper.CountingOrderIncidenceHolder
-import SchubertCounting.Paper.CountingIncidenceCompletionEval
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceRecords
+public import SchubertCounting.Paper.CountingOrderIncidenceReverse
+public import SchubertCounting.Paper.CountingOrderIncidenceHolder
+public import SchubertCounting.Paper.CountingIncidenceCompletionEval
 
 /-!
 # Correctness of the encoded holders
@@ -10,6 +12,8 @@ The encoded source and target are the row-order numbers of the corresponding
 typed positions. The reverse search then names the update or original column
 that holds each coordinate.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

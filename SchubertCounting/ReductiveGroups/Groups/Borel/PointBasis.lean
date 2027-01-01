@@ -1,12 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
-import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
+public import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Represented points, bases and diagonal character relations -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent
@@ -25,7 +31,7 @@ def pointBasisMatrix (n : ℕ) (ρ : GeneralLinear.coordinateHopfAlgebra K n →
     (b : Basis (Fin n) K (Fin n → K)) (g : WithConv (B →ₐ[K] K)) :
     Matrix (Fin n) (Fin n) K :=
   matrixBasisConj b
-    (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
+    (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
 
 /-- The equality is
 
@@ -63,10 +69,10 @@ theorem pointBasisMatrix_sub_one_pow_eq_zero_iff (n : ℕ)
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (b : Basis (Fin n) K (Fin n → K)) (g : WithConv (B →ₐ[K] K)) (m : ℕ) :
     (pointBasisMatrix n ρ b g - 1) ^ m = 0 ↔
-      ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+      ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K) - 1) ^ m = 0 := by
   have h : pointBasisMatrix n ρ b g - 1 = matrixBasisConj b
-      ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+      ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K) - 1) := by
     rw [map_sub, map_one]
     rfl
@@ -90,7 +96,7 @@ theorem pointBasisEntry_apply (n : ℕ)
     (b : Basis (Fin n) K (Fin n → K)) (i j : Fin n) (g : WithConv (B →ₐ[K] K)) :
     g.ofConv (pointBasisEntry n ρ b i j) = pointBasisMatrix n ρ b g i j := by
   have hmatrix : ((GeneralLinear.genericMatrix K n).map ρ).map g.ofConv =
-      (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+      (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K) := by
     rw [Matrix.map_map]
     exact GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear n

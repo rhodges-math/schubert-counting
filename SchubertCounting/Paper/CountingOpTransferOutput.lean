@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingOpTransferSolve
-import SchubertCounting.Paper.CountingOpTransferCriteria
-import SchubertCounting.Paper.CountingGenRealAlgValuation
-import SchubertCounting.Paper.CountingSpecCoefficient
+module
+
+public import SchubertCounting.Paper.CountingOpTransferSolve
+public import SchubertCounting.Paper.CountingOpTransferCriteria
+public import SchubertCounting.Paper.CountingGenRealAlgValuation
+public import SchubertCounting.Paper.CountingSpecCoefficient
 
 /-! # The valuations `μ_τ` on `D` (proof of Proposition 5.36)
 
@@ -15,6 +17,8 @@ on `D` of Proposition 5.31(ii) (`exists_mu`).
 * `piecewiseAffineOn_finset_inf'`: a minimum of continuous piecewise affine functions is
   continuous and piecewise affine; `mu_piecewise`: `τ ↦ μ_τ(g_p)` is, on `[0, ∞)`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

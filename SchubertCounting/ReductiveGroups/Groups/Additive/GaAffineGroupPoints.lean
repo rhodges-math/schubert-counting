@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
-import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Ga Affine Group Points
 
 Points and tangent of an additive subgroup of an affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -17,7 +21,7 @@ variable {K B : Type*} [Field K] [CommRing B] [HopfAlgebra K B]
 coordinate Hopf morphism from the additive group. -/
 def gaAffineGroupPoints (x : B →ₐc[K] SymmetricAlgebra K K) :
     Multiplicative K →* WithConv (B →ₐ[K] K) :=
-  (TauCeti.AlgHom.mapDomain x).comp
+  (BialgHom.mapDomain x).comp
     (TauCeti.AdditiveGroup.gaPointsMulEquiv (R := K) (A := K)).symm.toMonoidHom
 
 /-- The original group's tangent vector obtained by differentiating the
@@ -33,11 +37,11 @@ theorem gaAffineGroupPoints_map_matrix (n : ℕ)
     (ρ : TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (t : K) :
     TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ
+        (BialgHom.mapDomain ρ
           (gaAffineGroupPoints x (Multiplicative.ofAdd t))) =
       gaMatrixPoints n (x.comp ρ) (Multiplicative.ofAdd t) := by
   simp only [gaAffineGroupPoints, gaMatrixPoints, MonoidHom.comp_apply]
-  rw [TauCeti.AlgHom.mapDomain_comp]
+  rw [BialgHom.mapDomain_comp]
   rfl
 
 variable [CharZero K]
@@ -60,7 +64,7 @@ theorem GaAffineGroupPoints.matrix_eq_exponential (n : ℕ)
     (ρ : TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (t : K) :
     (TauCeti.GeneralLinear.pointsMulEquiv n
-      (TauCeti.AlgHom.mapDomain ρ
+      (BialgHom.mapDomain ρ
         (gaAffineGroupPoints x (Multiplicative.ofAdd t))) :
           Matrix (Fin n) (Fin n) K) =
       associativeExponential (K := K)

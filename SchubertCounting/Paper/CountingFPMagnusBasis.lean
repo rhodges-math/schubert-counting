@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPMagnusGram
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusGram
 
 /-!
 # Bases of the Magnus word columns
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPMagnusGram
 At each level, apply each transition matrix to every column of the preceding basis.
 Retain the independent candidates, in the order of the letters and then of the columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -19,7 +23,8 @@ private theorem magBasisWidth_unary {W N : List Bool → ℕ} (hW : UnaryFn W) (
     UnaryFn fun q => magBasisWidth (W q) (N q) :=
   (hN.add (UnaryFn.const 1)).add (hN.mul (hN.mul hW))
 
-private def magBasisEmpty (W n : ℕ) : List Bool := List.replicate (magBasisWidth W n) false
+/-- The all-false string of the storage width, which codes the empty list of columns. -/
+def magBasisEmpty (W n : ℕ) : List Bool := List.replicate (magBasisWidth W n) false
 
 private theorem magBasisEmpty_code (W n : ℕ) :
     magBasisEmpty W n = magBasisCode W ([] : List (Fin n → ℤ)) := by
@@ -49,7 +54,9 @@ private theorem pushMagBasisS_code {W n : ℕ} (B : List (Fin n → ℤ)) (c : F
   rw [pushMagBasisS, magBasisSize_code _ B hB.le]
   conv_rhs => unfold magBasisCode
   rw [List.length_append, List.length_singleton]
-  refine congrArg _ (List.flatMap_congr fun i h => ?_)
+  dsimp only
+  congr 1
+  refine List.flatMap_congr fun i h => ?_
   have hi := List.mem_range.1 h
   split_ifs with h
   · subst i
@@ -191,7 +198,8 @@ private theorem magLevelS_code {g D m : ℕ} (x : List (Fin g × Bool)) (hx : x.
     · exact hcs _ b hb i
   simpa only [hJ] using magExtendS_code x hx T[j] B (length_colBasis_le _ _) S hSi hbounds
 
-private def magOnes (W n : ℕ) : List Bool := (List.range n).flatMap fun _ => word W 1
+/-- The code of the all-ones column of length `n`, with entries of width `W`. -/
+def magOnes (W n : ℕ) : List Bool := (List.range n).flatMap fun _ => word W 1
 
 private theorem magOnes_code (W n : ℕ) :
     magOnes W n = vecStr W (padVec (1 : Fin n → ℤ)) n := by

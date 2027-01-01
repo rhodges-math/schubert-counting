@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionRightClear
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionRightClear
 
 /-!
 # Clearing entries above an established pivot
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositio
 The left factor is an explicit finite product of upper-triangular row
 transvections.  It fixes the pivot row and all unprocessed rows.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

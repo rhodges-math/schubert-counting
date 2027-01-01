@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedOutput
+module
+
+public import SchubertCounting.Paper.CountingFoldedOutput
 
 /-! # Rank certificates for rectangular folded pencils -/
+
+@[expose] public section
 
 namespace Counting
 

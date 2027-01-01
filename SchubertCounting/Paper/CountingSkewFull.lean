@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.FullLeast
+module
+
+public import SchubertCounting.SkewFields.FullLeast
 
 /-!
 # Testing and computing full canonical representations
@@ -14,6 +16,8 @@ listed by `alphabet`), ordered by `≺ = SkewFields.wordPrec a`. Data `(p, α, M
 * `full_firstTerm`, `full_firstTerm_none`: the first nonzero term and the
   least primary value.
 -/
+
+@[expose] public section
 
 namespace Counting
 

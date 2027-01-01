@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilChartTransfer
-import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
-import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceEquation
-import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilChartTransfer
+public import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidenceEquation
+public import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
 
 /-! # Local scalar projection in a transverse boundary incidence chart -/
+
+@[expose] public section
 
 noncomputable section
 

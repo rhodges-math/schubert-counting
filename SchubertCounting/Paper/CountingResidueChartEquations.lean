@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingLatticeDetBound
-import SchubertCounting.Paper.CountingResidueCramerRing
+module
+
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingLatticeDetBound
+public import SchubertCounting.Paper.CountingResidueCramerRing
 
 /-! # Cramer equations of a label over an arbitrary field -/
+
+@[expose] public section
 
 namespace Counting
 

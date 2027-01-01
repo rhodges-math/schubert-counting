@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.RadicalBracketNilpotence
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Module.ULift
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.RadicalBracketNilpotence
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Module.ULift
 
 /-!
 # Associative Radical Nilpotence
 
 The radical bracket has nilpotent images in finite associative representations. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -40,7 +44,7 @@ theorem AssociativeRadicalNilpotence.image_isNilpotent_of_mem_radicalBracket
     | zero => intro a; simp
     | succ m ih =>
       intro a
-      simp only [pow_succ, Module.End.mul_apply]
+      simp only [pow_succ, mul_apply_eq_comp]
       rw [hstep, ih]
       simp only [mul_assoc]
   have hzero := congrArg (fun F : Module.End K (ULift.{0} A) => F (ULift.up (1 : A))) hn

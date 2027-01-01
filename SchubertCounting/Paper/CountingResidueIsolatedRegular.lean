@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueCoordinateRegular
-import SchubertCounting.Paper.CountingResidueParameterRegular
+module
+
+public import SchubertCounting.Paper.CountingResidueCoordinateRegular
+public import SchubertCounting.Paper.CountingResidueParameterRegular
 
 /-! # A square polynomial system is a complete intersection at an isolated zero -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -16,7 +20,7 @@ noncomputable def polynomialSystemPoint (f : σ → MvPolynomial σ R) (t : σ �
     (ht : ∀ i, aeval t (f i) = 0) :
     (MvPolynomial σ R ⧸ Ideal.ofList (List.ofFn f)) →ₐ[R] S := by
   let I := Ideal.ofList (List.ofFn f)
-  have h : I ≤ RingHom.ker (aeval t) := Ideal.span_le.mpr fun p hp => by
+  have h : I ≤ RingHom.ker (aeval (R := R) t).toRingHom := Ideal.span_le.mpr fun p hp => by
     change p ∈ List.ofFn f at hp
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hp
     exact ht i
@@ -65,7 +69,7 @@ variable {F : Type*} [Field F] [Infinite F]
 noncomputable def polynomialSystemPointPrime (f : σ → MvPolynomial σ F) (t : σ → F)
     (ht : ∀ i, aeval t (f i) = 0) :
     PrimeSpectrum (MvPolynomial σ F ⧸ Ideal.ofList (List.ofFn f)) :=
-  ⟨RingHom.ker (polynomialSystemPoint f t ht), RingHom.ker_isPrime _⟩
+  ⟨RingHom.ker (polynomialSystemPoint f t ht).toRingHom, RingHom.ker_isPrime _⟩
 
 private theorem krullDimLE_zero_of_isArtinian (C : Type*) [CommRing C] [IsArtinianRing C] :
     Ring.KrullDimLE 0 C :=
@@ -97,7 +101,7 @@ theorem isolated_polynomial_system_regular (f : σ → MvPolynomial σ F) (t : �
   have hπsurj : Function.Surjective π := e.surjective.comp Ideal.Quotient.mk_surjective
   let _ : IsLocalHom π := IsLocalHom.of_surjective (R := A) (S := C) π hπsurj
   let _ : Algebra.QuasiFiniteAt F p.asIdeal := Algebra.QuasiFiniteAt.of_isOpen_singleton p hIsolated
-  let _ : Module.Finite F C := Algebra.WeaklyQuasiFiniteAt.finite_locoalization p.asIdeal
+  let _ : Module.Finite F C := Algebra.WeaklyQuasiFiniteAt.finite_localization p.asIdeal
   let _ : IsArtinianRing C := IsArtinianRing.of_finite F C
   let _ : Ring.KrullDimLE 0 C := krullDimLE_zero_of_isArtinian C
   let x (i : σ) : A := algebraMap P A (X i - MvPolynomial.C (t i))

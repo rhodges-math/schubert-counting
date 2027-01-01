@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOrdProd
-import SchubertCounting.Paper.CountingRankStatementsB
+module
+
+public import SchubertCounting.Paper.CountingRankOrdProd
+public import SchubertCounting.Paper.CountingRankStatementsB
 
 /-!
 # Extension of constants, repeated bases and reductions
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingRankStatementsB
 * `redMat M`: the reduction of an integral matrix, multiplicative (`redMat_mul`); **an integral
   square with invertible reduction is a unit over `𝒪`** (`isIntUnit_of_isUnit_redMat`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.FPFields.CyclotomicField
-import SchubertCounting.FPFields.KummerIrred
-import SchubertCounting.FPFields.MinpolyStr
+module
+
+public import SchubertCounting.FPFields.CyclotomicField
+public import SchubertCounting.FPFields.KummerIrred
+public import SchubertCounting.FPFields.MinpolyStr
 
 /-!
 # Prime-degree extensions away from the characteristic
@@ -9,6 +11,8 @@ After adjoining a primitive root of unity, construct an irreducible Kummer binom
 The fixed space in its quotient gives an element of prime degree over the original field.
 Solving a dependence of its powers gives the desired defining polynomial.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -76,7 +80,7 @@ theorem kummerPolyS_spec (hl : (L z).Prime) (hl0 : (L z : F.K z) ≠ 0) :
   let := Fintype.ofEquiv _ c.equivFun.toEquiv.symm
   have hi : Fact (Irreducible f) := ⟨irreducible_binom_of_frobenius hl hζ hno⟩
   have hf : f.Monic := monic_X_pow_sub_C a hl.ne_zero
-  have hd : f.natDegree = L z := natDegree_X_pow_sub_C
+  have hd : f.natDegree = L z := natDegree_X_pow_sub_C _
   have hcode : radicalPolyS F P D T L hP hDp hD hT hL z = polyEnc (F₁) z f (L z + 1) := by
     rw [radicalPolyS, hζc, hroot, binomS_enc]
   let c' := towB c hf hd

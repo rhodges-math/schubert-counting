@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Vertices
+module
+
+public import SchubertCounting.Ellipsoid.Vertices
 
 /-!
 # Full-dimensional polyhedra contain large simplices at every vertex
@@ -16,6 +18,8 @@ This is the full-dimensional body that the ellipsoid method cannot shrink away.
 
 * `Ellipsoid.exists_simplex`: vertices `v + Mⱼ` with `1 ≤ |det M| H^{2d}`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -93,7 +97,7 @@ theorem exists_simplex {C : Fin m → Fin d → ℤ} {b : Fin m → ℤ} {U : �
   have hvert : ∀ j, v + M.col j = w j := fun j => by rw [← hwv j]; abel
   refine ⟨M, fun j => (hvert j).symm ▸ hwext j, ?_⟩
   have hMunit : IsUnit M := by
-    rw [← linearIndependent_cols_iff_isUnit]
+    rw [← linearIndependent_col_iff_isUnit]
     have : M.col = (↑) ∘ e := funext hcol
     rw [this]
     exact hli.comp e e.injective

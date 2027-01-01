@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ChartMorphisms
-import SchubertCounting.GroupActions.Rosenlicht.ProductSections
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ChartMorphisms
+public import SchubertCounting.GroupActions.Rosenlicht.ProductSections
 
 /-! # Charts for the action on the flag variety
 
 Pulling back the unipotent atlas gives local algebraic action morphisms on the product.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CartesianMonoidalCategory
 open scoped MonoidalCategory CategoryTheory.MonObj
@@ -27,18 +31,23 @@ def flagActionFst : (flagActionProduct G).toOver ⟶ (GroupActions.reductiveVari
 def flagActionSnd : (flagActionProduct G).toOver ⟶ (flagVariety G).toOver :=
   CartesianMonoidalCategory.snd _ _
 
-private theorem actionProductReduced : IsReduced (flagActionProduct G).toOver.left :=
+/-- The scheme of the group-flag action product is reduced. -/
+theorem actionProductReduced : IsReduced (flagActionProduct G).toOver.left :=
   (flagActionProduct G).reduced
 
-private theorem actionProductNoetherian : IsNoetherian (flagActionProduct G).toOver.left :=
+/-- The scheme of the group-flag action product is Noetherian. -/
+theorem actionProductNoetherian : IsNoetherian (flagActionProduct G).toOver.left :=
   GroupActions.Variety.noetherian (flagActionProduct G)
 
-private theorem actionProductSeparated : IsSeparated (flagActionProduct G).toSpec :=
+/-- The structure morphism of the group-flag action product is separated. -/
+theorem actionProductSeparated : IsSeparated (flagActionProduct G).toSpec :=
   (flagActionProduct G).separated
 
-private theorem actionProductFiniteType : LocallyOfFiniteType (flagActionProduct G).toSpec :=
+/-- The structure morphism of the group-flag action product is locally of finite type. -/
+theorem actionProductFiniteType : LocallyOfFiniteType (flagActionProduct G).toSpec :=
   (flagActionProduct G).locallyOfFiniteType
 
+/-- The structure morphism of the group-flag action product is quasi-compact. -/
 private theorem actionProductQuasiCompact : QuasiCompact (flagActionProduct G).toSpec :=
   (flagActionProduct G).quasiCompact
 

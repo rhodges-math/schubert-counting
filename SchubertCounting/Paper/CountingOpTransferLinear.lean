@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenRealAlg
-import SchubertCounting.Paper.CountingGaussTransferChart
+module
+
+public import SchubertCounting.Paper.CountingGenRealAlg
+public import SchubertCounting.Paper.CountingGaussTransferChart
 
 /-! # Prescribed entries of `A S B` over the division algebra `𝒟_T`
 
@@ -11,6 +13,8 @@ dimensional over `F(T)`.
 * `entryMap`: the map `S ↦ ((A S B)_{r_f})_f`, linear over `F(T)`.
 * `exists_supported_solution`: an injective `entryMap` takes every value.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

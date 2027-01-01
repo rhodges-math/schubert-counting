@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafUniqueness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheaf
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafUniqueness
 
 /-!
 # Constant matrices on affine quotient coordinates
@@ -8,6 +10,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafU
 An invertible constant matrix acts on a coordinate quotient by inverse change of its free
 source basis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

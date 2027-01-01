@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.AffinePointTopology
-import SchubertCounting.GroupActions.Actions.Points
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import Mathlib.AlgebraicGeometry.Group.Affine
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffinePointTopology
+public import SchubertCounting.GroupActions.Actions.Points
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import Mathlib.AlgebraicGeometry.Group.Affine
 
 /-! # Rational points of affine group varieties
 
@@ -13,6 +15,8 @@ group law on its rational points is the convolution law on coordinate algebra ma
 * `GroupActions.affineVarietyGroup`: the canonical group object of an affine Hopf algebra.
 * `GroupActions.affineGroupPointsMulEquiv`: coordinate points with convolution multiplication.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

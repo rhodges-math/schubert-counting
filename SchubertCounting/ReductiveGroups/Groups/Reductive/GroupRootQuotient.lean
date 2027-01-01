@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
 
 /-! # Root-character spaces and the tangent center quotient -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -22,7 +26,9 @@ private theorem root_differential (r : G.rootIndex) (t : G.torusTangent) :
     (centerQuotientCartanMap G.torusTangent t) = _ at h
   simpa only [rootCharacter, Equiv.apply_symm_apply] using h
 
-private theorem rootSpace_eq (r : G.rootIndex) :
+/-- The weight space of a root is the root space of the torus tangent for that root read through
+the center quotient. -/
+theorem rootSpace_eq (r : G.rootIndex) :
     G.rootWeightSpace r = (rootSpace G.torusTangent (fun h =>
       G.rootSystem.root r (centerQuotientCartanMap G.torusTangent h))).toSubmodule := by
   ext d

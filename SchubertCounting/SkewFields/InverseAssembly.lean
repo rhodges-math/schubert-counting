@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseCanon
+module
+
+public import SchubertCounting.SkewFields.InverseCanon
 
 /-! # The full canonical form of the inverse
 
@@ -19,6 +21,8 @@ of `f⁻¹`, given positive cycles for `(α, M, β)` and positive cycles and pos
 canonical form of `r`, and the well-foundedness of the order on
 the prefixes with nonzero derivative of `r` and of `f⁻¹`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +53,7 @@ theorem IsFullCanon.trans_mul_trans_inv {rel : Word ι → Word ι → Prop}
   rw [h.trans ℓ i (letterInv ℓ :: s)] at hz
   simp only [h.trans (letterInv ℓ), Finset.mul_sum] at hz
   rw [Finset.sum_comm] at hz
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, mul_apply,
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, Matrix.mul_apply,
     Finset.sum_mul]
   rw [← hz]
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_

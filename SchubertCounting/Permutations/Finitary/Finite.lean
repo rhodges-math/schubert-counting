@@ -1,6 +1,8 @@
-import SchubertCounting.Permutations.Finitary.Bounds
-import Mathlib.Data.Fintype.Perm
-import Lean.Elab.Tactic.Omega
+module
+
+public import SchubertCounting.Permutations.Finitary.Bounds
+public import Mathlib.Data.Fintype.Perm
+public import Lean.Elab.Tactic.Omega
 
 /-! # Finite symmetric groups on positive positions
 
@@ -16,6 +18,8 @@ import Lean.Elab.Tactic.Omega
 The finite group includes its identity at size zero. Positive-index permutations use
 Mathlib's subtype extension, which fixes every point outside the initial interval.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 
@@ -45,7 +49,7 @@ theorem positiveIndex_val (n : ℕ) (i : Fin n) :
 
 /-- The finite index of a positive position is its predecessor. -/
 @[simp]
-private theorem positiveIndex_symm_val (n : ℕ) (j : {j : ℕ+ // (j : ℕ) ≤ n}) :
+theorem positiveIndex_symm_val (n : ℕ) (j : {j : ℕ+ // (j : ℕ) ≤ n}) :
     ((positiveIndex n).symm j).val = (j.val : ℕ) - 1 := rfl
 
 /-- The finite set of positive positions at most `n`. -/
@@ -78,7 +82,9 @@ theorem card_positions (n : ℕ) : (positions n).card = n := by
   · intro i j h
     exact (positiveIndex n).injective (Subtype.ext h)
 
-private theorem finite_moved_of_bounded (n : ℕ) (w : Equiv.Perm ℕ+)
+/-- A permutation of the positive integers fixing every position beyond `n` moves only finitely
+many points. -/
+theorem finite_moved_of_bounded (n : ℕ) (w : Equiv.Perm ℕ+)
     (h : ∀ j : ℕ+, n < (j : ℕ) → w j = j) : {j | w j ≠ j}.Finite := by
   apply (positions n).finite_toSet.subset
   intro j hj
@@ -86,7 +92,9 @@ private theorem finite_moved_of_bounded (n : ℕ) (w : Equiv.Perm ℕ+)
   by_contra hn
   exact hj (h j (lt_of_not_ge hn))
 
-private def boundedFinitaryEquiv (n : ℕ) :
+/-- Permutations of the positive integers fixing every position beyond `n` are the finitary
+permutations supported in the first `n` positions. -/
+def boundedFinitaryEquiv (n : ℕ) :
     {w : Equiv.Perm ℕ+ // ∀ j : ℕ+, ¬(j : ℕ) ≤ n → w j = j} ≃
       {w : FinitaryPerm ℕ+ // IsSupported n w} where
   toFun w :=

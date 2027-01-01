@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriPositions
+module
+
+public import SchubertCounting.SchubertHardness.PieriPositions
 
 /-! # Cut and endpoint laws of the Pieri position scan
 
 The two dummies before a site cut and the dummy after its closing jobs separate all cuts by
 three positions. A job crosses exactly the cuts belonging to its allowed interval.
 -/
+
+@[expose] public section
 
 noncomputable section
 

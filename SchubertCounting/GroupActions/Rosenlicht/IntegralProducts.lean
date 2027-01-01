@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Rosenlicht.SchemeProducts
-import Mathlib.AlgebraicGeometry.PullbackCarrier
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.SchemeProducts
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
 
 /-!
 # Integral products over an algebraically closed field
@@ -12,6 +14,8 @@ projection; its irreducibility gives irreducibility of the whole product.
 
 * `isIntegral_pullback_over_field`: integrality of products over an algebraically closed field.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

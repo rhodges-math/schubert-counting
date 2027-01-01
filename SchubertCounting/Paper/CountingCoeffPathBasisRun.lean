@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisSpan
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisSpan
 
 /-!
 # Correctness of a scan using rank on independent lists
@@ -7,6 +9,8 @@ An encoded rank increase test only has to agree with extension of span when the
 current list is independent. Every prefix of the exact scan satisfies that
 hypothesis, including when rejected candidates have value zero.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingMinorCancellationGraph
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationGraph
 
 /-! # The four output values in the cancelled minor example -/
+
+@[expose] public section
 
 namespace Counting
 

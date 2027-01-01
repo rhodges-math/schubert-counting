@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingOrderInterpPencil
-import SchubertCounting.Paper.CountingLetterRankTwoGroup
-import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpPencil
+public import SchubertCounting.Paper.CountingLetterRankTwoGroup
+public import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
 
 /-! # The sample is a constant rescaling of the old pencil -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -23,7 +27,8 @@ theorem sampleLaurConst_central (l : K) (a : Laur E) :
   rw [coeffL_C_mul, coeffL_mul_C]
   exact (TwoGroupField.const_central l (coeffL a j)).eq
 
-private def sampleScaleUnit (l : K) (h : l ≠ 0) (d : Fin 3) : Kˣ :=
+/-- The sample `l` raised to the signed digit `d - 1`, as a unit. -/
+def sampleScaleUnit (l : K) (h : l ≠ 0) (d : Fin 3) : Kˣ :=
   Units.mk0 (l ^ ((d.val : ℤ) - 1)) (zpow_ne_zero _ h)
 
 /-- The letter rescaling determined by the auxiliary constant sample and the signed digits. -/

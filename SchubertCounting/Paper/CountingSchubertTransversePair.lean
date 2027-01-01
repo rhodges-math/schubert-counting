@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingConormalMotion
-import SchubertCounting.Paper.CountingConormalCriterion
-import SchubertCounting.Paper.CountingLocalPair
-import SchubertCounting.Paper.CountingDifferentialExistSolve
-import SchubertCounting.Paper.CountingLocalUpperKer
-import Mathlib.LinearAlgebra.Matrix.Unique
+module
+
+public import SchubertCounting.Paper.CountingConormalMotion
+public import SchubertCounting.Paper.CountingConormalCriterion
+public import SchubertCounting.Paper.CountingLocalPair
+public import SchubertCounting.Paper.CountingDifferentialExistSolve
+public import SchubertCounting.Paper.CountingLocalUpperKer
+public import Mathlib.LinearAlgebra.Matrix.Unique
 
 /-! # From transverse normal maps to the kernel of the Richardson pair chart -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -18,7 +22,8 @@ local notation "Mat" => Matrix (Fin n) (Fin n) K
 local notation "Blk" => Matrix (Fin n) (Fin n) (Matrix (Fin 1) (Fin 1) K)
 local notation "End" => Module.End K (CoordinateSpace K n)
 
-private def oneBlockEquiv : Matrix (Fin 1) (Fin 1) K ≃+* K := Matrix.uniqueRingEquiv
+/-- The ring isomorphism between `1 × 1` matrices and scalars. -/
+def oneBlockEquiv : Matrix (Fin 1) (Fin 1) K ≃+* K := Matrix.uniqueRingEquiv
 
 /-- A matrix of scalar blocks, viewed as an ordinary scalar matrix. -/
 def scalarBlockMatrix : Blk →+* Mat := oneBlockEquiv.toRingHom.mapMatrix
@@ -54,12 +59,14 @@ theorem conormal_frame_stabilizer_iff (G A : Mat) (hG : IsUnit G) :
     dsimp only [b, e]
     rw [LinearMap.toMatrix_map_left, LinearMap.toMatrix_map_right,
       Matrix.toLinearEquiv'_apply, Matrix.toLinearEquiv'_symm_apply,
-      Matrix.invOf_eq_nonsing_inv, ← Matrix.toLin'_mul, ← Matrix.toLin'_mul,
-      LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin', Matrix.mul_assoc]
+      Matrix.invOf_eq_nonsing_inv, Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+      ← Matrix.mulVecLin_mul, LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin,
+      Matrix.mul_assoc]
   rw [flagStabilizer_basis_iff b hb, hm]
   rfl
 
-private theorem revPerm_isUnit : IsUnit (permBlock Fin.revPerm : Mat) :=
+/-- The permutation matrix of the order-reversing permutation is invertible. -/
+theorem revPerm_isUnit : IsUnit (permBlock Fin.revPerm : Mat) :=
   IsUnit.of_mul_eq_one _ permBlock_rev_mul_self
 
 private theorem revPerm_inv : (permBlock Fin.revPerm : Mat)⁻¹ = permBlock Fin.revPerm := by
@@ -143,11 +150,11 @@ private theorem decompose_normal_zero (F R A : Mat) (hF : IsUnit F) (hR : IsUnit
   let U := R⁻¹ * y * R
   let β := F⁻¹ * x * F
   have hU : U.IsUpperTriangular := (conormal_frame_stabilizer_iff R y hR).mp (by
-    simpa only [y, Matrix.toLin'_toMatrix'] using hY)
+    simpa only [y, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix'] using hY)
   have hβ : β.IsUpperTriangular := (conormal_frame_stabilizer_iff F x hF).mp (by
-    simpa only [x, Matrix.toLin'_toMatrix'] using hX)
+    simpa only [x, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix'] using hX)
   have hA : x + y = A := by
-    simpa only [x, y, map_add, LinearMap.toMatrix'_toLin'] using
+    simpa only [x, y, map_add, Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin] using
       (congrArg (LinearMap.toMatrix' : End ≃ₗ[K] Mat) hXY)
   refine ⟨U, β, hU, hβ, ?_⟩
   have hY' : R * U * R⁻¹ = y := conjugate_cancel R y ((Matrix.isUnit_iff_isUnit_det _).mp hR)
@@ -208,7 +215,7 @@ theorem pair_tangent_iso_of_normal {a a' z : Equiv.Perm (Fin n)}
   let A := LinearMap.toMatrix' M
   have hmem (i : Fin 3) : Matrix.toLin' (A - if i = 1 then N' else 0) ∈ S i := by
     dsimp only [A]
-    rw [map_sub, Matrix.toLin'_toMatrix']
+    rw [map_sub, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
     exact (Submodule.Quotient.eq (S i)).mp (congrFun hM i)
   have h0 : Matrix.toLin' A ∈ S 0 := by simpa using hmem 0
   have h1 : Matrix.toLin' (A - N') ∈ S 1 := by simpa using hmem 1

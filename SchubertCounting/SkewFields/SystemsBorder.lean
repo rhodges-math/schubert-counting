@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.SystemsPivot
+module
+
+public import SchubertCounting.SkewFields.SystemsPivot
 
 /-! # Elimination of a bordered system
 
@@ -15,6 +17,8 @@ Further pivots inside the output block (`inr`) are elimination of `C Q⁻¹ B` i
 `SkewFields.blk_schurStep` and `SkewFields.mem_pivRows_outPiv` identify the steps and the pivots
 (`SkewFields.outPiv`) on the block.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -155,7 +159,7 @@ theorem PivInv.schur_out (h : PivInv (fromBlocks Q (-B) C 0) X S)
   rw [hc2 (inr j) hj, sum_fiber_inl S (fun x hx => (hS x hx).1) c
     (fun i' => fromBlocks Q (-B) C 0 i' (inr j))]
   simp only [hc'', fromBlocks_apply₂₂, fromBlocks_apply₁₂, Matrix.zero_apply, Matrix.neg_apply,
-    mul_neg, Finset.sum_neg_distrib, zero_sub, neg_neg, mul_apply, vecMul, dotProduct,
+    mul_neg, Finset.sum_neg_distrib, zero_sub, neg_neg, Matrix.mul_apply, vecMul, dotProduct,
     Finset.sum_mul]
 
 /-! ### The output block -/

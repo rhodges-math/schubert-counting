@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFoldedRowData
-import SchubertCounting.Paper.CountingFPLeadingInterp
-import SchubertCounting.Paper.CountingFPCanonMatrix
-import Mathlib.Algebra.Polynomial.OfFn
+module
+
+public import SchubertCounting.Paper.CountingFoldedRowData
+public import SchubertCounting.Paper.CountingFPLeadingInterp
+public import SchubertCounting.Paper.CountingFPCanonMatrix
+public import Mathlib.Algebra.Polynomial.OfFn
 
 /-! # Binary interpolation for the fixed rectangular substitutions -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -113,7 +117,9 @@ theorem foldedRectEntryCode_enc (z : List Bool) (γ : F.K z) {b h l : ℕ}
     have he := congrFun (foldedRect_mulVec (foldedNodes γ 0 b)
       (foldedNodes γ (b + f.succ.val * h) h) (foldedNodes γ b h) v) p
     simpa [foldedRectFamily, c, v, Matrix.mulVec, dotProduct, Pi.single_apply] using he
-  rw [foldedRectEntryCode, hNodes, hData, hPol, hEval, foldedEval]
+  rw [foldedRectEntryCode]
+  dsimp only
+  rw [hNodes, hData, hPol, hEval, foldedEval]
   apply CanonFP.sumC_fin
   intro j
   have hcj : P.coeff j.val = c j := Polynomial.ofFn_coeff_eq_val_of_lt c j.isLt

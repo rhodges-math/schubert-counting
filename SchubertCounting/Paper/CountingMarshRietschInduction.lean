@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschPredecessor
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschPredecessor
 
 /-! # The induction of Lemma 4.38 through predecessors
 
@@ -15,6 +17,8 @@ selected with `c_j = r`.
 Choices are recorded positionally: `st k` is the step and `p k` the parameter at position `k`
 (positions counted from `0`); only the positions `k < j` matter for `chartPrefix … j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

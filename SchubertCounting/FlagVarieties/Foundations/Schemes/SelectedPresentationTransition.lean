@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationMap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationMap
 
 /-!
 # Target transitions for selected quotient presentations
@@ -7,6 +9,8 @@ Equality of the quotient points produces a unique identification
 of their free targets. It preserves every vector of the original source;
 the inverse and triple-overlap laws follow from this property.
 -/
+
+@[expose] public section
 
 noncomputable section
 

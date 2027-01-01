@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.ExactlyOneBasics
-import SchubertCounting.Permanents.MatrixCNFGates
-import SchubertCounting.RelativizedClasses.WitnessCardinality
+module
+
+public import SchubertCounting.Permanents.ExactlyOneBasics
+public import SchubertCounting.Permanents.MatrixCNFGates
+public import SchubertCounting.RelativizedClasses.WitnessCardinality
 
 /-! # Finite assignments for exactly-one constraints
 
 Clauses retain their literal occurrences. Fresh variable domains start after the explicit
 input domain, so extending a formula also preserves the multiplicity of unused variables.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

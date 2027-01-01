@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseLevels
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseLevels
 
 /-!
 # The chart and the prefix solves are mutually inverse
@@ -18,6 +20,8 @@ by the invertibility of finitely many blocks. For `Q = Mat_h(R)` these are forma
 blocks (`chartMatrix_coords_blocks`): the identity φ∘ψ = id holds over every ring of blocks, so no
 formal inverse function theorem is needed.
 -/
+
+@[expose] public section
 
 namespace Counting
 

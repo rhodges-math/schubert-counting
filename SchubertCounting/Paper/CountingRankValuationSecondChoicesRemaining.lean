@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankValuationNumericRanges
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
-import SchubertCounting.Paper.CountingRankValuationChoiceCacheSecond
-import SchubertCounting.Paper.CountingRankWalkCacheData
+module
+
+public import SchubertCounting.Paper.CountingRankValuationNumericRanges
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
+public import SchubertCounting.Paper.CountingRankValuationChoiceCacheSecond
+public import SchubertCounting.Paper.CountingRankWalkCacheData
 
 /-! # Numeric comparisons 72 through 366 of the second rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

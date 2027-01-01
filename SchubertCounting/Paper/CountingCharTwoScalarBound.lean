@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCharTwoGraph
-import SchubertCounting.Paper.CountingGaussTransferBounds
-import SchubertCounting.Paper.CountingGaussTransferTensor
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGraph
+public import SchubertCounting.Paper.CountingGaussTransferBounds
+public import SchubertCounting.Paper.CountingGaussTransferTensor
 
 /-!
 # The scalar anchor inverse bound
@@ -10,6 +12,8 @@ are uniformly bounded below as the coefficient cost increases. Separate
 anchors recover a lower bound for each graph entry. The inverse identity
 on the support then bounds the scalar anchor determinant above.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -54,11 +58,15 @@ section Graph
 
 variable {σ i e : Type*} [Fintype σ] [Fintype i] [DecidableEq i] [Fintype e]
 
-private abbrev PolyZ (σ i : Type*) := MvPolynomial (σ ⊕ i) ℤ
-private abbrev PolyQ (σ i : Type*) := MvPolynomial (σ ⊕ i) ℚ
-private abbrev GraphFrac (σ i : Type*) := FractionRing (PolyQ σ i)
+/-- Integral polynomials in the variables `σ ⊕ i`. -/
+abbrev PolyZ (σ i : Type*) := MvPolynomial (σ ⊕ i) ℤ
+/-- Rational polynomials in the variables `σ ⊕ i`. -/
+abbrev PolyQ (σ i : Type*) := MvPolynomial (σ ⊕ i) ℚ
+/-- The rational function field in the variables `σ ⊕ i`. -/
+abbrev GraphFrac (σ i : Type*) := FractionRing (PolyQ σ i)
 
-private noncomputable def graphFracHom : PolyZ σ i →+* GraphFrac σ i :=
+/-- Integral polynomials in `σ ⊕ i` as rational functions. -/
+noncomputable def graphFracHom : PolyZ σ i →+* GraphFrac σ i :=
   (algebraMap _ _).comp (MvPolynomial.map (Int.castRingHom ℚ))
 
 /-- An integral polynomial inverse on the support bounds the anchor determinant

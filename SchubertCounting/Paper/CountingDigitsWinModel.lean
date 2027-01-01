@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOptimizerSpan
+module
+
+public import SchubertCounting.Paper.CountingOptimizerSpan
 
 /-!
 # The window `E_l = π^{-l}𝒪^s / π^l𝒪^s`
@@ -16,6 +18,8 @@ degrees `-l, …, l-1` of the `s` coordinates: `Win D s l = Fin s × Fin (2l) �
 
 `IsWin l V`: `π^l𝒪^s ⊆ V ⊆ π^{-l}𝒪^s` (the specified range).
 -/
+
+@[expose] public section
 
 namespace Counting
 

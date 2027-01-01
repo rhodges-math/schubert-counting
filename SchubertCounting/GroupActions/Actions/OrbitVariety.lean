@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Actions.LocallyClosed
-import SchubertCounting.GroupActions.Varieties.LocallyClosedVarieties
-import SchubertCounting.GroupActions.Varieties.Factorization
+module
+
+public import SchubertCounting.GroupActions.Actions.LocallyClosed
+public import SchubertCounting.GroupActions.Varieties.LocallyClosedVarieties
+public import SchubertCounting.GroupActions.Varieties.Factorization
 
 /-! # Orbits as varieties
 
@@ -17,6 +19,8 @@ variety. Its dimension is the dimension assigned through the orbit's scheme clos
 * `GroupActions.orbitVariety_dim`: the orbit variety has the orbit's dimension.
 * `GroupActions.orbitVarietyIntegral`: an orbit of an irreducible group is integral.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
@@ -102,7 +106,9 @@ theorem orbitProjection_points_surjective (x : X.points) :
   exact Variety.exists_mapPoints_eq _ y
     ((orbitProjection H X x).left.surjective ((orbitVariety H X x).pointMap y))
 
-private theorem orbit_point_mem (x : X.points) (p : (orbitVariety H X x).points) :
+/-- The image of a rational point of the orbit variety of `x` lies in the orbit of `x` under the
+rational points of `H`. -/
+theorem orbit_point_mem (x : X.points) (p : (orbitVariety H X x).points) :
     Variety.mapPoints (orbitInclusion H X x) p ∈ MulAction.orbit H.points x := by
   have hp : X.pointMap (Variety.mapPoints (orbitInclusion H X x) p) ∈
       Set.range ((Variety.orbitMorphism H X x).left : H.scheme → X.scheme) := by

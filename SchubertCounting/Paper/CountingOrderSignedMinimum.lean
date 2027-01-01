@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingLetterRankMinimum
-import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
-import SchubertCounting.Paper.CountingOrderDigitRunSpec
+module
+
+public import SchubertCounting.Paper.CountingLetterRankMinimum
+public import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
+public import SchubertCounting.Paper.CountingOrderDigitRunSpec
 
 /-! # The minimum ordinary determinant order at signed costs -/
+
+@[expose] public section
 
 namespace Counting
 

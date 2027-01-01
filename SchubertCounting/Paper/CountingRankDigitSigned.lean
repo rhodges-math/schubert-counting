@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitRegrade
-import SchubertCounting.Paper.CountingRankStatementsB
+module
+
+public import SchubertCounting.Paper.CountingRankDigitRegrade
+public import SchubertCounting.Paper.CountingRankStatementsB
 
 /-!
 # Signed affine systems at different costs (for the weight-change bounds)
@@ -18,6 +20,8 @@ definedness part of `φ_{a'}(f)` in the weight-change bounds.
 * `isSysOutL_transfer`: a system defined at costs `a` is defined at costs `a'`, and its outputs
   vanish together.
 -/
+
+@[expose] public section
 
 namespace Counting
 

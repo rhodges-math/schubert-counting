@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTensorExpressionDivisible
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
+module
+
+public import SchubertCounting.Paper.CountingTensorExpressionDivisible
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 
 /-! # The domain of rational evaluation at a tensor point
 
@@ -9,6 +11,8 @@ evaluation homomorphism on this subring. Central polynomial relations may
 therefore be transported whenever their finitely many coefficients belong to
 the subring.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -99,13 +103,18 @@ def tensorRationalDomain (X : Fin g → Matrix (Fin a) (Fin a) K)
 instance tensorRationalDomainRing : Ring (tensorRationalDomain (k := k) X Y) :=
   Subring.toRing (tensorRationalDomain (k := k) X Y)
 
-private theorem mem_tensorRationalDomain_iff (x : D) :
+/-- An element lies in the coefficient subring exactly when it realizes some value at the tensor
+point. -/
+theorem mem_tensorRationalDomain_iff (x : D) :
     x ∈ tensorRationalDomain (k := k) X Y ↔ ∃ z, tensorScalarRealizes (k := k) X Y x z := Iff.rfl
 
-private def tensorRationalValue (x : tensorRationalDomain (k := k) X Y) : M :=
+/-- The value at the tensor point of a coefficient in the subring, chosen among its realized
+values. -/
+def tensorRationalValue (x : tensorRationalDomain (k := k) X Y) : M :=
   ((mem_tensorRationalDomain_iff (k := k) X Y x.val).mp x.property).choose
 
-private theorem realizes_tensorRationalValue (x : tensorRationalDomain (k := k) X Y) :
+/-- Every coefficient in the subring realizes its chosen value at the tensor point. -/
+theorem realizes_tensorRationalValue (x : tensorRationalDomain (k := k) X Y) :
     tensorScalarRealizes (k := k) X Y x.val (tensorRationalValue (k := k) X Y x) :=
   ((mem_tensorRationalDomain_iff (k := k) X Y x.val).mp x.property).choose_spec
 

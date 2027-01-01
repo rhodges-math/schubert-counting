@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilColLinear
-import SchubertCounting.Paper.CountingSpecDefs
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColLinear
+public import SchubertCounting.Paper.CountingSpecDefs
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-!
 # Gauss valuations under renaming and splitting of the indeterminates
@@ -19,6 +21,8 @@ one of its monomials survives.
 * `fractionGaussValue_splitFrac`: the Gauss valuation of `K(τ)(ι)` restricts to the one of
   `K(σ ⊕ τ)` with value `0` on `τ`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 
@@ -88,9 +92,9 @@ theorem coeff_sumAlgEquiv (P : MvPolynomial (σ ⊕ τ) K) (m₁ : σ →₀ ℕ
     simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
       (Finsupp.sumFinsuppAddEquivProdFinsupp (M := ℕ) (α := σ) (β := τ)).symm.injective.eq_iff,
       Prod.mk.injEq]
-    by_cases h1 : n₁ = m₁ <;> by_cases h2 : n₂ = m₂ <;> simp [h1, h2]
+    by_cases h1 : m₁ = n₁ <;> by_cases h2 : m₂ = n₂ <;> simp [h1, h2]
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq]
+    simp only [map_add, AddMonoidAlgebra.coeff_add, add_apply, hp, hq]
 
 variable {K σ τ}
 
@@ -137,7 +141,9 @@ theorem support_splitPoly [DecidableEq σ] (P : MvPolynomial (σ ⊕ τ) K) :
 
 variable {ι : Type*} [Fintype ι] {qIdx : σ → ι}
 
-private theorem splitCentral_injective (hq : Function.Injective qIdx) :
+/-- Splitting `K[σ ⊕ τ]`, renaming the central indeterminates along `qIdx` and passing to fractions
+is injective. -/
+theorem splitCentral_injective (hq : Function.Injective qIdx) :
     Function.Injective ((ofPoly : Polys Kτ ι →+* Frac Kτ ι).comp
       ((rename qIdx).toRingHom.comp (splitPoly (K := K) (σ := σ) (τ := τ)))) :=
   ofPoly_injective.comp ((rename_injective _ hq).comp splitPoly_injective)

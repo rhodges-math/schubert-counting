@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsWinModel
+module
+
+public import SchubertCounting.Paper.CountingDigitsWinModel
 
 /-!
 # Right `𝒪`-closed sets between two multiples of `𝒪^s` are lattices
@@ -15,6 +17,8 @@ basis since `V` contains `π^l𝒪^s`.
 * `latOf_eq_of_lead`: columns with least orders at successive indices span `V`;
 * `isLattice_of_isWin` (**bounded lattices**): the statement above.
 -/
+
+@[expose] public section
 
 namespace Counting
 

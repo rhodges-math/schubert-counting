@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextMatrices
-import SchubertCounting.Paper.CountingRankRoundCycMem
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextMatrices
+public import SchubertCounting.Paper.CountingRankRoundCycMem
 
 /-! # `𝒟` has no zero divisors
 
@@ -16,6 +18,8 @@ embedded in `L((π))`, `L = k(a₁, …, a_h)`, by `b ↦ π` (so that `ord_b` b
   `inv_mem_cycText`: its inverse lies in `𝒟`.
 * `cycText.instDivisionRing`: `𝒟` is a division ring.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -157,8 +161,9 @@ theorem laurEmb_cycInv :
           show (cycVarPerm m T).symm (some (Sum.inr t)) = some (Sum.inr t) from rfl,
           polyEmb_X_some, cycMap_C, laurRho_X]
         rfl
-  exact IsFractionRing.ringHom_ext (A := MvPolynomial (CycVar m T) k) fun p =>
-    RingHom.congr_fun h p
+  refine IsFractionRing.ringHom_ext (A := MvPolynomial (CycVar m T) k) fun p => ?_
+  have hp := RingHom.congr_fun h p
+  rwa [RingHom.comp_apply, RingHom.comp_apply] at hp
 
 /-- The image of `S` in `Mat_h(L((π)))` is the cyclic matrix `Z` with `π` in the corner. -/
 theorem shiftS_map : (shiftS k m T).map (laurEmb k m T) = cycZ L m := by

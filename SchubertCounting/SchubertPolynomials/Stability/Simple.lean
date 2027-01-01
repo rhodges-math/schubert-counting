@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Basis.Global
-import SchubertCounting.SchubertPolynomials.Divided.Positive
-import SchubertCounting.Permutations.Statistics.AdjacentLength
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.Global
+public import SchubertCounting.SchubertPolynomials.Divided.Positive
+public import SchubertCounting.Permutations.Statistics.AdjacentLength
 
 /-! # Initial variable sums and simple Schubert polynomials
 
@@ -18,6 +20,8 @@ adjacent transposition equals the initial variable sum, over every commutative r
 The identification uses homogeneous degree, reduced words and the extraction
 duality.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -134,7 +138,7 @@ theorem schubertFunctional_initialSum (w : FinitaryPerm ℕ+) (i : ℕ+) :
       · have hc : (j : ℕ) ≠ (i : ℕ) := fun h => hj (PNat.eq h)
         have hs : simpleTransposition j ≠ simpleTransposition i :=
           fun h => hj (simple_injective h)
-        simp only [ite_eq_right hc, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+        simp only [ite_eq_right hc, AddMonoidAlgebra.coeff_zero, zero_apply,
           ite_eq_right hs]
     · have hl : 1 < w.length := by omega
       have hn : w ≠ simpleTransposition i := by
@@ -143,7 +147,7 @@ theorem schubertFunctional_initialSum (w : FinitaryPerm ℕ+) (i : ℕ+) :
         exact ho rfl
       rw [schubertFunctional_apply, permutationDivided_zero_of_degree_lt w
         (initialVariableSum_isHomogeneous (R := R) (i : ℕ)) hl]
-      simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ite_eq_right hn]
+      simp only [AddMonoidAlgebra.coeff_zero, zero_apply, ite_eq_right hn]
 
 /-- A simple Schubert polynomial is the sum of the variables up to its left position. -/
 theorem schubert_simpleTransposition (i : ℕ+) :

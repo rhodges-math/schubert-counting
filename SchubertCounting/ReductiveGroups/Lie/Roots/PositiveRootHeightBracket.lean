@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanCompatibleBase
-import Mathlib.Algebra.Lie.Weights.Cartan
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanCompatibleBase
+public import Mathlib.Algebra.Lie.Weights.Cartan
 
 /-!
 # Positive Root Height Bracket
 
 Positive root-space brackets have the sum height. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextAlgebra
-import Mathlib.RingTheory.MvPolynomial.Localization
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextAlgebra
+public import Mathlib.RingTheory.MvPolynomial.Localization
 
 /-! # Central indeterminates over `K`
 
@@ -11,6 +13,8 @@ For Lemma 5.28, `K(T) = k(a₁, …, a_h, b, T)` is `CycField k m T`, and `K` is
 * `exists_fixedPoly_of_rename`: a `σ`-invariant polynomial in `k[b, a, T]` is a polynomial in
   `T` with coefficients in `F`.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 

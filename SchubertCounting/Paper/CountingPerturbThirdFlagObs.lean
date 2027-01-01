@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagPrefix
-import SchubertCounting.Paper.CountingPerturbFactorMap
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagPrefix
+public import SchubertCounting.Paper.CountingPerturbFactorMap
 
 /-! # Denominators of the observed blocks
 
@@ -11,6 +13,8 @@ observation `O` (rows `R`, observed row `i`) of `𝓗` with invertible pivot squ
 `Δ`, every entry of the observed block times `d_{n-1-i} · Δ · ∏_s d_{n-1-R_s}^h` lies in `S`
 (`obs_mul_mem`). The pivot square is inverted by flattening (`ringInverse_eq_unflat`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairCodeAgreeY
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeY
 
 /-!
 # The coded update of the second list is `yStepWith`
@@ -10,6 +12,8 @@ import SchubertCounting.Paper.CountingProbePairCodeAgreeY
 * `tblNorm_stepY`: **the doubled window, updated and normalized, is the window of
   `yStepWith`** for `T.double` and `ySol`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

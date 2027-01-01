@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingValueLatticeBackstepSpan
-import SchubertCounting.Paper.CountingPerturbCornerTau
-import SchubertCounting.Paper.CountingResidueLabelExponent
-import SchubertCounting.Paper.CountingPerturbCyclicRot
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeBackstepSpan
+public import SchubertCounting.Paper.CountingPerturbCornerTau
+public import SchubertCounting.Paper.CountingResidueLabelExponent
+public import SchubertCounting.Paper.CountingPerturbCyclicRot
 
 /-! # The lower values of the inverse target -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -12,7 +16,8 @@ open Matrix Finset
 variable {n : ℕ} {K Γ : Type*} [Field K]
   [AddCommGroup Γ] [LinearOrder Γ] [IsOrderedAddMonoid Γ]
 
-private abbrev Mat := Matrix (Fin n) (Fin n) K
+/-- Square matrices of size `n` over the field `K`. -/
+abbrev Mat := Matrix (Fin n) (Fin n) K
 
 private def reverseTranspose (M : Mat (n := n) (K := K)) : Mat (n := n) (K := K) :=
   fun i j => M j.rev i.rev

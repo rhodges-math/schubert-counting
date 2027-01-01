@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDisjoint
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReflections
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDisjoint
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReflections
 
 /-! # The rank-two weighted column identity
 
@@ -7,6 +9,8 @@ Every nonempty two-cover interval has either disjoint roots or one of the two
 three-cycle endpoints. The corresponding path classification and cut weights give
 twice the two-box column indicator. Empty intervals contribute zero on both sides.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

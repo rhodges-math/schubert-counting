@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
 
 /-!
 # Adjacent positions and adjacent permutation swaps
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
 Adjacent positions define swaps of positions and swaps of values in every finite rank. Their
 order criteria describe descents and the effect on comparisons.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

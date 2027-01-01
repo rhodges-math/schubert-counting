@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3Probe
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Probe
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-!
 # The code of the probe tuple in polynomial time (Construction 8.12)
@@ -14,6 +16,8 @@ from the code of `T`: entry `(a, b)` of `S_i` lies in block `(a / n, b / n)` at 
 * `probeCodeS_FP`: the code of `S` is computed in polynomial time from the code of `T`.
 * `probeCodeS_subCode`: the code of `S` is the code `FPNormRank.subCode` of `probeTuple T e`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

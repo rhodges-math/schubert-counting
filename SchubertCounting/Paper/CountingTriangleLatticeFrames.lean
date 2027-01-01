@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeColumn
-import SchubertCounting.Paper.CountingTriangleLatticePivots
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeColumn
+public import SchubertCounting.Paper.CountingTriangleLatticePivots
 
 /-! # Adjacent column exchanges in lower Bruhat form -/
+
+@[expose] public section
 
 namespace Counting
 

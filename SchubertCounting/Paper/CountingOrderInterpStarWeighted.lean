@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingOrderInterpWeighted
-import SchubertCounting.Paper.CountingOrderDigitDouble
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpWeighted
+public import SchubertCounting.Paper.CountingOrderDigitDouble
 
 /-! # The starred sample updates each letter cost by a signed digit -/
+
+@[expose] public section
 
 namespace Counting
 

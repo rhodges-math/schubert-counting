@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
 
 /-! # Digits on the first group with passive Laurent coefficients -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

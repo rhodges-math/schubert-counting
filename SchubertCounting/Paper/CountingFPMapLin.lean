@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingFPNormRankBord
-import SchubertCounting.SkewFields.Constants
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankBord
+public import SchubertCounting.SkewFields.Constants
 
 /-!
 # Extending the coefficient field of a linear system
 
 Changing constants commutes with the bordered system code and with the evaluated output.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

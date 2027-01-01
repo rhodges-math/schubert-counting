@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaSolvableCandidate
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaSolvableCandidate
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Torus Ga Lie Solvable Candidate
 
 A solvable Lie subalgebra containing the torus and Ga tangents
 produces a Borel candidate in the original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

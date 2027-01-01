@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.MatrixCNFPlan
-import SchubertCounting.Permanents.MatrixCNFEncode
-import SchubertCounting.Permanents.ValiantFormulaFieldsRead
+module
+
+public import SchubertCounting.Permanents.MatrixCNFPlan
+public import SchubertCounting.Permanents.MatrixCNFEncode
+public import SchubertCounting.Permanents.ValiantFormulaFieldsRead
 
 /-! # Effective clause offsets and fresh variables
 
 Counting the aligned SAT terminators identifies the literal span of each clause.
 Prefix sums of gate counts give the first fresh variable for every clause.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

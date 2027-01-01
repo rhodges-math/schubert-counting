@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankNormAlgoStep
+module
+
+public import SchubertCounting.Paper.CountingRankNormAlgoStep
 
 /-!
 # The algorithm for the maximum normalized rank
@@ -16,6 +18,8 @@ reach full rank or a stage at which there is no improving product.
   `n (n + 1) (n (n + 1) + 1) + 1` trial scalars, the result has size `h ≤ t + 1`, rank exactly
   `th`, and no improving product.
 -/
+
+@[expose] public section
 
 namespace Counting
 

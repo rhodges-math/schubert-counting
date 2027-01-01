@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLocalUpperKer
+module
+
+public import SchubertCounting.Paper.CountingLocalUpperKer
 
 /-!
 # The upper analogue of the tangent map is an isomorphism
@@ -12,6 +14,8 @@ kernel is zero (`upperKernel_eq_zero`); the solutions `(ξ, N)` form a space of 
 upper orbit (`chartDiff_upper`), of dimension `2N - dim 𝒮⁺`; so the projection to `N` is
 bijective.
 -/
+
+@[expose] public section
 
 namespace Counting
 

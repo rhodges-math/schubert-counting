@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductCoeff
+module
+
+public import SchubertCounting.SkewFields.ProductCoeff
 
 /-! # The representation of a product
 
@@ -12,6 +14,8 @@ Cost (field operations): the cancellation matrix takes `r₁ r₂` iterations wi
 products each, `O(|𝒜| r₁ r₂ (r₁ + r₂) r₁ r₂)`; the blocks `M_ℓ C` take `O(|𝒜| r₁² r₂)`; the
 filter copies `(1 + |𝒜|)²` blocks of each transition matrix.
 -/
+
+@[expose] public section
 
 noncomputable section
 

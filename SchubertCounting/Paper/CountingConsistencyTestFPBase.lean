@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingConsistencyTestRule
-import SchubertCounting.Paper.CountingMembershipFPCheck
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestRule
+public import SchubertCounting.Paper.CountingMembershipFPCheck
 
 /-!
 # Polynomial-time pieces of the test of Theorem 6.16
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingMembershipFPCheck
 * `primeOut_mem_FP`, `primeKept_fpPred`, `primeNz_fpPred`, `ordPos_wordFn`, `ordNeg_wordFn`: the
   output of the test at one prime and its fields.
 -/
+
+@[expose] public section
 
 namespace Counting
 

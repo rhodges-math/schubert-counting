@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotValues
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotValues
 
 /-! # Logarithmic pivots under adjacent row exchanges -/
+
+@[expose] public section
 
 namespace Counting
 

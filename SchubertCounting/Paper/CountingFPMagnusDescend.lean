@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPMagnusSearch
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusSearch
 
 /-!
 # The first nonzero Magnus monomial
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPMagnusSearch
 At each letter of the monomial, take the least transition whose new row detects a nonzero
 coefficient at the remaining degree. The final row gives the leading coefficient.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientAutomorphisms
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientAutomorphisms
 
 /-! # Simultaneous simple-root scaling and its center quotient action -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -17,7 +21,7 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
 theorem exists_simple_scaling (c : G.rootBase.support → Kˣ) :
     ∃ t : G.torusPoints,
     ∃ z : WithConv (MonoidAlgebra K G.characters →ₐ[K] K),
-      (t : G.points) = AlgHom.mapDomain G.torusSplit z ∧
+      (t : G.points) = BialgHom.mapDomain G.torusSplit z ∧
       (∀ i, z.ofConv (MonoidAlgebra.single (G.rootCharacter i.val) 1) = c i) ∧
       ∀ (i : G.rootBase.support) (a : K),
         (t : G.points) * gaParameterPoint (G.simpleRootMap i) a * (t : G.points)⁻¹ =
@@ -27,7 +31,7 @@ theorem exists_simple_scaling (c : G.rootBase.support → Kˣ) :
           gaParameterPoint (G.negativeSimpleRootMap i) ((c i : K)⁻¹ * a) := by
   obtain ⟨z, hz⟩ := exists_torusPoint_character_values (K := K)
     (fun i : G.rootBase.support => G.rootCharacter i.val) G.rootCharacter_independent c
-  let t : G.torusPoints := ⟨AlgHom.mapDomain G.torusSplit z,
+  let t : G.torusPoints := ⟨BialgHom.mapDomain G.torusSplit z,
     mapDomain_mem_torusPoints G.torusIdeal G.torusSplit G.split_surjective G.split_eq_zero z⟩
   refine ⟨t, z, rfl, hz, fun i a => ⟨?_, ?_⟩⟩
   · have h := GaAffineGroupPoints.conjugate_of_character_weight G.torusSplit

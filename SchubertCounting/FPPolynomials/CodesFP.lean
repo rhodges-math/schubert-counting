@@ -1,4 +1,6 @@
-import SchubertCounting.FPPolynomials.Codes
+module
+
+public import SchubertCounting.FPPolynomials.Codes
 
 /-!
 # Polynomial-time operations on codes of polynomials
@@ -13,6 +15,8 @@ polynomial-time when their arguments are (`FPPolynomials.addP_FP`, …,
 * `FPPolynomials.mulP_FP`: the truncated product is polynomial-time.
 * `FPPolynomials.partP_head`, `FPPolynomials.partP_tail`: reading the parts of a state.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRootDerived
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRootDerived
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
 
 /-!
 # Root Space Center Quotient
 
 Passing to the center quotient loses no vector in a nonzero
 root space of the original Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -36,7 +40,7 @@ theorem rootSpace_mem_center_eq_zero
     induction k with
     | zero => simp
     | succ k ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, map_smul, hF, smul_smul]
+      rw [pow_succ', mul_apply_eq_comp, ih, map_smul, hF, smul_smul]
       rw [pow_succ]
   obtain ⟨k, hk⟩ := (mem_genWeightSpace L χ x).mp hx h
   change (F ^ k) x = 0 at hk

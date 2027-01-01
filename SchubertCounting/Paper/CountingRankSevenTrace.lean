@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankTraceCheck
+module
+
+public import SchubertCounting.Paper.CountingRankTraceCheck
 
 /-!
 # The Monk recurrence data for the rank-seven triple of Remark 5.26
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingRankTraceCheck
 The rank-seven triple is padded by the identity of rank seven to rank fourteen. The arrays below
 are the packed permutation words and recurrence rows in the format of `Trace.Table`.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

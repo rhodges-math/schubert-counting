@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriAllocationOrder
+module
+
+public import SchubertCounting.SchubertHardness.PieriAllocationOrder
 
 /-! # Job prefixes depend only on the completed job set
 
@@ -6,6 +8,8 @@ A job endpoint changes exactly when that job has occurred. Thus the endpoint
 after the first pairs of sites depends only on their allocated jobs, and not
 on the order chosen inside a site's pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 

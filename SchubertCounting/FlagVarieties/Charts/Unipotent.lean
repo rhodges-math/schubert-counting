@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Charts.Minors
+module
+
+public import SchubertCounting.FlagVarieties.Charts.Minors
 
 /-!
 # Lower unitriangular matrices and the big cell
@@ -9,6 +11,8 @@ import SchubertCounting.FlagVarieties.Charts.Minors
 * `FlagVarieties.isUnit_det_bigCellBlock_perm_mul`: the initial column spans of `ẇ u`, for `u`
   lower unitriangular, are complementary to the tail spans of `w`: `ẇ U⁻` lies in the big cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 

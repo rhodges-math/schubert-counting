@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankRoundCyclic
+module
+
+public import SchubertCounting.Paper.CountingRankRoundCyclic
 
 /-!
 # The cyclic algebra is a division ring (rounding the rank)
@@ -13,6 +15,8 @@ These minima add under multiplication. This proves that there are no zero diviso
   nonzero coefficient at the sum of the minimal orders;
 * `isUnit_of_cycS`, `inv_mem_cycS`, and the division ring structure on `cycS ρ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

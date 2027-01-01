@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Words.Subexpression
-import Mathlib.Data.List.OfFn
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
+public import Mathlib.Data.List.OfFn
 
 /-! # Distinguished subexpressions from prefix paths
 
@@ -12,6 +14,8 @@ letters are retained. The word need not be reduced.
 * `BruhatIntervals.exists_distinguished_prefix`: extend a path with forced descents.
 * `BruhatIntervals.Subexpression.finite`: a finite word has finitely many subexpressions.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

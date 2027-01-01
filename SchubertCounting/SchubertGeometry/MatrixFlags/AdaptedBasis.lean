@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.CompleteFlags
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.CompleteFlags
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # Bases adapted to complete flags
@@ -11,6 +13,8 @@ Choosing a vector in each successive difference gives a basis whose initial span
 * `SchubertGeometry.MatrixFlags.CompleteFlag.exists_adapted_basis`: every complete flag is a
   basis flag.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags.CompleteFlag
 
@@ -49,7 +53,7 @@ theorem initial_span_eq (F : CompleteFlag K n) (w : Fin n → (Fin n → K))
 theorem exists_adapted_basis (F : CompleteFlag K n) :
     ∃ b : Module.Basis (Fin n) K (Fin n → K), ofBasis b = F := by
   classical
-  choose w hw using fun i : Fin n => IsConcreteLE.exists_of_lt (F.step_covBy i).lt
+  choose w hw using fun i : Fin n => exists_mem_notMem_of_lt (F.step_covBy i).lt
   have hspans : ⊤ ≤ span K (range w) := by
     have hlast := F.initial_span_eq w hw (Fin.last n)
     simpa only [Fin.castSucc_lt_last, ofPred_true, image_univ, F.step_last] using hlast.ge

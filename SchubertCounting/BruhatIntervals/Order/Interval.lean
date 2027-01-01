@@ -1,5 +1,8 @@
-import SchubertCounting.BruhatIntervals.Order.Basic
-import Mathlib.Data.Set.Finite.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Order.Basic
+public import Mathlib.Data.Set.Finite.Basic
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # Bruhat intervals and reflection steps
@@ -25,6 +28,8 @@ Intervals use `CoxeterSystem.BruhatLE` directly, so no global order instance is 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 2.1–2.2.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

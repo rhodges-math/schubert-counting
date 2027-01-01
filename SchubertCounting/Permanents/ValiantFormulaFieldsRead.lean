@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.ValiantFormulaFieldsTokens
+module
+
+public import SchubertCounting.Permanents.ValiantFormulaFieldsTokens
 
 /-! # Exact occurrence fields of a canonical SAT formula -/
+
+@[expose] public section
 
 namespace Permanents
 

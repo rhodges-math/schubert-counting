@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingMarshRietschDeodhar
-import SchubertCounting.Paper.CountingFlagSubspaces
-import SchubertCounting.Paper.CountingDeodharExample
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschDeodhar
+public import SchubertCounting.Paper.CountingFlagSubspaces
+public import SchubertCounting.Paper.CountingDeodharExample
 
 /-! # The Marsh–Rietsch parametrization in `S_3` and the example of `2143 ≤ 2413`
 
@@ -10,6 +12,8 @@ parametrizations `y_1(q_1) y_2(q_2) y_1(q_3) E•` and `P_{s_1} y_2(q_2) x_1(c_3
 (Example 2.23). Letters are counted from `0`, so `s_1, s_2` are the letters `0, 1`, and
 positions `1, 2, 3` of the text are `0, 1, 2`. The last result is the identity of Example 2.27.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -108,11 +112,13 @@ private theorem flagSubspace_first (X : Matrix (Fin 3) (Fin 3) D) :
   · rintro rfl
     exact ⟨0, by decide, rfl⟩
 
-private theorem omitAll_mem (j : Fin exWordS3.length) : j ∈ subexprOmissions exSubexprOmitAll := by
+/-- Every position of `s_1 s_2 s_1` is omitted in the subexpression `1 1 1`. -/
+theorem omitAll_mem (j : Fin exWordS3.length) : j ∈ subexprOmissions exSubexprOmitAll := by
   rw [ex_intermediate_positions.1]
   trivial
 
-private theorem outer_mem_descents :
+/-- The last position is a descent of the subexpression `s_1 1 s_1`. -/
+theorem outer_mem_descents :
     (⟨2, by decide⟩ : Fin exWordS3.length) ∈ subexprDescents exSubexprOuter := by
   rw [ex_intermediate_positions.2.2.2]
   rfl

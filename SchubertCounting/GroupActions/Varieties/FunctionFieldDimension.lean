@@ -1,5 +1,42 @@
-import SchubertCounting.GroupActions.Varieties.FiniteDimension
-import TauCeti.AlgebraicGeometry.Scheme.FunctionField
+module
+
+public import SchubertCounting.GroupActions.Varieties.FiniteDimension
+public import TauCeti.AlgebraicGeometry.Scheme.FunctionField
+public import Mathlib.Algebra.Algebra.Subalgebra.Rank
+public import Mathlib.Algebra.MonoidAlgebra.Cardinal
+public import Mathlib.Algebra.Polynomial.Cardinal
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+public import Mathlib.CategoryTheory.Generator.Sheaf
+public import Mathlib.FieldTheory.MvRatFunc.Rank
+public import Mathlib.FieldTheory.PurelyInseparable.Tower
+public import Mathlib.FieldTheory.RatFunc.IntermediateField
+public import Mathlib.GroupTheory.MonoidLocalization.Cardinality
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.RingTheory.Adjoin.Polynomial.Bivariate
+public import Mathlib.RingTheory.Algebraic.Cardinality
+public import Mathlib.RingTheory.Algebraic.LinearIndependent
+public import Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality
+public import TauCeti.Algebra.Algebra.Subalgebra.Adjoin
+public import TauCeti.Algebra.Algebra.Subalgebra.Basic
+public import TauCeti.Algebra.Field.Subfield.Basic
+public import TauCeti.Algebra.MvPolynomial.Eval
+public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+public import TauCeti.Data.Set.Lattice
+public import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
+public import TauCeti.FieldTheory.IntermediateField.Adjoin.Defs
+public import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
+public import TauCeti.FieldTheory.IntermediateField.Adjoin.Transcendental
+public import TauCeti.FieldTheory.IntermediateField.LinearDisjoint
+public import TauCeti.FieldTheory.IntermediateField.ScalarTower
+public import TauCeti.FieldTheory.Minpoly.Lifts
+public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+public import TauCeti.RingTheory.FiniteType.ULift
+public import TauCeti.RingTheory.Localization.Away.Basic
+public import TauCeti.RingTheory.Localization.FractionRing
+public import TauCeti.RingTheory.Polynomial.FiniteDescent
+public import TauCeti.RingTheory.Spectrum.Prime.Topology
+public import TauCeti.Topology.Sober
 
 /-! # Dimension and rational functions
 
@@ -11,6 +48,8 @@ its function field over the base field.
 * `GroupActions.Variety.natDim_functionField`: dimension equals function-field transcendence
   degree, with the base algebra structure induced by the variety's structure morphism.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

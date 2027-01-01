@@ -1,5 +1,7 @@
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
 
 /-!
 # Projective lines and quotient Grassmannians
@@ -12,6 +14,8 @@ of the Grassmannian: a line in `K^(r+1)` has quotient rank `r`.
 - `projectiveGrassmannian` sends a projective line to its quotient Grassmannian point.
 - `projectiveGrassmannianEquiv` is the equivalence of field-valued points.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations

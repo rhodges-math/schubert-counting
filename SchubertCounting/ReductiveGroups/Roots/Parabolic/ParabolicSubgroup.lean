@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanWordProperty
-import Mathlib.Algebra.Group.Subgroup.Lattice
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanWordProperty
+public import Mathlib.Algebra.Group.Subgroup.Lattice
 
 /-!
 # Standard parabolic subgroups and right-coset minima
@@ -10,6 +12,8 @@ using those letters; deletion supplies a reduced such word. Right-coset
 minimality means the minimum of inversion length on the
 coset.
 -/
+
+@[expose] public section
 
 noncomputable section
 

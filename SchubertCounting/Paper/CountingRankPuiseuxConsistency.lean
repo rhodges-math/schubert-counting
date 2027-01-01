@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankForestConsistency
-import SchubertCounting.Paper.CountingFormulaEval
-import SchubertCounting.Paper.CountingVectorsCostsInt
+module
+
+public import SchubertCounting.Paper.CountingRankForestConsistency
+public import SchubertCounting.Paper.CountingFormulaEval
+public import SchubertCounting.Paper.CountingVectorsCostsInt
 
 /-! # Agreement of the forest valuation test with the manuscript's consistency test -/
+
+@[expose] public section
 
 namespace Counting
 

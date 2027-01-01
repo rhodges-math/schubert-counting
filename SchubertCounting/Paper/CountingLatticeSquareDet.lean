@@ -1,7 +1,37 @@
-import SchubertCounting.Paper.CountingLatticeSquareRows
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareRows
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # `Δ = det M_J` and the square response
@@ -17,6 +47,8 @@ Over a commutative ring `R`, for a column system `C`:
 * `obs_mul_adjugate`: **the row replacement for the square response**: `(E adj H)_{e, j}` is the
   determinant of `H` with the anchor row `j` replaced by the observation row `e`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -65,7 +97,7 @@ theorem solMat_eq_fromRows (y : Fin G → Q) : C.solMat y = fromRows 1 (C.solNew
   classical
   ext v w
   rcases v with x | u
-  · simp [solMat, solVec, Pi.single_apply, one_apply]
+  · simp [solMat, solVec, Pi.single_apply, Matrix.one_apply]
   · rfl
 
 end Ring
@@ -86,7 +118,7 @@ theorem det_updBlock (X : Matrix (Fin n) (Fin n) R) (y : Fin G → R)
   refine Finset.prod_eq_one fun a _ => ?_
   have h1 : (C.updBlock X y jr jc).toSquareBlock (fun u => OrderDual.toDual u.1.1) a = 1 := by
     ext ⟨u, hu⟩ ⟨u', hu'⟩
-    simp only [toSquareBlock_def, one_apply, Subtype.mk.injEq]
+    simp only [toSquareBlock_def, Matrix.one_apply, Subtype.mk.injEq]
     exact C.updBlock_of_le X y jr jc (le_of_eq (OrderDual.toDual.injective (hu.trans hu'.symm)))
   rw [h1, det_one]
 
@@ -98,11 +130,13 @@ theorem det_of_mul_fromRows {α β : Type*} [Fintype α] [Fintype β] [Decidable
   have hA : H.toBlocks₁₁ + H.toBlocks₁₂ * Ψ = M := by
     ext i j
     have := congrFun (congrFun h (.inl i)) j
-    simpa [Matrix.mul_apply, Fintype.sum_sum_type, toBlocks₁₁, toBlocks₁₂, one_apply] using this
+    simpa [Matrix.mul_apply, Fintype.sum_sum_type, toBlocks₁₁, toBlocks₁₂,
+        Matrix.one_apply] using this
   have hC : H.toBlocks₂₁ + H.toBlocks₂₂ * Ψ = 0 := by
     ext i j
     have := congrFun (congrFun h (.inr i)) j
-    simpa [Matrix.mul_apply, Fintype.sum_sum_type, toBlocks₂₁, toBlocks₂₂, one_apply] using this
+    simpa [Matrix.mul_apply, Fintype.sum_sum_type, toBlocks₂₁, toBlocks₂₂,
+        Matrix.one_apply] using this
   have key : H * fromBlocks 1 0 Ψ 1 = fromBlocks M H.toBlocks₁₂ 0 H.toBlocks₂₂ := by
     conv_lhs => rw [← fromBlocks_toBlocks H]
     rw [fromBlocks_multiply]

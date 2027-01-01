@@ -1,7 +1,9 @@
-import SchubertCounting.Permanents.AllocationDeadlineBlocksArithmetic
-import SchubertCounting.Permanents.AllocationPrefixPolynomial
-import SchubertCounting.Permanents.ForcedAllocationJobs
-import SchubertCounting.Permanents.OrientationDegrees
+module
+
+public import SchubertCounting.Permanents.AllocationDeadlineBlocksArithmetic
+public import SchubertCounting.Permanents.AllocationPrefixPolynomial
+public import SchubertCounting.Permanents.ForcedAllocationJobs
+public import SchubertCounting.Permanents.OrientationDegrees
 
 /-! # Interval jobs associated with an ordered bipartite graph
 
@@ -9,6 +11,8 @@ An edge uses the interval between the final sites of its endpoint blocks.
 The other jobs use prefixes, with the target indegree removed from the
 last deadline of each block. Singleton jobs raise every capacity to two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

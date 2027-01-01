@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankNormalize
-import SchubertCounting.Paper.CountingLetterRankTensorLaurent
-import SchubertCounting.Paper.CountingDetOrder
+module
+
+public import SchubertCounting.Paper.CountingLetterRankNormalize
+public import SchubertCounting.Paper.CountingLetterRankTensorLaurent
+public import SchubertCounting.Paper.CountingDetOrder
 
 /-! # Order comparisons for substitutions in the last group
 
@@ -9,6 +11,8 @@ which keeps the reduced pencil full attains the order of the original pencil
 times the tensor size. Singularity is preserved in the other direction by the
 rank bound.
 -/
+
+@[expose] public section
 
 namespace Counting
 

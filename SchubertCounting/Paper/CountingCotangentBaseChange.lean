@@ -1,9 +1,39 @@
-import SchubertCounting.Paper.CountingAffineCotangent
-import Mathlib.RingTheory.Etale.Kaehler
-import Mathlib.RingTheory.Smooth.Basic
-import TauCeti.LinearAlgebra.Dual.BaseChange
+module
+
+public import SchubertCounting.Paper.CountingAffineCotangent
+public import Mathlib.RingTheory.Etale.Kaehler
+public import Mathlib.RingTheory.Smooth.Basic
+public import TauCeti.LinearAlgebra.Dual.BaseChange
+public import Init.Data.Repr
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LeftExact
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.Ideal.IdempotentFG
+public import Mathlib.RingTheory.Localization.Algebra
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
+public import TauCeti.LinearAlgebra.TensorProduct.Basis
 
 /-! # Affine cotangent transition maps along étale morphisms -/
+
+@[expose] public section
 
 open KaehlerDifferential
 open scoped TensorProduct
@@ -27,7 +57,7 @@ theorem cotangentDualMap_apply_D (u : Module.Dual A Ω[A⁄k]) (a : A) :
     cotangentDualMap k A B u (D k B (algebraMap A B a)) =
       algebraMap A B (u (D k A a)) := by
   simp only [cotangentDualMap, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
-    TensorProduct.mk_apply, LinearEquiv.coe_coe, LinearEquiv.dualMap_apply,
+    TensorProduct.mk_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.dualMap_apply,
     tensorKaehlerEquivOfFormallyEtale_symm_D_algebraMap,
     TauCeti.Module.Dual.baseChangeEvaluation_tmul, mul_one, one_mul]
 

@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.FunctionFieldDimension
-import SchubertCounting.GroupActions.Rosenlicht.BaseFields
-import SchubertCounting.GroupActions.Varieties.ImageClosure
-import Mathlib.FieldTheory.FinTrdeg
+module
+
+public import SchubertCounting.GroupActions.Varieties.FunctionFieldDimension
+public import SchubertCounting.GroupActions.Rosenlicht.BaseFields
+public import SchubertCounting.GroupActions.Varieties.ImageClosure
+public import Mathlib.FieldTheory.FinTrdeg
 
 /-! # Dimension bounds for dominant morphisms and images
 
@@ -9,6 +11,8 @@ An injection of function fields bounds the dimension of the target of a dominant
 morphism. Factoring through the reduced closure of an image gives the corresponding
 bound on image dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

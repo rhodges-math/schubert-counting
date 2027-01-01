@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeDescShear
+module
+
+public import SchubertCounting.Paper.CountingPrimeDescShear
 
 /-!
 # The insertion word as a list of numbers
@@ -10,6 +12,8 @@ lies in the block `j = bidx c m t` (the number of blocks ending at or before `t`
 `y < j` with `a⁻¹(y) < a⁻¹(j)`. So the letters of the insertion word are explicit numbers
 (`Counting.PrimeChart.insertionWord_map_val`), computed from `a⁻¹` by counting.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

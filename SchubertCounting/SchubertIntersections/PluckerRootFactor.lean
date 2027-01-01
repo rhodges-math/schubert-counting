@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertIntersections.PluckerCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerCoordinates
 
 /-! # The nonzero elementary curve has the swapped Bruhat position
 
 The elementary lower entry is factored into an upper transvection, the swapped
 permutation matrix, and an invertible upper matrix. Both changes of frame are explicit.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

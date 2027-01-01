@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOptimizerFP
-import SchubertCounting.Paper.CountingRankLeadingTest
-import Mathlib.RingTheory.AdjoinRoot
+module
+
+public import SchubertCounting.Paper.CountingOptimizerFP
+public import SchubertCounting.Paper.CountingRankLeadingTest
+public import Mathlib.RingTheory.AdjoinRoot
 
 /-!
 # The leading-data test in polynomial time (statement)
@@ -28,6 +30,8 @@ optimizer are passed to the leading-data test together with the observation matr
   orders of the entries of `E_0 G_V` and the invertibility of `red(G_R⁻¹ H G_V)` over `𝔻` (the test
   passes exactly when `H V_* = R_*` and `E_0` is integral on `V_*`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

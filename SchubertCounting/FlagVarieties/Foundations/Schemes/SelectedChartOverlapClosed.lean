@@ -1,6 +1,17 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapDeterminant
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapDeterminant
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartSchemeStructure
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.Algebra.Category.Ring.LinearAlgebra
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Mathlib.RingTheory.FiniteStability
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 
 /-! # The overlap is closed in the product of the two affine charts
 
@@ -8,6 +19,8 @@ The two coordinate maps jointly generate the determinant localization:
 the first supplies polynomial numerators and the second supplies the inverse
 denominator. This proves a closed immersion over the original coefficient ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 

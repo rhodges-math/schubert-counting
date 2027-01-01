@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRectDivFolded
+module
+
+public import SchubertCounting.Paper.CountingRectDivFolded
 
 /-! # The polynomial vanishing bound
 
@@ -17,6 +19,8 @@ constant, (7.15) `(x - α)^{r dim V_S}` divides `det M̂(x)`. Summing over the d
 points and comparing with (7.13) gives (7.9). Stretches of length below `t` contribute no
 starting points.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -78,10 +82,11 @@ theorem rectDiv_window_dvd (γ : k) {t : ℕ} (g : Fin t → E[X]) (V W : Submod
       rw [← hC i, Submodule.coe_sum]
       rfl
     have h := congrArg (fun v => B.repr v (σ.symm i')) hv
-    simp only [Basis.repr_self, map_sum, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
-      Finsupp.smul_apply, smul_eq_mul] at h
+    simp only [Basis.repr_self, map_sum, map_smul, FunLike.coe_sum, Finset.sum_apply,
+      _root_.smul_apply, smul_eq_mul] at h
     rw [Matrix.mul_apply, Matrix.one_apply, ← h, Finsupp.single_apply]
     simp only [σ.symm.injective.eq_iff]
+    exact if_congr eq_comm rfl rfl
   -- `det Ĉ` is a unit
   have hunit : IsUnit (rectDivHat k (C.map Polynomial.C)).det := by
     have h1 : rectDivHat k (C.map Polynomial.C) * rectDivHat k (C'.map Polynomial.C) = 1 := by

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpTestS
+module
+
+public import SchubertCounting.Paper.CountingFPImpTestS
 
 /-!
 # The improving-product loop on codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpTestS
 A state carries the retained chains, a returned improving word, or the outcome that the
 span is closed. Both searches scan the retained chains and the matrix-unit directions in order.
 -/
+
+@[expose] public section
 
 namespace Counting
 

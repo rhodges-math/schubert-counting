@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryEvaluation
-import SchubertCounting.SchubertIntersections.PluckerBoundaryJacobian
-import SchubertCounting.SchubertIntersections.PluckerPencilLineEvaluation
-import SchubertCounting.SchubertIntersections.CellChartPoint
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryEvaluation
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryJacobian
+public import SchubertCounting.SchubertIntersections.PluckerPencilLineEvaluation
+public import SchubertCounting.SchubertIntersections.CellChartPoint
 
 /-! # Regularity of complex endpoint points in the polynomial-base chart
 
 A regular balanced cell point lifts to a transverse chart whose determinant
 section is nonzero. Its image therefore lies in the pencil's regular region.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,7 +20,8 @@ namespace SchubertIntersections.AlgebraicIncidence
 open AlgebraicGeometry CategoryTheory FlagVarieties
 open Schubert.FinPermutation
 
-private local instance zeroPencilAlgebra : Algebra (Polynomial ℂ) ℂ :=
+/-- The complex numbers as an algebra over complex polynomials, by evaluation at zero. -/
+local instance boundaryPointZeroPencilAlgebra : Algebra (Polynomial ℂ) ℂ :=
   (Polynomial.evalRingHom (0 : ℂ)).toAlgebra
 
 /-- A simultaneous chart lift of a regular balanced endpoint lies in the pencil regular region. -/

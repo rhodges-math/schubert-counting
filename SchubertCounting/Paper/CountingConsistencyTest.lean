@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingConsistencyTestFPSel
-import SchubertCounting.Paper.CountingConsistencyTestTriple
-import SchubertCounting.Paper.CountingConsistencyTestRankOne
-import SchubertCounting.RelativizedClasses.DecisionBridge
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestFPSel
+public import SchubertCounting.Paper.CountingConsistencyTestTriple
+public import SchubertCounting.Paper.CountingConsistencyTestRankOne
+public import SchubertCounting.RelativizedClasses.DecisionBridge
 
 /-!
 # Theorem 6.16 from a test at one prime
@@ -16,6 +18,8 @@ below `primeCutoff N`.
 * `decidesConsistency_of_spec`: **the test decides consistency**, given a correct test at one
   prime.
 -/
+
+@[expose] public section
 
 namespace Counting
 

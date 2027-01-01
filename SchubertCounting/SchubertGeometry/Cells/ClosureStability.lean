@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.Stability
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Stability
 
 /-! # Stability of Schubert closures and Richardson intersections
 
 Translations preserve orbit closures. The torus therefore preserves both Schubert closures
 and their closed and locally closed Richardson intersections.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 open scoped CategoryTheory.MonObj

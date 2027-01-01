@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductSolve
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductSolve
 
 /-! # Changing coefficient and target coordinates in the finite join readback -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

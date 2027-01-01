@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinInput
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInput
 
 /-!
 # Semantics of free witness start clauses
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinInput
 The modified start clauses retain the initial state and heads. Each free input position permits
 exactly the two Boolean symbols; every other position is fixed to the corresponding template symbol.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

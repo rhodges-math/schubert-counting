@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafGluingRestriction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
 
 /-!
 # Local frames yield locally free, finite-type module sheaves
@@ -9,6 +11,8 @@ Frames on open subschemes are transported to the over site and used to build
 Mathlib's local generator data. Thus local freeness and finite type are the
 library properties of the sheaf, not separate predicates on charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

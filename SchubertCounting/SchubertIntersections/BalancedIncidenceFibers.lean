@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.IncidenceJacobian
+module
+
+public import SchubertCounting.SchubertIntersections.IncidenceJacobian
 
 /-! # Simple points of the balanced incidence fibers
 
@@ -6,6 +8,8 @@ Subtracting the prescribed parameter entries from the square polynomial
 projection gives the defining equations of its fiber in the incidence chart.
 The projection's nonzero Jacobian makes each such point a simple root.
 -/
+
+@[expose] public section
 
 noncomputable section
 

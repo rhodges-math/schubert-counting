@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateYOrd
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateYOrd
 
 /-! # Proposition 8.35 for the second list, for any pencil
 
@@ -15,6 +17,8 @@ block `A_α(S_X, S_Y)⁻¹_{r,c}`. The proof applies Proposition 8.23 to `B = π
 array of `B(S)⁻¹` is integral with the stored coefficients (`coeff_of_isTable`), `y_core`
 gives the coefficients of (8.37), and `isTable_finish` reads off `d'` (`b ≤ e ≤ 3b < k`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

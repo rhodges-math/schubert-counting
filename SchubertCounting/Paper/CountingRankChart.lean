@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceSchedule
+module
+
+public import SchubertCounting.Paper.CountingIncidenceSchedule
 
 /-!
 # The rank-fourteen permutations and update order
@@ -7,6 +9,8 @@ The example uses the insertion charts of the two longest translates, at the comm
 lower fixed flag. The column steps are interleaved with the row steps in the displayed
 appendix order, while preserving the order within each chart.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

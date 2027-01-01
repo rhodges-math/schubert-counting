@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.CellParameterPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.CellParameterPoints
 
 /-! # Intrinsic partial-flag interpretation of cell projections
 
 The coordinate projection of an increasing cell extension preserves its rank-one
 partial flag. Its value in the preceding cell is therefore uniquely determined.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 namespace SchubertGeometry

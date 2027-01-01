@@ -1,5 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsGroup
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsGroup
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Scheme
 
 /-!
 # Coordinate projections for the general-linear flag action
@@ -7,6 +10,8 @@ import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 Tensor-product coordinate maps identify the two projections of a pair of general-linear factors.
 These identities express the group coordinate of their multiplied action point.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -77,7 +82,7 @@ private theorem groupScheme_X_hom_hopf :
 /-- Under the affine tensor presentation of two general-linear factors, the first projection is
 induced by the left coordinate-ring inclusion. -/
 theorem glTensorProjection_fst :
-    (TauCeti.GeneralLinear.groupSchemeMulSourceIso R n).inv ≫
+    (FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso R n).inv ≫
       pullback.fst (TauCeti.GeneralLinear.groupScheme R n).X.hom
         (TauCeti.GeneralLinear.groupScheme R n).X.hom =
     Spec.map (CommRingCat.ofHom
@@ -85,7 +90,7 @@ theorem glTensorProjection_fst :
         ((TauCeti.GeneralLinear.CoordinateRing R n) ⊗[R]
           (TauCeti.GeneralLinear.CoordinateRing R n)))) ≫
       (TauCeti.GeneralLinear.groupSchemeSpecIso R n).inv := by
-  unfold TauCeti.GeneralLinear.groupSchemeMulSourceIso
+  unfold FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso
     TauCeti.GeneralLinear.groupSchemeSpecIso
   simp only [Iso.trans_inv, Category.assoc]
   have hGL := TauCeti.GeneralLinear.groupScheme_X_left R n
@@ -101,7 +106,7 @@ theorem glTensorProjection_fst :
 /-- Under the affine tensor presentation of two general-linear factors, the second projection
 is induced by the right coordinate-ring inclusion. -/
 theorem glTensorProjection_snd :
-    (TauCeti.GeneralLinear.groupSchemeMulSourceIso R n).inv ≫
+    (FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso R n).inv ≫
       pullback.snd (TauCeti.GeneralLinear.groupScheme R n).X.hom
         (TauCeti.GeneralLinear.groupScheme R n).X.hom =
     Spec.map (CommRingCat.ofHom
@@ -110,7 +115,7 @@ theorem glTensorProjection_snd :
           (TauCeti.GeneralLinear.CoordinateRing R n) ⊗[R]
             (TauCeti.GeneralLinear.CoordinateRing R n))) ≫
       (TauCeti.GeneralLinear.groupSchemeSpecIso R n).inv := by
-  unfold TauCeti.GeneralLinear.groupSchemeMulSourceIso
+  unfold FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso
     TauCeti.GeneralLinear.groupSchemeSpecIso
   simp only [Iso.trans_inv, Category.assoc]
   have hGL := TauCeti.GeneralLinear.groupScheme_X_left R n

@@ -1,5 +1,9 @@
-import SchubertCounting.SkewFields.BiOrder
-import Mathlib.Data.Set.Finite.List
+module
+
+public import SchubertCounting.SkewFields.BiOrder
+public import Mathlib.Data.Set.Finite.List
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Vector
 
 /-! # Well-ordered products with finite multiplicities
 
@@ -9,6 +13,8 @@ objects have any given product (`SkewFields.GoodOn`). It is preserved by finite 
 pairs (`SkewFields.GoodOn.prod`), and lists of objects with products strictly greater than the
 identity (`SkewFields.GoodOn.lists`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

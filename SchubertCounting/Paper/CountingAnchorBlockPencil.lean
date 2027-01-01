@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorPencilColPencil
-import SchubertCounting.Paper.CountingOpCoeffField
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColPencil
+public import SchubertCounting.Paper.CountingOpCoeffField
 
 /-!
 # The update pencil of Lemma 6.10 at the operators `qZ`
@@ -19,6 +21,8 @@ indices `0, …, s - 1`, it gives `A(qZ)`.
 * `blockRow`, `blockColumn`: the rows `ρ_p` and the columns `σ_a`.
 * `qOutput_block`: `ρ_p A(qZ)⁻¹ σ_a` is the block `(P P_𝒜⁻¹)_{p,a}` at these operators.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

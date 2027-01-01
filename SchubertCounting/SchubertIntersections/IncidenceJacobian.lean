@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.AffineIncidence
-import SchubertCounting.SchubertIntersections.PolynomialCriticalValues
-import Mathlib.Topology.Algebra.Module.Equiv.Pi
+module
+
+public import SchubertCounting.SchubertIntersections.AffineIncidence
+public import SchubertCounting.SchubertIntersections.PolynomialCriticalValues
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 
 /-!
 # The polynomial Jacobian of balanced open incidence
@@ -9,6 +11,8 @@ Balanced dimension identifies the incidence coordinate indices with the two
 matrix-entry indices. Reindexing the proved universal projection then gives a
 square polynomial map and a genuine polynomial critical equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

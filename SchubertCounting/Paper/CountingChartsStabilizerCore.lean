@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingShearsChart
-import Mathlib.RingTheory.Nilpotent.Basic
+module
+
+public import SchubertCounting.Paper.CountingShearsChart
+public import Mathlib.RingTheory.Nilpotent.Basic
 
 /-!
 # The matrix core of the stabilizer of the suffix
@@ -19,6 +21,8 @@ blocks `Q` (for instance `Mat_h(R)` with `R` commutative). Suppose the prefix of
 * so `I + E_{i,i+1}(M)` fixes `F`: `(I + E_{i,i+1}(M)) F = F b` with `b ∈ B⁺`
   (`shear_mul_eq_mul_upper`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

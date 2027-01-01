@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankValuationData
-import SchubertCounting.Paper.CountingRankValuationLookup
+module
+
+public import SchubertCounting.Paper.CountingRankValuationData
+public import SchubertCounting.Paper.CountingRankValuationLookup
 
 /-! # Scalar parameter readings for the second rank-fourteen valuation path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ValuationDigits
 

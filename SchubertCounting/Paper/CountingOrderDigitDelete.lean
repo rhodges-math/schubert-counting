@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingOrderDigitSchur
+module
+
+public import SchubertCounting.Paper.CountingOrderDigitSchur
 
 /-! # Deleting a row and column in the determinant-order chain
 
 Moving the deleted row and column to the last positions leaves the determinant order
 unchanged. The inverse entry uses the reversed row and column positions.
 -/
+
+@[expose] public section
 
 namespace Counting
 

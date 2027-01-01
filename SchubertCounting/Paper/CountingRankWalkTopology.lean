@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankForest
-import SchubertCounting.Paper.CountingRankWalkEdges
+module
+
+public import SchubertCounting.Paper.CountingRankForest
+public import SchubertCounting.Paper.CountingRankWalkEdges
 
 /-! # The topology of the two rank-fourteen traversals -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCharTwoPadic
-import Mathlib.Tactic.Linarith
+module
+
+public import SchubertCounting.Paper.CountingCharTwoPadic
+public import Mathlib.Tactic.Linarith
 
 /-!
 # The p-adic transfer of scalar graph values
@@ -9,6 +11,8 @@ Cramer numerators and anchor determinant. The span condition makes this
 family constant after one successful test. The inverse bound then guarantees
 surviving terms modulo p, and the large-cost minimum gives the reduced test.
 -/
+
+@[expose] public section
 
 namespace Counting
 

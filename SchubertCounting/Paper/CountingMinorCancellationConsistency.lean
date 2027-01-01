@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingMinorCancellationOutputValues
-import SchubertCounting.Paper.CountingAnchorGraphValueTest
-import SchubertCounting.Paper.CountingRankPuiseuxConsistency
-import SchubertCounting.Paper.CountingCyclicForwardLattices
-import Mathlib.Algebra.Order.Module.Equiv
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationOutputValues
+public import SchubertCounting.Paper.CountingAnchorGraphValueTest
+public import SchubertCounting.Paper.CountingRankPuiseuxConsistency
+public import SchubertCounting.Paper.CountingCyclicForwardLattices
+public import Mathlib.Algebra.Order.Module.Equiv
 
 /-! # Consistency of the concrete rank-four cancellation label -/
+
+@[expose] public section
 
 namespace Counting
 

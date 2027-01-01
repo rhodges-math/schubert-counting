@@ -1,5 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnRoots
-import SchubertCounting.ReductiveGroups.ForMathlib.CoordinateReflection
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnRoots
+public import SchubertCounting.ReductiveGroups.ForMathlib.CoordinateReflection
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace
 
 /-!
 # Coordinate values of general-linear root reflections
@@ -8,6 +11,8 @@ The coroot functional is read on integral coordinate differences. Since reflecti
 roots to roots, their character coordinates stay between minus one and one.
 Those bounds determine the coordinate transposition formula.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 
@@ -64,7 +69,7 @@ private theorem reflection_coordinate_bound (i j : Fin n) (hij : i ≠ j)
         (pairingCoord K n i r a - pairingCoord K n i r b) *
           ((if k = i then 1 else 0) - (if k = j then 1 else 0)) := by
     simpa only [
-      Finsupp.sub_apply, Finsupp.smul_apply, Finsupp.single_apply,
+      sub_apply, smul_apply, Finsupp.single_apply,
       smul_eq_mul, ULift.ext_iff, eq_comm] using hcoord
   change -1 ≤ (if k = a then 1 else 0) - (if k = b then 1 else 0) -
       (pairingCoord K n i r a - pairingCoord K n i r b) *
@@ -106,7 +111,7 @@ theorem matrixRoot_reflection (i j : Fin n) (hij : i ≠ j) (a b : Fin n) (hab :
   ext k
   have h := Function.coordinate_swap_difference i j hij a b k.down
   simpa only [
-    Finsupp.sub_apply, Finsupp.smul_apply, Finsupp.single_apply,
+    sub_apply, smul_apply, Finsupp.single_apply,
     smul_eq_mul, ULift.ext_iff, eq_comm] using h
 
 end

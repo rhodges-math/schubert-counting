@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDigitsNakayama
-import SchubertCounting.Paper.CountingDigitsInteriorEnlarge
-import SchubertCounting.Paper.CountingDigitsInteriorBound
+module
+
+public import SchubertCounting.Paper.CountingDigitsNakayama
+public import SchubertCounting.Paper.CountingDigitsInteriorEnlarge
+public import SchubertCounting.Paper.CountingDigitsInteriorBound
 
 /-!
 # The interior criterion
@@ -17,6 +19,8 @@ unrestricted least maximizing pair containing the specified initial columns.
 Any maximizing pair `(V₁, R₁)` with `Σ₁𝒪^s ⊆ R₁` is compared with `(V, R)` directly, first
 intersecting it with `(V, R)`, so the existence of a least pair is not used.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismFiniteCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismFiniteCover
 
 /-!
 # Compatibility of quotient kernels recovered from an incoming map
@@ -7,6 +9,8 @@ Any two local presentations of the same incoming scheme map give equal
 quotients after extension to a common algebra. This applies in
 particular to the tensor-product rings of principal intersections.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Matrix.Bareiss
-import SchubertCounting.LinearProgramming.Vectors.Matrix
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.Bareiss
+public import SchubertCounting.LinearProgramming.Vectors.Matrix
 
 /-!
 # Fraction-free elimination in polynomial time
@@ -27,6 +29,8 @@ times a bordered minor (`LinearProgramming.bareiss_int_num`).
 * `LinearProgramming.bareissStrLoop_mem_FP`: the loop is polynomial-time.
 * `LinearProgramming.bareissStrLoop_eq`: the loop computes the Bareiss matrices.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

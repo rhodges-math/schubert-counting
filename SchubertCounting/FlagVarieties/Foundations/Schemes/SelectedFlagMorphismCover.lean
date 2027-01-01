@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismLocalCharts
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismLocalCharts
 
 /-! # Derived principal presentation covers of incoming affine flag morphisms -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

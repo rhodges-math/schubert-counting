@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairCodeAgreeY
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeY
 
 /-!
 # The update of the first list on windows: coefficients
@@ -12,6 +14,8 @@ column `a q + u` of the window is the index `(u, a)` of `xRhs` (`xCol`).
 * `xSys_coeff`, `xRhs_coeff`, `xRdo_coeff`: the coefficients of the flattened system, of its
   right-hand side and of its readout.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

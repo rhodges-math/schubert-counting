@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugate
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugate
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPointSubgroup
 
 /-!
 # The opposite unipotent subgroup meets the Borel subgroup in the identity
@@ -11,6 +13,8 @@ additive one-parameter subgroup. Membership of this point in the Borel forces
 its tangent into both complementary tangent subspaces. The tangent is zero,
 so the one-parameter subgroup and the original point are trivial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

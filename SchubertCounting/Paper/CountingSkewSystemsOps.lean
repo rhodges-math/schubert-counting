@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSkewInverse
-import SchubertCounting.Paper.CountingSkewProduct
-import SchubertCounting.SkewFields.SystemsSquare
+module
+
+public import SchubertCounting.Paper.CountingSkewInverse
+public import SchubertCounting.Paper.CountingSkewProduct
+public import SchubertCounting.SkewFields.SystemsSquare
 
 /-!
 # Arithmetic on full canonical forms
@@ -16,6 +18,8 @@ representation of `x` for the order `≺`. The operations, with their correctnes
 * `IsCanonOf.dim_le`: the dimension of the canonical form is at most the Hankel rank; with
   `hankelRank_mul_canon` and the Hankel rank of an inverse this bounds all sizes in the elimination.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -129,7 +133,7 @@ theorem affRep_eval (c₀ : k) (c : ι × Bool → k) (w : List (ι × Bool)) :
   · simp [LinRep.eval, affRep]
   · simp [LinRep.eval, LinRep.mat_cons, affRep, mulVec, dotProduct, Fin.sum_univ_two]
   · have : (affRep c₀ c).trans ℓ * (affRep c₀ c).trans ℓ' = 0 := by
-      ext i j; fin_cases i <;> fin_cases j <;> simp [affRep, mul_apply, Fin.sum_univ_two]
+      ext i j; fin_cases i <;> fin_cases j <;> simp [affRep, Matrix.mul_apply, Fin.sum_univ_two]
     simp [LinRep.eval, LinRep.mat_cons, ← mul_assoc, this]
 
 omit [DecidableEq k] in

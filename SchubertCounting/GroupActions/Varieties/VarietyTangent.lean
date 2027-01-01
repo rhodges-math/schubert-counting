@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import SchubertCounting.GroupActions.Varieties.SmoothTangent
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import SchubertCounting.GroupActions.Varieties.SmoothTangent
 
 /-! # Tangent spaces and maps of varieties
 
 The tangent carrier at a rational point is the ground-field dual of the stalk
 cotangent quotient. Variety morphisms induce the tangent maps of their underlying schemes.
 -/
+
+@[expose] public section
 
 namespace GroupActions.Variety
 
@@ -39,7 +43,8 @@ def tangentSpaceCongr {X : Variety K} {p q : X.points} (h : p = q) :
   subst q
   exact LinearEquiv.refl K _
 
-private theorem morphismIsOver {X Y : Variety K} (f : X.toOver ⟶ Y.toOver) :
+/-- A morphism of varieties over `K` commutes with the structure morphisms to `Spec K`. -/
+theorem morphismIsOver {X Y : Variety K} (f : X.toOver ⟶ Y.toOver) :
     @HomIsOver Scheme inferInstance X.scheme Y.scheme f.left (Spec (.of K))
       ⟨X.toSpec⟩ ⟨Y.toSpec⟩ :=
   @HomIsOver.mk Scheme inferInstance X.scheme Y.scheme f.left (Spec (.of K))

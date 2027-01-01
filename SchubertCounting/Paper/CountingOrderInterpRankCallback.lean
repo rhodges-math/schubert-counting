@@ -1,35 +1,50 @@
-import SchubertCounting.Paper.CountingOrderInterpRankValue
-import SchubertCounting.Paper.CountingOrderInterpKernelCode
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpRankValue
+public import SchubertCounting.Paper.CountingOrderInterpKernelCode
 
 /-! # A polynomial-time two-group rank callback for packed affine systems -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 
 open Complexity FPFields FPLinearAlgebra LinearProgramming Matrix SkewFields SkewFP
 
-private def sampleRankRequest (z σ : List Bool) (m p q : ℕ) : List Bool :=
+/-- The coded rank request with base input `z`, system code `σ`, `m` states, `p` rows and
+`q` columns. -/
+def sampleRankRequest (z σ : List Bool) (m p q : ℕ) : List Bool :=
   pair (pair z σ) (pair (List.replicate m true)
     (pair (List.replicate p true) (List.replicate q true)))
 
-private def sampleRankRequestBase (w : List Bool) : List Bool := pairFst (pairFst w)
-private def sampleRankRequestCode (w : List Bool) : List Bool := pairSnd (pairFst w)
-private def sampleRankRequestStates (w : List Bool) : ℕ := (pairFst (pairSnd w)).length
-private def sampleRankRequestRows (w : List Bool) : ℕ := (pairFst (pairSnd (pairSnd w))).length
-private def sampleRankRequestCols (w : List Bool) : ℕ := (pairSnd (pairSnd (pairSnd w))).length
+/-- The base input of a rank request. -/
+def sampleRankRequestBase (w : List Bool) : List Bool := pairFst (pairFst w)
+/-- The system code of a rank request. -/
+def sampleRankRequestCode (w : List Bool) : List Bool := pairSnd (pairFst w)
+/-- The number of states of a rank request. -/
+def sampleRankRequestStates (w : List Bool) : ℕ := (pairFst (pairSnd w)).length
+/-- The number of rows of a rank request. -/
+def sampleRankRequestRows (w : List Bool) : ℕ := (pairFst (pairSnd (pairSnd w))).length
+/-- The number of columns of a rank request. -/
+def sampleRankRequestCols (w : List Bool) : ℕ := (pairSnd (pairSnd (pairSnd w))).length
 
-private theorem sampleRankRequestBase_FP : sampleRankRequestBase ∈ FP :=
+/-- Reading the base input of a rank request is polynomial-time. -/
+theorem sampleRankRequestBase_FP : sampleRankRequestBase ∈ FP :=
   mem_FP_comp pairFst_mem_FP pairFst_mem_FP
 
 private theorem sampleRankRequestCode_FP : sampleRankRequestCode ∈ FP :=
   mem_FP_comp pairFst_mem_FP pairSnd_mem_FP
 
-private theorem sampleRankRequestStates_unary : UnaryFn sampleRankRequestStates :=
+/-- The number of states of a rank request is polynomial-time in unary. -/
+theorem sampleRankRequestStates_unary : UnaryFn sampleRankRequestStates :=
   UnaryFn.length (mem_FP_comp pairSnd_mem_FP pairFst_mem_FP)
 
-private theorem sampleRankRequestRows_unary : UnaryFn sampleRankRequestRows :=
+/-- The number of rows of a rank request is polynomial-time in unary. -/
+theorem sampleRankRequestRows_unary : UnaryFn sampleRankRequestRows :=
   UnaryFn.length (mem_FP_comp (mem_FP_comp pairSnd_mem_FP pairSnd_mem_FP) pairFst_mem_FP)
 
-private theorem sampleRankRequestCols_unary : UnaryFn sampleRankRequestCols :=
+/-- The number of columns of a rank request is polynomial-time in unary. -/
+theorem sampleRankRequestCols_unary : UnaryFn sampleRankRequestCols :=
   UnaryFn.length (mem_FP_comp (mem_FP_comp pairSnd_mem_FP pairSnd_mem_FP) pairSnd_mem_FP)
 
 private theorem sampleRankRequest_FP {Z X : List Bool → List Bool} {M P Q : List Bool → ℕ}

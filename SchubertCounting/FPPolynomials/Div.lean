@@ -1,5 +1,7 @@
-import SchubertCounting.FPPolynomials.Degree
-import SchubertCounting.FPPolynomials.DivMath
+module
+
+public import SchubertCounting.FPPolynomials.Degree
+public import SchubertCounting.FPPolynomials.DivMath
 
 /-!
 # Division with remainder on codes of polynomials
@@ -15,6 +17,8 @@ codes of `f / g` and `f % g`, in polynomial time.
 * `FPPolynomials.quoS_poly`, `FPPolynomials.remS_poly`: quotient and remainder on codes.
 * `FPPolynomials.quoS_FP`, `FPPolynomials.remS_FP`: they are polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

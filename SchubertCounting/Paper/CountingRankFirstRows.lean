@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankForest
+module
+
+public import SchubertCounting.Paper.CountingRankForest
 
 /-!
 # Exponent rows of the first appendix path
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingRankForest
 Each displayed row contains the root position and the signed increments
 along its certified traversal.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

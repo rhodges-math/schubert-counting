@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeMatrix
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeMatrix
 
 /-! # Pivot values of the transpose of a lower Bruhat form -/
+
+@[expose] public section
 
 namespace Counting
 

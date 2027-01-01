@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareRect
-import SchubertCounting.Paper.CountingUniversalTupleComputed
+module
+
+public import SchubertCounting.Paper.CountingUniSquareRect
+public import SchubertCounting.Paper.CountingUniversalTupleComputed
 
 /-! # The tuple of Construction 7.36 is computed in polynomial time (Lemma 7.37)
 
@@ -10,6 +12,8 @@ is the encoding of the tuple `T = ρ(T̃)` of a datum of Construction 7.36 over 
 `b_γ² + 1` nonzero trials, the generators of the last quadratic steps of `F^{(k)}` and
 `F^{(d_z)}`, and the coded `K`-basis of `F^{(d_z)}` (`tupleCode_uniSquare`).
 -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

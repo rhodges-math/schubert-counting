@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCharTwoGraph
-import SchubertCounting.Paper.CountingResidueIndependentCount
-import SchubertCounting.Paper.CountingSpanRealLowest
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGraph
+public import SchubertCounting.Paper.CountingResidueIndependentCount
+public import SchubertCounting.Paper.CountingSpanRealLowest
 
 /-! # Valued label consistency as a scalar graph value test -/
+
+@[expose] public section
 
 namespace Counting
 

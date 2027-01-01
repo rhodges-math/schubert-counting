@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeTheta
-import SchubertCounting.Paper.CountingLatticeLeading
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingPrimeTheta
+public import SchubertCounting.Paper.CountingLatticeLeading
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # The line of substitutions over `K[θ]`
@@ -14,6 +16,8 @@ At `θ = 0` the letters become `π^{a_i} I_ℓ`, so the matrices become `H_sc �
 observations (`scalarSq`, `scalarObs`, `scalarSigma`; `thetaPencilP_zero` etc.): at `θ = 0` we
 recover the scalar substitution `U_i = 1` repeated `ℓ` times.
 -/
+
+@[expose] public section
 
 namespace Counting
 

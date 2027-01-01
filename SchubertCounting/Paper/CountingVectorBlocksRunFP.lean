@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorBlocksRun
-import SchubertCounting.Paper.CountingProbePairRunFP
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksRun
+public import SchubertCounting.Paper.CountingProbePairRunFP
 
 /-!
 # The procedure of Corollary 6.13 runs in polynomial time
@@ -10,6 +12,8 @@ unary), the answers of Theorem 6.12, and the decoding of every block.
 
 * `vectorBlocksRaw_FP`: **the procedure runs in polynomial time**.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

@@ -1,7 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.AffineMulTranslations
-import SchubertCounting.GroupActions.Varieties.AffineMulTangents
-import SchubertCounting.GroupActions.Varieties.RationalDifferentials
-import Mathlib.RingTheory.RingHom.Smooth
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMulTranslations
+public import SchubertCounting.GroupActions.Varieties.AffineMulTangents
+public import SchubertCounting.GroupActions.Varieties.RationalDifferentials
+public import Mathlib.RingTheory.RingHom.Smooth
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-! # Smoothness of restricted affine multiplication
 
@@ -14,6 +17,8 @@ The differential is surjective whenever the two tangent images span the ambient 
 * `GroupActions.affineMulMap_smooth`: a surjective identity differential gives smoothness.
 * `GroupActions.affineMulTangent_surjective_of_sup`: spanning tangent images give surjectivity.
 -/
+
+@[expose] public section
 
 open scoped TensorProduct
 
@@ -156,9 +161,9 @@ private theorem affineMulMap_deriv_surjective (f : H →ₐc[K] A) (g : H →ₐ
   let a := WithConv.toConv p.1
   let b := WithConv.toConv p.2
   let eT := Algebra.TensorProduct.congr (leftTranslationAlgEquiv a)
-    (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b)
+    (TauCeti.HopfAlgebra.rightTranslationAlgAut b)
   let eS := (leftTranslationAlgEquiv (WithConv.toConv (a.ofConv.comp f.toAlgHom))).trans
-    (TauCeti.HopfAlgebra.rightTranslationAlgEquiv (WithConv.toConv (b.ofConv.comp g.toAlgHom)))
+    (TauCeti.HopfAlgebra.rightTranslationAlgAut (WithConv.toConv (b.ofConv.comp g.toAlgHom)))
   have hcomm : eT.toAlgHom.comp (affineMulMap f.toAlgHom g.toAlgHom) =
       (affineMulMap f.toAlgHom g.toAlgHom).comp eS.toAlgHom :=
     affineMulMap_translation f g a b
@@ -167,9 +172,9 @@ private theorem affineMulMap_deriv_surjective (f : H →ₐc[K] A) (g : H →ₐ
     change ((tensorAlgebraPointsEquiv K A B).symm
       (Bialgebra.counitAlgHom K A, Bialgebra.counitAlgHom K B)).comp
         (Algebra.TensorProduct.map (leftTranslationAlgEquiv a).toAlgHom
-          (TauCeti.HopfAlgebra.rightTranslationAlgEquiv b).toAlgHom) = q
+          (TauCeti.HopfAlgebra.rightTranslationAlgAut b).toAlgHom) = q
     rw [tensorPoints_comp_map, leftTranslationAlgEquiv_toAlgHom,
-      TauCeti.HopfAlgebra.rightTranslationAlgEquiv_toAlgHom,
+      TauCeti.HopfAlgebra.rightTranslationAlgAut_toAlgHom,
       counit_comp_leftTranslation, TauCeti.HopfAlgebra.counitAlgHom_comp_rightTranslationAlgHom]
     exact (tensorAlgebraPointsEquiv K A B).symm_apply_apply q
   have htranslated := (surjective_pointPrecomp_equiv (affineMulMap f.toAlgHom g.toAlgHom)

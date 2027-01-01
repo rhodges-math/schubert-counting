@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Realizations.Reflections
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Reflections
 
 /-!
 # Conjugating root reflections
@@ -22,6 +24,8 @@ The proof uses invariance of the geometric form and faithfulness of the realizat
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Section 4.4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals.Realization
 
 variable {Index W V : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -39,7 +43,7 @@ theorem action_conjugate_root (w : W)
     have h := realization.action_form w root.val (realization.action (w⁻¹) y)
     rw [realization.action_action_inv] at h
     exact h.symm
-  rw [map_mul, map_mul, LinearEquiv.mul_apply, LinearEquiv.mul_apply,
+  rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp,
     realization.rootReflection_apply, map_sub, map_smul, realization.action_action_inv, hpair]
 
 /-- A positive translated root has the conjugated Coxeter reflection. -/

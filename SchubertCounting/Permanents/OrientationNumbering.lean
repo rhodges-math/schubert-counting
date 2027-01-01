@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.OrientationDegrees
+module
+
+public import SchubertCounting.Permanents.OrientationDegrees
 
 /-! # Transporting orientations along vertex and edge numberings -/
+
+@[expose] public section
 
 noncomputable section
 

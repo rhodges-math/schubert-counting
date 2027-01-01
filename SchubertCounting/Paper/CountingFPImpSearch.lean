@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankNormAlgo
+module
+
+public import SchubertCounting.Paper.CountingRankNormAlgo
 
 /-!
 # The search for an improving product
@@ -24,6 +26,8 @@ deciding them can be used.
   is no
   improving product.**
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotCoordinates
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCoordinates
 
 /-! # The right-to-left schedule of the pivot tensor -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -95,7 +99,9 @@ private theorem forward_rows_of_strictLower (e : {e : LowerPos n // e.col < e.ro
   · apply Fin.ext
     rw [hBefore _ (by omega), hRight, ite_eq_left rfl]
 
-private def forwardIndex (n : ℕ) :
+/-- The positions of the pivot reversal word correspond, in reverse order, to the
+positions of the insertion word of the longest permutation. -/
+def forwardIndex (n : ℕ) :
     Fin (pivotReversalWord n).length ≃
       Fin (insertionWord (Fin.revPerm : Equiv.Perm (Fin n))).length :=
   (finCongr (show (pivotReversalWord n).length =
@@ -129,7 +135,9 @@ private theorem reverse_rows_of_forwardIndex (i : Fin (pivotReversalWord n).leng
   rw [show adjSwap k (letterLeft k) = letterRight k from Equiv.swap_apply_left _ _,
     show adjSwap k (letterRight k) = letterLeft k from Equiv.swap_apply_right _ _]
 
-private def reflectedRowPair (n : ℕ) :
+/-- A strictly lower position in row `j` and column `c` gives the reflected pair of rows
+`(rev j, rev (j - 1 - c))`; this is a bijection onto the increasing pairs. -/
+def reflectedRowPair (n : ℕ) :
     {e : LowerPos n // e.col < e.row} ≃ {p : Fin n × Fin n // p.1 < p.2} where
   toFun e :=
     let j := e.val.row

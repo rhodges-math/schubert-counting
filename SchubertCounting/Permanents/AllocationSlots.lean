@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.BlockRowEquiv
-import SchubertCounting.Permanents.Permanent
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import SchubertCounting.Permanents.BlockRowEquiv
+public import SchubertCounting.Permanents.Permanent
+public import Mathlib.SetTheory.Cardinal.Finite
 
 /-! # Allocations and labelled places
 
 An allocation sends each labelled job to an allowed site and fills its prescribed capacity.
 Labelling the places at a site decorates that site's fibre by a bijection to a finite ordinal.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -25,24 +29,30 @@ abbrev CapacityAllocation (allowed : J → S → Prop) (capacity : S → ℕ) :=
 abbrev SlotMatching (allowed : J → S → Prop) (capacity : S → ℕ) :=
   {e : J ≃ (Σ s, Fin (capacity s)) // ∀ j, allowed j (e j).1}
 
-private def slotAssignment {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The site of the place to which a slot matching sends a job. -/
+def slotAssignment {allowed : J → S → Prop} {capacity : S → ℕ}
     (e : SlotMatching allowed capacity) (j : J) : S := (e.val j).1
 
-private def slotOrdered {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- A slot matching as a bijection from jobs grouped by their sites to places grouped by sites. -/
+def slotOrdered {allowed : J → S → Prop} {capacity : S → ℕ}
     (e : SlotMatching allowed capacity) :
     (Σ s, {j // slotAssignment e j = s}) ≃ (Σ s, Fin (capacity s)) :=
   (Equiv.sigmaFiberEquiv (slotAssignment e)).trans e.val
 
-private def slotFiber {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The bijection between the jobs sent to a site and the labelled places at that site. -/
+def slotFiber {allowed : J → S → Prop} {capacity : S → ℕ}
     (e : SlotMatching allowed capacity) (s : S) :
     {j // slotAssignment e j = s} ≃ Fin (capacity s) :=
   blockFiberEquiv (slotOrdered e) (fun ⟨_, _, hj⟩ => hj) s
 
-private def forgetSlots {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The capacity allocation obtained by forgetting the place labels of a slot matching. -/
+def forgetSlots {allowed : J → S → Prop} {capacity : S → ℕ}
     (e : SlotMatching allowed capacity) : CapacityAllocation allowed capacity :=
   ⟨slotAssignment e, e.property, fun s => Nat.card_eq_of_equiv_fin (slotFiber e s)⟩
 
-private def joinSlots {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The slot matching given by an allocation together with a labelling of the jobs at each site
+by the places there. -/
+def joinSlots {allowed : J → S → Prop} {capacity : S → ℕ}
     (a : CapacityAllocation allowed capacity)
     (labels : ∀ s, {j // a.val j = s} ≃ Fin (capacity s)) :
     SlotMatching allowed capacity :=

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCenterFamily
-import SchubertCounting.Paper.CountingPerturbThirdFlagTau
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterFamily
+public import SchubertCounting.Paper.CountingPerturbThirdFlagTau
 
 /-! # The family `g(b)` as a perturbation by polynomial blocks
 
@@ -11,6 +13,8 @@ apply to the family: its Gauss values are nonnegative (`famPoly_gaussVal_nonneg`
 constant term is `I_h` (`famPoly_const`), and `g(b) = pertTarget g (coeBlk famPoly)`
 (`famTarget_eq_pertTarget_poly`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

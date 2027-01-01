@@ -1,6 +1,21 @@
-import SchubertCounting.GroupActions.Actions.Points
-import SchubertCounting.GroupActions.Varieties.SmoothProducts
-import TauCeti.AlgebraicGeometry.Group.Smooth
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
+public import SchubertCounting.GroupActions.Varieties.SmoothProducts
+public import Mathlib.AlgebraicGeometry.Group.Smooth
+public import TauCeti.AlgebraicGeometry.Geometrically.Reduced
+public import Mathlib.RingTheory.Etale.Descent
+public import Mathlib.RingTheory.Extension.Cotangent.BaseChange
+public import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
+public import Mathlib.RingTheory.RingHom.Injective
+public import TauCeti.LinearAlgebra.TensorProduct.Separation
+public import TauCeti.RingTheory.FiniteType.Tensor.Product
+public import TauCeti.RingTheory.Localization.TensorProduct
+public import TauCeti.RingTheory.Polynomial.Nilpotent
+public import TauCeti.RingTheory.TensorProduct.IsDomain
+public import TauCeti.RingTheory.TensorProduct.IsIntegral
+public import TauCeti.RingTheory.TensorProduct.Quotient
+public import TauCeti.RingTheory.TensorProduct.Reduced
 
 /-! # Algebraic actions from rational point actions
 
@@ -12,6 +27,8 @@ so their products with varieties are reduced and rational points determine the r
 
 * `GroupActions.Variety.modObjOfPoints`: the algebraic action from its point formula.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj
@@ -55,7 +72,7 @@ private theorem productExt (A B Y : GroupActions.Variety K)
 
 private theorem groupSmooth (H : GroupActions.Variety K) [GrpObj H.toOver] :
     Smooth H.toSpec :=
-  TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced H.toSpec
+  AlgebraicGeometry.smooth_of_grpObj H.toSpec
 
 attribute [local instance] groupSmooth
 

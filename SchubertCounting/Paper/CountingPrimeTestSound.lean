@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeTestDefs
-import SchubertCounting.Paper.CountingPrimeReadData
+module
+
+public import SchubertCounting.Paper.CountingPrimeTestDefs
+public import SchubertCounting.Paper.CountingPrimeReadData
 
 /-!
 # Soundness of the test at one prime
@@ -11,6 +13,8 @@ divided by `ℓ`; `primeData_read` then reads `Δ mod p` and the numerators, and
 lie in `𝔽_p`, vanish off the prescribed columns (checked by the reading), and are `1` on the anchors
 (the anchor identities, `scaledNum_anchor`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

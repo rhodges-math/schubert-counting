@@ -1,11 +1,14 @@
-import SchubertCounting.RationalRotations.Block
-import SchubertCounting.CompactIncidence.Frobenius
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Logic.Equiv.Set
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Lean.Elab.Tactic.Omega
+module
+
+public import SchubertCounting.RationalRotations.Block
+public import SchubertCounting.CompactIncidence.Frobenius
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.Logic.Equiv.Set
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
 /-!
 # Inserting unitary blocks into coordinate matrices
@@ -22,6 +25,8 @@ coordinates. This construction preserves multiplication and the matrix adjoint.
 
 * `blockEmbed_mem_unitaryGroup` and `diskRotation_mem_unitaryGroup` preserve unitarity.
 -/
+
+@[expose] public section
 
 noncomputable section
 

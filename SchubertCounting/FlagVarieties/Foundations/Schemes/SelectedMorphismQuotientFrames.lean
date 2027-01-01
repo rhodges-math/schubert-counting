@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismKernelDescent
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateKernelQuotient
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismKernelDescent
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateKernelQuotient
 
 /-!
 # Local frames of the quotient recovered from an incoming morphism
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateKernelQuotient
 Kernel descent and right exactness give local frames of the global quotient.
 Their basis vectors are the selected coordinate images.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep3BoundDet
+module
+
+public import SchubertCounting.Paper.CountingBitStep3BoundDet
 
 /-! # The Schur identity (8.7) and the order of the last inverse block
 
@@ -16,6 +18,8 @@ block of `A(T)⁻¹` is `A(T)⁻¹_{a,a}` (`lastBlock`), which is the product of
 * `isOrdDet_of_init`: a square matrix of size `h_*` with minimum entry order `δ` and invertible
   initial matrix has determinant order `h_* δ`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

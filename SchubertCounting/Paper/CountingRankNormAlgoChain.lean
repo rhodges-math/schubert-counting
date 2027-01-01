@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankIncreaseCycle
+module
+
+public import SchubertCounting.Paper.CountingRankIncreaseCycle
 
 /-!
 # Short improving products
@@ -20,6 +22,8 @@ most `k` directions increase strictly with `k`; they contain `ker M`, so `l ≤ 
 * `exists_short_seq`: an improving product exists iff one exists as a sequence
   `x_0 ∈ ker M`, `M x_{p+1} = Δ_{d_p} x_p`, `Δ_{d_l} x_l ∉ im M` with `l ≤ rank M` (`IsImpSeq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

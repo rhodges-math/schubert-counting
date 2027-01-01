@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaCoefficientConvolution
-import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentConvolutionPowers
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaCoefficientConvolution
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentConvolutionPowers
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
 
 /-!
 # Ga Tangent Determines Morphism
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
 An additive-group morphism is determined by its tangent in
 characteristic zero. Its coordinate map kills every kernel through which
 that tangent factors. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

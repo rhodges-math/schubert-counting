@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialCornerValues
-import SchubertCounting.Paper.CountingFullDifferentialPivotJacobian
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialCornerValues
+public import SchubertCounting.Paper.CountingFullDifferentialPivotJacobian
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-! # The corner-pivot change of logarithmic coordinates -/
+
+@[expose] public section
 
 namespace Counting
 

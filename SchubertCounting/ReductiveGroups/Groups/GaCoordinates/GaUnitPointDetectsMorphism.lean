@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
+public import Mathlib.Algebra.Polynomial.Roots
 
 /-!
 # Ga Unit Point Determines Morphism
 
 One point of an additive one-parameter subgroup, at parameter
 `1`, determines its entire coordinate Hopf morphism in characteristic zero. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -48,7 +52,7 @@ theorem gaAffineGroupPoints_one_injective :
   rw [gaPolynomialEquiv_eval_point, gaPolynomialEquiv_eval_point]
   have hn := gaAffineGroupPoints_eq_natCast_of_eq_one x y h n
   have hb := congrArg (fun g : WithConv (B →ₐ[K] K) => g.ofConv b) hn
-  simpa [gaAffineGroupPoints, TauCeti.AlgHom.mapDomain_apply_apply] using hb
+  simpa [gaAffineGroupPoints, BialgHom.mapDomain_apply_apply] using hb
 
 /-- Consequently the origin tangents also agree. -/
 theorem gaAffineGroupTangent_eq_of_points_one_eq

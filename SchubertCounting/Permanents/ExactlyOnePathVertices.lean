@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneOrientations
+module
+
+public import SchubertCounting.Permanents.ExactlyOneOrientations
 
 /-! # Addresses of the doubled-path vertices
 
 An endpoint or internal path vertex records its variable pair and path level. These addresses
 distinguish the ends of every doubled segment and show that the labelled multigraph has no loops.
 -/
+
+@[expose] public section
 
 namespace Permanents.ClauseSystem
 

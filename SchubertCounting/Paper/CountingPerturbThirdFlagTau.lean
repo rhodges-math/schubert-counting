@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
 
 /-! # The relative blocks of `τ` are Gauss integral
 
@@ -11,6 +13,8 @@ the normalized corner determinant (integral, constant term `1`) and, by the inte
 coefficients of the relative blocks of `τ` (`tau_pert`) and the Taylor–Gauss bridge, `N` integral
 (`exists_tau_presentation`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

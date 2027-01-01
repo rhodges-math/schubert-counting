@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankDigitSecondGen
+module
+
+public import SchubertCounting.Paper.CountingRankDigitSecondGen
 
 /-!
 # Values of the second pencil at generic first matrices and given constants
@@ -10,6 +12,8 @@ generic first matrices of size `ℓ` and costs `(a, b)` is the image of the poly
 (`eval_secondExpr_at`). For the generic constants `Y_c = Y` the evaluation is injective
 (`embAt_generic_injective`); for constants from `K` it is a specialization.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankLeadingPencil
-import SchubertCounting.Paper.CountingRankLeadingLattice
+module
+
+public import SchubertCounting.Paper.CountingRankLeadingPencil
+public import SchubertCounting.Paper.CountingRankLeadingLattice
 
 /-!
 # The data of the leading-data test are computations
@@ -10,6 +12,8 @@ Every entry of the data `Ã_f`, `Ẽ`, `Σ̃` in the bases has the form `π^j φ
 constants, the letters `π^{a_i} U_i` and `π` (`Counting.OptData.pencilSum_mem_compField`,
 `Counting.mem_compField_of_eval`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

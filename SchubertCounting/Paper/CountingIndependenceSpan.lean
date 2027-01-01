@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialUnique
-import SchubertCounting.Paper.CountingDifferentialForm
+module
+
+public import SchubertCounting.Paper.CountingDifferentialUnique
+public import SchubertCounting.Paper.CountingDifferentialForm
 
 /-!
 # A differential from spanning tangents
@@ -11,6 +13,8 @@ lower variation, and with the tangent isomorphisms at the local solutions (uniqu
 defines the differential `D` (`exists_isDiff_of_span`). In the proof of independence at every
 solution the family is that of the `N` Euler derivations.
 -/
+
+@[expose] public section
 
 namespace Counting
 

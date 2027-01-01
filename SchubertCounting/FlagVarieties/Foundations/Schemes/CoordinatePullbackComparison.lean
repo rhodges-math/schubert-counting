@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
 
 /-!
 # Pulling back comparisons of labelled quotient sheaves
@@ -7,6 +9,8 @@ A source-preserving comparison stays source preserving under arbitrary
 scheme pullback. The composition comparison uses the pullback
 functor and retains each of the original free-source labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

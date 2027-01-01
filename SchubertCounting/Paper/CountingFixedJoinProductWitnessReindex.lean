@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXReindex
-import SchubertCounting.Paper.CountingFixedJoinProductWitnessBlocks
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXReindex
+public import SchubertCounting.Paper.CountingFixedJoinProductWitnessBlocks
 
 /-! # Reindexing the two specialized witness equations into the scalar coefficient system -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

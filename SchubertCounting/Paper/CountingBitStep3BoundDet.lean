@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3BoundSubst
-import SchubertCounting.Paper.CountingPreserve2OutOrders
+module
+
+public import SchubertCounting.Paper.CountingBitStep3BoundSubst
+public import SchubertCounting.Paper.CountingPreserve2OutOrders
 
 /-! # The determinant orders at `T` under one bit ((8.5), (8.6))
 
@@ -15,6 +17,8 @@ Let `T` satisfy the conclusion of Proposition 7.40 for the size bound `s` (`Squa
 * `isUnit_generic_of_tuple`: Proposition 7.40 for pencils over `𝔅(π)` in the direction
   `A(T)` invertible `⇒` `A(𝖦)` invertible (through Lemma 7.45 at `T`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

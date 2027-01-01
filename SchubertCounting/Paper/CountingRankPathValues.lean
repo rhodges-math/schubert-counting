@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankPathEquations
-import SchubertCounting.Paper.CountingRankValuations
-import SchubertCounting.Paper.CountingRankLabelCodes
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.Paper.CountingRankPathEquations
+public import SchubertCounting.Paper.CountingRankValuations
+public import SchubertCounting.Paper.CountingRankLabelCodes
+public import SchubertCounting.SeriesFields.Main
 
 /-! # Puiseux monomials for the numerically checked path values -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

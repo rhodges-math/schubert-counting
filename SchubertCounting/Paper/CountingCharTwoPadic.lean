@@ -1,8 +1,17 @@
-import SchubertCounting.Paper.CountingGaussTransferTail
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Data.ZMod.Basic
-import Mathlib.NumberTheory.Padics.PadicVal.Basic
-import Mathlib.RingTheory.Valuation.Basic
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferTail
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.NumberTheory.Padics.PadicVal.Basic
+public import Mathlib.RingTheory.Valuation.Basic
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Support
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Data.List.Indexes
 
 /-!
 # Scaled p-adic costs and reduction of polynomial support
@@ -12,13 +21,17 @@ the p-adic valuation by a nonnegative cost gives each integral coefficient a
 nonnegative slope. Precisely the slope-zero terms survive modulo p.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open MvPolynomial GaussCostTerm
 
 variable (p : ℕ) [Fact p.Prime]
 
-private theorem padic_scaled_add (h : ℝ) (hh : 0 ≤ h) (x y : ℚ) :
+/-- The scaled `p`-adic value `h · v_p`, with value `⊤` at zero, satisfies the ultrametric
+inequality. -/
+theorem padic_scaled_add (h : ℝ) (hh : 0 ≤ h) (x y : ℚ) :
     min (if x = 0 then ⊤ else (↑(h * (padicValRat p x : ℝ)) : WithTop ℝ))
       (if y = 0 then ⊤ else ↑(h * (padicValRat p y : ℝ))) ≤
         if x + y = 0 then ⊤ else ↑(h * (padicValRat p (x + y) : ℝ)) := by
@@ -58,7 +71,7 @@ theorem scaledPadicVal_apply {h : ℝ} {hh : 0 ≤ h} {x : ℚ} (hx : x ≠ 0) :
 variable {σ : Type*}
 
 /-- The affine value of an integral term under variation of the p-adic cost. -/
-def padicCostTerm (ω : (σ →₀ ℕ) →+ ℝ) (f : MvPolynomial σ ℤ)
+noncomputable def padicCostTerm (ω : (σ →₀ ℕ) →+ ℝ) (f : MvPolynomial σ ℤ)
     (m : σ →₀ ℕ) : GaussCostTerm :=
   ⟨ω m, padicValInt p (f.coeff m)⟩
 

@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Words.Quotient
+module
+
+public import SchubertCounting.LinearProgramming.Words.Quotient
 
 /-!
 # Truncated and Euclidean remainders of words
@@ -6,6 +8,8 @@ import SchubertCounting.LinearProgramming.Words.Quotient
 Truncated remainders are obtained from division and multiplication. Correcting a negative
 truncated remainder computes Euclidean remainder for a positive divisor.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

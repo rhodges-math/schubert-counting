@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonInverse
+module
+
+public import SchubertCounting.Paper.CountingFPCanonInverse
 
 /-!
 # Polynomial-time canonical arithmetic: canonical form, products and inverses
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPCanonInverse
 Canonical form, products and inverses use the same coded comparison. The rank cap controls the
 output codes, and the normalized remainder of the inverse has its own polynomial cap.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

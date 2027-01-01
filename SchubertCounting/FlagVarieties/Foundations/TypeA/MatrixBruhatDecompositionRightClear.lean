@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionBottom
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionBottom
 
 /-!
 # Clearing a finite set of columns to the right of a pivot
@@ -7,6 +9,8 @@ The resulting matrix is an explicit product of upper-triangular
 transvections.  Every processed column is kept zero while the pivot
 column remains unchanged.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

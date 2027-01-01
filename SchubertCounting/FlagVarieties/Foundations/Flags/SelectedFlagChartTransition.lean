@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEvaluation
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationTransition
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartEvaluation
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartIdeal
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationTransition
 
 /-!
 # Regular changes of all selected flag coordinates
@@ -9,6 +11,8 @@ The stepwise regular transitions combine to an algebra map on the
 joint parameters. They preserve every original quotient kernel and hence
 the full incidence ideal, over any commutative coefficient algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

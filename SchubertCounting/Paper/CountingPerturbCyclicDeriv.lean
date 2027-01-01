@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCyclicChange
-import SchubertCounting.Paper.CountingPerturbCenterUnique
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicChange
+public import SchubertCounting.Paper.CountingPerturbCenterUnique
 
 /-! # The reduced derivative of the change of target
 
@@ -17,6 +19,8 @@ matrix on every entry.
 * **`rotKappa_sub_rotExp`**: `κ` reduces to the exponent matrix: `ν(κ_{e e₀} - rotExp e e₀) > 0`,
   by `border_linCoeff_rel` for the scalar perturbation `h = 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

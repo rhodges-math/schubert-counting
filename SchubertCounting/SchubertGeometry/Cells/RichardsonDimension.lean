@@ -1,17 +1,21 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ComponentIsomorphisms
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterDimensions
-import SchubertCounting.SchubertGeometry.Deodhar.RichardsonCover
-import SchubertCounting.SchubertGeometry.Deodhar.ComponentRichardson
-import SchubertCounting.SchubertGeometry.Cells.RichardsonIntegral
-import SchubertCounting.SchubertGeometry.Parabolics.Order
-import SchubertCounting.BruhatIntervals.Words.Positive
-import SchubertCounting.GroupActions.Varieties.ImageCovers
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ComponentIsomorphisms
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterDimensions
+public import SchubertCounting.SchubertGeometry.Deodhar.RichardsonCover
+public import SchubertCounting.SchubertGeometry.Deodhar.ComponentRichardson
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonIntegral
+public import SchubertCounting.SchubertGeometry.Parabolics.Order
+public import SchubertCounting.BruhatIntervals.Words.Positive
+public import SchubertCounting.GroupActions.Varieties.ImageCovers
 
 /-! # Richardson dimensions
 
 A finite component cover bounds the dimension from above. The positive distinguished
 component gives the matching lower bound, and the open stratum is dense in its closure.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open GroupActions GroupActions.Variety ReductiveGroups BruhatIntervals SchubertGeometry

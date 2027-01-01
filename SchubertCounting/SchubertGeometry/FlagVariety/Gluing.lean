@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Cocycle
-import SchubertCounting.GroupActions.Varieties.OpenCoverPoints
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Cocycle
+public import SchubertCounting.GroupActions.Varieties.OpenCoverPoints
 
 /-!
 # Gluing the flag scheme
@@ -21,6 +23,8 @@ glued scheme. The affine chart cover proves reducedness and local finite type.
 * `SchubertGeometry.flagScheme_locallyOfFiniteType`: local finite type over the field.
 -/
 
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace SchubertGeometry
@@ -29,7 +33,9 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private def transitionIso (g h : G.points) :
+/-- The chart transition between the overlaps of the `g`- and `h`-translated charts is an
+isomorphism. -/
+def transitionIso (g h : G.points) :
     (flagOverlapVariety G g h).toOver ≅ (flagOverlapVariety G h g).toOver where
   hom := flagTransition G g h
   inv := flagTransition G h g
@@ -70,7 +76,9 @@ def flagSchemeChart (g : G.points) :
 instance flagSchemeChart_isOpen (g : G.points) : IsOpenImmersion (flagSchemeChart G g) :=
   (flagGlueData G).ι_isOpenImmersion g
 
-private theorem chartBase_condition (ij : G.points × G.points) :
+/-- Both gluing maps out of a chart overlap agree after composing with the structure morphism of
+the opposite unipotent chart to the base field. -/
+theorem chartBase_condition (ij : G.points × G.points) :
     (flagGlueData G).toGlueData.diagram.fst ij ≫
         (GroupActions.oppositeUnipotentVariety G).toSpec =
       (flagGlueData G).toGlueData.diagram.snd ij ≫

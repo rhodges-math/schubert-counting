@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormsBasic
+module
+
+public import SchubertCounting.Paper.CountingFormsBasic
 
 /-!
 # The target form and the alternating tensor
@@ -17,6 +19,8 @@ is `R_g η = (P_L)_≥ g - g (P_R)_>` (`targetForm`). Over any ring of blocks:
 For blocks `Mat_h(R)`, `btr_targetForm_mul` shows that `targetAdj` is the adjoint of `R_g` for
 the trace pairing, with `R_g* η = (g η)_≤ g - g (η g)_<`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingMinorCancellationDelta
-import SchubertCounting.Paper.CountingIncidencePencil
-import SchubertCounting.Paper.CountingShearsUpper
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationDelta
+public import SchubertCounting.Paper.CountingIncidencePencil
+public import SchubertCounting.Paper.CountingShearsUpper
 
 /-! # Example 6.3
 
@@ -17,6 +19,8 @@ an affine linear coefficient matrix whose inverse has `(3, 2)` entry `\hat{Inc}(
 * `ex63Mat_eq_eval`: its entries are affine linear in the parameters.
 * `ex63_inv_apply`: its inverse has `(3, 2)` entry `-(y₁ + y₃)/(y₂ y₃) = \hat{Inc}(q)_{43,42}`.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

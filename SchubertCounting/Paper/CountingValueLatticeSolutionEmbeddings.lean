@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionFields
-import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
-import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionFields
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 
 /-! # Embeddings and finite degree of the generic solution field -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -158,7 +162,8 @@ theorem solutionField_finite
   have ht := trdeg_add_eq k F (A := E)
   rw [htF, htE, hCard, add_comm] at ht
   have : Algebra.IsAlgebraic F E := trdeg_eq_zero_iff.mp
-    ((Cardinal.add_right_inj_of_lt_aleph0 Cardinal.mk_lt_aleph0).mp (ht.trans (zero_add _).symm))
+    ((Cardinal.add_right_inj_of_lt_aleph0 (Cardinal.mk_lt_aleph0 _)).mp
+      (ht.trans (zero_add _).symm))
   have : Algebra.EssFiniteType F E := IntermediateField.essFiniteType_iff.mpr
     (IntermediateField.fg_adjoin_of_finite (Set.finite_range q))
   exact Algebra.finite_of_essFiniteType_of_isAlgebraic

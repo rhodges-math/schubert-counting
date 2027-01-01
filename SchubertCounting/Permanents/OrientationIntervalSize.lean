@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationIntervalCongruence
+module
+
+public import SchubertCounting.Permanents.OrientationIntervalCongruence
 
 /-! # Sizes and interval validity of the capacity-two construction
 
@@ -6,6 +8,8 @@ The edge count equals the total removed target multiplicity, so the
 original jobs fill the original total capacity. Adding the singleton jobs
 then gives exactly twice the site count many labelled jobs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

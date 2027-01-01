@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.FullSupport
-import SchubertCounting.SkewFields.ProductCanon
+module
+
+public import SchubertCounting.SkewFields.FullSupport
+public import SchubertCounting.SkewFields.ProductCanon
 
 /-! # The order `≺` on words in the free group
 
@@ -13,6 +15,8 @@ import SchubertCounting.SkewFields.ProductCanon
 * `SkewFields.wellFounded_wordCoeff`: for a series with a finite representation of its
   coefficient function, `≺` is well founded on the prefixes with nonzero derivative.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

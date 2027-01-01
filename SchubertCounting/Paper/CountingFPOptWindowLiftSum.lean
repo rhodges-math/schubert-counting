@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptWindowBasis
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowBasis
 
 /-!
 # Coefficients of the normalized lifts
@@ -7,6 +9,8 @@ Shifting the lifted column by its diagonal order moves degree slot `b` to `b - p
 The sum of the Laurent coefficients is therefore exactly the sum of the selected
 window entries. This is the coefficient sum used in the return to original coordinates.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

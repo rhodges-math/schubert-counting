@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.EllRunEq
-import SchubertCounting.Ellipsoid.StrEuclid
+module
+
+public import SchubertCounting.Ellipsoid.EllRunEq
+public import SchubertCounting.Ellipsoid.StrEuclid
 
 /-!
 # Exact optimization with a separation oracle in polynomial time
@@ -22,6 +24,8 @@ convergents on strings. Its output is the vector of `2d` words of width
 
 * `Ellipsoid.EllData.PolyTime.ellOpt`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

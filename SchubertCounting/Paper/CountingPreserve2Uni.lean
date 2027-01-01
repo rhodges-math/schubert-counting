@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPreserve2OutOrders
-import SchubertCounting.Paper.CountingUniSquareTest
+module
+
+public import SchubertCounting.Paper.CountingPreserve2OutOrders
+public import SchubertCounting.Paper.CountingUniSquareTest
 
 /-! # Proposition 7.48 and the preservation of determinant orders at the tuple of
 Construction 7.36
@@ -13,6 +15,8 @@ The structure `HasCentralBasis e₀` of `𝔅_F = 𝔅 ⊗_K F` used in Lemma 7.
 hypotheses of `full_square_test` describe `𝔅_F` only through `e₀`, the inclusion into
 `𝔅_{F^{(d_z)}}` and the Frobenius over `F`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

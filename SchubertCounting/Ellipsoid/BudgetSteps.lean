@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Budget
+module
+
+public import SchubertCounting.Ellipsoid.Budget
 
 /-!
 # The number of steps suffices
@@ -12,6 +14,8 @@ the determinant outweigh them.
 
 * `Ellipsoid.budget_steps`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

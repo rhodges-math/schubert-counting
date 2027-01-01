@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankIncreaseRank
-import SchubertCounting.Paper.CountingRankFields
-import SchubertCounting.Paper.CountingRankSecondReduce
-import SchubertCounting.Paper.CountingRankRoundFinal
+module
+
+public import SchubertCounting.Paper.CountingRankIncreaseRank
+public import SchubertCounting.Paper.CountingRankFields
+public import SchubertCounting.Paper.CountingRankSecondReduce
+public import SchubertCounting.Paper.CountingRankRoundFinal
 
 /-!
 # Substitutions over finite extensions
@@ -17,6 +19,8 @@ the steps of the proof as statements about such substitutions:
 * `secRankAt_increase`: **increase**, an improving chain of length `l` gives rank `> l · rank`
   at size `hl` (the scalar `z` is specialized in a large extension).
 -/
+
+@[expose] public section
 
 namespace Counting
 

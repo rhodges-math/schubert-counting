@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointMaps
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointMaps
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
 
 /-! # Base equations and scalar extension for affine flag-chart maps -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

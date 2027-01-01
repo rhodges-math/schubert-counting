@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartGlueData
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartGlueData
 
 /-! # The base morphism and outgoing universal property of the glued flag charts -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

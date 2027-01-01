@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Parameters
-import SchubertCounting.SchubertGeometry.Deodhar.ProductMorphisms
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Parameters
+public import SchubertCounting.SchubertGeometry.Deodhar.ProductMorphisms
 
 /-! # Flag morphisms from Deodhar parameters
 
@@ -11,6 +13,9 @@ the prescribed signed-representative point formula.
 * `deodharPrefixMorphism`: the flag morphism of a parameter prefix.
 * `deodharPrefixMorphism_points`: its ordered-root point formula.
 -/
+
+@[expose] public section
+
 open CategoryTheory
 noncomputable section
 namespace SchubertGeometry

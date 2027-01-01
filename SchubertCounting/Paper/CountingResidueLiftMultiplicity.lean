@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingResidueAlgebraic
-import SchubertCounting.Paper.CountingResidueGenericLocalRings
-import SchubertCounting.Paper.CountingResidueIsolatedLift
+module
+
+public import SchubertCounting.Paper.CountingResidueAlgebraic
+public import SchubertCounting.Paper.CountingResidueGenericLocalRings
+public import SchubertCounting.Paper.CountingResidueIsolatedLift
 
 /-! # Reduction modulo the maximal ideal of `ν_ω` (Lemma 3.5)
 
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingResidueIsolatedLift
   residual zero of multiplicity `m` are finite in number, with multiplicities summing to `m`.
 * `residue_constants_and_lift_multiplicity`: **Lemma 3.5**, both parts.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -66,7 +70,7 @@ theorem residue_lift_multiplicities_sum (f : σ → P) (t : σ → κ)
   have hLift := residue_lift_at_isolated_zero v f t ht hIsolated
   obtain ⟨hFinite, hFin, hLen⟩ := hLift
   refine ⟨hFin, ?_⟩
-  let p := RingHom.ker (polynomialSystemResiduePoint O f t ht)
+  let p := RingHom.ker (polynomialSystemResiduePoint O f t ht).toRingHom
   let _ : p.IsPrime := RingHom.ker_isPrime _
   let _ : Module.Finite O (Localization.AtPrime p) := hFinite
   let G := K ⊗[O] Localization.AtPrime p

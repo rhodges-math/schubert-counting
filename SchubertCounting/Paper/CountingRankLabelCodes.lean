@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankForest
-import SchubertCounting.Paper.CountingFormulaDimension
-import SchubertCounting.Paper.CountingMembershipLabel
+module
+
+public import SchubertCounting.Paper.CountingRankForest
+public import SchubertCounting.Paper.CountingFormulaDimension
+public import SchubertCounting.Paper.CountingMembershipLabel
 
 /-! # Numbered anchor data for the two rank-fourteen labels -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

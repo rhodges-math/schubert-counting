@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriForwardCovers
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardCovers
 
 /-! # Length and relative support of the Pieri endpoints
 
@@ -6,6 +8,8 @@ The saturated forward path proves the required inversion-length difference.
 The explicitly prescribed relative cycle contains every job mark and the head,
 so its support has one more position than the number of covers.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,8 +37,8 @@ theorem pieriTarget_length {m : ℕ} (a : AllocationIntervals m) :
 
 /-- At positive site count the relative target cycle moves all 3d+1 marked positions. -/
 theorem pieriTarget_support_card {m : ℕ} (a : AllocationIntervals m) (hm : 0 < m) :
-    (((pieriInitial a)⁻¹ * pieriTarget a).support).card = 3 * (2 * m) + 1 := by
-  rw [pieriInitial_inv_target, List.support_formPerm_of_nodup _ (pieriPositionCycle_nodup a)]
+    (((pieriInitial a)⁻¹ * pieriTarget a).supportFinset).card = 3 * (2 * m) + 1 := by
+  rw [pieriInitial_inv_target, List.supportFinset_formPerm_of_nodup _ (pieriPositionCycle_nodup a)]
   · rw [List.card_toFinset, List.dedup_eq_self.mpr (pieriPositionCycle_nodup a)]
     exact pieriPositionCycle_length a
   · intro x heq

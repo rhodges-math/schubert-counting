@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.FieldTower
+module
+
+public import SchubertCounting.FPFields.FieldTower
 
 /-!
 # Frobenius and coordinate transfer in a field tower
@@ -7,6 +9,8 @@ The Frobenius over the base field applies the prime-field Frobenius once for eac
 coordinate. Its order is the extension degree. Extending and recovering base elements
 append zero coordinates and read the initial coordinates, respectively.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

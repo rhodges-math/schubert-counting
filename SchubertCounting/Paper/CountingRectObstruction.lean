@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFoldedRectMath
+module
+
+public import SchubertCounting.Paper.CountingFoldedRectMath
 
 /-! # Shrunk subspaces obstruct rectangular substitutions
 
@@ -11,6 +13,8 @@ The central matrices are matrices over a field `k` with an algebra map to `E`; t
 `Z(E)` itself is the case `k = Subring.center E`. The display (7.18) rewrites `Rv = 0` as
 `∑ᵢ Aᵢ B Hᵢᵀ = 0` for the `s × b` matrix `B` of `v`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

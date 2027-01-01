@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.Positive
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Positive
 
 /-! # Naturality of polynomial divided differences
 
@@ -12,6 +14,8 @@ and injective variable renamings.
 The proofs use quotient uniqueness, so no coefficient-map injectivity or domain
 assumption is needed. Injectivity is required only for the variable embedding.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

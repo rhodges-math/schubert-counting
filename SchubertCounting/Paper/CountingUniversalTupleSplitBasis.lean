@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingLetterRankFullBase
-import SchubertCounting.Paper.CountingRankRoundSpan
+module
+
+public import SchubertCounting.Paper.CountingLetterRankFullBase
+public import SchubertCounting.Paper.CountingRankRoundSpan
 
 /-! # Restriction of scalars after ordinary splitting -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -37,7 +41,7 @@ private theorem foldedRegular_opt_apply (b : Basis (Fin (d + 1)) k M)
   | none =>
     simp only [optLetter, Option.elim_none, Matrix.one_apply, Equiv.apply_eq_iff_eq, Prod.mk.injEq]
     by_cases he : p = q
-    · simp [he, Finsupp.single_apply, eq_comm]
+    · simp [he, Finsupp.single_apply]
     · simp [he]
   | some i =>
     change b.repr (Y i (finProdFinEquiv.symm (finProdFinEquiv (p, u))).1

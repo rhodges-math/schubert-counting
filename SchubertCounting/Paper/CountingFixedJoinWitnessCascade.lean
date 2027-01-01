@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
 
 /-! # Composition and difference of affine Laurent outputs -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -81,7 +85,7 @@ theorem letterTensorLaur_affineCascadeCoeffs (φ : E →+* S)
     simp [affineCascadeCoeffs, letterTensorLaur, divisionPencilTensor, rankKronR,
         Fintype.sum_option, hY,
       Equiv.sumProdDistrib_symm_apply_left, Equiv.sumProdDistrib_symm_apply_right]
-  all_goals by_cases hab : a = b <;> simp [Matrix.one_apply, hab]
+  by_cases hab : a = b <;> simp [Matrix.one_apply, hab]
 
 end Affine
 

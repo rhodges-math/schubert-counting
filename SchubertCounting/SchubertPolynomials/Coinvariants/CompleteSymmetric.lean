@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricIdeal
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricIdeal
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Complete symmetric sums and deletion of a variable
 
@@ -11,6 +13,8 @@ deletion recurrence used in the triangular coinvariant relations.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

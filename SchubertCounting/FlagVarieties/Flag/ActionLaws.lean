@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Flag.ActionCoordinates
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
+module
+
+public import SchubertCounting.FlagVarieties.Flag.ActionCoordinates
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 
 /-!
 # General-linear module objects on flag schemes
@@ -8,6 +10,8 @@ The general-linear action on the complete flag scheme satisfies the unit and mul
 over the coefficient spectrum. It therefore defines a module object in the cartesian monoidal
 slice category.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -30,10 +34,12 @@ The monoidal structure on `Over (Spec R)` is Mathlib's cartesian one
 abbrev generalLinearFlagOver : Over (Spec (CommRingCat.of R)) :=
   Over.mk (selectedFlagChartSchemeToSpec R n)
 
-private abbrev G : Over (Spec (CommRingCat.of R)) :=
+/-- The general linear group scheme `GLₙ` as an object of the slice category over `Spec R`. -/
+abbrev G : Over (Spec (CommRingCat.of R)) :=
   (TauCeti.GeneralLinear.groupScheme R n).X
 
-private abbrev X : Over (Spec (CommRingCat.of R)) :=
+/-- The flag scheme `Flₙ` as an object of the slice category over `Spec R`. -/
+abbrev X : Over (Spec (CommRingCat.of R)) :=
   generalLinearFlagOver R n
 
 /-- The varying action, as a morphism `GLₙ ⊗ Flₙ ⟶ Flₙ` of the slice category. -/
@@ -50,7 +56,7 @@ def generalLinearFlagOverAction : G R n ⊗ X R n ⟶ X R n :=
 private theorem generalLinearGroupPoint_unit_eq_one :
     generalLinearGroupPoint R R n (generalLinearUnitAlgebraPoint R R n) =
       η[(TauCeti.GeneralLinear.groupScheme R n).X].left := by
-  rw [TauCeti.GeneralLinear.groupScheme_one_left]
+  rw [FlagVarieties.Foundations.GeneralLinearRaw.groupScheme_one_left]
   unfold generalLinearGroupPoint generalLinearUnitAlgebraPoint
   congr 1
 
@@ -123,7 +129,9 @@ theorem generalLinearFlagOverAction_one :
 
 /-! ### The multiplication law -/
 
-private theorem doubleSource_inner_base :
+/-- The structure morphism of `G ⊗ X` to `Spec R` is the structure morphism
+`GLₙ ×_R Flₙ ⟶ Spec R`. -/
+theorem doubleSource_inner_base :
     ((G R n ⊗ X R n).hom : (G R n ⊗ X R n).left ⟶ Spec (CommRingCat.of R)) =
       generalLinearFlagToSpec R n := by
   change pullback.fst (G R n).hom (X R n).hom ≫ (G R n).hom =

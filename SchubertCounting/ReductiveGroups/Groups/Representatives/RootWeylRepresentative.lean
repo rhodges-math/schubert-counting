@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusAdjointNormalizer
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSl2Coroot
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusAdjointNormalizer
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSl2Coroot
 
 /-!
 # Root Weyl Representative
 
 The original-group point representing a root coreflection on the
 Killing quotient of the fixed maximal-torus tangent. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

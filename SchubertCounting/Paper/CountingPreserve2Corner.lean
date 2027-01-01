@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Step
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Step
 
 /-! # The inverse corner at an evaluation
 
@@ -13,6 +15,8 @@ of `N(S)⁻¹`, which is integral with reduction the bottom-left block of `N̄(S
 * `submatrix_tensor`: deleting the first block row and the last block column of `N̄(S)` gives
   `L(S)`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

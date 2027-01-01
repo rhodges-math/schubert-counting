@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseBlock
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseBlock
 
 /-!
 # The last insertion of a flag (recovery of the chart parameters)
@@ -15,6 +17,8 @@ This is the converse of the last-insertion step in the recovery of the chart par
 at each omission the parameter is the quotient of the record entries in row `m`, and the
 columns of the shorter product are the columns of `X P_y` with row `m` cleared.
 -/
+
+@[expose] public section
 
 namespace Counting
 

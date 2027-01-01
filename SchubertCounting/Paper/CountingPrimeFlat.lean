@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeWord
-import SchubertCounting.Paper.CountingRankEvalDomainExpr
+module
+
+public import SchubertCounting.Paper.CountingPrimeWord
+public import SchubertCounting.Paper.CountingRankEvalDomainExpr
 
 /-!
 # Flattening and reindexing the products
@@ -9,6 +11,8 @@ The products `wordMat` of the anchor generators commute with flattening `ℓ × 
 conjugation by a reindexing (`Counting.segProd_submatrix`) and with renaming the letters of the
 word (`Counting.segProd_map`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

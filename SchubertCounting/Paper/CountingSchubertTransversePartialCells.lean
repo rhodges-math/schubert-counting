@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransverseComplete
-import SchubertCounting.Paper.CountingSchubertTransversePartialDual
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseComplete
+public import SchubertCounting.Paper.CountingSchubertTransversePartialDual
 
 /-! # Geometric tangent transversality for partial Schubert cells -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -91,7 +95,8 @@ theorem schubert_dual_partial_cell_lift_iff (d : Fin s → Fin (n + 1)) (G H A :
   · intro h
     obtain ⟨U, hU, V, hV, huv⟩ := Submodule.mem_sup.mp h
     let B := LinearMap.toMatrix' V
-    have hB : Matrix.toLin' B = V := Matrix.toLin'_toMatrix' _
+    have hB : Matrix.toLin' B = V :=
+      (Matrix.toLin'_apply' _).trans (LinearMap.mulVecLin_toMatrix' _)
     have hab : Matrix.toLin' (A - B) ∈ S := by
       rw [map_sub, hB, ← huv, add_sub_cancel_right]; exact hU
     have hd := (dual_frame_retained_steps_eq_iff H B A hH d).mpr hab
@@ -135,7 +140,7 @@ theorem partial_cells_transverse_of_normal (d : Fin s → Fin (n + 1))
   refine ⟨A, fun a => ?_⟩
   have hs : Matrix.toLin' (A - m a) ∈ S a := by
     change Matrix.toLin' (LinearMap.toMatrix' B - m a) ∈ S a
-    rw [map_sub, Matrix.toLin'_toMatrix']
+    rw [map_sub, Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix']
     exact (Submodule.Quotient.eq (S a)).mp (congrFun hB a)
   exact (schubert_dual_partial_cell_lift_iff d (G a) H (A - m a) (hG a) hH (w a) (hmem a)).mpr hs
 

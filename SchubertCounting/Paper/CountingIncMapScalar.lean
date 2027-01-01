@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncMapMatrix
+module
+
+public import SchubertCounting.Paper.CountingIncMapMatrix
 
 /-! # The scalar incidence matrix (2.19)
 
@@ -14,6 +16,8 @@ which is also the incidence operator `Incidence.operator` of the commuting case.
   `Inc(q)` is `paramMatrix a a' z q` and `Incidence.operator a a' z x y`.
 * `incA_scalar_eq_mulVec`: `Inc^K s = Inc s`.
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 

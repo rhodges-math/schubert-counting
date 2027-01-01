@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Schubert.BorelUnits
-import SchubertCounting.SchubertIntersections.CellCoordinates
-import SchubertCounting.SchubertIntersections.ForMathlib.TriangularDeterminant
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.BorelUnits
+public import SchubertCounting.SchubertIntersections.CellCoordinates
+public import SchubertCounting.SchubertIntersections.ForMathlib.TriangularDeterminant
 
 /-!
 # The Borel orbit lies in its pivot big cell
@@ -14,6 +16,8 @@ pivot block into a triangular matrix with injectively relabeled indices.
 * `truncateColumns_perm_upper_det` computes the needed pivot determinant.
 * `inBigCell_matrixFlag_upper_perm` places the upper-triangular orbit in its big cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 

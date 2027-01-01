@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.LetterRankSeries
-import SchubertCounting.Paper.CountingRankSecondUpper
+module
+
+public import SchubertCounting.SkewFields.LetterRankSeries
+public import SchubertCounting.Paper.CountingRankSecondUpper
 
 /-! # Rank under central matrix substitutions
 
@@ -7,6 +9,8 @@ A tensor substitution takes copies of each coefficient subspace into copies
 of the sum of its coefficient images. A maximizing subspace from the last-letter
 rank formula bounds the substituted rank, even at a singular substitution.
 -/
+
+@[expose] public section
 
 namespace Counting
 

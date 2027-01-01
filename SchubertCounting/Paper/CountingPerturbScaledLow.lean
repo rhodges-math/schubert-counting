@@ -1,6 +1,9 @@
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.Paper.CountingTangentDual
-import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+module
+
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.Paper.CountingTangentDual
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
 
 /-! # Lowest-order terms of power series in blocks
 
@@ -14,6 +17,8 @@ coefficients strictly below `m` (`LowAt`, `exists_lowAt_min`). On such series th
 `coeffMat_low_mul`) and the chart differentials (`coeffMat_chartDiff`): at the lowest exponent
 the coefficients of a solution solve the condition at `b = 0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

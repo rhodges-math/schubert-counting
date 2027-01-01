@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationIntervalData
+module
+
+public import SchubertCounting.Permanents.OrientationIntervalData
 
 /-! # Regrouping the prefix factors of an oriented graph
 
@@ -6,6 +8,8 @@ Each chosen edge head contributes a prefix ending at its vertex block.
 Grouping these factors by vertex indegree and then by deadline gives the
 same polynomial as the labelled deadline jobs used in the block count.
 -/
+
+@[expose] public section
 
 noncomputable section
 

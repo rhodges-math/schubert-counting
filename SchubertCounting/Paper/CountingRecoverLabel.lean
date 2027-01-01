@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverFace
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingRecoverFace
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-!
 # Recovering the label from selected vertices
@@ -15,6 +17,8 @@ order (`Counting.rhoAt e`).
   of a consistent label `L` (row sets `J` and `J − j(e) + e`, rows `α_e = k_e − k̂`), then
   `a = W*` for `L` and the first selected vertex is `(k_0, 1_J)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

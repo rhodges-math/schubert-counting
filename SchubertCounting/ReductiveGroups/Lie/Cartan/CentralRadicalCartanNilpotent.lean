@@ -1,6 +1,12 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
-import Mathlib.Algebra.Lie.Weights.Killing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
+public import Mathlib.Algebra.Lie.Weights.Killing
+public import Mathlib.Algebra.Lie.Derivation.Killing
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.RingTheory.Finiteness.Nilpotent
 
 /-!
 # Central Radical Cartan Nilpotent
@@ -8,6 +14,8 @@ import Mathlib.Algebra.Lie.Weights.Killing
 In a reductive Lie algebra, a Cartan vector with nilpotent adjoint
 action is central. Only the center quotient is assumed Killing,
 and that property is proved from the original central-radical hypothesis. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -27,7 +35,7 @@ theorem ad_map_isNilpotent_of_surjective
     induction n with
     | zero => rfl
     | succ n ih =>
-      simp only [pow_succ', Module.End.mul_apply]
+      simp only [pow_succ', mul_apply_eq_comp]
       change f ⁅x, ((LieAlgebra.ad K L x)^n) y⁆ =
         ⁅f x, ((LieAlgebra.ad K Q (f x))^n) (f y)⁆
       rw [LieHom.map_lie, ih]

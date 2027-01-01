@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalQuotient
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalQuotient
 
 /-!
 # Canonical free-sheaf coherence for arbitrary geometric pullback
@@ -7,6 +9,8 @@ The composition comparison is related to the pushforward comparison
 by adjunction. This identifies the canonical unit map, hence every original
 free-sheaf generator, under arbitrary composition of scheme morphisms.
 -/
+
+@[expose] public section
 
 noncomputable section
 

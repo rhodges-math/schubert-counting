@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankForestGraph
-import SchubertCounting.Paper.CountingIncidenceRowCoordinates
-import SchubertCounting.Paper.CountingResidueLabelCount
+module
+
+public import SchubertCounting.Paper.CountingRankForestGraph
+public import SchubertCounting.Paper.CountingIncidenceRowCoordinates
+public import SchubertCounting.Paper.CountingResidueLabelCount
 
 /-! # Consistency from the residue support of the anchored update system -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

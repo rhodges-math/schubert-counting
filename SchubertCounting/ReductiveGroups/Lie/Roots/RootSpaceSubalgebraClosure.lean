@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootStringNonvanishing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootStringNonvanishing
 
 /-!
 # Root Space Subalgebra Closure
 
 Whole root spaces contained in a Lie subalgebra are closed under
 addition whenever the sum is a nonzero root. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -31,7 +35,7 @@ theorem subalgebra_contains_rootSpace_of_sum
     rw [hsum]
     exact lie_mem_genWeightSpace_of_mem_genWeightSpace hx hy
   intro z hz
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero'
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero'
     (⟨⁅x, y⁆, hxy⟩ : rootSpace H γ) (by
       simpa only [ne_eq, LieSubmodule.mk_eq_zero] using hxy0)).mp
         (finrank_rootSpace_eq_one γ hγ) ⟨z, hz⟩

@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.SATPieriProgram
-import SchubertCounting.SchubertHardness.PieriTripleSpec
-import SchubertCounting.Permanents.SATAllocation
+module
+
+public import SchubertCounting.SchubertHardness.SATPieriProgram
+public import SchubertCounting.SchubertHardness.PieriTripleSpec
+public import SchubertCounting.Permanents.SATAllocation
 
 /-! # The SAT count in the low bits of a restricted Schubert coefficient
 
 The one query uses the same consecutive interval endpoints as the orientation compiler.
 Its exact allocation coefficient has the satisfying assignment count as its low-bit residue.
 -/
+
+@[expose] public section
 
 noncomputable section
 

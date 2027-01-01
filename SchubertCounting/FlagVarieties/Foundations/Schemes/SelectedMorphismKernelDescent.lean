@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.MorphismCoverCompatibility
-import SchubertCounting.FlagVarieties.Foundations.Flags.FiniteLocalKernelDescent
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateLocalizationKernels
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.MorphismCoverCompatibility
+public import SchubertCounting.FlagVarieties.Foundations.Flags.FiniteLocalKernelDescent
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateLocalizationKernels
 
 /-!
 # Descent of the local kernels of an incoming scheme map
@@ -11,6 +13,8 @@ of the inverse-image kernels therefore has exactly the prescribed
 localizations. Projectivity and the rank of its quotient follow from
 principal quotient frames in `Schemes/SelectedMorphismQuotient.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

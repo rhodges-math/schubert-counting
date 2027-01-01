@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinSplitOrder
-import SchubertCounting.Paper.CountingFixedJoinBitBound
-import SchubertCounting.Paper.CountingFixedJoinLaurentModel
-import SchubertCounting.Paper.CountingFixedJoinGaussEval
-import SchubertCounting.Paper.CountingDigitsReturn
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSplitOrder
+public import SchubertCounting.Paper.CountingFixedJoinBitBound
+public import SchubertCounting.Paper.CountingFixedJoinLaurentModel
+public import SchubertCounting.Paper.CountingFixedJoinGaussEval
+public import SchubertCounting.Paper.CountingDigitsReturn
 
 /-! # The ordinary affine polynomial of a generic split tensor pencil -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

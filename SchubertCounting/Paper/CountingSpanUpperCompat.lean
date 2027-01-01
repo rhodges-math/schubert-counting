@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanUpperAdj
-import SchubertCounting.Paper.CountingSpanUpperDiag
+module
+
+public import SchubertCounting.Paper.CountingSpanUpperAdj
+public import SchubertCounting.Paper.CountingSpanUpperDiag
 
 /-! # Adjacent compatibility of upper triangular lifts -/
+
+@[expose] public section
 
 namespace Counting
 

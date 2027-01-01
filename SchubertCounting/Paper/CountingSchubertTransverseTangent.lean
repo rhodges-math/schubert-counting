@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingConormalCriterion
+module
+
+public import SchubertCounting.Paper.CountingConormalCriterion
 
 /-! # Dimensions of transverse Schubert normal intersections -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWordsInsertion
-import SchubertCounting.BruhatIntervals.Permutations.Size
-import SchubertCounting.BruhatIntervals.Permutations.Bruhat
+module
+
+public import SchubertCounting.Paper.CountingWordsInsertion
+public import SchubertCounting.BruhatIntervals.Permutations.Size
+public import SchubertCounting.BruhatIntervals.Permutations.Bruhat
 
 /-!
 # The insertion word is reduced
@@ -14,6 +16,8 @@ Each letter of the insertion word moves the inserted letter `j` left past a smal
 the length grows by one at every letter. Hence the insertion word of `a` is a reduced word for
 `a` (`isReduced_insertionWord`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

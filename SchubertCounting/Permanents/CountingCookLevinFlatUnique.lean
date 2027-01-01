@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.CountingCookLevinReads
-import SchubertCounting.Permanents.CountingCookLevinFlatReads
-import SchubertCounting.Permanents.CountingCookLevinChoicePadding
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinReads
+public import SchubertCounting.Permanents.CountingCookLevinFlatReads
+public import SchubertCounting.Permanents.CountingCookLevinChoicePadding
 
 /-!
 # Unique finite assignments for a fixed tableau input
@@ -8,6 +10,8 @@ import SchubertCounting.Permanents.CountingCookLevinChoicePadding
 The padding units fix every choice and unused slot. The trace fixes all remaining one-hot atoms,
 so any fixed input has at most one satisfying assignment over the exact declared finite domain.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

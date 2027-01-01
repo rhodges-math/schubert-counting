@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharWordReadPath
-import SchubertCounting.Paper.CountingDeodharWordReadForward
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordReadPath
+public import SchubertCounting.Paper.CountingDeodharWordReadForward
 
 /-! # Readability forces the positive distinguished path in the Richardson stratum -/
+
+@[expose] public section
 
 namespace Counting
 

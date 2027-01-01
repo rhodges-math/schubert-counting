@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondMove
+module
+
+public import SchubertCounting.Paper.CountingRankSecondMove
 
 /-! # Preserving fullness while making the constant-letter matrix invertible
 
@@ -6,6 +8,8 @@ A full affine pencil of size (n) excludes at most (n) central shifts. A shift
 of an (h) by (h) scalar matrix by a multiple of the identity excludes at most
 (h) shifts, by independence of eigenvectors for distinct eigenvalues.
 -/
+
+@[expose] public section
 
 namespace Counting
 

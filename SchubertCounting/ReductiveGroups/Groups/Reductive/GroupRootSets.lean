@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCount
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootClosed
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCount
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootClosed
 
 /-!
 # Closed character supports from reductive root sets
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootClosed
 Inversion roots, positive Weyl-translated inversion roots, and parabolic complements
 give integrally closed sets of Borel root characters.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderMinDelete
-import SchubertCounting.Paper.CountingFixedJoinDetPrefixRead
+module
+
+public import SchubertCounting.Paper.CountingOrderMinDelete
+public import SchubertCounting.Paper.CountingFixedJoinDetPrefixRead
 
 /-!
 # The code of the pencil with one row and one column deleted
@@ -14,6 +16,8 @@ normalized determinant order.
 * `deleteCodeS_FP`: it is computed in polynomial time.
 * `length_productAffineCode`: the length of the code of a pencil.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

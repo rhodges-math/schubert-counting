@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.CellDecomposition
-import SchubertCounting.SchubertIntersections.ForMathlib.CoordinateSpans
-import SchubertCounting.FlagVarieties.Schubert.Preimage
-import Mathlib.Data.Fintype.Fin
+module
+
+public import SchubertCounting.SchubertIntersections.CellDecomposition
+public import SchubertCounting.SchubertIntersections.ForMathlib.CoordinateSpans
+public import SchubertCounting.FlagVarieties.Schubert.Preimage
+public import Mathlib.Data.Fintype.Fin
 
 /-!
 # Relative ranks of permutation and cell flags
@@ -14,6 +16,8 @@ Upper-triangular transport preserves the reference coordinate flag.
 
 * `permRingFlag_sum_finrank` computes the relative dimension from the Bruhat rank matrix.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -102,11 +106,11 @@ theorem matrixFlag_upper_sum_finrank {K : Type u} [Field K] {n : ℕ}
       p.succ).toSubmodule ⊔ stdSpan K n q.val) = _
     rw [← permRingFlag_eq_matrixFlag w K]
     exact permRingFlag_sum_finrank w p q
-  rw [matrixFlag_step, Matrix.toLin'_mul, Submodule.map_comp]
+  rw [matrixFlag_step, Matrix.toLin'_apply', Matrix.mulVecLin_mul, Submodule.map_comp]
   change Module.finrank K ↥(S.map (Matrix.toLin' b) ⊔ stdSpan K n q.val) = _
   calc
     _ = Module.finrank K ↥((S ⊔ stdSpan K n q.val).map e.toLinearMap) := by
-      rw [Submodule.map_sup, Matrix.toLinearEquiv'_apply, hE]
+      rw [Submodule.map_sup, Matrix.toLinearEquiv'_apply, ← Matrix.toLin'_apply', hE]
     _ = _ := (e.finrank_map_eq _).trans hbase
 
 /-- Every affine cell flag has the relative rank matrix of its permutation. -/

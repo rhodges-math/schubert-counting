@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.OpenPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
 
 /-!
 # Lifting morphisms into open charts from rational points
@@ -13,6 +15,8 @@ to that chart as a morphism over the base field.
 * `GroupActions.Variety.liftOpen`: the lift to an open chart.
 * `GroupActions.Variety.liftOpen_comp`: the factorization identity.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
@@ -41,7 +45,9 @@ theorem range_subset_open_of_points (f : X.toOver ⟶ Y.toOver) (U : Y.scheme.Op
   rw [pointMap_mapPoints, show X.pointMap p = z from congrArg Subtype.val hp] at hpoint
   exact hz hpoint
 
-private theorem openRangeSubset (f : X.toOver ⟶ Y.toOver) (j : Z.toOver ⟶ Y.toOver)
+/-- If every rational point of `X` maps into the image of an open immersion `j`, then the whole
+image of `f` lies in the image of `j`. -/
+theorem openRangeSubset (f : X.toOver ⟶ Y.toOver) (j : Z.toOver ⟶ Y.toOver)
     [IsOpenImmersion j.left] (h : ∀ p : X.points, mapPoints f p ∈ Set.range (mapPoints j)) :
     Set.range (f.left : X.scheme → Y.scheme) ⊆ Set.range (j.left : Z.scheme → Y.scheme) := by
   apply range_subset_open_of_points f j.left.opensRange

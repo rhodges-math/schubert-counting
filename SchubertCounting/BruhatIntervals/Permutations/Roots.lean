@@ -1,7 +1,16 @@
-import SchubertCounting.BruhatIntervals.Realizations.Form
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Form
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Order.Interval.Finset.Fin
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.List.Indexes
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # Simple roots for permutations
@@ -21,6 +30,8 @@ vectors with the type-A Gram matrix.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 1.5 and 4.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

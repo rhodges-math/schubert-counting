@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
-import SchubertCounting.BruhatIntervals.Words.Subexpression
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
 
 /-! # Root signs at subexpression steps
 
 The Bruhat direction of a chosen step determines the sign of the transported simple root.
 Distinguished omitted steps also transport the simple root to a positive root.
 -/
+
+@[expose] public section
+
 open BruhatIntervals ReductiveGroups
 namespace SchubertGeometry
 noncomputable section

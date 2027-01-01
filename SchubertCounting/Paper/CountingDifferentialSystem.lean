@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDifferentialLinear
-import SchubertCounting.Paper.CountingDifferentialFactor
-import SchubertCounting.Paper.CountingTangentFlags
+module
+
+public import SchubertCounting.Paper.CountingDifferentialLinear
+public import SchubertCounting.Paper.CountingDifferentialFactor
+public import SchubertCounting.Paper.CountingTangentFlags
 
 /-!
 # The linearized system of the three charts
@@ -19,6 +21,8 @@ Every tangent vector satisfies them (`IsTangentAt.linTangent`), they are linear
 coordinates (`PairTangentIso`, `UpperTangentIso`) they determine `ξ` from `δg`
 (`LinTangent.eq_zero`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

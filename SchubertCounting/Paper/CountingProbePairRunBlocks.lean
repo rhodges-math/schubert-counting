@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunCore
-import SchubertCounting.Paper.CountingScalarBlocksLemma
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunCore
+public import SchubertCounting.Paper.CountingScalarBlocksLemma
 
 /-!
 # Theorem 6.12
@@ -16,6 +18,8 @@ size `t ≤ s` and integer exponents `a` given by words of width `W`, the comput
 * `probePairBlocksRawS_correct`: **Theorem 6.12**.
 * `probePairMinOrder_multiple`: the last assertion of **Theorem 6.12**.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

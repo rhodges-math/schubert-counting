@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.OpenPoints
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.OpenPoints
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
 
 /-! # Open maps on rational points
 
 An open morphism of varieties maps rational open subsets to rational open subsets.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

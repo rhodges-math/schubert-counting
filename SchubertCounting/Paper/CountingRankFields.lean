@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankRoundSpan
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import SchubertCounting.Paper.CountingRankRoundSpan
+public import Mathlib.FieldTheory.Finite.Extension
 
 /-!
 # Finite fields for rounding and increasing the normalized rank
@@ -12,6 +14,8 @@ of `K` with more than any given number of elements; extending `K` does not chang
 * `exists_cyclic`: a cyclic extension `L/K` of degree `h` with a generator `σ` of order `h`;
 * `exists_large_ext`: a finite extension of `K` with more than `N` elements.
 -/
+
+@[expose] public section
 
 namespace Counting
 

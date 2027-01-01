@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
-import SchubertCounting.SchubertPolynomials.Products.DivisorSpan
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
+public import SchubertCounting.SchubertPolynomials.Products.DivisorSpan
 
 /-! # Finite cover convolution for Schubert structure constants
 
@@ -7,6 +9,8 @@ The finite coinvariant Schubert basis turns associativity of divisor
 multiplication into the same crossing-cover convolution as the coefficient
 of a generic flag intersection.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

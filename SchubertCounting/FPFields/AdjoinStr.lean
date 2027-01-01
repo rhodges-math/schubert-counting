@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.FactorRun
+module
+
+public import SchubertCounting.FPFields.FactorRun
 
 /-!
 # Table codes for finite extensions
@@ -7,6 +9,8 @@ The code of a monic polynomial gives the multiplication table of its quotient by
 remainders of powers of the variable. Equal table codes identify the corresponding algebras
 by the coordinate-preserving isomorphism.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

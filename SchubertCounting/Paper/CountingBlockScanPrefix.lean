@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockInsertionWord
+module
+
+public import SchubertCounting.Paper.CountingBlockInsertionWord
 
 /-! # Restricting a scan to positions before a block boundary -/
+
+@[expose] public section
 
 namespace Counting
 

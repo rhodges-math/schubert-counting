@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGenericCountAllFields
-import SchubertCounting.Paper.CountingGenericCountSchemeCells
-import SchubertCounting.SchubertIntersections.SchubertRankContainment
+module
+
+public import SchubertCounting.Paper.CountingGenericCountAllFields
+public import SchubertCounting.Paper.CountingGenericCountSchemeCells
+public import SchubertCounting.SchubertIntersections.SchubertRankContainment
 
 /-! # Rational points of the finite reduced normalized intersection -/
+
+@[expose] public section
 
 namespace Counting
 

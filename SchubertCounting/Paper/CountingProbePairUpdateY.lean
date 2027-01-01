@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateCoeff
-import SchubertCounting.Paper.CountingBitStep3Update
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateCoeff
+public import SchubertCounting.Paper.CountingBitStep3Update
 
 /-! # The update of the second list (Proposition 8.35, case `𝖸`)
 
@@ -16,6 +18,8 @@ conclusions of Proposition 7.48 and Lemma 8.3, and rows `ρ i`, columns `γ j` (
   gives the coefficients of `π^{2b}` times the array of `B_ε` at `S` below `k` (by (8.25) for each
   block, applied with `η_r = e_{ρ i}^T`, `η_c = e_{γ j}`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

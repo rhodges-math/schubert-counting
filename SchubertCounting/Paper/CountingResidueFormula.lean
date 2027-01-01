@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLabelCardinality
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelCardinality
 
 /-! # Summing the disjoint chart solution fibers -/
+
+@[expose] public section
 
 namespace Counting
 

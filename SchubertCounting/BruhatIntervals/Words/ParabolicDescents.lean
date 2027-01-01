@@ -1,5 +1,8 @@
-import SchubertCounting.BruhatIntervals.Words.Parabolic
-import SchubertCounting.BruhatIntervals.Order.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Parabolic
+public import SchubertCounting.BruhatIntervals.Order.Basic
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # Parabolic factors and left descents
@@ -18,6 +21,8 @@ standard parabolic subgroup in Bruhat order.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 2.2 and 2.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

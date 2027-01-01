@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinPrecision
-import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinPrecision
+public import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 
 /-! # Coefficient-window scanning and reindexing on field codes -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -106,7 +110,9 @@ theorem coeffWindowLeadS_enc (S : Matrix (Fin m × Fin N) (Fin n) (F.K z)) (d : 
     simpa using hn
 
 
-private def reindexCoeffWindowS (z X : List Bool) (m n N M : ℕ)
+/-- Reindex the degrees of a coded coefficient window: degree `e` of each row block is
+degree `pick e` of the input window when `keep e` holds and `pick e < N`, and zero otherwise. -/
+def reindexCoeffWindowS (z X : List Bool) (m n N M : ℕ)
     (pick : ℕ → ℕ) (keep : ℕ → Prop) [DecidablePred keep] : List Bool :=
   (List.range ((m * M) * n)).flatMap fun t =>
     let e := (t / n) % M

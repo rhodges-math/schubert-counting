@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOptimizerSizeOne
+module
+
+public import SchubertCounting.Paper.CountingOptimizerSizeOne
 
 /-!
 # The lattice optimizer (mathematical content)
@@ -22,6 +24,8 @@ The following results are taken as hypotheses (`Prop` interfaces):
 `latticeOptimizer_of` proves `LatticeOptimizer` from them. The mathematical steps of the
 digit-by-digit computation are in the files `CountingDigits*`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

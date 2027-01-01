@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingPrimeCostLabel
-import SchubertCounting.Paper.CountingPrimeCostOrder
+module
+
+public import SchubertCounting.Paper.CountingPrimeCostLabel
+public import SchubertCounting.Paper.CountingPrimeCostOrder
 
 /-! # The integer digits of the parameter weights
 
 Each digit is a row of the scaled inverse applied to the corresponding anchor differences.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 
@@ -21,7 +25,9 @@ theorem weightRead_wordFn_wide {W : List Bool → ℕ} (hW : UnaryFn W)
     (hWidth : ∀ y, scaledInvWidth y ≤ W y) : WordFn W weightRead :=
   widenWord hW weightRead_wordFn weightRead_fits hWidth
 
-private noncomputable def digitSummand (y : List Bool) (i t k : ℕ) : ℤ :=
+/-- Term `k` of the digit sum: the scaled inverse entry times the difference of the digits
+at coordinate `t` of the `k`th nonanchor and of its anchor. -/
+noncomputable def digitSummand (y : List Bool) (i t k : ℕ) : ℤ :=
   let e := nonAnchorPos y k
   scaledInvRead y i k * ((stdDigit y e t : ℤ) - stdDigit y (ancOf y e) t)
 

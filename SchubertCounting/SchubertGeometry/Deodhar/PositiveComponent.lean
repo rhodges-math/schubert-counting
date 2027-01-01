@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ComponentIsomorphisms
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterDimensions
-import SchubertCounting.SchubertGeometry.Cells.RichardsonDimension
-import SchubertCounting.BruhatIntervals.Words.Positive
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ComponentIsomorphisms
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterDimensions
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonDimension
+public import SchubertCounting.BruhatIntervals.Words.Positive
 
 /-! # Positive distinguished components
 
 The unique positive distinguished subexpression has no decreasing step. Its parameter chart
 and the Richardson dimension formula identify the dimensions of their varieties.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups BruhatIntervals
 namespace SchubertGeometry

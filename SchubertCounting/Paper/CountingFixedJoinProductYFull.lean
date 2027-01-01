@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductYOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductYOrder
 
 /-! # Exact second-list update from fixed-tuple fullness -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

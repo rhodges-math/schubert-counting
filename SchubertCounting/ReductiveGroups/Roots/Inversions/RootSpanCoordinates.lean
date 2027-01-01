@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctSimpleWords
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctSimpleWords
 
 /-!
 # Triangular simple-root coordinates on the root span
@@ -8,6 +10,8 @@ ambient module. Reflections restrict to this submodule. the coefficient-zero/coe
 argument is carried out on it and proves
 independence of the existing, ambient `wordRootSet`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

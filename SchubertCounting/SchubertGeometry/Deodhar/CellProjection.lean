@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RankOneRoots
-import SchubertCounting.SchubertGeometry.Cells.CellChart
-import SchubertCounting.GroupActions.Varieties.RootProductPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RankOneRoots
+public import SchubertCounting.SchubertGeometry.Cells.CellChart
+public import SchubertCounting.GroupActions.Varieties.RootProductPoints
 
 /-! # Cell projections for increasing simple extensions
 
 Ordered multiplication separates the preceding inversion subgroup from the added root line.
 The first factor gives a morphism from the extended cell to the preceding cell.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 open scoped TensorProduct

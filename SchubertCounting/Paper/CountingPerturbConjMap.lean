@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbConjRel
-import SchubertCounting.Paper.CountingPerturbCompareComp
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjRel
+public import SchubertCounting.Paper.CountingPerturbCompareComp
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-! # Rotated charts under substitutions and diagonal multipliers
 
@@ -12,6 +14,8 @@ at `(p, c)` to `L_c q L_p⁻¹`) on a common flag `D P_π X(q B) P_{z₁}`:
 * `relVar_map_eq`: substituting the relative diagonal action (resp. the inclusion of the chart
   variables) into the relative chart parameters `I_h + ξ_j`.
 -/
+
+@[expose] public section
 
 universe u
 

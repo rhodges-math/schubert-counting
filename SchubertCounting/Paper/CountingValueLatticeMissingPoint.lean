@@ -1,12 +1,16 @@
-import SchubertCounting.Paper.CountingExamples
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingFormsBasic
-import SchubertCounting.Paper.CountingChartsOpenGroup
-import SchubertCounting.Paper.CountingResidueLabelExponent
-import SchubertCounting.Paper.CountingResidueRecoverUnique
-import SchubertCounting.SchubertIntersections.PolynomialCoefficients
+module
+
+public import SchubertCounting.Paper.CountingExamples
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingFormsBasic
+public import SchubertCounting.Paper.CountingChartsOpenGroup
+public import SchubertCounting.Paper.CountingResidueLabelExponent
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
+public import SchubertCounting.SchubertIntersections.PolynomialCoefficients
 
 /-! # The rank-three point lost when the Monge inequality is reversed -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValuedChartUpper
-import SchubertCounting.Paper.CountingChartsInverse
+module
+
+public import SchubertCounting.Paper.CountingValuedChartUpper
+public import SchubertCounting.Paper.CountingChartsInverse
 
 /-! # The first factor of a distinguished chart path -/
+
+@[expose] public section
 
 namespace Counting
 

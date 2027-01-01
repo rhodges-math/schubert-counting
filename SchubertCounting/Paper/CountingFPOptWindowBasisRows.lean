@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptInterior
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingFPOptInterior
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-!
 # Pivot positions in a shift-stable window
@@ -8,6 +10,8 @@ Window rows are ordered first by coordinate and then by degree. In a reduced col
 a pivot is the leading position of a vector of the span. This characterizes the pivot positions
 intrinsically and gives their consecutive degrees in each coordinate.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

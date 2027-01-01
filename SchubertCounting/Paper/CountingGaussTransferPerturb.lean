@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferBounds
-import SchubertCounting.SkewFields.Systems
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferBounds
+public import SchubertCounting.SkewFields.Systems
 
 /-!
 # Positive-valuation perturbations of a square
@@ -8,6 +10,8 @@ If every entry of an error matrix has positive value, multiplying a column
 by the identity plus that matrix preserves the least column value. This
 gives invertibility and a uniform lower bound on the inverse.
 -/
+
+@[expose] public section
 
 namespace Counting
 

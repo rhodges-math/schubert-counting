@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagRow
-import SchubertCounting.Paper.CountingPerturbCornerTau
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagRow
+public import SchubertCounting.Paper.CountingPerturbCornerTau
 
 /-! # Denominators of the prefix determinants
 
@@ -16,6 +18,8 @@ Then, with `W = U⁻¹` and `k_i = n - 1 - i`:
   (`det_prefix_mul_mem`): the presentation of the prefix fractions with denominators products of
   corner determinants.
 -/
+
+@[expose] public section
 
 namespace Counting
 

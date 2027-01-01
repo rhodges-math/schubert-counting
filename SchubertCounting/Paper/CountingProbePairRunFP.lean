@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairCodeBlocks
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeBlocks
 
 /-!
 # The computation of Theorem 6.12 runs in polynomial time, as a subroutine
@@ -10,6 +12,8 @@ computes the input `z` itself (Corollary 6.13, the verifier of Theorem 1.1) need
 * `probePairBlocksZ_FP`: **the computation runs in polynomial time on computed inputs**.
 * `probePairWidthZ_unary`: the word width `U` is a unary function of the caller's input.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

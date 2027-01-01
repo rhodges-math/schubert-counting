@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
-import SchubertCounting.GroupActions.Varieties.AffineMultiplication
-import SchubertCounting.GroupActions.Rosenlicht.TensorDomains
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProductCoordinates
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
+public import SchubertCounting.GroupActions.Varieties.AffineMultiplication
+public import SchubertCounting.GroupActions.Rosenlicht.TensorDomains
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProductCoordinates
 
 /-! # Multiplication isomorphisms for closed root subgroups
 
 The affine product of two disjoint closed root supports is their union subgroup.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped TensorProduct
@@ -21,13 +25,15 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (hR₁ : ReductiveGroups.IsPositiveRootClosed G.rootBase R₁)
   (hR₂ : ReductiveGroups.IsPositiveRootClosed G.rootBase R₂)
 
+/-- The tensor product of two closed root-subgroup coordinate algebras is a domain. -/
 private theorem rootProductDomain :
     IsDomain (G.rootSubsetAlgebra R₁ hR₁ ⊗[K] G.rootSubsetAlgebra R₂ hR₂) :=
   isDomain_tensorProduct
 
 attribute [local instance] rootProductDomain
 
-private theorem rootProductFiniteType :
+/-- The tensor product of two closed root-subgroup coordinate algebras is of finite type. -/
+theorem rootProductFiniteType :
     Algebra.FiniteType K (G.rootSubsetAlgebra R₁ hR₁ ⊗[K] G.rootSubsetAlgebra R₂ hR₂) :=
   Algebra.FiniteType.trans
     (inferInstance : Algebra.FiniteType K (G.rootSubsetAlgebra R₁ hR₁))

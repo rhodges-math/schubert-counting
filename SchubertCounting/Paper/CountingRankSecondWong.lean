@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondCentral
+module
+
+public import SchubertCounting.Paper.CountingRankSecondCentral
 
 /-!
 # The smallest maximizing source
@@ -23,6 +25,8 @@ ring with `M S ⊆ ∑_j Δ_j S` for every subspace `S`:
 * `chainSpan_le`: every source attaining the bound contains `chainSpan M Δ`;
 * `dDef_chainSpan`: without an improving product, `chainSpan M Δ` attains the bound.
 -/
+
+@[expose] public section
 
 namespace Counting
 

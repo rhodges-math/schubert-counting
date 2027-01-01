@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalRestrictionTransport
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalOverlap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalRestrictionTransport
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalOverlap
 
 /-!
 # Original quotient formulas on chart intersections
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalOverl
 Canonical free-sheaf comparisons identify restriction of each original local
 quotient with its affine base change on the determinant localization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

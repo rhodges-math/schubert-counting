@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
-import Mathlib.GroupTheory.Perm.List
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
+public import Mathlib.GroupTheory.Perm.List
 
 /-! # Counting cycles of a duplicate-free cycle list
 
@@ -7,6 +9,8 @@ Inserting a new head into a duplicate-free cycle joins its formerly fixed
 point to the cycle of the remaining list. The cycle count therefore drops
 by one for each element after the head, including the singleton case.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

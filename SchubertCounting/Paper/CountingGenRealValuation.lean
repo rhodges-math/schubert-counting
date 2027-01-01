@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGenRealField
-import SchubertCounting.Paper.CountingGenRealDet
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+module
+
+public import SchubertCounting.Paper.CountingGenRealField
+public import SchubertCounting.Paper.CountingGenRealDet
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 
 /-! # Proposition 5.31(ii): the valuation on `D` is the least entry valuation
 
@@ -16,6 +18,8 @@ of `Z_i` of valuation `γZ_i`. Give `𝒟(q, z)` and `K(𝐜, s)(q, z)` the Gaus
   `ν` (the claim in the proof of Proposition 5.31).
 * `generic_realization_valuation`: **Proposition 5.31(ii)**.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 
@@ -151,8 +155,8 @@ theorem splitTensor_entry (P : Polys (cycText k m Empty) GV) (p c : Fin (m + 1))
     ext α
     rw [entryPoly, entryPoly, entryPoly, AddMonoidAlgebra.coeff_ofCoeff,
       AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_ofCoeff, AddMonoidAlgebra.coeff_ofCoeff,
-      Finsupp.add_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
-      AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      add_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
+      AddMonoidAlgebra.coeff_add, add_apply]
     exact (textEntry_add k m p c _ _).symm
   | single α A =>
     rw [AddMonoidAlgebra.mapRingHom_single, OrderPrice.splitTensorPolynomial_single]

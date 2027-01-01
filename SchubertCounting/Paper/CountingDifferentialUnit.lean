@@ -1,5 +1,10 @@
-import Mathlib.LinearAlgebra.Determinant
-import SchubertCounting.Paper.CountingDifferentialInvert
+module
+
+public import Mathlib.LinearAlgebra.Determinant
+public import SchubertCounting.Paper.CountingDifferentialInvert
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # `R_g` is a unit
@@ -13,6 +18,8 @@ to `I_h` at the lower positions and the relative coefficients reduce to zero whe
 inequalities (2.46) make them positive in value, then the reduction of `R_g` is upper unitriangular
 in row-major order (`relEnd_sub_one_pow`), and `R_g` is a unit (`isUnit_relEnd`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -122,7 +129,7 @@ theorem relEnd_sub_one_pow {G : Matrix (Fin n) (Fin n) (Matrix (Fin h) (Fin h) A
   induction m generalizing p with
   | zero => omega
   | succ m ih =>
-    rw [pow_succ', Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply, Pi.sub_apply,
+    rw [pow_succ', mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self, Pi.sub_apply,
       relEnd_apply_of_later hG1 hG0 hρ1 hρ0 fun q hq => ih q (by omega), sub_self]
 
 /-- **`R_g` is unitriangular**, hence a unit, under the hypotheses of `relEnd_apply_of_later`. -/

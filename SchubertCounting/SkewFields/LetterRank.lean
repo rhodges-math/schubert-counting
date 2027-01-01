@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.DivisionPencil
-import SchubertCounting.SkewFields.Deletion
+module
+
+public import SchubertCounting.SkewFields.DivisionPencil
+public import SchubertCounting.SkewFields.Deletion
 
 /-! # The affine rank formula from free-letter coefficients
 
@@ -8,6 +10,8 @@ Deleting a final letter places each nonconstant coefficient image of that span i
 image of the evaluated pencil. This argument applies to ordinary group series and to
 word coefficients taken degree by degree in an outer Laurent series.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

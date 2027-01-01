@@ -1,8 +1,43 @@
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.Analysis.Normed.Field.Instances
-import Mathlib.Analysis.Normed.Group.Ultra
-import Mathlib.Analysis.Normed.Module.Completion
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.Analysis.Normed.Field.Instances
+public import Mathlib.Analysis.Normed.Group.Ultra
+public import Mathlib.Analysis.Normed.Module.Completion
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Analysis.Asymptotics.Prod
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.Section
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 /-!
 # The complete normed field of a real additive valuation
@@ -11,6 +46,8 @@ The exponential of the negative value gives an ultrametric absolute value.
 The usual field completion carries the same norm on constants, and the
 ultrametric inequality extends by density.
 -/
+
+@[expose] public section
 
 namespace Counting.RealHensel
 

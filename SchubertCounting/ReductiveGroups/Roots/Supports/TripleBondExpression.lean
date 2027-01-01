@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondShortInversion
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSummandBounds
-import SchubertCounting.ReductiveGroups.Roots.Inversions.RootExpressionAuxOccurrence
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanTripleBondShortInversion
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSummandBounds
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.RootExpressionAuxOccurrence
 
 /-!
 # Triple Bond Expression
 
 Admissible positive-root expressions of a non-`0/1`
 Boolean triple-bond inversion. Occurrences remain a multiset. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

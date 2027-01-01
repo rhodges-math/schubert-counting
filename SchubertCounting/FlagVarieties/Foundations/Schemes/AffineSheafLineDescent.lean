@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalProjective
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalProjective
 
 /-!
 # Descent from local sheaf trivializations to an affine quotient morphism
@@ -11,6 +13,8 @@ chosen affine chart. Refinement of arbitrary open trivializations to such a
 principal cover is `Schemes/AffineSheafLineRefinement.lean`; the affine-chart
 morphisms are glued in `Schemes/QuotientSheafProjectiveGluing.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ClosedGraphs
-import SchubertCounting.SchubertGeometry.FlagVariety.Gluing
-import SchubertCounting.GroupActions.Varieties.AtlasSeparated
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ClosedGraphs
+public import SchubertCounting.SchubertGeometry.FlagVariety.Gluing
+public import SchubertCounting.GroupActions.Varieties.AtlasSeparated
 
 /-! # Separatedness of the flag scheme
 
 Closed overlap graphs identify the diagonal locally on the translated affine atlas.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

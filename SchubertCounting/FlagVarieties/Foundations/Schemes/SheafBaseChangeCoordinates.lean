@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChangeScalar
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChangeScalar
 
 /-!
 # Geometric pullback of original coordinate module maps
@@ -7,6 +9,8 @@ The proof expands each original generator into scalar multiples of the
 original target generators, then applies sheaf pullback to that finite
 sum. The comparison is Mathlib's canonical labelled free-sheaf comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 

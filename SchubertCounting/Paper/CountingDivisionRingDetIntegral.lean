@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDivisionRingDetBlockOrder
-import SchubertCounting.Paper.CountingDivisionRingValuationResidue
-import SchubertCounting.Paper.CountingIndependenceMap
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingDetBlockOrder
+public import SchubertCounting.Paper.CountingDivisionRingValuationResidue
+public import SchubertCounting.Paper.CountingIndependenceMap
 
 /-! # Integral determinant order and invertible reduction -/
+
+@[expose] public section
 
 namespace Counting
 

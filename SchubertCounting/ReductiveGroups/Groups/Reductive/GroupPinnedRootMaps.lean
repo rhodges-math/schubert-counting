@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootParameters
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPinnedRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootQuotient
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaClosedImmersion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootParameters
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPinnedRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootQuotient
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaClosedImmersion
 
 /-! # Root parameters from a pinned Chevalley system
 
 Integration of root vectors and compatibility with the fixed rank-one maps
 use the original root spaces, independently of Bruhat multiplication.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

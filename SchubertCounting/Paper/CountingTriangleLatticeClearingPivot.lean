@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanRowPivots
-import SchubertCounting.Paper.CountingTriangleLatticeCovariance
+module
+
+public import SchubertCounting.Paper.CountingSpanRowPivots
+public import SchubertCounting.Paper.CountingTriangleLatticeCovariance
 
 /-! # Comparing intrinsic pivots with the bottom-up clearing pivots -/
+
+@[expose] public section
 
 namespace Counting
 

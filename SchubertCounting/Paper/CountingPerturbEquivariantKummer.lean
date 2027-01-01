@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantEval
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantEval
 
 /-! # The Kummer twists act as conjugation by the clock and the shift
 
@@ -11,6 +13,8 @@ parts cancel, so they act as conjugation by the constant clock `D` and shift `S`
 therefore equals the evaluation after simultaneous conjugation of the arguments
 (`Counting.twist_comp_evFrac`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

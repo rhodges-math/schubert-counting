@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.RightRank
+module
+
+public import SchubertCounting.SkewFields.RightRank
 
 /-! # Affine pencils over a coefficient division ring
 
@@ -6,6 +8,8 @@ A pencil with coefficients in a division ring acts on right column spaces. If it
 commute with embedded coefficients, the extended column space of any right subspace maps into
 the extension of the sum of its images under the coefficient matrices.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCompatibleBase
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCenterQuotientMaximality
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharRootSubalgebraContainment
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharGaSubgroupContainment
-import SchubertCounting.ReductiveGroups.Lie.Roots.PositiveRootHullSolvable
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCompatibleBase
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCenterQuotientMaximality
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharRootSubalgebraContainment
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharGaSubgroupContainment
+public import SchubertCounting.ReductiveGroups.Lie.Roots.PositiveRootHullSolvable
 
 /-!
 # Borel Positive Chamber
 
 The positive chamber determined by the original Borel, in the root
 system of the center quotient and then in the original characters. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -38,7 +42,7 @@ theorem exists_borel_centerQuotient_positiveHull
     let q := centerQuotientLieHom (K := K) (L := 𝔤)
     let H := (diagonalizableTangentImage π).map q
     let S := ((TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
     letI := finiteTypeAffineGroup_tangent_finite (K := K) (B := B)
     letI := ReductiveTorusRootSystem.tangent_centerQuotient_isKilling hB
     letI := ReductiveTorusRootSystem.coordinateCenterQuotient_isCartan I hI π hπ hker hB
@@ -52,7 +56,7 @@ theorem exists_borel_centerQuotient_positiveHull
   let q := centerQuotientLieHom (K := K) (L := 𝔤)
   let H := (diagonalizableTangentImage π).map q
   let S := ((TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).map q
   have hHS : H ≤ S := borel_centerQuotientTorus_le I J hJI π hπ hker
   obtain ⟨b, hb⟩ := BorelCompatibleBase.exists_centerQuotientBase I hI π hπ hker hB J hJ hJI
   have hcontain := CartanStableSubmodule.le_positiveRootHull H S hHS b
@@ -101,18 +105,20 @@ theorem exists_borel_character_positive_base
       b.IsPos (ReductiveCharacterRoots.characterCenterQuotientRootEquiv I hI π hπ hker hB α) ↔
         ∀ d : 𝔤, d ∈ affineGroupCharacterWeightSpace π α.val →
           d ∈ (TauCeti.derivationCompLieHom (B := K)
-            (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
+            (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
   let _ := finiteTypeAffineGroup_tangent_finite (K := K) (B := B)
   let _ := MaximalTorusLieCartan.maximalTorus_coordinateTangent_isCartan I hI π hπ hker hB
   let _ := ReductiveTorusRootSystem.tangent_centerQuotient_isKilling hB
   let _ := ReductiveTorusRootSystem.coordinateCenterQuotient_isCartan I hI π hπ hker hB
   let D := (TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range
   have hHD : diagonalizableTangentImage π ≤ D := by
     intro d hd
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro a ha
     obtain ⟨t, rfl⟩ := hd
+    simp only [LieHom.coe_toLinearMap, TauCeti.derivationCompLieHom_apply,
+      TauCeti.derivationComp_apply]
     change t (π a) = 0
     rw [(hker a).2 (hJI ha), map_zero]
   obtain ⟨b, _, hb⟩ := exists_borel_centerQuotient_positiveHull I J hJI hI hJ π hπ hker hB

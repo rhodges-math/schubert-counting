@@ -1,6 +1,8 @@
-import SchubertCounting.Permutations.Finitary.Basic
-import Mathlib.Data.PNat.Basic
-import Mathlib.Data.Finset.Lattice.Fold
+module
+
+public import SchubertCounting.Permutations.Finitary.Basic
+public import Mathlib.Data.PNat.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
 
 /-! # Support bounds on positive indices
 
@@ -18,6 +20,8 @@ import Mathlib.Data.Finset.Lattice.Fold
 Positions are positive natural numbers; ambient sizes and bounds are natural numbers.
 Forward stability is at least one, including for the identity permutation.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

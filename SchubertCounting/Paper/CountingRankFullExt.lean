@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankFullGen
+module
+
+public import SchubertCounting.Paper.CountingRankFullGen
 
 /-!
 # Extension of constants for the second pencil
@@ -8,6 +10,8 @@ the extension of constants of the pencil over `M` (`secondPencil_extend`); the e
 (`extendL_extendL`). The field `𝕜(Y)` embeds in `K(Y)` for `𝕜 ⊆ K` (`genExt`), sending the
 generic second matrices to the generic second matrices (`genExt_rankGenSecond`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

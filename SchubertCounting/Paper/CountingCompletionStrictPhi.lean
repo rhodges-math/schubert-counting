@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionStrictOre
-import SchubertCounting.Paper.CountingCompletionStrictTwist
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictOre
+public import SchubertCounting.Paper.CountingCompletionStrictTwist
 
 /-!
 # `φ_a(f) = π^d f` for homogeneous `f`
@@ -14,6 +16,8 @@ in `𝔻((π))` (`fracLaur`) gives `φ_a(f) = π^d f` (`eval_letterL_homog`). Su
 many coefficients of a Laurent polynomial with homogeneous coefficients of the right weights
 gives a preimage under `φ_a` (`exists_eval_letterL`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

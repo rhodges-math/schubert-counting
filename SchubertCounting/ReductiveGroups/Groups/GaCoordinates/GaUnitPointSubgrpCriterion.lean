@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Ga Unit Point Subgroup Criterion
 
 An additive one-parameter subgroup factors through a closed
 subgroup exactly when its point at parameter `1` belongs to that subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

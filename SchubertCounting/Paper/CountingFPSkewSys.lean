@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewBound
+module
+
+public import SchubertCounting.Paper.CountingFPSkewBound
 
 /-!
 # Codes of linear systems over `𝔻_K` and their bordered matrices
@@ -11,6 +13,8 @@ matrix of full canonical forms of the entries of `A₀ + ∑_ℓ A_ℓ [ℓ]`
 (`Counting.SkewFP.CanonOps.initS`) is computed entry by entry, and it represents the bordered
 matrix over `𝔻_K` with no pivots (`Counting.SkewFP.CanonOps.initS_rel`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # Independent anchor values and the anchor minor -/
+
+@[expose] public section
 
 namespace Counting
 

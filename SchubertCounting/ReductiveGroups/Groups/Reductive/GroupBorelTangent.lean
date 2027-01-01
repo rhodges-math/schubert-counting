@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupUnipotent
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentKernel
-import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugateSubgroupTangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupUnipotent
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentKernel
+public import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugateSubgroupTangent
 
 /-!
 # The torus and unipotent decomposition of a Borel tangent algebra
@@ -15,6 +17,8 @@ The proof decomposes the Borel tangent into its Cartan weight spaces.
 * `ReductiveGroups.ReductiveGroupData.borelTangent_eq_sup`: the vector-space sum.
 * `ReductiveGroups.ReductiveGroupData.torus_disjoint_unipotent`: disjoint summands.
 -/
+
+@[expose] public section
 
 noncomputable section
 

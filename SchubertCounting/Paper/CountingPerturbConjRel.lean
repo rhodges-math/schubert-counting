@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbConjDiag
-import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjDiag
+public import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
 
 /-! # The relative diagonal action: integrality and first variation
 
@@ -12,6 +14,8 @@ relative diagonal action `diagRel` on a chart:
   (`diag_invariant`);
 * **`linCoeff_diagRel`**: its first variation is `ξ_j + λ_{c_j} - λ_{p_j}`.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -68,9 +72,9 @@ theorem involvesDiag_mul {f g : MvPowerSeries (σ ⊕ τ) K}
   subst hmem
   rcases h with hf | hg
   · obtain ⟨d, hd⟩ := hf e₁ (left_ne_zero_of_mul hne)
-    exact ⟨d, by simp only [Finsupp.add_apply]; omega⟩
+    exact ⟨d, by simp only [add_apply]; omega⟩
   · obtain ⟨d, hd⟩ := hg e₂ (right_ne_zero_of_mul hne)
-    exact ⟨d, by simp only [Finsupp.add_apply]; omega⟩
+    exact ⟨d, by simp only [add_apply]; omega⟩
 
 /-- A multiplier variable involves a multiplier variable. -/
 theorem involvesDiag_X (d : τ) : InvolvesDiag (X (Sum.inr d) : MvPowerSeries (σ ⊕ τ) K) :=

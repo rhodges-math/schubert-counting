@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferIndependentAnchors
-import SchubertCounting.SkewFields.Systems
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferIndependentAnchors
+public import SchubertCounting.SkewFields.Systems
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # Identity tensor factors and independent anchors
@@ -9,6 +11,8 @@ Tensoring an incidence square with a nonempty identity factor preserves
 invertibility. An independent linear anchor sum attains the minimum of
 its summand values.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

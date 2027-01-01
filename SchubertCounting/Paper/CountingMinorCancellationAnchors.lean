@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMinorCancellationGraph
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationGraph
 
 /-! # The incidence equation and the anchor determinant in Example 5.1
 
@@ -15,6 +17,8 @@ import SchubertCounting.Paper.CountingMinorCancellationGraph
   `Δ_{43,41}/Δ = -1/(y_2y_3)` and `Δ_{43,42}/Δ = -(y_1+y_3)/(y_2y_3)`, with
   `Δ_{43,41} = -y_1y_2` and `Δ_{43,42} = -y_1y_2(y_1+y_3)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

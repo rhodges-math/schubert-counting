@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinGrade
-import SchubertCounting.Paper.CountingLatticeValue
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinGrade
+public import SchubertCounting.Paper.CountingLatticeValue
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-! # Realizing the Gauss order with independent constant variables -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -30,11 +34,11 @@ theorem coeff_gaussLayer (p : MvPolynomial σ (LaurentSeries k)) (a : ℤ) (m : 
   · rw [Finset.sum_eq_single_of_mem m hm]
     · rw [coeff_monomial, ite_eq_left rfl]
     · intro d _ hd
-      rw [coeff_monomial, ite_eq_right hd]
+      rw [coeff_monomial, ite_eq_right (Ne.symm hd)]
   · rw [notMem_support_iff.mp hm, HahnSeries.coeff_zero]
     refine Finset.sum_eq_zero fun d hd => ?_
     have hdm : d ≠ m := fun h => hm (h ▸ hd)
-    rw [coeff_monomial, ite_eq_right hdm]
+    rw [coeff_monomial, ite_eq_right (Ne.symm hdm)]
 
 private theorem genericGaussEval_monomial (m : σ →₀ ℕ) (c : LaurentSeries k) :
     genericGaussEval (monomial m c) =

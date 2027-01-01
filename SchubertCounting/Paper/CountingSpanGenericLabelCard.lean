@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanRealLabelFibre
-import SchubertCounting.Paper.CountingSpanValueRealization
-import SchubertCounting.Paper.CountingSpanGenericClosureResidue
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabelFibre
+public import SchubertCounting.Paper.CountingSpanValueRealization
+public import SchubertCounting.Paper.CountingSpanGenericClosureResidue
 
 /-! # Fibers of labels in the real-valued geometric generic chart -/
+
+@[expose] public section
 
 namespace Counting
 

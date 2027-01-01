@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueNormalizedLift
-import SchubertCounting.Paper.CountingResidueScalarRigidity
-import SchubertCounting.Paper.CountingResidueTorusPoints
+module
+
+public import SchubertCounting.Paper.CountingResidueNormalizedLift
+public import SchubertCounting.Paper.CountingResidueScalarRigidity
+public import SchubertCounting.Paper.CountingResidueTorusPoints
 
 /-! # First-order rigidity of normalized integral chart points -/
+
+@[expose] public section
 
 namespace Counting
 

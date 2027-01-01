@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingValuedChartUnique
-import SchubertCounting.Paper.CountingDeodharPrefixBruhat
-import SchubertCounting.Paper.CountingWordsCoxeter
-import SchubertCounting.BruhatIntervals.Words.Subword
+module
+
+public import SchubertCounting.Paper.CountingValuedChartUnique
+public import SchubertCounting.Paper.CountingDeodharPrefixBruhat
+public import SchubertCounting.Paper.CountingWordsCoxeter
+public import SchubertCounting.BruhatIntervals.Words.Subword
 
 /-! # Positional parameters for Deodhar products
 
@@ -11,6 +13,8 @@ parameter, which is ignored at a selected ascent. Every prefix of the positional
 corresponding prefix of the Deodhar product that consumes the parameters in order
 (`positionProd_take_eq`, `deodharProd_take_eq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

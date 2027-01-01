@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.MNSeriesMul
-import Mathlib.Algebra.Algebra.Defs
+module
+
+public import SchubertCounting.SkewFields.MNSeriesMul
+public import Mathlib.Algebra.Algebra.Defs
 
 /-! # Malcev–Neumann series: the division ring
 
@@ -14,6 +16,8 @@ Let `G` be a group with a two-sided invariant total order.
 
 The least element of the support, `SkewFields.MNSeries.order`, carries the first term of the series.
 -/
+
+@[expose] public section
 
 noncomputable section
 

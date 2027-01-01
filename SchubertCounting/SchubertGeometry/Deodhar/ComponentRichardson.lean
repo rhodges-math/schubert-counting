@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.SchubertGeometry.Cells.ClosureStability
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.SchubertGeometry.Cells.ClosureStability
 
 /-! # Intrinsic components inside Richardson strata
 
 The final opposite-cell condition and the ambient ordinary cell place an intrinsic component
 inside its open Richardson stratum. The reduced induced structures give a regular immersion.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology ReductiveGroups SchubertGeometry GroupActions
 namespace SchubertGeometry
@@ -45,7 +49,9 @@ private theorem richardson_points (x : (deodharComponent G expression hred).poin
   exact ⟨(cell_range_cast G (congrArg (simpleWeylWord G.rootBase)
     (show word.take word.length = word from List.take_length))).subset hord, hop⟩
 
-private theorem richardson_range :
+/-- An intrinsic component lies in the open Richardson stratum of the full subexpression
+product and the product of the word. -/
+theorem richardson_range :
     Set.range (deodharInclusion G expression hred).left ⊆
       Set.range (richardsonCellInclusion G
         (expression.prefixProd (weylCoxeterSystem G.rootBase) word.length)

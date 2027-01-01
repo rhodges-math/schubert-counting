@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetProduct
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProducts
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetProduct
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProducts
 
 /-!
 # Multiplication coordinates for root-support subgroups
@@ -8,6 +10,8 @@ Disjoint closed positive-root supports give an isomorphism from the coordinate
 algebra of their union to the tensor product of the two subgroup coordinate algebras.
 The isomorphism is the pullback of the restricted group multiplication.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

@@ -1,10 +1,11 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Representatives
-import SchubertCounting.SchubertGeometry.Cells.Stability
-import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
-import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupWeylQuotient
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelNormalizer
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.Representatives
+public import SchubertCounting.SchubertGeometry.Cells.Stability
+public import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
+public import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupWeylQuotient
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelNormalizer
 
 /-! # Signed prefix flags
 
@@ -15,6 +16,8 @@ The proof compares the normalizer classes of the chosen signed simple factors.
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2.
 -/
+
+@[expose] public section
 
 open BruhatIntervals ReductiveGroups SchubertGeometry
 namespace SchubertGeometry

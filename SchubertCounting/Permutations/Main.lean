@@ -1,53 +1,57 @@
-import SchubertCounting.Permutations.Classes.CycleWord
-import SchubertCounting.Permutations.Classes.DescentDiamonds
-import SchubertCounting.Permutations.Classes.FiniteWords
-import SchubertCounting.Permutations.Classes.Intervals.WordCuts
-import SchubertCounting.Permutations.Classes.LexWord
-import SchubertCounting.Permutations.Classes.ReducedWords
-import SchubertCounting.Permutations.Classes.SortingEvaluation
-import SchubertCounting.Permutations.Classes.WordExchange
-import SchubertCounting.Permutations.Classes.WordInversions
-import SchubertCounting.Permutations.Classes.WordRoots
-import SchubertCounting.Permutations.Finitary.Basic
-import SchubertCounting.Permutations.Finitary.Bounds
-import SchubertCounting.Permutations.Finitary.Finite
-import SchubertCounting.Permutations.Finitary.LengthBounds
-import SchubertCounting.Permutations.Finitary.Longest
-import SchubertCounting.Permutations.Finitary.Relative
-import SchubertCounting.Permutations.Statistics.AdjacentLength
-import SchubertCounting.Permutations.Statistics.ColumnIdentity
-import SchubertCounting.Permutations.Statistics.CycleListCount
-import SchubertCounting.Permutations.Statistics.Descents
-import SchubertCounting.Permutations.Statistics.ExchangeLength
-import SchubertCounting.Permutations.Statistics.ExchangeLengthPairs
-import SchubertCounting.Permutations.Statistics.Inversions
-import SchubertCounting.Permutations.Statistics.Records
-import SchubertCounting.Permutations.Statistics.SuffixAscent
-import SchubertCounting.Permutations.Statistics.SuffixExchange
-import SchubertCounting.Permutations.Statistics.SuffixPivot
-import SchubertCounting.Permutations.Statistics.SuffixRecords
-import SchubertCounting.Permutations.Statistics.TranspositionCycles
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesJoin
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
-import SchubertCounting.Permutations.Statistics.TranspositionPrefixes
-import SchubertCounting.Permutations.Statistics.TwoCoverWeights
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsArithmetic
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCommuting
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamond
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamondBack
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDisjoint
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsFactors
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsForward
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReflections
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReverse
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsTriple
+module
+
+public import SchubertCounting.Permutations.Classes.CycleWord
+public import SchubertCounting.Permutations.Classes.DescentDiamonds
+public import SchubertCounting.Permutations.Classes.FiniteWords
+public import SchubertCounting.Permutations.Classes.Intervals.WordCuts
+public import SchubertCounting.Permutations.Classes.LexWord
+public import SchubertCounting.Permutations.Classes.ReducedWords
+public import SchubertCounting.Permutations.Classes.SortingEvaluation
+public import SchubertCounting.Permutations.Classes.WordExchange
+public import SchubertCounting.Permutations.Classes.WordInversions
+public import SchubertCounting.Permutations.Classes.WordRoots
+public import SchubertCounting.Permutations.Finitary.Basic
+public import SchubertCounting.Permutations.Finitary.Bounds
+public import SchubertCounting.Permutations.Finitary.Finite
+public import SchubertCounting.Permutations.Finitary.LengthBounds
+public import SchubertCounting.Permutations.Finitary.Longest
+public import SchubertCounting.Permutations.Finitary.Relative
+public import SchubertCounting.Permutations.Statistics.AdjacentLength
+public import SchubertCounting.Permutations.Statistics.ColumnIdentity
+public import SchubertCounting.Permutations.Statistics.CycleListCount
+public import SchubertCounting.Permutations.Statistics.Descents
+public import SchubertCounting.Permutations.Statistics.ExchangeLength
+public import SchubertCounting.Permutations.Statistics.ExchangeLengthPairs
+public import SchubertCounting.Permutations.Statistics.Inversions
+public import SchubertCounting.Permutations.Statistics.Records
+public import SchubertCounting.Permutations.Statistics.SuffixAscent
+public import SchubertCounting.Permutations.Statistics.SuffixExchange
+public import SchubertCounting.Permutations.Statistics.SuffixPivot
+public import SchubertCounting.Permutations.Statistics.SuffixRecords
+public import SchubertCounting.Permutations.Statistics.TranspositionCycles
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesJoin
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
+public import SchubertCounting.Permutations.Statistics.TranspositionPrefixes
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeights
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsArithmetic
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCommuting
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamond
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDiamondBack
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsDisjoint
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsFactors
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsForward
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReflections
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReverse
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsSums
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsTriple
 
 /-! # Finitary permutations
 
 Permutations of the natural numbers with finite support, and their statistics.
 -/
+
+@[expose] public section

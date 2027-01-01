@@ -1,10 +1,14 @@
-import SchubertCounting.RelativizedClasses.Metric
+module
+
+public import SchubertCounting.RelativizedClasses.Metric
 
 /-! # Composition of metric reductions
 
 The composite makes the second query on the first query. Its postprocessor first recovers the
 intermediate answer and then applies the first reduction's postprocessor.
 -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

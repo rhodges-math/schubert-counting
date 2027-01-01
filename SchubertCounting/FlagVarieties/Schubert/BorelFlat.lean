@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.MvPolynomial.Basic
-import SchubertCounting.FlagVarieties.LineBundle.Model
+module
+
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.MvPolynomial.Basic
+public import SchubertCounting.FlagVarieties.LineBundle.Model
 
 /-! # Flatness of the Borel coordinate ring over the coefficient ring -/
+
+@[expose] public section
 
 noncomputable section
 

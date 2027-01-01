@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertIntersections.PluckerMinorVanishing
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
-import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerMinorVanishing
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
 
 /-! # The coefficient of a transverse Plücker minor
 
 The initial-column minor is linear in the added transverse entry. Its coefficient
 is a principal minor of a lower unitriangular matrix and hence equals one.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

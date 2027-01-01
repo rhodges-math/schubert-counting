@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionLeftClear
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionLeftClear
 
 /-!
 # Isolating the bottom pivot by upper Borel operations
@@ -7,6 +9,8 @@ For an invertible matrix, the bottom row and the chosen pivot column can
 be reduced to a single common nonzero entry.  This is the inductive
 Bruhat elimination step before deleting that row and column.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

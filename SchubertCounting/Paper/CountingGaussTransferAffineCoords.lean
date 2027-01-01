@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import SchubertCounting.Paper.CountingGaussTransferMin
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import SchubertCounting.Paper.CountingGaussTransferMin
+public import SchubertCounting.Paper.CountingSpanValue
 
 /-!
 # A common auxiliary cost for many central coordinates
@@ -9,6 +11,8 @@ All increment coordinates in the split cyclic calculation receive the same
 varying cost. The Gauss value of any rational entry is a difference of finite
 affine minima, using the combined increment degree as the slope.
 -/
+
+@[expose] public section
 
 namespace Counting
 

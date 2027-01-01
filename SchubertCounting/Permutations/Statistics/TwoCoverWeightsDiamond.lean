@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # The second path across a three-position interval
 
@@ -6,6 +8,8 @@ Starting with the middle factorization, comparison of the other two endpoint
 values selects the common-left or common-right factorization. Gap-free ascents
 verify both alternative steps, including every intervening position.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

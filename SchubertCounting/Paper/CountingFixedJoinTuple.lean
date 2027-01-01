@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinSchurOrder
-import SchubertCounting.Paper.CountingFixedJoinMatrix
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSchurOrder
+public import SchubertCounting.Paper.CountingFixedJoinMatrix
 
 /-! # Fullness at every constant upper join -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

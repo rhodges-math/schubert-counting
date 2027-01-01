@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransverseBoundary
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
-import SchubertCounting.FlagVarieties.Flag.Proper
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseBoundary
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+public import SchubertCounting.FlagVarieties.Flag.Proper
 
 /-! # Translated Schubert intersections as proper closed subschemes -/
+
+@[expose] public section
 
 namespace Counting
 

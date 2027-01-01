@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeCovariance
-import SchubertCounting.Paper.CountingTriangleLatticeTrace
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeCovariance
+public import SchubertCounting.Paper.CountingTriangleLatticeTrace
 
 /-! # The exchange tensor from a flag's omission increments -/
+
+@[expose] public section
 
 namespace Counting
 

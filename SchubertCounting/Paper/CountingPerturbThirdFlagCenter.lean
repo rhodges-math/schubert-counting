@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagObsRel
-import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
-import SchubertCounting.Paper.CountingThirdFlagFactor
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagObsRel
+public import SchubertCounting.Paper.CountingPerturbThirdFlagZeta
+public import SchubertCounting.Paper.CountingThirdFlagFactor
 
 /-! # Observed blocks at the center
 
@@ -12,6 +14,8 @@ for every observation whose scalar pivot square is invertible, and the quotients
 reading the parameters of a chart have relative blocks with integral Taylor coefficients
 (`obsRatio_rel_mem`): the products and inverses reading the parameters give the result for `ζ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairBlocksFirst
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksFirst
 
 /-! # Lemma 8.29
 
@@ -14,6 +16,8 @@ Proposition 7.40 used in Proposition 7.48). `scalar_blocks_pair` is the comparis
 with `(S_X, S_Y)`, and `scalar_blocks_uni` the lemma at the tuples of Construction 7.36 with the
 inputs of (8.27).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

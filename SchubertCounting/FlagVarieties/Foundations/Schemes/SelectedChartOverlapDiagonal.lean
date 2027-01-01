@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
-import Mathlib.AlgebraicGeometry.OpenImmersion
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
+public import Mathlib.AlgebraicGeometry.OpenImmersion
 
 /-!
 # The overlap inclusions and diagonal identities
@@ -9,6 +11,8 @@ overlap the selected coordinates are already a quotient basis, so the
 determinant is a unit and the inclusion is an isomorphism. The
 overlap transition is the identity there, as required by scheme gluing.
 -/
+
+@[expose] public section
 
 noncomputable section
 

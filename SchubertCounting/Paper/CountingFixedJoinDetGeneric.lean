@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinDetTransfer
-import SchubertCounting.Paper.CountingLetterRankTwoGroup
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetTransfer
+public import SchubertCounting.Paper.CountingLetterRankTwoGroup
 
 /-! # Comparing the active split model with the intrinsic two-group determinant -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

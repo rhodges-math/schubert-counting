@@ -1,7 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepReflections
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepReflections
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylConjugation
 
 /-! # Multiplication laws for Weyl representatives -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

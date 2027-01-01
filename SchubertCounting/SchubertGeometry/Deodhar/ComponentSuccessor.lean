@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.WordCharts
-import SchubertCounting.SchubertGeometry.Deodhar.StepIsomorphisms
-import SchubertCounting.GroupActions.Varieties.PullbackImages
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.WordCharts
+public import SchubertCounting.SchubertGeometry.Deodhar.StepIsomorphisms
+public import SchubertCounting.GroupActions.Varieties.PullbackImages
 
 /-! # Extension of component charts
 
 Cartesian word-cell coordinates extend a parameter chart by one simple reflection.
 -/
+
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open GroupActions GroupActions.Variety
 namespace SchubertGeometry.Deodhar

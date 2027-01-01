@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPRoundCyclic
+module
+
+public import SchubertCounting.Paper.CountingFPRoundCyclic
 
 /-!
 # Rank-preserving scalar choices
@@ -7,6 +9,8 @@ A coefficient of either substitution can be chosen from the trial scalars withou
 the required rank. The cyclic coefficient expansion and the ordinary matrix-unit expansion
 are both linear families.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 
@@ -66,7 +70,9 @@ section Cyclic
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {e m : ℕ}
   (σ : L ≃ₐ[K] L) (b : Module.Basis (Fin (m + 1)) K L)
 
-private noncomputable def roundCycDir (j : Fin (e * ((m + 1) * (m + 1)))) (f : Fin e) :
+/-- The basis matrix of the cyclic coefficient family for slot `j` at factor `f`: the cyclic matrix
+of a basis vector at the slot's factor, and zero elsewhere. -/
+noncomputable def roundCycDir (j : Fin (e * ((m + 1) * (m + 1)))) (f : Fin e) :
     Matrix (Fin (m + 1)) (Fin (m + 1)) L :=
   let p := (roundSlotEquiv e (m + 1)).symm j
   if f = p.1 then cycV1 σ (Pi.single p.2.1 (b p.2.2)) else 0

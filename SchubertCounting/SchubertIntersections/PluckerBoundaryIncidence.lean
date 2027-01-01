@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilPolynomial
-import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
-import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilPolynomial
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
+public import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
 
 /-! # Incidence coordinates in a boundary Schubert neighborhood
 
@@ -9,6 +11,8 @@ balanced boundary incidence by one normal coordinate. At normal coordinate zero
 the map is the original balanced incidence map. The cleared pencil equation is
 the normal coordinate times one upper character plus the pencil parameter times the other.
 -/
+
+@[expose] public section
 
 noncomputable section
 

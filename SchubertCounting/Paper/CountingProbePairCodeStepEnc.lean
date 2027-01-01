@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeStep
-import SchubertCounting.Paper.CountingProbePairCodeSolveEnc
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeStep
+public import SchubertCounting.Paper.CountingProbePairCodeSolveEnc
 
 /-!
 # One iteration on codes computes the iteration on windows
@@ -12,6 +14,8 @@ A state `(d, W)` of the iteration is coded as `word U d ++ coeffWindowCode W`
 * `tblNormS_enc`: the normalization.
 * `tblIterS_enc`: **the coded iteration is the code of `tblIter`.**
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

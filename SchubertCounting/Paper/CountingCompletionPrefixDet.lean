@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionGenSelect
-import SchubertCounting.Paper.CountingRankOrdProd
-import SchubertCounting.Paper.CountingRankOrdExist
+module
+
+public import SchubertCounting.Paper.CountingCompletionGenSelect
+public import SchubertCounting.Paper.CountingRankOrdProd
+public import SchubertCounting.Paper.CountingRankOrdExist
 
 /-!
 # Prefix determinants
@@ -15,6 +17,8 @@ between `-ℓPM` and `ℓPM`.
   the bounds are kept by sums (`SuppIn.add`, `suppIn_sum`) and add under products (`SuppIn.mul`,
   `suppIn_prod`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingMembershipVerifier
-import SchubertCounting.Paper.CountingMembershipLabel
-import SchubertCounting.Paper.CountingGenericCountLength
-import SchubertCounting.Encodings.PermutationCodeValidation
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
-import SchubertCounting.Paper.CountingDifferentialInvert
+module
+
+public import SchubertCounting.Paper.CountingMembershipVerifier
+public import SchubertCounting.Paper.CountingMembershipLabel
+public import SchubertCounting.Paper.CountingGenericCountLength
+public import SchubertCounting.Encodings.PermutationCodeValidation
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+public import SchubertCounting.Paper.CountingDifferentialInvert
 
 /-!
 # The triple read from a valid input (§6.4)
@@ -13,6 +15,8 @@ For a valid input `x` the verifier's quantities are those of the triple `(u, v; 
 (`invCount_eq_length`), and the prefix counts give the rank criterion of Bruhat order
 (`bruhatTest_iff`, [BB05, Theorem 2.1.5], `BruhatIntervals.TypeA.permutation_bruhat_iff_ranks`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Encodings.PermutationCode
-import SchubertCounting.SchubertHardness.InputWordData
-import SchubertCounting.SchubertIntersections.Coefficient
+module
+
+public import SchubertCounting.Encodings.PermutationCode
+public import SchubertCounting.SchubertHardness.InputWordData
+public import SchubertCounting.SchubertIntersections.Coefficient
 
 /-! # Schubert counting on the prescribed binary input -/
+
+@[expose] public section
 
 noncomputable section
 

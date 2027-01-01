@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCornerBlock
+module
+
+public import SchubertCounting.Paper.CountingPerturbCornerBlock
 
 /-! # The rows of `U⁻¹`
 
@@ -13,6 +15,8 @@ a right inverse of the bottom left corner of `g` of size `k`,
 This is the source of the denominators of the prefix fractions: the entries of `U⁻¹` are
 polynomials in the entries of `g` divided by corner determinants.
 -/
+
+@[expose] public section
 
 namespace Counting
 

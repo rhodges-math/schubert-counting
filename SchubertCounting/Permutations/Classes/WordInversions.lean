@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Classes.WordRoots
+module
+
+public import SchubertCounting.Permutations.Classes.WordRoots
 
 /-! # Adjacent value swaps and inversion pairs
 
@@ -7,6 +9,8 @@ import SchubertCounting.Permutations.Classes.WordRoots
 Left multiplication by a simple transposition inserts exactly one inversion pair
 when its inverse-position root is positive.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

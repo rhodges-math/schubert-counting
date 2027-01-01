@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbOrderedSeparate
-import SchubertCounting.Paper.CountingPerturbOrderedThm
+module
+
+public import SchubertCounting.Paper.CountingPerturbOrderedSeparate
+public import SchubertCounting.Paper.CountingPerturbOrderedThm
 
 /-! # The charts under ring maps and the conjugating substitution
 
@@ -11,6 +13,8 @@ The conjugating substitution is linear in the variations with constant coefficie
 * `conjSubst B Bi`: the linear substitution `ξ ↦ ξ`, `η_k ↦ B η_k B⁻¹` of the chart variables
   (`B`, `Bi` constant matrices), `hasSubst_conjSubst`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

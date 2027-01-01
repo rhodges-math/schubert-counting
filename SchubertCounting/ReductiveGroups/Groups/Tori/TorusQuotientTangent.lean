@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCoordinateMap
-import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentImageIsomorphism
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCoordinateMap
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentImageIsomorphism
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+import all TauCeti.Algebra.AlgebraicGroup.Torus.Basic
 
 /-!
 # Torus Quotient Tangent
 
 Split coordinates of a fixed torus quotient preserve its tangent
 image in the ambient affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -27,20 +32,20 @@ theorem exists_torusCoordinateMap_tangentImage
       (∀ b : B, π b = 0 ↔ b ∈ I.toIdeal) ∧
       diagonalizableTangentImage π =
         (TauCeti.derivationCompLieHom (B := K)
-          (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
+          (CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
   obtain ⟨n, ⟨e⟩⟩ := torus_split_of_isAlgClosed
     (TauCeti.FiniteTypeCommHopfAlgCat.quotient B I) hI
   let eb := (forget₂ (TauCeti.FiniteTypeCommHopfAlgCat.{u, u} K)
     (CommHopfAlgCat.{u} K)).mapIso e
   let f := CommHopfAlgCat.ofIso eb.symm
-  let q := (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom
+  let q := (CommHopfAlgCat.mkQuotient B.obj I).hom
   refine ⟨n, f.toBialgHom.comp q, ?_, ?_, ?_⟩
-  · exact f.surjective.comp (TauCeti.CommHopfAlgCat.mkQuotient_surjective B.obj I)
+  · exact f.surjective.comp (CommHopfAlgCat.mkQuotient_surjective B.obj I)
   · intro b
     change f (q b) = 0 ↔ b ∈ I.toIdeal
     have hz : f (q b) = 0 ↔ q b = 0 :=
       ⟨fun h => f.injective (h.trans (map_zero f).symm), fun h => h ▸ map_zero f⟩
-    exact hz.trans (TauCeti.CommHopfAlgCat.mkQuotient_eq_zero_iff B.obj I b)
+    exact hz.trans (CommHopfAlgCat.mkQuotient_eq_zero_iff B.obj I b)
   · exact tangentImage_comp_bialgEquiv q f
 
 /-- The same statement for a fixed maximal torus. -/
@@ -53,7 +58,7 @@ theorem TorusQuotientTangent.exists_tangentImage
       (∀ b : B, π b = 0 ↔ b ∈ I.toIdeal) ∧
       diagonalizableTangentImage π =
         (TauCeti.derivationCompLieHom (B := K)
-          (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
+          (CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
   apply exists_torusCoordinateMap_tangentImage B I
   exact ((TauCeti.HopfIdeal.isMaximalTorus_iff K B.obj I).mp hI).1
 

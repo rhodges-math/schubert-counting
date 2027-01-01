@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Products
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterPrefixes
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Products
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterPrefixes
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
 
 /-! # Products of truncated subexpressions
 
 Truncation retains each signed factor and selected root coordinate up to its endpoint.
 The regular flag morphisms therefore commute with the parameter projection to a prefix.
 -/
+
+@[expose] public section
 
 open CategoryTheory BruhatIntervals ReductiveGroups GroupActions GroupActions.Variety
 open SchubertGeometry

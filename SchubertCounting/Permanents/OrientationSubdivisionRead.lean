@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.OrientationSubdivisionWire
-import SchubertCounting.Permanents.OrientationEdgeRead
+module
+
+public import SchubertCounting.Permanents.OrientationSubdivisionWire
+public import SchubertCounting.Permanents.OrientationEdgeRead
 
 /-! # Polynomial-time reads from the bipartite subdivision -/
+
+@[expose] public section
 
 namespace Permanents
 

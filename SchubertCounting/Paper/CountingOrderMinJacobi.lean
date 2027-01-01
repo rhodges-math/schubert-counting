@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankTwoOrder
-import SchubertCounting.Paper.CountingDetOrderBlocks
-import SchubertCounting.Paper.CountingFixedJoinScalarExactProfile
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTwoOrder
+public import SchubertCounting.Paper.CountingDetOrderBlocks
+public import SchubertCounting.Paper.CountingFixedJoinScalarExactProfile
 
 /-!
 # Deleting one block row and one block column
@@ -19,6 +21,8 @@ If the initial matrix of `f` at its minimum entry order `d` is invertible, the c
 * `detOrder_of_exactProfile`: a block with invertible initial matrix at order `d` has
   determinant order `n d`.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

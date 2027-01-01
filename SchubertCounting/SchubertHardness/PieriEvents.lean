@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.AllocationMatrix
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.Permanents.AllocationMatrix
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Tactic
 
 /-! # Events for the single-cycle Pieri construction
 
 The marked job positions carry consecutive triples of values, with a final marked value after
 them. Site dummies and tail triples receive all remaining values in their increasing order.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondSpan
+module
+
+public import SchubertCounting.Paper.CountingRankSecondSpan
 
 /-!
 # Descent of the smallest maximizing subspace
@@ -17,6 +19,8 @@ Every maximizing subspace over `𝔻` contains it by extension and the rank test
   `v = ∑_j b_j d_j` through the conjugates of `v`);
 * `descend`: **the smallest maximizing subspace over `𝔻_K` descends to `𝔻`.**
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -133,7 +137,7 @@ theorem exists_galInv [FiniteDimensional k K] [IsGalois k K] {m : ℕ}
   let e : (K ≃ₐ[k] K) ≃ Fin m := Fintype.equivOfCardEq hcard
   let A : Matrix (Fin m) (Fin m) K := fun i j => (e.symm i) (b j)
   have hA : IsUnit A := by
-    rw [← Matrix.linearIndependent_rows_iff_isUnit]
+    rw [← linearIndependent_row_iff_isUnit]
     exact (gal_rows_indep b).comp e.symm e.symm.injective
   have hinv : A⁻¹ * A = 1 := Matrix.nonsing_inv_mul A ((Matrix.isUnit_iff_isUnit_det A).mp hA)
   refine ⟨fun j τ => A⁻¹ j (e τ), Finset.univ, fun j l => ?_⟩

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSpanLexFibreBound
-import SchubertCounting.Paper.CountingSpanLexFibreTransfer
-import SchubertCounting.Paper.CountingSpanFormulaReal
-import Mathlib.Algebra.Order.Group.Equiv
+module
+
+public import SchubertCounting.Paper.CountingSpanLexFibreBound
+public import SchubertCounting.Paper.CountingSpanLexFibreTransfer
+public import SchubertCounting.Paper.CountingSpanFormulaReal
+public import Mathlib.Algebra.Order.Group.Equiv
 
 /-! # Every lexicographic label fiber attains its determinant bound -/
+
+@[expose] public section
 
 namespace Counting
 

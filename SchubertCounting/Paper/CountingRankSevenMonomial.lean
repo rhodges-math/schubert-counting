@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceRealize
+module
+
+public import SchubertCounting.Paper.CountingIncidenceRealize
 
 /-!
 # Shear products conjugated by diagonal matrices
@@ -13,6 +15,8 @@ roots of each chart form a forest, and `μ` is given by the potentials of that f
 * `prod_shear_eq_foldr`: a shear product is computed by successive row additions.
 * `paramMatrix_eq_conj`: the entries of `M(q)` in terms of the two products at parameter one.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

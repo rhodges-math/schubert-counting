@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedDehomogenize
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.Paper.CountingFoldedDehomogenize
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-! # The fixed affine tuple for the coefficient division algebra -/
+
+@[expose] public section
 
 namespace Counting
 

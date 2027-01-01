@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
-import SchubertCounting.Paper.CountingFixedJoinScalarCentralGeneric
-import SchubertCounting.Paper.CountingRankSecondTens
-import SchubertCounting.Paper.CountingRankSecondCentral
+module
+
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+public import SchubertCounting.Paper.CountingFixedJoinScalarCentralGeneric
+public import SchubertCounting.Paper.CountingRankSecondTens
+public import SchubertCounting.Paper.CountingRankSecondCentral
 
 /-! # Generic evaluation at size `H`
 
@@ -17,6 +19,8 @@ evaluation at size `H` is `L(X)` over `E(X)` (`Frac E ν`, `ν = Fin l × Fin H 
   ring `E₁ ⊇ E` (the text's `𝔅_{K_1}`) gives `rank L(X) ≤ (a - b₀) H`.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open CentralMultivar Matrix Module SkewFields FixedJoin
@@ -27,7 +31,8 @@ variable {E : Type*} [DivisionRing E] {ν : Type*}
 
 section Translate
 
-private theorem sqConst_mem_center (c : E) (hc : c ∈ Subring.center E) :
+/-- A constant polynomial with a central coefficient is central in the polynomial ring. -/
+theorem sqConst_mem_center (c : E) (hc : c ∈ Subring.center E) :
     (AddMonoidAlgebra.single 0 c : Polys E ν) ∈ Subring.center (Polys E ν) := by
   rw [Subring.mem_center_iff]
   intro g
@@ -38,7 +43,8 @@ private theorem sqConst_mem_center (c : E) (hc : c ∈ Subring.center E) :
     rw [AddMonoidAlgebra.single_mul_single, AddMonoidAlgebra.single_mul_single, add_zero,
       zero_add, Subring.mem_center_iff.mp hc d]
 
-private theorem sqVar_mem_center (v : ν) :
+/-- Each variable `X_v` is central in the polynomial ring. -/
+theorem sqVar_mem_center (v : ν) :
     (AddMonoidAlgebra.single (Finsupp.single v 1) 1 : Polys E ν) ∈
       Subring.center (Polys E ν) := by
   rw [Subring.mem_center_iff]
@@ -51,18 +57,20 @@ private theorem sqVar_mem_center (v : ν) :
       add_comm]
 
 /-- The central element `X_v + c_v` of the polynomial ring. -/
-private def sqShiftVar (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) (v : ν) :
+def sqShiftVar (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) (v : ν) :
     Subring.center (Polys E ν) :=
   ⟨AddMonoidAlgebra.single (Finsupp.single v 1) 1 + AddMonoidAlgebra.single 0 (c v),
     add_mem (sqVar_mem_center v) (sqConst_mem_center _ (hc v))⟩
 
-private def sqShiftMonomial (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) :
+/-- The monoid map sending the monomial `X^e` to the central product `∏_v (X_v + c_v)^{e_v}`. -/
+def sqShiftMonomial (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) :
     Multiplicative (ν →₀ ℕ) →* Subring.center (Polys E ν) where
   toFun e := (Multiplicative.toAdd e).prod fun v k => sqShiftVar c hc v ^ k
   map_one' := Finsupp.prod_zero_index
   map_mul' _ _ := Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)
 
-private theorem sqShift_commute (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) (x : E)
+/-- Constants commute with the translated monomials. -/
+theorem sqShift_commute (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) (x : E)
     (e : Multiplicative (ν →₀ ℕ)) :
     Commute (AddMonoidAlgebra.singleZeroRingHom x : Polys E ν)
       (((Subring.center (Polys E ν)).subtype.toMonoidHom.comp (sqShiftMonomial c hc)) e) :=
@@ -119,7 +127,8 @@ private theorem sqTranslate_inverse (c : ν → E) (hc : ∀ v, c v ∈ Subring.
       rw [add_assoc, ← AddMonoidAlgebra.single_add, neg_add_cancel, AddMonoidAlgebra.single_zero,
         add_zero]
 
-private theorem sqTranslatePoly_injective (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) :
+/-- The translation `X_v ↦ X_v + c_v` of the central polynomial ring is injective. -/
+theorem sqTranslatePoly_injective (c : ν → E) (hc : ∀ v, c v ∈ Subring.center E) :
     Function.Injective (sqTranslatePoly c hc) := fun p q h => by
   have := congrArg (sqTranslatePoly (fun v => -c v) (sqNeg_center c hc)) h
   rw [← RingHom.comp_apply, ← RingHom.comp_apply, sqTranslate_inverse] at this

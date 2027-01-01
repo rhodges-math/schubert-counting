@@ -1,8 +1,63 @@
-import SchubertCounting.Paper.CountingLatticeProblem
-import SchubertCounting.SkewFields.RightRank
-import Mathlib.RingTheory.LaurentSeries
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import SchubertCounting.Paper.CountingLatticeProblem
+public import SchubertCounting.SkewFields.RightRank
+public import Mathlib.RingTheory.LaurentSeries
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.LinearAlgebra.Matrix.Rank
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Group.Subgroup
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Hom.Units
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Connected
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
+public import Mathlib.RingTheory.PowerSeries.Trunc
+public import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.MoveAdd
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.CompleteSeparated
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Finite matrix evaluations (statement)
@@ -26,6 +81,8 @@ every one of the costs,
 * the order of the ordinary determinant of each evaluated square of determinant order `d` is
   `ℓ d`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

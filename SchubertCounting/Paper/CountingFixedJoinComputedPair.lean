@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedTupleProgram
-import SchubertCounting.Paper.CountingFixedJoinProductTableCode
-import SchubertCounting.Paper.CountingOrderDigitBinaryTable
+module
+
+public import SchubertCounting.Paper.CountingFoldedTupleProgram
+public import SchubertCounting.Paper.CountingFixedJoinProductTableCode
+public import SchubertCounting.Paper.CountingOrderDigitBinaryTable
 
 /-! # The computed fixed tuples shared by the scalar and determinant engines -/
+
+@[expose] public section
 
 namespace Counting
 

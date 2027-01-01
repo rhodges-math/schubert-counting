@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanInsertionWords
-import SchubertCounting.Paper.CountingSpanInsertionPositions
+module
+
+public import SchubertCounting.Paper.CountingSpanInsertionWords
+public import SchubertCounting.Paper.CountingSpanInsertionPositions
 
 /-! # Full insertion of a lower unitriangular Monge matrix -/
+
+@[expose] public section
 
 namespace Counting
 

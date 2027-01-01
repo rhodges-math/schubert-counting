@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingProbePairCodeAgree
-import SchubertCounting.Paper.CountingProbePairCodeAgreeInit
-import SchubertCounting.Paper.CountingProbePairCodeBlocksSpec
-import SchubertCounting.Paper.CountingProbePairRunDigits
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeAgree
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeInit
+public import SchubertCounting.Paper.CountingProbePairCodeBlocksSpec
+public import SchubertCounting.Paper.CountingProbePairRunDigits
 
 /-!
 # The run on windows is the run on tables (proof of Theorem 6.12)
@@ -15,6 +17,8 @@ iteration on tables. Hence `tblRun` returns the order stored by a run `RunRel` o
 * `iter_solvable`: the coefficient systems of an iteration from a table are consistent.
 * `tblRun_runRel`: the order returned by `tblRun` is that of a run of tables.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

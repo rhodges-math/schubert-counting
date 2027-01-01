@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneDirections
+module
+
+public import SchubertCounting.Permanents.ExactlyOneDirections
 
 /-! # The two targets at each exactly-one constraint
 
 The first constraint vertex counts true literal occurrences, and the second counts false ones.
 Their combined indegree is the clause arity, so the first target determines both targets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

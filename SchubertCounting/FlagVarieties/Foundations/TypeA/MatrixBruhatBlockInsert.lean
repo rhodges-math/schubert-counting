@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatPermutation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatPermutation
 
 /-!
 # Inserting a scalar pivot beside a smaller matrix
@@ -7,6 +9,8 @@ This is a reindexed block matrix: the smaller matrix occupies
 the complement of the specified row and column, with zero cross blocks
 and scalar at their intersection.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

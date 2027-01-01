@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLabelFiberExample
-import SchubertCounting.Paper.CountingConsistDef
+module
+
+public import SchubertCounting.Paper.CountingLabelFiberExample
+public import SchubertCounting.Paper.CountingConsistDef
 
 /-! # A consistent label whose fiber contains a nonsolution (Example 2.45)
 
@@ -10,6 +12,8 @@ For `w = (213, 132; 231)`, `L_F = Id + x E₃₁` and `L_G = Id + y E₃₂`, th
 * `ex1ScaledTarget c g`: the matrix `h` obtained from `g` by replacing `g₃₁` with `c g₃₁`.
 * `ex_label`: **Example 2.45**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

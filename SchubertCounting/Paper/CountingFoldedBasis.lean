@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCoeffPathRetainedMath
-import SchubertCounting.Paper.CountingFPOptNormalizeSysMath
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathRetainedMath
+public import SchubertCounting.Paper.CountingFPOptNormalizeSysMath
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
 
 /-! # A coefficient row basis with distinct leading degrees -/
+
+@[expose] public section
 
 namespace Counting
 

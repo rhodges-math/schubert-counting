@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeDescLayer
-import SchubertCounting.Paper.CountingPrimeData
-import SchubertCounting.Paper.CountingPrimeLeadingFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeDescLayer
+public import SchubertCounting.Paper.CountingPrimeData
+public import SchubertCounting.Paper.CountingPrimeLeadingFP
 
 /-!
 # Acyclic descriptions of the entries of the data at one prime
@@ -17,6 +19,8 @@ with `O(ℓ(a) n)` vertices.
   `B_f` of `primeData` and of the polynomial rows `primeObs` of `E_0`
   (`Counting.val_primeDescB`, `Counting.val_primeDescObs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -65,7 +69,8 @@ theorem labVal_parLab (t : ℕ) :
 theorem layerMat_shear (x y : Fin n) (l : ℕ ⊕ Fin (paramCount a z)) :
     layerMat (p := p) n (x.val, y.val, l) = shear x y (labVal l) := by
   refine Matrix.ext fun b c => ?_
-  simp only [layerMat, of_apply, shear, Matrix.add_apply, one_apply, single_apply, Fin.val_inj]
+  simp only [layerMat, of_apply, shear, Matrix.add_apply, Matrix.one_apply, single_apply,
+      Fin.val_inj]
   congr 1
   by_cases h1 : b = x
   · subst h1

@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.KummerPowers
-import SchubertCounting.FPFields.FixedScalar
+module
+
+public import SchubertCounting.FPFields.KummerPowers
+public import SchubertCounting.FPFields.FixedScalar
 
 /-!
 # Reading a minimal polynomial on codes
@@ -8,6 +10,8 @@ Compute the powers of the fixed element and solve their dependence over the prim
 The coefficient blocks of the solution recover the monic minimal polynomial over the
 base field.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

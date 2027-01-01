@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicDiagonalLabels
-import SchubertCounting.Paper.CountingCyclicRotateCharts
+module
+
+public import SchubertCounting.Paper.CountingCyclicDiagonalLabels
+public import SchubertCounting.Paper.CountingCyclicRotateCharts
 
 /-! # Diagonally related chart pairs carry the same label -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankDigitDeg
-import SchubertCounting.Paper.CountingRankDigitSigned
-import SchubertCounting.Paper.CountingLatticeFinite
+module
+
+public import SchubertCounting.Paper.CountingRankDigitDeg
+public import SchubertCounting.Paper.CountingRankDigitSigned
+public import SchubertCounting.Paper.CountingLatticeFinite
 
 /-!
 # Signed squares as computations, and their generic values (for the weight-change bounds)
@@ -12,6 +14,8 @@ costs `a` (the letters `π^{a_i} U_i`) is the image under `wtLift`
 (`X_{i,p,q} ↦ π^{a_i} X_{i,p,q}`) of its value `wVal` at the generic matrices over `F_ℓ` without `π`
 (`eval_pencilExpr_gen`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

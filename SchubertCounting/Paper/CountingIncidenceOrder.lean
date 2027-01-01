@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDetOrderBlocks
-import SchubertCounting.Paper.CountingCompletionPrefixDet
-import SchubertCounting.Paper.CountingIncidenceRealize
+module
+
+public import SchubertCounting.Paper.CountingDetOrderBlocks
+public import SchubertCounting.Paper.CountingCompletionPrefixDet
+public import SchubertCounting.Paper.CountingIncidenceRealize
 
 /-!
 # Determinant order of an incidence row square
@@ -9,6 +11,8 @@ The block of update equations is lower unitriangular. Eliminating its
 variables gives the incidence row square, with its determinant order preserved
 also when the incidence row square is singular.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -117,7 +121,9 @@ theorem rowSquare_order_eq_operator {D : Type*} [DivisionRing D] {n : ℕ}
       detOrder
           ((operator a a' z (extendParams x) (extendParams y)).submatrix obs
           (allowedNumber z)) := by
-  rw [rowSquare, UpdSystem.detOrder_square, pivMinor_eq_operator hz hz']
+  rw [rowSquare]
+  dsimp only
+  rw [UpdSystem.detOrder_square, pivMinor_eq_operator hz hz']
 
 end Incidence
 

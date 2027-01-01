@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockCoefficient
-import SchubertCounting.Paper.CountingRankExhaustion
+module
+
+public import SchubertCounting.Paper.CountingBlockCoefficient
+public import SchubertCounting.Paper.CountingRankExhaustion
 
 /-! # Independent Schubert count for the repeated rank-fourteen example -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

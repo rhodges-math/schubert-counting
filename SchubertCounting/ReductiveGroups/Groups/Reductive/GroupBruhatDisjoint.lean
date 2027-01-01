@@ -1,8 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
+public import Batteries.Linter
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-!
 # Weyl representatives in the Borel subgroup
@@ -11,6 +14,8 @@ Conjugation by a Borel point fixes the Borel defining ideal and tangent image.
 A Weyl representative in the Borel therefore preserves positive root spaces,
 so its inverse has no inversions and its Weyl element is the identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

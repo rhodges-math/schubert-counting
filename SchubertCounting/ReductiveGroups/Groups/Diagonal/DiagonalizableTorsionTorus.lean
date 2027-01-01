@@ -1,13 +1,22 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorsionTangent
-import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTorsionTangent
+public import TauCeti.Algebra.AlgebraicGroup.Torus.Basic
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+public import TauCeti.Algebra.Coalgebra.Basic
+public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
+public import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
+public import TauCeti.Algebra.Coalgebra.Subcomodule.Finite
+public import TauCeti.GroupTheory.Finiteness
 
 /-!
 # Diagonalizable Torsion Torus
 
 The torsion-free quotient of the character group of a
 diagonalizable group defines its canonical torus subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

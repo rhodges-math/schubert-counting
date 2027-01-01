@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
 
 /-!
 # Supported Root Reflection Word
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStabilit
 Positive roots supported on a chosen simple subsystem are generated
 by reflections in that subsystem. The proof descends the root
 height, retaining the ambient root pairing and its simple coordinates. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

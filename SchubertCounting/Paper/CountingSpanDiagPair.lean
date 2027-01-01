@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanSwapPivotSum
-import SchubertCounting.Paper.CountingSpanUpperAction
+module
+
+public import SchubertCounting.Paper.CountingSpanSwapPivotSum
+public import SchubertCounting.Paper.CountingSpanUpperAction
 
 /-! # Diagonal pairings under adjacent exchanges -/
+
+@[expose] public section
 
 namespace Counting
 

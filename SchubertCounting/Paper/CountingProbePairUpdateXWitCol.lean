@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXSel
-import SchubertCounting.Paper.CountingProbePairSolvesAlg
-import SchubertCounting.Paper.CountingBitStep3Factors
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXSel
+public import SchubertCounting.Paper.CountingProbePairSolvesAlg
+public import SchubertCounting.Paper.CountingBitStep3Factors
 
 /-! # The first witness after substituting `S_Y` (proof of Proposition 8.35, (8.38))
 
@@ -14,6 +16,8 @@ Lemma 8.31 (i) gives an integral solution after substituting `S_Y` (`two_solves_
 Placing the `p²` solutions at the positions of the entries `(i, j)` gives an integral solution of
 the first equation of (8.22) for the pencil `π^d A_α(·, S_Y)` at `T_X` (`x_witness_col`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

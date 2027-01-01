@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTensorPencilRepeat
-import SchubertCounting.Paper.CountingFixedJoinSplitOrder
-import SchubertCounting.Paper.CountingRankEvalDomainGeneric
+module
+
+public import SchubertCounting.Paper.CountingTensorPencilRepeat
+public import SchubertCounting.Paper.CountingFixedJoinSplitOrder
+public import SchubertCounting.Paper.CountingRankEvalDomainGeneric
 
 /-! # Fullness at every repeated ordinary generic size -/
+
+@[expose] public section
 
 namespace Counting
 

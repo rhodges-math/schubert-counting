@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvectors
 
 /-!
 # Center Quotient Sl 2 Coroot
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootEigenvector
 The bracket element of an original root sl2 triple maps to the
 coroot in the Killing quotient. This identifies the normalization
 needed to compare original group reflections with the root-system Weyl group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

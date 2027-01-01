@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
-import SchubertCounting.SchubertIntersections.OppositeCellTransport
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+module
+
+public import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
+public import SchubertCounting.SchubertIntersections.OppositeCellTransport
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
 
 /-! # The principal open of opposite flags -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,8 @@ namespace SchubertIntersections
 open FlagVarieties
 open scoped BigOperators
 
-private def genericSecondMatrix (n : ℕ) :
+/-- The generic matrix of variables for the second matrix of a pair. -/
+def genericSecondMatrix (n : ℕ) :
     Matrix (Fin n) (Fin n) (MvPolynomial (MatrixPairIndex n) ℂ) :=
   fun i j => MvPolynomial.X (Sum.inr (i, j))
 

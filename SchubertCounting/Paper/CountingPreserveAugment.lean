@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserveOutput
+module
+
+public import SchubertCounting.Paper.CountingPreserveOutput
 
 /-! # The augmented pencil (proof of Proposition 7.48)
 
@@ -15,6 +17,8 @@ Adjoin the auxiliary variable `Z` with coefficient `η_c η_r`:
 
 Here `A(𝖦)` lives over `𝔅(𝖦)((π))` and is embedded in `𝔅(𝖦, Z)((π))` by `fracIncl`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

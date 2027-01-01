@@ -1,11 +1,20 @@
-import SchubertCounting.GroupActions.Varieties.Constructible
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
-import Mathlib.AlgebraicGeometry.Noetherian
-import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
-import Mathlib.AlgebraicGeometry.PullbackCarrier
+module
+
+public import SchubertCounting.GroupActions.Varieties.Constructible
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+public import Mathlib.AlgebraicGeometry.Noetherian
+public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
+public import Mathlib.AlgebraicGeometry.PullbackCarrier
+public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.RingHom.FinitePresentation
 
 /-! # Specialization of existence in finite-type affine families -/
+
+@[expose] public section
 
 namespace Counting
 

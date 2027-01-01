@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeSeries
+module
+
+public import SchubertCounting.Paper.CountingLatticeSeries
 
 /-!
 # Orders, integrality and reduction in `D((π))`
@@ -17,6 +19,8 @@ orders:
   inverse (`isIntL_inv`);
 * `eq_piPow_mul_unit`: every nonzero `x` is `π^{ord x} u` with `u` integral of nonzero reduction.
 -/
+
+@[expose] public section
 
 namespace Counting
 

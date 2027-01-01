@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.Paper.CountingChartsInverseRead
-import Mathlib.RingTheory.Nilpotent.Basic
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.Paper.CountingChartsInverseRead
+public import Mathlib.RingTheory.Nilpotent.Basic
 
 /-! # The incidence map over a unital algebra (§2.3)
 
@@ -22,6 +24,8 @@ in lexicographic order is the case of an order embedding.
 * `incMap_injective`, `incAOn_allowed_bijective`: **Lemma 2.13 (i)**.
 * `existsUnique_lexOn`: **Lemma 2.13 (ii)**.
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 
@@ -277,7 +281,7 @@ theorem incAOn_allowed_bijective (hF : IsLowerUni LF) (hG : IsLowerUni LG) :
     | zero => intro s e h; omega
     | succ k ih =>
       intro s e he
-      rw [pow_succ', Module.End.mul_apply, LinearMap.sub_apply, Module.End.one_apply,
+      rw [pow_succ', mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self,
         Pi.sub_apply, hA, sub_eq_zero, Finset.sum_eq_single e]
       · rw [hF.2, hY.2, one_mul, mul_one]
       · intro f _ hf

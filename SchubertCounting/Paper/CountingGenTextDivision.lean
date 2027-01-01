@@ -1,7 +1,10 @@
-import SchubertCounting.Paper.CountingGenTextPoly
-import Mathlib.Algebra.Central.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-import Mathlib.RingTheory.TensorProduct.Finite
+module
+
+public import SchubertCounting.Paper.CountingGenTextPoly
+public import Mathlib.Algebra.Central.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Finiteness.Bilinear
 
 /-! # Lemma 5.28: `𝒟_T` is a central division algebra
 
@@ -16,6 +19,8 @@ indeterminates, `𝒟_T = F(T) ⊗_F D`.
 * `fracT`: `Frac(D[T]) → 𝒟_T`; `fracT_bijective`: `𝒟_T` is the division ring of fractions of
   `D[T]`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 

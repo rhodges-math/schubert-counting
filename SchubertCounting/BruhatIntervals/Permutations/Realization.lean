@@ -1,6 +1,8 @@
-import SchubertCounting.BruhatIntervals.Permutations.Roots
-import SchubertCounting.BruhatIntervals.Permutations.Generators
-import SchubertCounting.BruhatIntervals.Realizations.Sign
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.Roots
+public import SchubertCounting.BruhatIntervals.Permutations.Generators
+public import SchubertCounting.BruhatIntervals.Realizations.Sign
 
 /-!
 # The permutation Coxeter system and its coordinate realization
@@ -21,6 +23,8 @@ Coxeter system on the permutation group itself.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 1.5 and 4.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

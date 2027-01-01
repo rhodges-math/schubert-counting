@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLinearizeEval
+module
+
+public import SchubertCounting.Paper.CountingLinearizeEval
 
 /-! # Solutions of `Lin(Σ)` and the free entries of `S`
 
@@ -14,6 +16,8 @@ solution with `g = L_F S L_G⁻¹` and the intermediate entries computed as in C
   one attached to them.
 * `incA_injective`: `Inc^𝔄` is injective.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

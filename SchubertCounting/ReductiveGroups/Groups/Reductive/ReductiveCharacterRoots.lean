@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterNonzeroRootIndex
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTorusRootSystem
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootMultiplicity
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterNonzeroRootIndex
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTorusRootSystem
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootMultiplicity
 
 /-!
 # Reductive Character Roots
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootMultiplicit
 Root multiplicity for the adjoint characters of the original
 maximal torus. Geometric reductivity and maximality discharge the Lie
 hypotheses internally. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

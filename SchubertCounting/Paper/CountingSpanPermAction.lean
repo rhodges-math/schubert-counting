@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanSwapAction
-import SchubertCounting.BruhatIntervals.Permutations.Realization
+module
+
+public import SchubertCounting.Paper.CountingSpanSwapAction
+public import SchubertCounting.BruhatIntervals.Permutations.Realization
 
 /-! # Lifting the symmetric group to invertible matrices and tensors -/
+
+@[expose] public section
 
 namespace Counting
 

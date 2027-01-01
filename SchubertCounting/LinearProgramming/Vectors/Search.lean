@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Searching a range
@@ -25,6 +27,8 @@ the comparison whenever the difference fits.
 * `LinearProgramming.argmaxIdx_lt`: the first maximum index lies in the searched range.
 * `LinearProgramming.UnaryFn.firstIdx_of_iff`, `LinearProgramming.UnaryFn.argmaxIdx`.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

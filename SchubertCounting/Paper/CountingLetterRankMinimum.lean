@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankAttain
-import SchubertCounting.Paper.CountingLetterRankTwoOrder
+module
+
+public import SchubertCounting.Paper.CountingLetterRankAttain
+public import SchubertCounting.Paper.CountingLetterRankTwoOrder
 
 /-! # The minimum normalized ordinary determinant order
 
@@ -7,6 +9,8 @@ Choose a full point on the last group's reduction, then repeat on the
 remaining first-group pencil. Singular pencils give infinite order at all
 positive factor sizes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

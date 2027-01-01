@@ -1,42 +1,44 @@
-import SchubertCounting.Ellipsoid.Basic
-import SchubertCounting.Ellipsoid.CentralCut
-import SchubertCounting.Ellipsoid.Rounding
-import SchubertCounting.Ellipsoid.DetBound
-import SchubertCounting.Ellipsoid.Step
-import SchubertCounting.Ellipsoid.Polyhedron
-import SchubertCounting.Ellipsoid.Vertices
-import SchubertCounting.Ellipsoid.Simplex
-import SchubertCounting.Ellipsoid.Lex
-import SchubertCounting.Ellipsoid.Recover
-import SchubertCounting.Ellipsoid.Run
-import SchubertCounting.Ellipsoid.RunFinal
-import SchubertCounting.Ellipsoid.Params
-import SchubertCounting.Ellipsoid.Optimum
-import SchubertCounting.Ellipsoid.Dyadic
-import SchubertCounting.Ellipsoid.DyadicRun
-import SchubertCounting.Ellipsoid.Euclid
-import SchubertCounting.Ellipsoid.EuclidConv
-import SchubertCounting.Ellipsoid.EuclidSelect
-import SchubertCounting.Ellipsoid.Budget
-import SchubertCounting.Ellipsoid.BudgetSteps
-import SchubertCounting.Ellipsoid.DyadicOpt
-import SchubertCounting.Ellipsoid.RunSize
-import SchubertCounting.Ellipsoid.DyadicSize
-import SchubertCounting.Ellipsoid.WordSem
-import SchubertCounting.Ellipsoid.WordSqrt
-import SchubertCounting.Ellipsoid.WordStep
-import SchubertCounting.Ellipsoid.WordStepEq
-import SchubertCounting.Ellipsoid.WordEuclid
-import SchubertCounting.Ellipsoid.VecLoop
-import SchubertCounting.Ellipsoid.EllStr
-import SchubertCounting.Ellipsoid.EllStrFP
-import SchubertCounting.Ellipsoid.EllStrSem
-import SchubertCounting.Ellipsoid.EllStrStep
-import SchubertCounting.Ellipsoid.EllRun
-import SchubertCounting.Ellipsoid.EllRunEq
-import SchubertCounting.Ellipsoid.StrEuclid
-import SchubertCounting.Ellipsoid.EllOpt
-import SchubertCounting.Ellipsoid.EllOptSpec
+module
+
+public import SchubertCounting.Ellipsoid.Basic
+public import SchubertCounting.Ellipsoid.CentralCut
+public import SchubertCounting.Ellipsoid.Rounding
+public import SchubertCounting.Ellipsoid.DetBound
+public import SchubertCounting.Ellipsoid.Step
+public import SchubertCounting.Ellipsoid.Polyhedron
+public import SchubertCounting.Ellipsoid.Vertices
+public import SchubertCounting.Ellipsoid.Simplex
+public import SchubertCounting.Ellipsoid.Lex
+public import SchubertCounting.Ellipsoid.Recover
+public import SchubertCounting.Ellipsoid.Run
+public import SchubertCounting.Ellipsoid.RunFinal
+public import SchubertCounting.Ellipsoid.Params
+public import SchubertCounting.Ellipsoid.Optimum
+public import SchubertCounting.Ellipsoid.Dyadic
+public import SchubertCounting.Ellipsoid.DyadicRun
+public import SchubertCounting.Ellipsoid.Euclid
+public import SchubertCounting.Ellipsoid.EuclidConv
+public import SchubertCounting.Ellipsoid.EuclidSelect
+public import SchubertCounting.Ellipsoid.Budget
+public import SchubertCounting.Ellipsoid.BudgetSteps
+public import SchubertCounting.Ellipsoid.DyadicOpt
+public import SchubertCounting.Ellipsoid.RunSize
+public import SchubertCounting.Ellipsoid.DyadicSize
+public import SchubertCounting.Ellipsoid.WordSem
+public import SchubertCounting.Ellipsoid.WordSqrt
+public import SchubertCounting.Ellipsoid.WordStep
+public import SchubertCounting.Ellipsoid.WordStepEq
+public import SchubertCounting.Ellipsoid.WordEuclid
+public import SchubertCounting.Ellipsoid.VecLoop
+public import SchubertCounting.Ellipsoid.EllStr
+public import SchubertCounting.Ellipsoid.EllStrFP
+public import SchubertCounting.Ellipsoid.EllStrSem
+public import SchubertCounting.Ellipsoid.EllStrStep
+public import SchubertCounting.Ellipsoid.EllRun
+public import SchubertCounting.Ellipsoid.EllRunEq
+public import SchubertCounting.Ellipsoid.StrEuclid
+public import SchubertCounting.Ellipsoid.EllOpt
+public import SchubertCounting.Ellipsoid.EllOptSpec
 
 /-!
 # The ellipsoid method
@@ -76,3 +78,5 @@ Optimization*, Theorem 6.4.9, in the case used here).
 * `Ellipsoid.EllOptSpec`: separation answers at the dyadic points of a polyhedron with nonempty
   interior (`Ellipsoid.EllData.exists_sepAnswer`).
 -/
+
+@[expose] public section

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingAdmissible
-import SchubertCounting.Paper.CountingWeights
+module
+
+public import SchubertCounting.Paper.CountingAdmissible
+public import SchubertCounting.Paper.CountingWeights
 
 /-! # Transport of labels under an order-preserving extension of weights -/
+
+@[expose] public section
 
 namespace Counting
 

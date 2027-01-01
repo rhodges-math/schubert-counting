@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.StepIndices
-import SchubertCounting.GroupActions.Varieties.CoordinateSteps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.StepIndices
+public import SchubertCounting.GroupActions.Varieties.CoordinateSteps
 
 /-! # Successive prefix parameter varieties
 
 An increasing step keeps the same coordinates. A decreasing step adds an additive coordinate,
 and an omitted step adds a nonzero additive coordinate.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions BruhatIntervals
 open CartesianMonoidalCategory MonoidalCategory

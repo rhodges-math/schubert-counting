@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCharTwoScalarMinReduced
-import SchubertCounting.Paper.CountingGaussTransferCyclicScalarTest
+module
+
+public import SchubertCounting.Paper.CountingCharTwoScalarMinReduced
+public import SchubertCounting.Paper.CountingGaussTransferCyclicScalarTest
 
 /-! # Scalar consistency at the fixed cyclic endpoint -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -87,7 +91,8 @@ def scalarCyclicVarEquiv : V ≃ CIdx :=
 local notation "SF" => FractionRing (MvPolynomial V F)
 local notation "CF" => FractionRing (MvPolynomial CIdx F)
 local notation "chartVarEquiv" => scalarCyclicVarEquiv u v w
-private noncomputable def scalarCyclicRename : SF →+* CF :=
+/-- The renaming of indeterminates along `scalarCyclicVarEquiv`, on the rational function fields. -/
+noncomputable def scalarCyclicRename : SF →+* CF :=
   renameFraction chartVarEquiv (scalarCyclicVarEquiv u v w).injective
 
 local notation "ι" => scalarCyclicRename (F := F) u v w

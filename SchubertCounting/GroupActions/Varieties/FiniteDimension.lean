@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Dimension
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import Mathlib.Order.ConditionallyCompleteLattice.Finset
+module
+
+public import SchubertCounting.GroupActions.Varieties.Dimension
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 
 /-! # Finiteness of dimensions
 
@@ -13,6 +15,8 @@ coordinate rings. Finite type algebras over a field have finite Krull dimension.
 * `GroupActions.Variety.dim_nonneg`: a nonempty variety has nonnegative dimension.
 * `GroupActions.Variety.subsetDim_ne_top`: sets of rational points have finite dimension.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

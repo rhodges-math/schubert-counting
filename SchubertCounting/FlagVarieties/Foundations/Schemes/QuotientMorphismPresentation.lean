@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphism
 
 /-!
 # The quotient morphism agrees with every global selected presentation
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientMorphi
 No global presentation is needed to define the morphism. If one is available,
 the intrinsic construction agrees with the original normalized chart map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

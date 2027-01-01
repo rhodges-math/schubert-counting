@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCharTwoRealSupport
-import SchubertCounting.Paper.CountingPerturbCompareField
-import SchubertCounting.Paper.CountingCharTwoShiftCosts
+module
+
+public import SchubertCounting.Paper.CountingCharTwoRealSupport
+public import SchubertCounting.Paper.CountingPerturbCompareField
+public import SchubertCounting.Paper.CountingCharTwoShiftCosts
 
 /-! # The least Cramer value detects real label consistency -/
+
+@[expose] public section
 
 namespace Counting
 

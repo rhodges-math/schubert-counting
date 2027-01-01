@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.ExceptionalParameters
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.ExceptionalParameters
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
 
 /-!
 # Nonempty complement of the exceptional locus
@@ -9,6 +11,8 @@ positive measure. The proved null exceptional image cannot contain this open.
 This produces a genuine nonexceptional parameter, including when all generic
 intersection fibers are empty.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.Orientations
-import SchubertCounting.Permanents.DoubledPaths
+module
+
+public import SchubertCounting.Permanents.Orientations
+public import SchubertCounting.Permanents.DoubledPaths
 
 /-! # Head counts depend on the counts in parallel segments
 
 Splitting indegree into contributions from first and second endpoints exposes the two labelled
 edges of each doubled segment. Exchanging their directions preserves every indegree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

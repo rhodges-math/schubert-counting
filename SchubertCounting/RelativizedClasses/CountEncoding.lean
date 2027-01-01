@@ -1,10 +1,14 @@
-import SchubertCounting.Encodings.NaturalBinaryOutput
+module
+
+public import SchubertCounting.Encodings.NaturalBinaryOutput
 
 /-! # Canonical binary output for counting functions
 
 Natural counts are represented by little-endian binary digits with no redundant high zeros.
 Decoding this representation recovers the natural count exactly.
 -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

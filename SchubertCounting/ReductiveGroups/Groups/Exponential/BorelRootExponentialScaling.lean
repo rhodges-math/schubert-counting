@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpAdditivity
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpAdditivity
 
 /-!
 # Borel Root Exponential Scaling
 
 Scalar reparametrization of the Borel root exponential. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -21,7 +25,7 @@ private theorem faithful_point_matrixMap_injective (n : ℕ)
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (hρ : Function.Surjective ρ) :
     Function.Injective (fun p : WithConv (B →ₐ[K] K) =>
-      GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ p)) := by
+      GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ p)) := by
   intro p q hpq
   apply WithConv.ofConv_injective
   apply AlgHom.ext
@@ -30,7 +34,7 @@ private theorem faithful_point_matrixMap_injective (n : ℕ)
   have h := (GeneralLinear.pointsMulEquiv n).injective hpq
   have h' := congrArg (fun z : WithConv
     (GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] K) => z.ofConv a) h
-  simpa only [AlgHom.mapDomain_apply_apply] using h'
+  simpa only [BialgHom.mapDomain_apply_apply] using h'
 
 /-- The exponential at a scalar multiple is exactly the corresponding point
 of the unique Ga integration of the original subgroup tangent. -/
@@ -52,7 +56,6 @@ theorem borelRootUnipotentExponential_smul
   apply Units.ext
   rw [borelRootUnipotentExponential_matrix]
   rw [GaAffineGroupPoints.matrix_eq_exponential]
-  simp only [borelRootUnipotentGa_tangent]
-  rfl
+  simp only [borelRootUnipotentGa_tangent, SetLike.val_smul, map_smul]
 
 end ReductiveGroups

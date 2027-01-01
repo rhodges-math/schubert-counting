@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
-import SchubertCounting.SchubertIntersections.CellEmbedding
+module
+
+public import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
+public import SchubertCounting.SchubertIntersections.CellEmbedding
 
 /-!
 # Analytic topology of open incidence coordinates
@@ -8,6 +10,8 @@ The unique cell/Borel coordinates give a homeomorphism onto the open
 incidence. Continuity of its inverse follows from the affine cell embeddings
 and the explicit relative-frame formula for the Borel factors.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -56,9 +60,9 @@ theorem continuous_cellIncidenceParameters {n : ℕ} (u v w : Equiv.Perm (Fin n)
     Continuous (cellIncidenceParameters (u := u) (v := v) (w := w)) := by
   obtain ⟨h₁, h₂, h₃, hb₂, hb₃⟩ := continuous_cellIncidenceFields u v w
   exact (((continuous_cellFrame u).comp h₁).mul
-    (continuous_subtype_val.comp hb₂) |>.mul ((continuous_cellFrame v).comp h₂).inv).prodMk
+    (continuous_subtypeVal.comp hb₂) |>.mul ((continuous_cellFrame v).comp h₂).inv).prodMk
     (((continuous_cellFrame u).comp h₁).mul
-    (continuous_subtype_val.comp hb₃) |>.mul ((continuous_cellFrame w).comp h₃).inv)
+    (continuous_subtypeVal.comp hb₃) |>.mul ((continuous_cellFrame w).comp h₃).inv)
 
 /-- The parametrization into the open incidence is continuous. -/
 theorem continuous_cellIncidencePoint {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
@@ -70,12 +74,12 @@ theorem continuous_cellIncidencePoint {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
 /-- The first inverse-translated flag is continuous on open incidence. -/
 theorem continuous_openIncidenceSecondFlag {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
     Continuous (openIncidenceSecondFlag (u := u) (v := v) (w := w)) :=
-  (continuous_inverseTranslateSecond n).comp continuous_subtype_val
+  (continuous_inverseTranslateSecond n).comp continuous_subtypeVal
 
 /-- The second inverse-translated flag is continuous on open incidence. -/
 theorem continuous_openIncidenceThirdFlag {n : ℕ} (u v w : Equiv.Perm (Fin n)) :
     Continuous (openIncidenceThirdFlag (u := u) (v := v) (w := w)) :=
-  (continuous_inverseTranslateThird n).comp continuous_subtype_val
+  (continuous_inverseTranslateThird n).comp continuous_subtypeVal
 
 /-- The inverse of the unique cell/Borel parametrization is continuous. -/
 theorem cellIncidenceCoordinatesEquiv.continuous_symm {n : ℕ}
@@ -91,7 +95,7 @@ theorem cellIncidenceCoordinatesEquiv.continuous_symm {n : ℕ}
       funext q
       exact congrArg (fun q => q.val.1) (hpoint q)
     rw [heq]
-    exact continuous_fst.comp continuous_subtype_val
+    exact continuous_fst.comp continuous_subtypeVal
   have h₂ : Continuous (fun q : openCellIncidence u v w => (e.symm q).second) := by
     apply (isEmbedding_cellFlag v).continuous_iff.mpr
     have heq : (cellFlag v) ∘ (fun q : openCellIncidence u v w => (e.symm q).second) =
@@ -111,7 +115,7 @@ theorem cellIncidenceCoordinatesEquiv.continuous_symm {n : ℕ}
     rw [heq]
     exact continuous_openIncidenceThirdFlag u v w
   have hb₂ : Continuous (fun q : openCellIncidence u v w => (e.symm q).secondBorel) := by
-    apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+    apply Topology.IsEmbedding.subtypeVal.continuous_iff.mpr
     have heq : (fun q : openCellIncidence u v w => (e.symm q).secondBorel.val) =
         fun q => (cellFrame u (e.symm q).first)⁻¹ * q.val.2.1 *
           cellFrame v (e.symm q).second := by
@@ -123,9 +127,9 @@ theorem cellIncidenceCoordinatesEquiv.continuous_symm {n : ℕ}
     change Continuous (fun q : openCellIncidence u v w => (e.symm q).secondBorel.val)
     rw [heq]
     exact (((continuous_cellFrame u).comp h₁).inv.mul
-      (continuous_snd.fst.comp continuous_subtype_val)).mul ((continuous_cellFrame v).comp h₂)
+      (continuous_snd.fst.comp continuous_subtypeVal)).mul ((continuous_cellFrame v).comp h₂)
   have hb₃ : Continuous (fun q : openCellIncidence u v w => (e.symm q).thirdBorel) := by
-    apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+    apply Topology.IsEmbedding.subtypeVal.continuous_iff.mpr
     have heq : (fun q : openCellIncidence u v w => (e.symm q).thirdBorel.val) =
         fun q => (cellFrame u (e.symm q).first)⁻¹ * q.val.2.2 *
           cellFrame w (e.symm q).third := by
@@ -137,7 +141,7 @@ theorem cellIncidenceCoordinatesEquiv.continuous_symm {n : ℕ}
     change Continuous (fun q : openCellIncidence u v w => (e.symm q).thirdBorel.val)
     rw [heq]
     exact (((continuous_cellFrame u).comp h₁).inv.mul
-      (continuous_snd.snd.comp continuous_subtype_val)).mul ((continuous_cellFrame w).comp h₃)
+      (continuous_snd.snd.comp continuous_subtypeVal)).mul ((continuous_cellFrame w).comp h₃)
   apply (cellIncidenceProductHomeomorph u v w).isEmbedding.continuous_iff.mpr
   exact h₁.prodMk (h₂.prodMk (h₃.prodMk (hb₂.prodMk hb₃)))
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep2Bound
+module
+
+public import SchubertCounting.Paper.CountingBitStep2Bound
 
 /-! # Constant joins and the output orders used in §8.1, for pencils of size `a ≤ s`
 
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingBitStep2Bound
   (`outputOrders_of_preservation`) and the hypothesis `GenericInitial` of Lemma 8.3.
 * `bit_bound_le`: **Lemma 8.3** for pencils of size `1 ≤ a ≤ s`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

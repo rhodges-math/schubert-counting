@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressTrunc
-import SchubertCounting.Paper.CountingCoeffPathTensorBorder
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressTrunc
+public import SchubertCounting.Paper.CountingCoeffPathTensorBorder
 
 /-!
 # The ends of a truncated affine system
@@ -8,6 +10,8 @@ Embedding the coefficient ring commutes with the finite input and output maps. A
 substitution these maps repeat the original ends on each copy. Reading a prescribed degree
 after a tensor evaluation therefore agrees with evaluating the truncated system's output.
 -/
+
+@[expose] public section
 
 namespace Counting
 

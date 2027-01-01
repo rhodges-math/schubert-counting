@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
-import Mathlib.Data.List.FinRange
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussianCovariance
+public import Mathlib.Data.List.FinRange
 
 /-! # Independence of the pivot sum from the row order over division rings -/
+
+@[expose] public section
 
 namespace Counting
 

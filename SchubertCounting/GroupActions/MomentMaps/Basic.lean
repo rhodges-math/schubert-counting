@@ -1,10 +1,115 @@
-import Mathlib.LinearAlgebra.Projectivization.Basic
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.Convex.Combination
-import Mathlib.Topology.Constructions
-import Mathlib.Topology.Algebra.Module.Basic
-import Mathlib.Topology.Algebra.GroupWithZero
-import Batteries.Tactic.Lint
+module
+
+public import Mathlib.LinearAlgebra.Projectivization.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Convex.Combination
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Algebra.Module.Basic
+public import Mathlib.Topology.Algebra.GroupWithZero
+public import Batteries.Linter
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Simp.Attr
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Action.Pointwise.Set
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.TypeStar
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.WithTopology
 
 /-! # Moment maps of finite complex weight spaces
 
@@ -17,6 +122,8 @@ weights whose coordinates are nonzero.
 * E. Tsukerman and L. Williams, *Bruhat interval polytopes*, Adv. Math. 285 (2015), 766–810,
   Definition 6.18.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -110,7 +217,7 @@ theorem momentMap_continuous [TopologicalSpace E] [IsTopologicalAddGroup E]
   apply Continuous.quotient_lift
   have hcoord (i : I) : Continuous
       (fun z : {z : I → ℂ // z ≠ 0} => Complex.normSq (z.val i)) :=
-    Complex.continuous_normSq.comp ((continuous_apply i).comp continuous_subtype_val)
+    Complex.continuous_normSq.comp ((continuous_apply i).comp continuous_subtypeVal)
   have hden : Continuous (fun z : {z : I → ℂ // z ≠ 0} =>
       ∑ i, Complex.normSq (z.val i)) :=
     continuous_finsetSum _ (fun i _ => hcoord i)

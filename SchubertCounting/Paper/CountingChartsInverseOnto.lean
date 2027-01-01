@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseRead
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseRead
 
 /-!
 # One insertion of the converse (recovery of the chart parameters)
@@ -11,6 +13,8 @@ splits off (`exists_block_factor`); the shorter flag is read with the data befor
 factor moves through the last block (`upper_mul_factorProd_scan`). Hence `X P_y` is a value of the
 product up to `m + 1` (`exists_levelProduct_succ`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

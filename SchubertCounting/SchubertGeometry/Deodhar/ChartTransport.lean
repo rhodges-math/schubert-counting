@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RelativeAction
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RelativeAction
 
 /-! # Transport of relative simple-extension maps
 
 Postcomposing a relative chart by a cell identification preserves its projection and
 its multiplication formula whenever the identification commutes with those maps.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups
 open CartesianMonoidalCategory MonoidalCategory

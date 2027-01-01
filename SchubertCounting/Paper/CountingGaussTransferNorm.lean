@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingGaussTransferExtension
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferExtension
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
 
 /-!
 # Normalizing algebraic extensions of real valuations
@@ -11,6 +13,8 @@ Each nonzero extension value has a positive multiple belonging to the base
 field. Its real value is the corresponding base value divided by that
 integer. The ordering and arithmetic agree for any choices of such multiples.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -23,20 +27,27 @@ private theorem val0_pow_real (v : AddValuation F (WithTop ℝ)) {x : F} (hx : x
   rw [coe_val0 v (pow_ne_zero n hx), v.map_pow, ← coe_val0 v hx, ← WithTop.coe_nsmul,
     nsmul_eq_mul]
 
-private structure ValueMultiple (w : Valuation E G) (x : E) where
+/-- A positive power of the value of `x` that is the value of a nonzero base field
+element: `w x ^ deg = w base`. -/
+structure ValueMultiple (w : Valuation E G) (x : E) where
+  /-- The exponent of the power of the value of `x`. -/
   deg : ℕ
+  /-- The base field element whose value is that power. -/
   base : F
   deg_pos : 0 < deg
   base_ne : base ≠ 0
   power_eq : w x ^ deg = w (algebraMap F E base)
 
-private noncomputable def chooseValueMultiple (w : Valuation E G) {x : E} (hx : x ≠ 0) :
+/-- A chosen value multiple of a nonzero element of the algebraic extension. -/
+noncomputable def chooseValueMultiple (w : Valuation E G) {x : E} (hx : x ≠ 0) :
     ValueMultiple (F := F) w x := Classical.choice (by
   have ha : IsAlgebraic F x := Algebra.IsAlgebraic.isAlgebraic x
   obtain ⟨m, r, hm, hr, hR⟩ := valuation_power_of_isAlgebraic w hx ha
   exact ⟨⟨m, r, hm, hr, hR⟩⟩)
 
-private noncomputable def normValue (v : AddValuation F (WithTop ℝ))
+/-- The real value of a nonzero element: the base value of a chosen multiple divided by
+its degree. -/
+noncomputable def normValue (v : AddValuation F (WithTop ℝ))
     (w : Valuation E G) {x : E} (hx : x ≠ 0) : ℝ :=
   let a := chooseValueMultiple (F := F) w hx
   val0 v a.base / a.deg
@@ -113,7 +124,8 @@ private theorem normValue_le_iff {x y : E} (hx : x ≠ 0) (hy : y ≠ 0) :
 
 omit he
 
-private noncomputable def normValFun (x : E) : WithTop ℝ :=
+/-- The normalized value on the extension, equal to `⊤` at zero. -/
+noncomputable def normValFun (x : E) : WithTop ℝ :=
   open scoped Classical in
   if hx : x = 0 then ⊤ else ↑(normValue v w hx)
 

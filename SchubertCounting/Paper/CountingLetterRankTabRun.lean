@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankTabRound
-import SchubertCounting.Paper.CountingFPNormRankCertified
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabRound
+public import SchubertCounting.Paper.CountingFPNormRankCertified
 
 /-! # Polynomial-time tabular rank run
 
@@ -7,6 +9,8 @@ The existing coded rank loop uses the working-field systems and cyclic rounding.
 Its terminal state gives both the normalized untreated rank and a substitution
 attaining that rank.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank.TabRankShape
 

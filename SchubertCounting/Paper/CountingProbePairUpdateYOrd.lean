@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateScale
-import SchubertCounting.Paper.CountingBitStep3BoundLemma
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateScale
+public import SchubertCounting.Paper.CountingBitStep3BoundLemma
 
 /-! # Orders in the update of the second list (proof of Proposition 8.35)
 
@@ -16,6 +18,8 @@ over the blocks gives `yArray_orders`.
 * `genEval_piScale`: `(π^j B)(𝖦) = π^j B(𝖦)`.
 * `SquareFit.bitBound`: the hypotheses of §7.3 give the conclusion of Lemma 8.3.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

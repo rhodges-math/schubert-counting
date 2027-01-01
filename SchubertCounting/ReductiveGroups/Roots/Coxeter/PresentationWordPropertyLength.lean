@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
-import Mathlib.GroupTheory.Coxeter.Length
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
+public import Mathlib.GroupTheory.Coxeter.Length
 
 /-!
 # The constructed Coxeter length is the root-inversion count
@@ -9,6 +11,8 @@ Inversion count bounds every expression and is attained by an expression;
 the proved word and presentation comparisons therefore identify the
 existing Coxeter length and reducedness APIs with the root counts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

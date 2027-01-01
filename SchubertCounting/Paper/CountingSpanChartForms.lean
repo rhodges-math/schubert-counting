@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanChartForm
-import SchubertCounting.Paper.CountingSpanChartLower
-import SchubertCounting.Paper.CountingSpanChartWordLists
+module
+
+public import SchubertCounting.Paper.CountingSpanChartForm
+public import SchubertCounting.Paper.CountingSpanChartLower
+public import SchubertCounting.Paper.CountingSpanChartWordLists
 
 /-! # The two lifted forms of a chart word -/
+
+@[expose] public section
 
 namespace Counting
 

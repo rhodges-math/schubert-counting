@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixMaps
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixMaps
 
 /-! # Cartesian charts on word cells
 
 A regular frame identifies an additive extension with a pullback of the next-cell projection.
 -/
+
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry ReductiveGroups SchubertGeometry
 open GroupActions GroupActions.Variety CartesianMonoidalCategory MonoidalCategory
 namespace SchubertGeometry

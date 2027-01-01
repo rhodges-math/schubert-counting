@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanGenericLex
-import SchubertCounting.Paper.CountingSpanChartDescent
-import SchubertCounting.Paper.CountingFormula
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericLex
+public import SchubertCounting.Paper.CountingSpanChartDescent
+public import SchubertCounting.Paper.CountingFormula
 
 /-! # Transporting the lexicographic generic chart fiber -/
+
+@[expose] public section
 
 namespace Counting
 

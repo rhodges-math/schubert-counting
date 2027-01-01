@@ -1,7 +1,11 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductSolveCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductSolveCode
 
 /-! # Repacking the updated product coefficient tables -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

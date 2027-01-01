@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingOrderDigitBinaryTable
-import SchubertCounting.Paper.CountingOrderDigitRunSpec
+module
+
+public import SchubertCounting.Paper.CountingOrderDigitBinaryTable
+public import SchubertCounting.Paper.CountingOrderDigitRunSpec
 
 /-! # Reading the input pencil into a packed affine system -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

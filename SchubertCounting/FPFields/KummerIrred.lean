@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.KummerMath
+module
+
+public import SchubertCounting.FPFields.KummerMath
 
 /-!
 # The Frobenius orbit of a Kummer root
@@ -7,6 +9,8 @@ When the field contains a primitive `l`-th root of unity, Frobenius over the fie
 a root of `X^l - c` by an `l`-th root of unity. If the root lies outside the field, its degree
 is `l`, proving irreducibility when there is no root in the field.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -21,7 +25,7 @@ theorem irreducible_binom_of_frobenius {K : Type*} [Field K] [Fintype K]
   have hc : c ≠ 0 := by simpa only [zero_pow hl.ne_zero, ne_comm] using hno 0
   set f := X ^ l - C c
   have hfm : f.Monic := monic_X_pow_sub_C c hl.ne_zero
-  have hfd : f.natDegree = l := natDegree_X_pow_sub_C
+  have hfd : f.natDegree = l := natDegree_X_pow_sub_C _
   have hnu : ¬ IsUnit f := fun h => hl.ne_zero (hfd ▸ natDegree_eq_zero_of_isUnit h)
   obtain ⟨g, hgi, hgd⟩ := WfDvdMonoid.exists_irreducible_factor hnu hfm.ne_zero
   have : Fact (Irreducible g) := ⟨hgi⟩
@@ -56,7 +60,8 @@ theorem irreducible_binom_of_frobenius {K : Type*} [Field K] [Fintype K]
   have hn : α ∉ e.range := by
     rintro ⟨x, hx⟩
     exact hno x (e.injective (by rw [map_pow, hx, hα]))
-  have hgd' := natDegree_minpoly_of_fix hl (AdjoinRoot.isIntegral_root hgi.ne_zero) ha hn
+  have hgd' := natDegree_minpoly_of_fix (L := AdjoinRoot g) hl
+    (AdjoinRoot.isIntegral_root hgi.ne_zero) ha hn
   rw [AdjoinRoot.minpoly_root hgi.ne_zero,
     natDegree_mul hgi.ne_zero (C_ne_zero.mpr (inv_ne_zero (leadingCoeff_ne_zero.mpr hgi.ne_zero))),
     natDegree_C, add_zero] at hgd'

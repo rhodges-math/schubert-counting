@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Basic.Real.Basic
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Basic.Real.Basic
 
 /-! # Moving variables into a valued coefficient field -/
+
+@[expose] public section
 
 namespace Counting
 

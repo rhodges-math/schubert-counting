@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialThirdRep
-import SchubertCounting.Paper.CountingDifferentialThirdAlg
+module
+
+public import SchubertCounting.Paper.CountingDifferentialThirdRep
+public import SchubertCounting.Paper.CountingDifferentialThirdAlg
 
 /-!
 # The representative and the chart pullbacks on `ζ` (the differential identity, the third flag)
@@ -9,6 +11,8 @@ From the upper-side representative `μ` of a covector `ψ` supported on `ζ`, th
 `μ` are `0` on the chart of `F` and `-ψ_ζ` on the chart of `H` (`chartPull_third_F`,
 `chartPull_third_H`), because chart variations are upper orbit tangents (`chartDiff_upper`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

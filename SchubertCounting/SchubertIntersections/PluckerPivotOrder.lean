@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerMinorRanks
-import SchubertCounting.SchubertIntersections.PluckerDivisors
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerMinorRanks
+public import SchubertCounting.SchubertIntersections.PluckerDivisors
 
 /-! # Bruhat order forced by a pivot chart
 
@@ -7,6 +9,8 @@ The selected pivot minor is nonzero for every frame in that chart. A larger
 southwest rank of the pivot permutation would make the same minor vanish in the
 cell's upper triangular frame. Thus any cell meeting the chart lies above its pivot.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

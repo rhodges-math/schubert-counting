@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormsTarget
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingFormsTarget
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # The diagonal factor in the proof of the differential identity `D R_g D* = 𝒦`
@@ -10,6 +12,8 @@ Write `g = U P_{w₀} τ V` as in (4.3). A block diagonal covector `b'` on `δτ
 variation (`targetForm_diagFactor`). The general step is `targetForm_of_isUpper`: when `g η` and
 `η g` are both upper, `R_g η = g diag (η g)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepSetup
+module
+
+public import SchubertCounting.Paper.CountingBitStepSetup
 
 /-! # Reading the products from the table of outputs at the constant joins
 
@@ -8,6 +10,8 @@ are read from the table `(f(S) mod π^k)_S` of the outputs at the joins by the r
 `FixedJoin.contractedCoeffs`: the individual joins give `-C A_i R` and the simultaneous join gives
 `C A_0 R - P f(T)`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

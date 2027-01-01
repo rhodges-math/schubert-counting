@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderSpec
-import SchubertCounting.Paper.CountingFixedJoinScalarRunCodeSpec
-import SchubertCounting.Paper.CountingFixedJoinProductScalarCorrect
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderSpec
+public import SchubertCounting.Paper.CountingFixedJoinScalarRunCodeSpec
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarCorrect
 
 /-! # Exact packed scalar evaluation through the signed product model -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 
@@ -13,7 +17,8 @@ variable {z : List Bool} {l r s hX hY h : ℕ} {D S : Type}
   [DivisionRing D] [Field S] [Algebra (F.K z) D]
 variable (M : ProductScalarModel (F.K z) D S (Fin l) (Fin r) s hX hY h)
 
-private abbrev ordinalCost {n : ℕ} (cost : ℕ → ℤ) (i : Fin n) : ℤ := cost i.val
+/-- The cost of an index in `Fin n`, read from a cost function on the natural numbers. -/
+abbrev ordinalCost {n : ℕ} (cost : ℕ → ℤ) (i : Fin n) : ℤ := cost i.val
 
 /-- The packed signed run supplies the exact finite typed oracle result and its
 signed storage bound on every full row-border branch. -/

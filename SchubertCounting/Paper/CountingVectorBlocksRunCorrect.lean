@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorBlocksRun
-import SchubertCounting.Paper.CountingVectorBlocksAnswer
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksRun
+public import SchubertCounting.Paper.CountingVectorBlocksAnswer
 
 /-!
 # Corollary 6.13
@@ -21,6 +23,8 @@ digits after the shift `(β^k - 1)/2`, minus `R` and divided by `d_ν`, are the 
 * `digW_decode`: decoding by base-`β` digits.
 * `vectorBlocksRaw_correct`: **Corollary 6.13**.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankSevenMonomial
-import SchubertCounting.Paper.CountingRankSevenCert
-import SchubertCounting.Paper.CountingRankSevenWeights
+module
+
+public import SchubertCounting.Paper.CountingRankSevenMonomial
+public import SchubertCounting.Paper.CountingRankSevenCert
+public import SchubertCounting.Paper.CountingRankSevenWeights
 
 /-!
 # The monomial incidence matrix of the rank-seven triple
@@ -11,6 +13,8 @@ potentials: `x_k = t^{F_r - F_c}` for the recorded shear `(r, c, k)` of the firs
 every entry of `Inc(q)` at `q = s^W` is an integer times `s^{(V_p - V_f) W}`
 (`seven_paramMatrix`).
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 
@@ -25,13 +29,15 @@ def ratTab (T : List (List ℚ)) (i j : ℕ) : ℚ := (T.getD i []).getD j 0
 /-- The shorthand for the number `ℓ(w) = 11` of parameters. -/
 abbrev sevenD : ℕ := numParams sevenA sevenB sevenZ
 
-private def potF : List (List ℤ) :=
+/-- The table of the potentials `F : Fin 7 → ℤ^{11}` of the first chart, one row per vertex. -/
+def potF : List (List ℤ) :=
   [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
    [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
    [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0],
    [1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]]
 
-private def potG : List (List ℤ) :=
+/-- The table of the potentials `G : Fin 7 → ℤ^{11}` of the second chart, one row per vertex. -/
+def potG : List (List ℤ) :=
   [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
    [0, 0, 0, 0, 0, 0, -1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
    [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
@@ -47,11 +53,13 @@ def sevenG (j : Fin 7) (k : Fin sevenD) : ℤ := intTab potG j.val k.val
 /-- The exponent row `V_{ij} = F_i - G_j` of a position. -/
 def sevenExp (e : LowerPos 7) : Fin sevenD → ℤ := sevenF e.row - sevenG e.col
 
-private def unitXTab : List (List ℤ) :=
+/-- The table of the integer matrix `X(1)` in the formula for `Inc(1)`. -/
+def unitXTab : List (List ℤ) :=
   [[1, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0], [0, 0, 1, 1, 0, 0, 0],
    [0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 1, 0, 1, 0], [0, 0, 1, 0, 0, 0, 1]]
 
-private def unitYTab : List (List ℤ) :=
+/-- The table of the integer matrix `Y(1)⁻¹` in the formula for `Inc(1)`. -/
+def unitYTab : List (List ℤ) :=
   [[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0],
    [-1, 0, -1, 1, 0, 0, 0], [0, 0, 1, -1, 1, 0, 0], [1, 0, 1, -1, 0, 1, 0],
    [1, 0, 1, -1, 0, 0, 1]]

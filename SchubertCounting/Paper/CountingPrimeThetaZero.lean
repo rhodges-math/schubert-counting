@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeThetaLift
+module
+
+public import SchubertCounting.Paper.CountingPrimeThetaLift
 
 /-!
 # The line of substitutions at θ = 0
@@ -8,6 +10,8 @@ At `θ = 0` the letters `π^{a_i} U_i(θ)` become `π^{a_i} I_ℓ`, so
 `thetaObsP_zero`, `thetaSigmaP_zero`), for the scalar square `H_sc = ∑_f π^{b_f} B_f((π^{a_i})_i)`
 over `K((π))`, the scalar observations `E_sc` and `Σ` (`scalarSq`, `scalarObs`, `scalarSigma`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -86,7 +90,7 @@ theorem thetaPencilP_zero (Z : Fin r → Matrix (Fin ℓ) (Fin ℓ) K) :
   ext ⟨i, α⟩ ⟨j, β⟩
   simp only [thetaPencilP, flatMat, Matrix.map_apply, Matrix.sum_apply, Matrix.smul_apply,
     smul_eq_mul, map_sum, map_mul, lsMap_single, coe_evalRingHom, eval_one,
-    ncEval_thetaP_zero, kroneckerMap_apply, scalarSq, one_apply]
+    ncEval_thetaP_zero, kroneckerMap_apply, scalarSq, Matrix.one_apply]
   by_cases h : α = β
   · simp [h]
   · simp [h]
@@ -100,7 +104,7 @@ theorem thetaObsP_zero {t : ℕ} (E0 : Matrix (Fin t) (Fin s) (NCPoly k r)) (e0 
   ext ⟨i, α⟩ ⟨j, β⟩
   simp only [thetaObsP, flatMat, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul,
     lsMap_single, coe_evalRingHom, eval_one, ncEval_thetaP_zero, kroneckerMap_apply, scalarObs,
-    one_apply]
+    Matrix.one_apply]
   by_cases h : α = β
   · simp [h]
   · simp [h]
@@ -112,7 +116,7 @@ theorem thetaSigmaP_zero :
       P.scalarSigma K ⊗ₖ (1 : Matrix (Fin ℓ) (Fin ℓ) _) := by
   ext ⟨i, α⟩ ⟨j, β⟩
   simp only [thetaSigmaP, flatMat, Matrix.map_apply, kroneckerMap_apply, scalarSigma,
-    diagonal_apply, one_apply]
+    diagonal_apply, Matrix.one_apply]
   split_ifs <;> simp_all [Matrix.smul_apply, lsMap_single]
 
 end OptData

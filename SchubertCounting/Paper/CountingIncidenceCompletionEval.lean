@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidenceCompletion
-import SchubertCounting.Paper.CountingIncidenceRealize
+module
+
+public import SchubertCounting.Paper.CountingIncidenceCompletion
+public import SchubertCounting.Paper.CountingIncidenceRealize
 
 /-!
 # Evaluating the completed pencil
@@ -8,6 +10,8 @@ The original columns retain their update and observation coefficients. The
 observation row applied to the solution for a source column reads the value
 of the final version at that position.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

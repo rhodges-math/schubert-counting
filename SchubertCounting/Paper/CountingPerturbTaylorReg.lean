@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbTaylor
-import SchubertCounting.Paper.CountingPerturbEquivariantConj
+module
+
+public import SchubertCounting.Paper.CountingPerturbTaylor
+public import SchubertCounting.Paper.CountingPerturbEquivariantConj
 
 /-! # Rational functions regular at `0`
 
@@ -13,6 +15,8 @@ Taylor–Gauss bridge then reads: for `x · D = N` with `N`, `D` polynomials, `D
 constant term `1`, the Taylor expansion of `x` is integral iff `x` has nonnegative Gauss value
 (`toSeries_mem_iff_gaussValFrac`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

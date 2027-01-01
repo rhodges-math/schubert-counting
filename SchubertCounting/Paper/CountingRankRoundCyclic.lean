@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankOrdSeries
-import SchubertCounting.SkewFields.Main
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SchubertCounting.Paper.CountingRankOrdSeries
+public import SchubertCounting.SkewFields.Main
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The cyclic division algebra
@@ -17,6 +19,8 @@ matrices). The minimum of `h ord_z + (row - column)` over the nonzero entries of
 attained on a single cyclic diagonal (`cycWt_shift`), which gives trivial kernels
 (`mulVec_ne_zero_of_cycS`), hence invertibility (`isUnit_of_cycS`) and the division ring structure.
 -/
+
+@[expose] public section
 
 namespace Counting
 

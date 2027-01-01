@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.AllocationSlots
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
 
 /-! # Allocations as unordered blocks of jobs
 
 The fibres of an assignment form disjoint blocks covering every labelled job. Recording these
 blocks instead of a head map preserves allocations and exposes the unordered pairs at Pieri sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +24,8 @@ abbrev AllocationBlocks (allowed : J → S → Prop) (capacity : S → ℕ) :=
     (∀ site job, job ∈ blocks site → allowed job site) ∧
       ∀ job, ∃! site, job ∈ blocks site}
 
-private def allocationOwner {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The site whose block contains a given job. -/
+def allocationOwner {allowed : J → S → Prop} {capacity : S → ℕ}
     (blocks : AllocationBlocks allowed capacity) (job : J) : S :=
   Classical.choose (blocks.property.2.2 job).exists
 
@@ -40,7 +45,8 @@ private theorem allocationOwner_iff {allowed : J → S → Prop} {capacity : S �
   · intro h
     exact ExistsUnique.unique (blocks.property.2.2 job) (allocationOwner_mem blocks job) h
 
-private def allocationFibres {allowed : J → S → Prop} {capacity : S → ℕ}
+/-- The blocks of a capacity allocation: each site receives the set of jobs assigned to it. -/
+def allocationFibres {allowed : J → S → Prop} {capacity : S → ℕ}
     (assignment : CapacityAllocation allowed capacity) : AllocationBlocks allowed capacity :=
   ⟨fun site => Finset.univ.filter (fun job => assignment.val job = site), ⟨by
       intro site

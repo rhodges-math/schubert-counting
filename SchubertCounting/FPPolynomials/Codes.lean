@@ -1,6 +1,8 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
-import Mathlib.Algebra.Polynomial.Coeff
-import Mathlib.Algebra.BigOperators.NatAntidiagonal
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
+public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 /-!
 # Codes of polynomials over a coded field
@@ -24,6 +26,8 @@ degree condition, because coefficient `i < N` of the results only depends on coe
 * `FPPolynomials.addP_poly`, …, `FPPolynomials.mulP_poly`: the operations on codes of
   polynomials.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertIntersections.CutConvolutionDegrees
-import SchubertCounting.SchubertIntersections.MonkPencilParameters
-import SchubertCounting.SchubertIntersections.MonkPencilZero
-import SchubertCounting.SchubertIntersections.PencilEndpointCardinality
-import SchubertCounting.SchubertIntersections.PluckerPencilRegularity
+module
+
+public import SchubertCounting.SchubertIntersections.CutConvolutionDegrees
+public import SchubertCounting.SchubertIntersections.MonkPencilParameters
+public import SchubertCounting.SchubertIntersections.MonkPencilZero
+public import SchubertCounting.SchubertIntersections.PencilEndpointCardinality
+public import SchubertCounting.SchubertIntersections.PluckerPencilRegularity
 
 /-! # Cut convolution for the generic Schubert counts -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

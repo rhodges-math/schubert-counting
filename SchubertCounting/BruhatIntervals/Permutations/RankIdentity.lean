@@ -1,6 +1,10 @@
-import SchubertCounting.BruhatIntervals.Permutations.RankCounts
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.RankCounts
 
 /-! # The identity case of the permutation rank criterion -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 
@@ -10,7 +14,7 @@ theorem perm_eq_one_of_apply_le {n : ℕ} (w : Equiv.Perm (Fin n)) (hle : ∀ i,
   have hself : ∀ m : ℕ, ∀ i : Fin n, i.val = m → w i = i := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro i him
         by_cases heq : w i = i
         · exact heq

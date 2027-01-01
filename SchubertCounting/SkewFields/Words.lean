@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.WordsGroup
-import SchubertCounting.SkewFields.AffineRank
+module
+
+public import SchubertCounting.SkewFields.WordsGroup
+public import SchubertCounting.SkewFields.AffineRank
 
 /-! # Words and the coefficient function
 
@@ -17,6 +19,8 @@ unreduced words. Deleting a final letter shifts it
 (`SkewFields.CentralCoeffs.wordCoeff_deleteLast`, in `WordsCoeff.lean`): the coefficient of `J_ℓ f`
 at `w` is the coefficient of `f` at the string `w ℓ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

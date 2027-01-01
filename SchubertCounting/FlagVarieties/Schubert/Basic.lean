@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Flag.Action
-import SchubertCounting.FlagVarieties.LineBundle.Model
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
-import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Action
+public import SchubertCounting.FlagVarieties.LineBundle.Model
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Bruhat
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 
 /-!
 # Schubert varieties
@@ -24,6 +26,8 @@ Over a commutative ring `R`:
 All of these are ideal sheaves on `Flₙ` (`Scheme.IdealSheafData`); the closed subschemes are
 `I.subscheme` with the closed immersion `I.subschemeι`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

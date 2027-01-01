@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFoldedWrapped
-import Mathlib.FieldTheory.RatFunc.Basic
+module
+
+public import SchubertCounting.Paper.CountingFoldedWrapped
+public import Mathlib.FieldTheory.RatFunc.Basic
 
 /-! # The cyclic shift and Frobenius-twisted diagonals
 
@@ -12,6 +14,8 @@ shift `J_z = foldedShift z` acts by `J_z e_i = e_{i+1}` for `i < h` and `J_z e_h
   `J_z⁻¹ diag_σ(v) J_z = diag_σ(σ v) = σ(diag_σ(v))`;
 * `sqCyclicSum_apply`: the entries of `∑_j diag_σ(v_j) J_z^j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

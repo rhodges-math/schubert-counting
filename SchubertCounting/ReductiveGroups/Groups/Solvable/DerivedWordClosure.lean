@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSolvability
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSolvability
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.MinMax
 
 /-!
 # Derived Word Closure
@@ -8,6 +12,8 @@ import Mathlib.GroupTheory.QuotientGroup.Basic
 The values of the balanced commutator word generate exactly the derived
 series term. In particular, its universal identity characterizes solvability
 at the same depth, rather than merely following from solvability. -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 open scoped commutatorElement IsMulCommutative
@@ -84,28 +90,28 @@ theorem commutator_derivedWordClosure (n : ℕ) :
 /-- The equality is
 
 ```lean
-derivedWordClosure (G := G) n = derivedSeries G n
+derivedWordClosure (G := G) n = Subgroup.derivedSeries G n
 ```
 -/
 theorem derivedWordClosure_eq_derivedSeries (n : ℕ) :
-    derivedWordClosure (G := G) n = derivedSeries G n := by
+    derivedWordClosure (G := G) n = Subgroup.derivedSeries G n := by
   induction n with
   | zero =>
       apply top_unique
       intro a _
       exact derivedGroupWord_mem_closure 0 (fun _ => a)
   | succ n ih =>
-      rw [← commutator_derivedWordClosure, derivedSeries_succ, ih]
+      rw [← commutator_derivedWordClosure, Subgroup.derivedSeries_succ, ih]
 
 /-- The equality is
 
 ```lean
-derivedSeries G n = ⊥
+Subgroup.derivedSeries G n = ⊥
 ```
 -/
 theorem DerivedSeries.eq_bot_of_derivedGroupWord_identity (n : ℕ)
     (h : ∀ x : DerivedWordIndex n → G, derivedGroupWord n x = 1) :
-    derivedSeries G n = ⊥ := by
+    Subgroup.derivedSeries G n = ⊥ := by
   rw [← derivedWordClosure_eq_derivedSeries]
   apply le_bot_iff.mp
   apply (Subgroup.closure_le _).mpr

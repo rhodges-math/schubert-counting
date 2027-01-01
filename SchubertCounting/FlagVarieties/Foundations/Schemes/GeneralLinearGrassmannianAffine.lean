@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannian
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannian
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAffine
 
 /-!
 # Affine points of the general-linear Grassmannian product
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafAff
 A general-linear algebra point and a module quotient determine an affine point of the action
 source. The product projections and universal quotient comparison recover those data.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

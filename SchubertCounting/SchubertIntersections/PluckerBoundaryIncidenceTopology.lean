@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.FramedIncidenceTopology
-import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidence
-import SchubertCounting.SchubertIntersections.PluckerBoundaryNeighborhood
+module
+
+public import SchubertCounting.SchubertIntersections.FramedIncidenceTopology
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryIncidence
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryNeighborhood
 
 /-! # Open incidence charts along the crossing boundary -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -11,7 +15,8 @@ namespace SchubertIntersections
 open FlagVarieties Topology
 open Schubert.FinPermutation (MonkStep)
 
-private def boundaryFrame {n : ℕ} (y : Equiv.Perm (Fin n)) (p q : Fin n) (hpq : p < q)
+/-- The invertible frame of the transverse boundary family at a coordinate point. -/
+def boundaryFrame {n : ℕ} (y : Equiv.Perm (Fin n)) (p q : Fin n) (hpq : p < q)
     (x : (CellIndex y → ℂ) × ℂ) : Matrix.GeneralLinearGroup (Fin n) ℂ :=
   Matrix.GeneralLinearGroup.mk'' (pluckerBoundaryFrame y p q x.1 x.2)
     (pluckerBoundaryFrame_isUnit_det y p q hpq x.1 x.2)
@@ -27,7 +32,9 @@ private theorem boundaryFrame_flag_embedding {n : ℕ} (y : Equiv.Perm (Fin n)) 
   IsEmbedding.subtypeVal.comp
     (IsEmbedding.subtypeVal.comp (pluckerBoundaryHomeomorph cut y p q hs).isEmbedding)
 
-private def boundaryProductHomeomorph {n : ℕ} (u y w : Equiv.Perm (Fin n)) :
+/-- Regroup the cell incidence coordinates and the pencil scalar as the framed incidence
+product. -/
+def boundaryProductHomeomorph {n : ℕ} (u y w : Equiv.Perm (Fin n)) :
     (CellIncidenceCoordinates u y w × ℂ) ≃ₜ
       FramedIncidenceProduct n (CellIndex u → ℂ) ((CellIndex y → ℂ) × ℂ) (CellIndex w → ℂ) :=
   ((cellIncidenceProductHomeomorph u y w).prodCongr (Homeomorph.refl ℂ)).trans
@@ -38,7 +45,9 @@ private def boundaryProductHomeomorph {n : ℕ} (u y w : Equiv.Perm (Fin n)) :
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
 
-private def boundaryFramedIncidence {n : ℕ} (u y w : Equiv.Perm (Fin n))
+/-- The three-flag incidence with outer flags in the open cells of `u` and `w` and middle flag
+in the boundary family of `y`. -/
+def boundaryFramedIncidence {n : ℕ} (u y w : Equiv.Perm (Fin n))
     (p q : Fin n) (hpq : p < q) :=
   threeFlagIncidence (Set.range (cellFlag (R := ℂ) u))
     (Set.range (frameFlag ∘ boundaryFrame y p q hpq)) (Set.range (cellFlag (R := ℂ) w))
@@ -60,7 +69,9 @@ private theorem boundaryFramedIncidence_eq {n : ℕ} (u y w : Equiv.Perm (Fin n)
     obtain ⟨z, hz, _⟩ := existsUnique_pluckerBoundary_of_schubert cut y p q hs P h.1 h.2
     exact ⟨z, hz⟩
 
-private theorem boundaryFramedIncidence_subset {n : ℕ} (u y w : Equiv.Perm (Fin n))
+/-- The boundary framed incidence lies in the Schubert incidence of `u`, `y * Equiv.swap p q`
+and `w`. -/
+theorem boundaryFramedIncidence_subset {n : ℕ} (u y w : Equiv.Perm (Fin n))
     (cut : Fin (n - 1)) (p q : Fin n) (hs : MonkStep cut y (p, q)) :
     boundaryFramedIncidence u y w p q hs.1 ⊆ schubertIncidence u (y * Equiv.swap p q) w := by
   rw [boundaryFramedIncidence_eq u y w cut p q hs]
@@ -77,10 +88,10 @@ def boundaryIncidenceRegion {n : ℕ} (u y w : Equiv.Perm (Fin n)) (p q : Fin n)
 private theorem boundaryIncidenceRegion_open {n : ℕ} (u y w : Equiv.Perm (Fin n))
     (p q : Fin n) : IsOpen (boundaryIncidenceRegion u y w p q) :=
   ((isClosed_schubertBoundarySet u).isOpen_compl.preimage
-    (continuous_fst.comp continuous_subtype_val)).inter
+    (continuous_fst.comp continuous_subtypeVal)).inter
     ((isOpen_setOf_inBigCell y).preimage ((continuous_inverseTranslateSecond n).comp
-      continuous_subtype_val) |>.inter ((isClosed_schubertBoundarySet w).isOpen_compl.preimage
-        ((continuous_inverseTranslateThird n).comp continuous_subtype_val)))
+      continuous_subtypeVal) |>.inter ((isClosed_schubertBoundarySet w).isOpen_compl.preimage
+        ((continuous_inverseTranslateThird n).comp continuous_subtypeVal)))
 
 private theorem boundaryFramedIncidence_range {n : ℕ} (u y w : Equiv.Perm (Fin n))
     (cut : Fin (n - 1)) (p q : Fin n) (hs : MonkStep cut y (p, q)) :

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCyclicKernelDeform
-import SchubertCounting.Paper.CountingSquareTestGeneric
-import SchubertCounting.Paper.CountingGaussValuation
+module
+
+public import SchubertCounting.Paper.CountingCyclicKernelDeform
+public import SchubertCounting.Paper.CountingSquareTestGeneric
+public import SchubertCounting.Paper.CountingGaussValuation
 
 /-! # The valuations `ord_z` and `ord_{z-1}` of `E(z)`
 
@@ -16,6 +18,8 @@ polynomials in one central indeterminate `z`.
   (`cycOrdOne_const`). A polynomial `f` of degree at
   most one is integral for `ord_{z-1}`, with reduction `f(1)` (`cycOrdOne_frac`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -113,7 +117,8 @@ theorem cycOrdZ_mapCoeffs (ρ : E →+* E) (x : Frac E Unit) :
     AddValuation.map_inv, AddValuation.map_mul, AddValuation.map_inv, cycOrdZ_ofPoly_map,
     cycOrdZ_ofPoly_map]
 
-private theorem cycOne_center : ∀ _ : Unit, (1 : E) ∈ Subring.center E :=
+/-- The translation constant `1` lies in the center of `E`. -/
+theorem cycOne_center : ∀ _ : Unit, (1 : E) ∈ Subring.center E :=
   fun _ => Subring.one_mem _
 
 variable (E)

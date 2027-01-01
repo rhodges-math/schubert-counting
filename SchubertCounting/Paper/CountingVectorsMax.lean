@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorsObjective
+module
+
+public import SchubertCounting.Paper.CountingVectorsObjective
 
 /-!
 # The unique maximizer of the minimum of the objective
@@ -9,6 +11,8 @@ minimum of the objective over `𝓟` at `W*` exceeds its minimum at every other 
 average of the objectives at the vertex points with the positive weights does not depend on `a`
 (`sum_weight_vecObj`); at `W*` every vertex point attains the minimum; and equality at another `a`
 would force `α_e a = α_e W*` for all `e ∉ J`, hence `a = W*` since `𝓔` is nonsingular. -/
+
+@[expose] public section
 
 namespace Counting
 

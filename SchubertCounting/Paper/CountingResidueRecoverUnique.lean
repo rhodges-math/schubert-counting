@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueRecoverCosets
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverCosets
 
 /-! # Uniqueness of a label for a given value tuple -/
+
+@[expose] public section
 
 namespace Counting
 

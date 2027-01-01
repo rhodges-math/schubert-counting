@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.Run
+module
+
+public import SchubertCounting.Ellipsoid.Run
 
 /-!
 # Parameters of the rounded ellipsoid method
@@ -24,6 +26,8 @@ Then the rounding condition `(1 + δ)² ≤ μ − d ε/λ*` of `Ellipsoid.RunSt
 
 * `Ellipsoid.par_round`, `Ellipsoid.runFactor_par_le`, `Ellipsoid.runFactor_pow_le`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -72,7 +76,7 @@ theorem par_round (hd : 2 ≤ d) (K : ℕ) {lam₀ : ℝ} (hlam₀ : 0 < lam₀)
 
 /-- `1 + y ≤ exp y`, raised to the `d`-th power. -/
 theorem one_add_pow_le_exp {y : ℝ} (hy : 0 ≤ y) (d : ℕ) : (1 + y) ^ d ≤ Real.exp (d * y) := by
-  rw [Real.exp_nat_mul]
+  rw [Real.exp_natCast_mul]
   exact pow_le_pow_left₀ (by linarith) (by linarith [Real.add_one_le_exp y]) d
 
 /-- **The determinant factor per step** is at most `exp(−1/(2(d + 1)))` for the chosen
@@ -140,10 +144,10 @@ theorem runFactor_pow_le (hd : 2 ≤ d) (B : ℕ) {lam₀ : ℝ} (hlam₀ : 0 < 
     have : (1 : ℝ) ≤ parMu d := by unfold parMu; linarith [parX_pos hd]
     positivity
   refine (pow_le_pow_left₀ h0 (runFactor_par_le hd _ hlam₀) _).trans ?_
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   have he : ((2 * (d + 1) * B : ℕ) : ℝ) * -(1 / (2 * ((d : ℝ) + 1))) = (B : ℝ) * (-1) := by
     push_cast; field_simp
-  rw [he, Real.exp_nat_mul]
+  rw [he, Real.exp_natCast_mul]
   refine pow_le_pow_left₀ (Real.exp_nonneg _) ?_ B
   have h2 : 2 ≤ Real.exp 1 := by linarith [Real.add_one_le_exp (1 : ℝ)]
   rw [Real.exp_neg, one_div]

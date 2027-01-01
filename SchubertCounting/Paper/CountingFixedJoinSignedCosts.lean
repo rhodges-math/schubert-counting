@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
-import SchubertCounting.Paper.CountingDigitsReturn
+module
+
+public import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
+public import SchubertCounting.Paper.CountingDigitsReturn
 
 /-! # The sign step and binary prefixes in the two-list order algorithm -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

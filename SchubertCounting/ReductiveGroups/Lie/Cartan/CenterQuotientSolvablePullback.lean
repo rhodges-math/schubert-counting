@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
-import Mathlib.Algebra.Lie.Solvable
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalQuotient
+public import Mathlib.Algebra.Lie.Solvable
 
 /-!
 # Center Quotient Solvable Pullback
 
 Solvability lifts through the quotient by the center: one extra
 derived step kills the central kernel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

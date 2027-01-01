@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPiForm
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPiForm
 
 /-!
 # The alternating part of `𝒦` on `ζ` (the differential identity)
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingDifferentialPiForm
 On lists supported on the `ζ`-positions of `Q` the alternating part of `𝒦` is minus the tensor of
 the one-chart formula for the chart of `H` (`kForm_alt_third`): the list `ζ` is reversed in `Q`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

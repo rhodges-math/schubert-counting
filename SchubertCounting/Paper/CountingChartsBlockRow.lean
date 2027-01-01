@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingChartsBlock
-import SchubertCounting.Paper.CountingChartsStabilizer
+module
+
+public import SchubertCounting.Paper.CountingChartsBlock
+public import SchubertCounting.Paper.CountingChartsStabilizer
 
 /-!
 # The last row of an insertion block (recovery of the chart parameters)
@@ -11,6 +13,8 @@ letters, times `1` if `p = i` or the letter `s_{p-1}` is omitted, and times `0` 
 (`factorProd_descBlock_row`). In the recovery of the chart parameters these are the last blocks of
 the columns `U_p` at the starts of the records; `λ_j = λ_{j+1} q_j` at an omission.
 -/
+
+@[expose] public section
 
 namespace Counting
 

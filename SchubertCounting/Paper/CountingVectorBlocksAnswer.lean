@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorBlocks
-import SchubertCounting.Paper.CountingProbePairRunBlocks
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocks
+public import SchubertCounting.Paper.CountingProbePairRunBlocks
 
 /-!
 # Corollary 6.13 from the answers of Theorem 6.12
@@ -12,6 +14,8 @@ The same exponents serve all `t²` blocks.
 * `answerOrder`: the order stored in an answer of Theorem 6.12.
 * `productBlocksRawS_vector`: **Corollary 6.13**.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

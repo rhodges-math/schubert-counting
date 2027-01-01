@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.OrientationDegrees
+module
+
+public import SchubertCounting.Permanents.OrientationDegrees
 
 /-! # A disjoint edge with one permitted orientation -/
+
+@[expose] public section
 
 noncomputable section
 

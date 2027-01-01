@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotCost
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCost
 
 /-! # A common affine pivot reflection in the full row coordinates -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

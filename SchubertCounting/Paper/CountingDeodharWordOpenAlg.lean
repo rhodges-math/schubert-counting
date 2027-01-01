@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDeodharWordTorusRead
-import SchubertCounting.Paper.CountingDeodharOpenLocal
-import SchubertCounting.Paper.CountingDeodharAffineOpenCriterion
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordTorusRead
+public import SchubertCounting.Paper.CountingDeodharOpenLocal
+public import SchubertCounting.Paper.CountingDeodharAffineOpenCriterion
 
 /-! # The torus algebra of an arbitrary reduced word is a principal-open localization -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -71,7 +75,9 @@ theorem deodharWordOpenPullback_comp_restriction :
     (deodharWordOpenPullback k word z hred hz).comp (deodharWordOpenRestriction k word z) = ρ :=
   awayLiftAlgHom_comp_toAlgHom s ρ (deodharWordOpenElement_image_isUnit k word z hred hz)
 
-private theorem deodharRestriction_readValue_isUnit :
+/-- On the positive component, the read value of the restricted universal Richardson point is a
+unit. -/
+theorem deodharRestriction_readValue_isUnit :
     IsUnit (deodharWordReadValue word ch
         (richardsonPointUpper a z (deodharWordOpenRestriction k word z))) := by
   rw [← deodharWordOpenElement_eval]
@@ -96,7 +102,8 @@ private theorem deodharWordOpenReadback_eval (i : Fin (paramCount a z)) :
   change (e (e.symm q)).val i = q.val i
   rw [Equiv.apply_symm_apply]
 
-private theorem deodharWordOpenReadback_point (f : L →ₐ[k] Ω) :
+/-- Reading back the pullback of a point of the torus returns that point. -/
+theorem deodharWordOpenReadback_point (f : L →ₐ[k] Ω) :
     (f.comp (deodharWordOpenPullback k word z hred hz)).comp
         (deodharWordOpenReadback k word z hred hz) = f := by
   let ϕ := deodharWordOpenPullback k word z hred hz

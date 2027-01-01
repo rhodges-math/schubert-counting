@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRecoverHull
+module
+
+public import SchubertCounting.Paper.CountingRecoverHull
 
 /-!
 # The minimizing vertices of `𝒬` at `W*`, and selected vertices
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingRecoverHull
   (`Counting.IsSel.obj_le`). A minimizer of `ka − χb` with the least key among the minimizers is the
   selected point (`Counting.isSel_of_key`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -88,8 +92,10 @@ theorem eq_base_iff {p : Pt n (numParams a a' z)} (hp : p ∈ H.pts) :
     ((H.box p hp).2.1) h1
   obtain ⟨t, ⟨htT, hχ⟩⟩ := nonempty_of_mem_convexHull h2
   have ht := (mem_filter.1 htT).2
-  have hpt : p = t := eq_of_mem_convexHull (fun q hq =>
-    transPts_eq_of_chi (mem_filter.1 hq.1).2 ht (hq.2.trans hχ.symm)) h2
+  have hpt : p = t := by
+    refine eq_of_mem_convexHull ?_ h2
+    intro q hq
+    exact transPts_eq_of_chi (mem_filter.1 hq.1).2 ht (hq.2.trans hχ.symm)
   rw [hpt]; exact ht
 
 /-- **Every transversal point is a point of `𝒬`.** -/

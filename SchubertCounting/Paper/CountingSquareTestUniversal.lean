@@ -1,10 +1,12 @@
-import SchubertCounting.Paper.CountingSquareTestSpecialize
-import SchubertCounting.Paper.CountingSquareTestFullness
-import SchubertCounting.Paper.CountingSquareTestRestrict
-import SchubertCounting.Paper.CountingSquareTestGeneric
-import SchubertCounting.Paper.CountingFoldedDehomogenize
-import SchubertCounting.Paper.CountingFoldedSizes
-import SchubertCounting.Paper.CountingTensorPencilRepeat
+module
+
+public import SchubertCounting.Paper.CountingSquareTestSpecialize
+public import SchubertCounting.Paper.CountingSquareTestFullness
+public import SchubertCounting.Paper.CountingSquareTestRestrict
+public import SchubertCounting.Paper.CountingSquareTestGeneric
+public import SchubertCounting.Paper.CountingFoldedDehomogenize
+public import SchubertCounting.Paper.CountingFoldedSizes
+public import SchubertCounting.Paper.CountingTensorPencilRepeat
 
 /-! # The universal square test (Construction 7.36, Lemma 7.37, Proposition 7.40)
 
@@ -20,6 +22,8 @@ specializations `Q_i = T_i(β)`, whose affine matrices are
   entering through the maps `E → 𝔅_F → 𝔅_{F^{(b_r)}} → 𝔅_{F^{(d_z)}}`, the Frobenius actions
   `id ⊗ σ` and `id ⊗ τ`, and the decomposition `𝔅_{F^{(d_z)}} = ⊕_j b_j E`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -165,7 +169,7 @@ theorem universal_square_size {q s l : ℕ} (hs : 0 < s) (hl : 0 < l) :
     rcases Nat.lt_or_ge x 2 with hx | hx
     · interval_cases x <;> simp
     · have h1 : 1 < x := hx
-      have hd := Nat.pow_pred_clog_lt_self (by decide : 1 < 2) h1
+      have hd := Nat.pow_pred_clog_lt_self 2 h1
       have he := Nat.clog_pos (by decide : 1 < 2) h1
       have hs' : (Nat.clog 2 x).pred.succ = Nat.clog 2 x := Nat.succ_pred_eq_of_pos he
       have hm : 2 ^ Nat.clog 2 x = 2 ^ (Nat.clog 2 x).pred * 2 := by

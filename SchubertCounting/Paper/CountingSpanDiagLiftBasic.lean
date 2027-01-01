@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanTriLift
+module
+
+public import SchubertCounting.Paper.CountingSpanTriLift
 
 /-! # Diagonal lifts and inverse translations -/
+
+@[expose] public section
 
 namespace Counting
 

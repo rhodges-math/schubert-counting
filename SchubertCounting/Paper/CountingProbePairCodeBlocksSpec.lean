@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeBlocks
-import SchubertCounting.Paper.CountingProbePairCodeRunEnc
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeBlocks
+public import SchubertCounting.Paper.CountingProbePairCodeRunEnc
 
 /-!
 # What the computation of Theorem 6.12 on codes returns
@@ -19,6 +21,8 @@ On the code of a pencil `C` and with the probe tuples `S_X`, `S_Y` encoded by `c
 * `tblIter_growth`: every iteration of the code changes `d - 2d_{old}` by at most `2(10b + 1)`.
 * `probePairBlocksRawS_spec`: the specification of the answers.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

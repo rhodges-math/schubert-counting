@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialLemma
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialLemma
 
 /-!
 # The trial range, lower inclusions, from the systems for the free rational matrices
@@ -18,6 +20,8 @@ sizes). With the order bound `|ord φ_{a'}(f) - m ord φ_a(f)| ≤ 2ρ` (`Ration
 `2ρ ≤ B` the orders drop by at most `B` (`ordDrop_of_sys`), and `trialRange` gives the range
 bounds `π^{B₂}𝒪^s ⊆ Ṽ, R̃ ⊆ π^{-B₂}𝒪^s`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

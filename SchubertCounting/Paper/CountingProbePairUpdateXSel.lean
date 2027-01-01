@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXPencil
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXPencil
 
 /-! # Selection matrices (proof of Proposition 8.35)
 
@@ -8,6 +10,8 @@ Proposition 8.35 are built from coordinate vectors: `Id_t ⊗ e_i^T` selects the
 entry `a` in row `r`, column `f r`, and `colSel g` the entry `1` in row `g k`, column `k`;
 products with them, and with their copies `⊗ Id_q`, pick out entries.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,6 +1,90 @@
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.LinearAlgebra.Basis.Defs
-import Lean.Elab.Tactic.Omega
+module
+
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.LinearAlgebra.Basis.Defs
+public import Lean.Elab.Tactic.Omega
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Pairwise
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Support
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Int.CharZero
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.ToFun
+public import Mathlib.Tactic.TypeStar
 
 /-! # Uniqueness from divisor convolution
 
@@ -9,6 +93,8 @@ raise a rank function determines every convolution family from its value at
 the identity basis vector. The proof inducts on the output rank and then
 uses polynomial induction in the divisor generators.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -22,10 +108,10 @@ theorem basis_sum_ite_coordinates
     (basis : Module.Basis S R A) (predicate : S → Prop) [DecidablePred predicate] (w : S) :
     basis.repr (∑ y, if predicate y then basis y else 0) w =
       if predicate w then 1 else 0 := by
-  rw [map_sum, Finsupp.finsetSum_apply]
+  rw [map_sum, sum_apply]
   rw [Finset.sum_eq_single w]
   · split_ifs <;> simp only [Module.Basis.repr_self, Finsupp.single_eq_same,
-      map_zero, Finsupp.zero_apply]
+      map_zero, zero_apply]
   · intro y _ hy
     split_ifs <;> simp [Module.Basis.repr_self, Ne.symm hy]
   · simp
@@ -53,17 +139,17 @@ theorem basis_product_divisor_convolution
   have hleft :
       (∑ y, if cover k v y then basis.repr (basis u * basis y) w else 0) =
         basis.repr (basis u * (divisor k * basis v)) w := by
-    rw [hmul, Finset.mul_sum, map_sum, Finsupp.finsetSum_apply]
+    rw [hmul, Finset.mul_sum, map_sum, sum_apply]
     apply Finset.sum_congr rfl
     intro y _
-    split_ifs <;> simp only [mul_zero, map_zero, Finsupp.zero_apply]
+    split_ifs <;> simp only [mul_zero, map_zero, zero_apply]
   have hright : basis.repr (divisor k * (basis u * basis v)) w =
       ∑ z, if cover k z w then basis.repr (basis u * basis v) z else 0 := by
     conv_lhs => rw [← basis.sum_repr (basis u * basis v)]
-    rw [Finset.mul_sum, map_sum, Finsupp.finsetSum_apply]
+    rw [Finset.mul_sum, map_sum, sum_apply]
     apply Finset.sum_congr rfl
     intro z _
-    rw [mul_smul_comm, map_smul, Finsupp.smul_apply,
+    rw [mul_smul_comm, map_smul, smul_apply,
       basis_divisor_coordinates basis divisor cover hmul]
     split_ifs <;> simp only [smul_eq_mul, mul_one, mul_zero]
   rw [hleft, ← hright]
@@ -108,7 +194,7 @@ theorem divisor_convolution_unique
   have h : ∀ m w, rank w = m → ∀ v, c v w = d v w := by
     intro m
     induction m using Nat.strong_induction_on with
-    | h m ih =>
+    | ind m ih =>
         intro w hw
         let F : A →ₗ[R] R := basis.constr R (fun v => c v w - d v w)
         have hF (v : S) : F (basis v) = c v w - d v w := by

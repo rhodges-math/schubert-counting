@@ -1,9 +1,31 @@
-import SchubertCounting.Paper.CountingGaussTransferWeight
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferWeight
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.NoZeroSMulDivisors.Basic
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Monoid.Canonical.Basic
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.WithTopology
 
 /-!
 # A weighted tie produces a root of the assigned value
@@ -14,6 +36,8 @@ value. A tie between terms of distinct degrees would force two different
 slopes for the same affine function.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Polynomial Filter Set
@@ -21,10 +45,11 @@ open scoped Polynomial Topology
 
 variable {K : Type*} [Field K]
 
-private def oneVariableCost (h : ℝ) : (Unit →₀ ℕ) →+ ℝ where
+/-- The cost on univariate monomials: `X ^ m` costs `m • h`. -/
+def oneVariableCost (h : ℝ) : (Unit →₀ ℕ) →+ ℝ where
   toFun m := m () • h
   map_zero' := by simp
-  map_add' m n := by rw [Finsupp.add_apply, add_nsmul]
+  map_add' m n := by rw [add_apply, add_nsmul]
 
 /-- The Gauss valuation on a univariate polynomial at the given cost. -/
 noncomputable def polynomialGaussVal (ν : AddValuation K (WithTop ℝ)) (h : ℝ) :
@@ -86,7 +111,7 @@ theorem polynomialGaussVal_X_sub_C (ν : AddValuation K (WithTop ℝ)) (h : ℝ)
       simp only [coeff_sub, coeff_X_one, coeff_C_of_ne_zero one_ne_zero, sub_zero, ν.map_one,
         Nat.cast_one, one_mul, zero_add]
       exact min_le_left _ _
-    simp [coeff_sub, coeff_X, coeff_C_of_ne_zero h₀, Ne.symm h₁]
+    simp [coeff_X, coeff_C_of_ne_zero h₀, h₁]
 
 private theorem polynomialGaussVal_linear_affine (ν : AddValuation K (WithTop ℝ))
     (W : ℝ) (z : K) (hz : ν z ≠ ↑W) :

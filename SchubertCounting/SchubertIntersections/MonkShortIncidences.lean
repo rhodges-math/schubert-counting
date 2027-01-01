@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
-import SchubertCounting.SchubertIntersections.BoundaryNullity
+module
+
+public import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
+public import SchubertCounting.SchubertIntersections.BoundaryNullity
 
 /-! # Avoiding all lower-dimensional Schubert intersections
 
@@ -7,6 +9,8 @@ The cell/Borel parametrization puts every short Schubert intersection over the
 proved null union of short polynomial images. A nonempty principal open of matrix
 parameters therefore contains a pair avoiding every such intersection at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 

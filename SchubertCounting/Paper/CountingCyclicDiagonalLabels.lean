@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCyclicDiagonalCharacters
+module
+
+public import SchubertCounting.Paper.CountingCyclicDiagonalCharacters
 
 /-! # The label is invariant under diagonal conjugation -/
+
+@[expose] public section
 
 namespace Counting
 

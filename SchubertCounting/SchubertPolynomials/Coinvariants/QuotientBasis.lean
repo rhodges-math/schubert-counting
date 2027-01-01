@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.FiniteArtinLift
-import SchubertCounting.SchubertPolynomials.Coinvariants.CoordinateIdeal
-import SchubertCounting.SchubertPolynomials.Products.Constants
-import Mathlib.RingTheory.Ideal.Quotient.Operations
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.FiniteArtinLift
+public import SchubertCounting.SchubertPolynomials.Coinvariants.CoordinateIdeal
+public import SchubertCounting.SchubertPolynomials.Products.Constants
+public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 /-! # Schubert coordinates in the symmetric-generator quotient
 
@@ -14,6 +16,8 @@ divided-difference extraction coordinates.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneSl2Pair
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusAdjointNormalizer
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneSl2Pair
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusPointCharacterValues
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusAdjointNormalizer
 
 /-!
 # Root Rank One Reflection
@@ -23,6 +25,8 @@ original group. When `(x, y)` is an `sl₂`-normalized pair for a torus characte
   for every `d ≠ 0`.
 
  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -155,7 +159,7 @@ theorem rootReflectionPointAt_mem_torus_mul (hp : IsRootSl2Pair π α x y)
         (CommAlgCat.of K K),
       rootReflectionPointAt x y c = t * rootReflectionPoint x y := by
   obtain ⟨s, hs⟩ := exists_torusPoint_character_value (K := K) α (hp.ne_one hπ) c hc
-  let D := TauCeti.AlgHom.mapDomain π s
+  let D := BialgHom.mapDomain π s
   set n := rootReflectionPoint x y with hn
   have hsinv : s.ofConv (MonoidAlgebra.single α⁻¹ 1) = c⁻¹ := by
     rw [torusPoint_character_inv, hs]

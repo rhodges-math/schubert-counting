@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.PieriTripleCode
-import SchubertCounting.Permanents.OrientationCode
-import SchubertCounting.Permanents.OrientationAllocationRead
+module
+
+public import SchubertCounting.SchubertHardness.PieriTripleCode
+public import SchubertCounting.Permanents.OrientationCode
+public import SchubertCounting.Permanents.OrientationAllocationRead
 
 /-! # The uniform SAT-to-Pieri query program
 
 The query builds exactly-one constraints, the balanced orientation graph and the capacity-two
 intervals, then writes the Pieri triple from the same endpoint readers.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

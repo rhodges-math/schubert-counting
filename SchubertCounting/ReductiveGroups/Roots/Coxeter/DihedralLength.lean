@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralWords
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralWords
 
 /-!
 # Inversion lengths of rank-two alternating words
@@ -8,6 +10,8 @@ A putative shorter expression reduces within the same two letters; equality
 of alternating products then contradicts the exact finite order. Thus the
 braid word has inversion length equal to its matrix entry.
 -/
+
+@[expose] public section
 
 noncomputable section
 

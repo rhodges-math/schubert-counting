@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingCotangentChartDimension
-import SchubertCounting.GroupActions.Varieties.AffineTangent
-import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
-import TauCeti.RingTheory.FiniteType.PointSeparation
-import TauCeti.RingTheory.KrullDimension.Quotient
+module
+
+public import SchubertCounting.Paper.CountingCotangentChartDimension
+public import SchubertCounting.GroupActions.Varieties.AffineTangent
+public import Mathlib.RingTheory.Smooth.StandardSmoothOfFree
+public import TauCeti.RingTheory.FiniteType.PointSeparation
+public import TauCeti.RingTheory.KrullDimension.Quotient
 
 /-! # The canonical one-form on a dense smooth open -/
+
+@[expose] public section
 
 open KaehlerDifferential GroupActions
 
@@ -49,8 +53,8 @@ theorem oneForm_eq_zero_of_rational_tangent (x y : ι → S)
   obtain ⟨e, he⟩ := (inferInstance : Module.Projective S Ω[S⁄k]).out
   apply he.injective
   ext i
-  rw [map_zero, Finsupp.zero_apply]
-  exact hdual ((Finsupp.lapply i).comp e)
+  rw [map_zero, zero_apply]
+  exact hdual ((FunLike.evalLinearMap _ _ i).comp e)
 
 end Vanishing
 

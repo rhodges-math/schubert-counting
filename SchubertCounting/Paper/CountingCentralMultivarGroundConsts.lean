@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCentralMultivarGround
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGround
 
 /-! # The two sets of generators of the central fraction field -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 
@@ -23,7 +27,8 @@ local instance constsBaseDivisionRing : DivisionRing D :=
 local instance constsFracDivisionRing : DivisionRing F :=
   Subfield.toDivisionRing (TwoGroupField K (Fin g) (Fin r))
 
-private abbrev dConst : k →+* D := TwoGroupField.const
+/-- The ground field `k` as constants of the two-group field over `k`. -/
+abbrev dConst : k →+* D := TwoGroupField.const
 
 /-- Include the original two-group field as the constant polynomials. -/
 def coeffFrac : D →+* Frac D ι :=
@@ -38,7 +43,8 @@ def coeffFrac : D →+* Frac D ι :=
     rw [groundMonomial, ← AddMonoidAlgebra.one_def, map_one]
   rw [h, map_one, one_mul]
 
-private def includeGroundPoly : Polys k ι →+* Polys D ι :=
+/-- Polynomials over `k` as polynomials over the two-group field, coefficientwise. -/
+def includeGroundPoly : Polys k ι →+* Polys D ι :=
   AddMonoidAlgebra.mapRingHom E dConst
 
 omit [Fintype ι] in
@@ -47,10 +53,14 @@ private theorem includeGroundPoly_injective :
   AddMonoidAlgebra.map_injective (dConst (k := k) (g := g) (r := r)).toAddMonoidHom
     (dConst (k := k) (g := g) (r := r)).injective
 
-private def groundPolyToFrac : Polys k ι →+* Frac D ι :=
+/-- Polynomials over `k`, included coefficientwise in the central fractions over the two-group
+field. -/
+def groundPolyToFrac : Polys k ι →+* Frac D ι :=
   ofPoly.comp includeGroundPoly
 
-private theorem groundPolyToFrac_isUnit (p : Polys k ι) (hp : p ≠ 0) :
+/-- A nonzero polynomial over `k` becomes a unit in the central fractions over the two-group
+field. -/
+theorem groundPolyToFrac_isUnit (p : Polys k ι) (hp : p ≠ 0) :
     IsUnit ((groundPolyToFrac : Polys k ι →+* Frac D ι) p) := by
   let f : Polys k ι →+* Frac D ι := groundPolyToFrac
   have hf : Function.Injective f := ofPoly_injective.comp includeGroundPoly_injective

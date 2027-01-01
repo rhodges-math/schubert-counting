@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeFinite
-import SchubertCounting.SkewFields.Main
+module
+
+public import SchubertCounting.Paper.CountingLatticeFinite
+public import SchubertCounting.SkewFields.Main
 
 /-!
 # The setting: substitutions in the second factor
@@ -16,6 +18,8 @@ constants `k`. For a field extension `K ⊇ k`:
 * for a right subspace `L ⊆ 𝔻ⁿ`, `imgSum C L` is `C(L) = ∑_i C_i L`, and
   `defect C L = dim L - dim C(L)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.EllStrStep
-import SchubertCounting.Ellipsoid.EllStrFP
+module
+
+public import SchubertCounting.Ellipsoid.EllStrStep
+public import SchubertCounting.Ellipsoid.EllStrFP
 
 /-!
 # The ellipsoid run on strings
@@ -19,6 +21,8 @@ vectors at most `2^h`, then the run stores the final state of the dyadic run
 
 * `Ellipsoid.dyOptRun_pos`, `Ellipsoid.EllData.PolyTime.run`, `Ellipsoid.EllData.run_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

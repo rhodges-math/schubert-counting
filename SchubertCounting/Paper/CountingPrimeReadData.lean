@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeRead
-import SchubertCounting.Paper.CountingPrimeDataNum
+module
+
+public import SchubertCounting.Paper.CountingPrimeRead
+public import SchubertCounting.Paper.CountingPrimeDataNum
 
 /-!
 # Reading `Δ` and the numerators mod `p` from the leading data at one prime
@@ -10,6 +12,8 @@ the reduction `Δ mod p` of the scalar determinant has order exactly `d`, every 
 `𝒩_{ef} mod p` vanishes below `d`, and its coefficient at `d` is `[π^d](Δ mod p) · C(0)_{e f}`
 in `K`, `C(0)` read in the anchor column of `f` (index `.inl`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

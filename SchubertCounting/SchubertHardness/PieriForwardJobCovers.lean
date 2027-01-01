@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.PieriForwardJobs
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardJobs
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # The first-phase job covers
 
@@ -7,6 +9,8 @@ The two job values differ by two. Their unique intermediate value remains at G,
 which lies to the right of both endpoints. Thus every unused job is an upward cover,
 independently of the order of the other job swaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

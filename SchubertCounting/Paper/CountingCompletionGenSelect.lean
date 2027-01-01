@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankDigitBorder
-import SchubertCounting.Paper.CountingRankOrdTrunc
+module
+
+public import SchubertCounting.Paper.CountingRankDigitBorder
+public import SchubertCounting.Paper.CountingRankOrdTrunc
 
 /-!
 # Choosing the generating columns
@@ -17,6 +19,8 @@ some generator `t` has `φ(t)` of order zero (`exists_schurF_unit`), and the lea
 the extended columns is `[[Q, t_I], [R, t_i]]`, a unit since its Schur complement `φ(t)` is
 (`isIntUnit_schur`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

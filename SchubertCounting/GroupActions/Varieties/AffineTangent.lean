@@ -1,9 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.TangentMaps
-import SchubertCounting.GroupActions.Varieties.AffineVariety
-import SchubertCounting.GroupActions.Varieties.VarietyTangent
-import TauCeti.AlgebraicGeometry.TangentSpace.Affine
-import Mathlib.Algebra.MvPolynomial.Derivation
-import Mathlib.LinearAlgebra.Pi
+module
+
+public import SchubertCounting.GroupActions.Varieties.TangentMaps
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
+public import SchubertCounting.GroupActions.Varieties.VarietyTangent
+public import TauCeti.AlgebraicGeometry.TangentSpace.Affine
+public import Mathlib.Algebra.MvPolynomial.Derivation
+public import Mathlib.LinearAlgebra.Pi
+import all TauCeti.AlgebraicGeometry.AugmentationPoint.Basic
+import all TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+import all TauCeti.AlgebraicGeometry.Modules.GlobalSections
 
 /-! # Affine coordinates and the ground-ring stalk action
 
@@ -11,6 +16,8 @@ On an affine scheme over the ground ring, the scheme-theoretic ground-ring map t
 stalk is the coordinate-algebra map followed by localization. This identifies the scalar
 actions in coordinate cotangent spaces and scheme cotangent spaces.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -41,7 +48,9 @@ section Field
 
 variable {k H : Type u} [Field k] [CommRing H] [Algebra k H]
 
-private theorem cotangent_smul_congr {S : Type u} [CommRing S] (I : Ideal S)
+/-- Scalar multiplication on the cotangent module of an ideal agrees for equal algebra
+structures. -/
+theorem cotangent_smul_congr {S : Type u} [CommRing S] (I : Ideal S)
     (P Q : Algebra k S) (h : P = Q) (r : k) (q : I.Cotangent) :
     (letI := P; r • q) = (letI := Q; r • q) := by
   subst Q
@@ -49,29 +58,29 @@ private theorem cotangent_smul_congr {S : Type u} [CommRing S] (I : Ideal S)
 
 /-- Coordinate cotangent classes identify with the affine cotangent space. -/
 def affineCotangentEquiv (f : H →ₐ[k] k) :
-    letI : Algebra k ((Spec (.of H)).presheaf.stalk (TauCeti.AlgHom.kernelPoint f)) :=
+    letI : Algebra k ((Spec (.of H)).presheaf.stalk (AlgHom.kernelPoint f)) :=
       @Scheme.stalkBaseAlgebra k inferInstance (Spec (.of H)) (affineSpecOver k H)
-        (TauCeti.AlgHom.kernelPoint f)
+        (AlgHom.kernelPoint f)
     (pointIdeal f).Cotangent ≃ₗ[k]
       @TauCeti.AlgebraicGeometry.ZariskiCotangentSpace (Spec (.of H))
-        (TauCeti.AlgHom.kernelPoint f) := by
-  letI : Algebra k ((Spec (.of H)).presheaf.stalk (TauCeti.AlgHom.kernelPoint f)) :=
+        (AlgHom.kernelPoint f) := by
+  letI : Algebra k ((Spec (.of H)).presheaf.stalk (AlgHom.kernelPoint f)) :=
     @Scheme.stalkBaseAlgebra k inferInstance (Spec (.of H)) (affineSpecOver k H)
-      (TauCeti.AlgHom.kernelPoint f)
+      (AlgHom.kernelPoint f)
   have hAlg : AlgHom.kernelStalkBaseAlgebra f =
       @Scheme.stalkBaseAlgebra k inferInstance (Spec (.of H)) (affineSpecOver k H)
-        (TauCeti.AlgHom.kernelPoint f) := by
+        (AlgHom.kernelPoint f) := by
     apply Algebra.algebra_ext
     intro r
     exact (congrArg (fun g => g r)
-      (affine_baseRingToStalk k H (TauCeti.AlgHom.kernelPoint f))).symm
+      (affine_baseRingToStalk k H (AlgHom.kernelPoint f))).symm
   refine { toEquiv := (AlgHom.kernelCotangentLinearEquivZariski f).toEquiv
            map_add' := (AlgHom.kernelCotangentLinearEquivZariski f).map_add
            map_smul' := ?_ }
   intro r q
   have h := (AlgHom.kernelCotangentLinearEquivZariski f).map_smul r q
   exact h.trans (cotangent_smul_congr
-    (IsLocalRing.maximalIdeal ((Spec (.of H)).presheaf.stalk (TauCeti.AlgHom.kernelPoint f)))
+    (IsLocalRing.maximalIdeal ((Spec (.of H)).presheaf.stalk (AlgHom.kernelPoint f)))
     _ _ hAlg r ((AlgHom.kernelCotangentLinearEquivZariski f) q))
 
 /-- The cotangent comparison is localization on underlying quotient classes. -/
@@ -82,18 +91,18 @@ theorem affineCotangentEquiv_apply (f : H →ₐ[k] k) (q : (pointIdeal f).Cotan
 /-- Affine tangent vectors identify with derivations of the coordinate algebra at the point. -/
 def affineTangentEquivDerivation (f : H →ₐ[k] k) :
     @tangentSpaceOver k inferInstance (Spec (.of H)) (affineSpecOver k H)
-        (TauCeti.AlgHom.kernelPoint f) ≃ₗ[k]
+        (AlgHom.kernelPoint f) ≃ₗ[k]
       Derivation k H (PointAlgebra f) := by
-  letI : Algebra k ((Spec (.of H)).presheaf.stalk (TauCeti.AlgHom.kernelPoint f)) :=
+  letI : Algebra k ((Spec (.of H)).presheaf.stalk (AlgHom.kernelPoint f)) :=
     @Scheme.stalkBaseAlgebra k inferInstance (Spec (.of H)) (affineSpecOver k H)
-      (TauCeti.AlgHom.kernelPoint f)
+      (AlgHom.kernelPoint f)
   exact (affineCotangentEquiv f).dualMap.trans (pointCotangentEquivDerivation f)
 
 /-- Affine tangent coordinates evaluate the first-order displacement in the local ring. -/
 @[simp]
 theorem affineTangentEquivDerivation_apply (f : H →ₐ[k] k)
     (d : @tangentSpaceOver k inferInstance (Spec (.of H)) (affineSpecOver k H)
-      (TauCeti.AlgHom.kernelPoint f)) (a : H) :
+      (AlgHom.kernelPoint f)) (a : H) :
     PointAlgebra.algEquivSelf f (affineTangentEquivDerivation f d a) =
       d (affineCotangentEquiv f (pointCotangentClass f a)) := rfl
 
@@ -115,23 +124,24 @@ private theorem affineSpecMapIsOver (f : H →ₐ[k] J) :
   exact f.commutes r
 
 /-- On affine spectra, the tangent map is the dual of the stalk cotangent map. -/
+@[no_expose]
 def affineTangentMap (f : H →ₐ[k] J) (g : J →ₐ[k] k) :
     @tangentSpaceOver k inferInstance (Spec (.of J)) (affineSpecOver k J)
-      (TauCeti.AlgHom.kernelPoint g) →ₗ[k]
+      (AlgHom.kernelPoint g) →ₗ[k]
     @tangentSpaceOver k inferInstance (Spec (.of H)) (affineSpecOver k H)
-      (TauCeti.AlgHom.kernelPoint (g.comp f)) :=
+      (AlgHom.kernelPoint (g.comp f)) :=
   @tangentMapOver k inferInstance (Spec (.of J)) (Spec (.of H))
     (affineSpecOver k J) (affineSpecOver k H)
     (Spec.map (CommRingCat.ofHom f.toRingHom)) (affineSpecMapIsOver f)
-    (TauCeti.AlgHom.kernelPoint g)
+    (AlgHom.kernelPoint g)
 
 /-- Cotangent localization commutes with the map of affine schemes. -/
-theorem affineCotangentEquiv_map (f : H →ₐ[k] J) (g : J →ₐ[k] k)
+private theorem affineCotangentEquiv_map (f : H →ₐ[k] J) (g : J →ₐ[k] k)
     (q : (pointIdeal (g.comp f)).Cotangent) :
     @stalkCotangentMap k inferInstance (Spec (.of J)) (Spec (.of H))
         (affineSpecOver k J) (affineSpecOver k H)
         (Spec.map (CommRingCat.ofHom f.toRingHom)) (affineSpecMapIsOver f)
-        (TauCeti.AlgHom.kernelPoint g) (affineCotangentEquiv (g.comp f) q) =
+        (AlgHom.kernelPoint g) (affineCotangentEquiv (g.comp f) q) =
       affineCotangentEquiv g (pointCotangentMap f g q) := by
   let : (Spec (.of J)).Over (Spec (.of k)) := affineSpecOver k J
   let : (Spec (.of H)).Over (Spec (.of k)) := affineSpecOver k H
@@ -147,7 +157,7 @@ theorem affineCotangentEquiv_map (f : H →ₐ[k] J) (g : J →ₐ[k] k)
   apply congrArg (Ideal.toCotangent _)
   apply Subtype.ext
   exact stalkMap_toStalk_apply (CommRingCat.ofHom f.toRingHom)
-    (TauCeti.AlgHom.kernelPoint g) a
+    (AlgHom.kernelPoint g) a
 
 end Field
 
@@ -161,7 +171,7 @@ variable {k : Type (max v w)} [Field k] {ι : Type w}
 def affinePolynomialTangentEquiv (t : ι → k) :
     @tangentSpaceOver k inferInstance (Spec (.of (MvPolynomial ι k)))
       (affineSpecOver k (MvPolynomial ι k))
-      (TauCeti.AlgHom.kernelPoint (MvPolynomial.aeval t)) ≃ₗ[k] (ι → k) :=
+      (AlgHom.kernelPoint (MvPolynomial.aeval t)) ≃ₗ[k] (ι → k) :=
   (affineTangentEquivDerivation (MvPolynomial.aeval t)).trans
     ((MvPolynomial.mkDerivationEquiv k).symm.trans
       (LinearEquiv.piCongrRight fun _ =>
@@ -172,7 +182,7 @@ def affinePolynomialTangentEquiv (t : ι → k) :
 theorem affinePolynomialTangentEquiv_apply (t : ι → k)
     (d : @tangentSpaceOver k inferInstance (Spec (.of (MvPolynomial ι k)))
       (affineSpecOver k (MvPolynomial ι k))
-      (TauCeti.AlgHom.kernelPoint (MvPolynomial.aeval t))) (j : ι) :
+      (AlgHom.kernelPoint (MvPolynomial.aeval t))) (j : ι) :
     affinePolynomialTangentEquiv t d j =
       d (affineCotangentEquiv (MvPolynomial.aeval t)
         (pointCotangentClass (MvPolynomial.aeval t) (MvPolynomial.X j))) := rfl

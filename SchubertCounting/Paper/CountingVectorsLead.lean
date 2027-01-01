@@ -1,7 +1,25 @@
-import SchubertCounting.Paper.CountingLabelValue
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Order.Group.PiLex
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import SchubertCounting.Paper.CountingLabelValue
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.Order.Group.PiLex
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Lowest terms of polynomials in the shear parameters
@@ -17,6 +35,8 @@ unique lowest monomial and all other terms strictly above it has that lowest mon
 (`isLowest_lowExp`). These are the computations with lowest terms for the face of a consistent
 label.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -40,7 +60,7 @@ variable {W} {f g : MvPolynomial (Fin d) ℂ} {V V' : Fin b → ℚ} {α β : Fi
 
 /-- The value of a product of monomials is the sum of their values. -/
 theorem expVal_add (α β : Fin d →₀ ℕ) : expVal W (α + β) = expVal W α + expVal W β := by
-  simp only [expVal, Finsupp.add_apply, Nat.cast_add, add_smul, Finset.sum_add_distrib]
+  simp only [expVal, add_apply, Nat.cast_add, add_smul, Finset.sum_add_distrib]
 
 /-- The constant monomial has value zero. -/
 theorem expVal_zero : expVal W (0 : Fin d →₀ ℕ) = 0 := by simp [expVal]
@@ -48,7 +68,7 @@ theorem expVal_zero : expVal W (0 : Fin d →₀ ℕ) = 0 := by simp [expVal]
 /-- The support of `1` is the constant monomial. -/
 theorem eq_zero_of_mem_support_one (h : α ∈ (1 : MvPolynomial (Fin d) ℂ).support) : α = 0 := by
   by_contra hne
-  exact (mem_support_iff.1 h) (by rw [coeff_one, ite_eq_right_iff.2 fun h => absurd h.symm hne])
+  exact (mem_support_iff.1 h) (by rw [coeff_one, ite_eq_right_iff.2 fun h => absurd h hne])
 
 /-- Every monomial of `f` has value at least the value `ν f` of `f`. -/
 theorem valGe_polyVec (f : MvPolynomial (Fin d) ℂ) : ValGe W f (polyVec W f) :=

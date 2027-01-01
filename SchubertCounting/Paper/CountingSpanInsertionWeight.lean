@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingLabelPositions
-import SchubertCounting.Paper.CountingSpanDimension
-import Mathlib.Tactic.Abel
+module
+
+public import SchubertCounting.Paper.CountingLabelPositions
+public import SchubertCounting.Paper.CountingSpanDimension
+public import Mathlib.Tactic.Abel
 
 /-! # The basis of target values used by the full insertion product -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarGenericCoordinates
-import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionFullness
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarGenericCoordinates
+public import SchubertCounting.Paper.CountingUniversalTupleCyclicFractionFullness
 
 /-! # The generic coefficient embedding at the cyclic passive tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

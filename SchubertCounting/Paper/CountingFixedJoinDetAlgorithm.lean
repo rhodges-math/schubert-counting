@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductInitial
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductInitial
 
 /-! # Building full nested squares and reading the last inverse diagonal block -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

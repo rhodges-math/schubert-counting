@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanChartConj
-import SchubertCounting.Paper.CountingValuedChartPath
+module
+
+public import SchubertCounting.Paper.CountingSpanChartConj
+public import SchubertCounting.Paper.CountingValuedChartPath
 
 /-! # Evaluating a chart word in matrix units and in the lifted action -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeBackstepAnchors
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeBackstepAnchors
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-! # Scalar chart solutions in the original and inverse frames -/
+
+@[expose] public section
 
 namespace Counting
 

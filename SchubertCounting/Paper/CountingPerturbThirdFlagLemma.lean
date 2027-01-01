@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagReg
-import SchubertCounting.Paper.CountingPerturbTaylorBlock
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagReg
+public import SchubertCounting.Paper.CountingPerturbTaylorBlock
 
 /-! # The bound on the prefix fractions for observed blocks: Gauss values
 
@@ -24,6 +26,8 @@ coefficients are integral as well.
 The computation is carried out over `RegRing σ K` (`regTarget`), whose Taylor expansion is the
 power series construction and whose rational function is the construction over `K(b)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

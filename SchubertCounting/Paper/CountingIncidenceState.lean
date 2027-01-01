@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceSchedule
+module
+
+public import SchubertCounting.Paper.CountingIncidenceSchedule
 
 /-!
 # States of the incidence update square
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingIncidenceSchedule
 For each original source coordinate, the state of the update system is the
 successive action of the coordinate changes on the corresponding unit column.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

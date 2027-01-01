@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFixedJoinWindowCode
-import SchubertCounting.Paper.CountingFPNormRankCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWindowCode
+public import SchubertCounting.Paper.CountingFPNormRankCode
 
 /-!
 # The update of one list on coefficient windows (Proposition 8.35, (8.27), (8.28))
@@ -26,6 +28,8 @@ Construction 8.12 is `e = 0`.
   coefficients.
 * `tblUpdateS`, `tblUpdateS_FP`: the computation on codes and its polynomial bound.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

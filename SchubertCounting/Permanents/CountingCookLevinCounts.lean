@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.CountingCookLevinInput
-import SchubertCounting.Permanents.CountingCookLevinParameters
-import Mathlib.Data.Nat.Choose.Basic
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInput
+public import SchubertCounting.Permanents.CountingCookLevinParameters
+public import Mathlib.Data.Nat.Choose.Basic
 
 /-!
 # Clause counts before and inside the initial family
@@ -8,6 +10,8 @@ import Mathlib.Data.Nat.Choose.Basic
 Each exactly-one family contributes one positive clause and one clause for each pair. The three
 one-hot families and the initial configuration thus have explicit effective clause counts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

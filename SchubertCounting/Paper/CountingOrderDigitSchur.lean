@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingDetOrder
-import SchubertCounting.Paper.CountingRankDigitBorder
+module
+
+public import SchubertCounting.Paper.CountingDetOrder
+public import SchubertCounting.Paper.CountingRankDigitBorder
 
 /-! # Determinant order from an inverse entry
 
 The complementary scalar Schur entry has inverse equal to the bottom-right entry
 of the full inverse. The two unitriangular factors have order zero.
 -/
+
+@[expose] public section
 
 namespace Counting
 

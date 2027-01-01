@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlag
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineRingClassification
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlag
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineRingClassification
 
 /-!
 # Affine points of the general-linear flag product
@@ -8,6 +10,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineRingClassifi
 A general-linear algebra point and a quotient ring flag determine an affine point of
 `GLₙ ×_R Flₙ`. Its projections and universal quotient comparisons recover those data.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

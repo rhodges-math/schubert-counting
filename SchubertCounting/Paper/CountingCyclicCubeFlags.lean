@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCyclicCube
+module
+
+public import SchubertCounting.Paper.CountingCyclicCube
 
 /-! # Three rotations of the solution flags -/
+
+@[expose] public section
 
 namespace Counting
 

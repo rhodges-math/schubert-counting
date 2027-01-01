@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveChartCompatibility
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveChartCompatibility
 
 /-! # Common unit scaling cancels on homogeneous degree-zero fractions -/
+
+@[expose] public section
 
 noncomputable section
 

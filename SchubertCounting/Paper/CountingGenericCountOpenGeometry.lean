@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGenericCountSchemeCard
-import SchubertCounting.Paper.CountingGenericCountIncidence
-import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+module
+
+public import SchubertCounting.Paper.CountingGenericCountSchemeCard
+public import SchubertCounting.Paper.CountingGenericCountIncidence
+public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
 /-! # Affine-cell coordinates for rational points of the normalized scheme -/
+
+@[expose] public section
 
 namespace Counting
 

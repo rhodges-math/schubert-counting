@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.RestrictedSchubert
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
-import Mathlib.GroupTheory.Perm.Cycle.Basic
+module
+
+public import SchubertCounting.SchubertHardness.RestrictedSchubert
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
+public import Mathlib.GroupTheory.Perm.Cycle.Basic
 
 /-! # Single-cycle Pieri inputs
 
 The second permutation is a product of separated increasing adjacent pairs. The relative
 target has one nontrivial cycle, whose length is one more than the inversion-length increase.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -27,7 +31,7 @@ def IsSeparatedPieriProduct {n : ℕ} (v : Equiv.Perm (Fin n)) : Prop :=
 /-- A separated column product with a single relative cycle of the prescribed length. -/
 def IsSingleCyclePieri {n : ℕ} (u v w : Equiv.Perm (Fin n)) : Prop :=
   IsSeparatedPieriProduct v ∧ (u⁻¹ * w).IsCycle ∧
-    (u⁻¹ * w).support.card = length w - length u + 1
+    (u⁻¹ * w).supportFinset.card = length w - length u + 1
 
 /-- A valid binary permutation triple satisfying the single-cycle Pieri conditions. -/
 def SingleCyclePieriCode (code : List Bool) : Prop :=

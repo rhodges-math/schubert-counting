@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriPermutations
+module
+
+public import SchubertCounting.SchubertHardness.PieriPermutations
 
 /-! # Reading the marked cycle in job order
 
 The three positions of a job occur in the order a,b,g in the relative target cycle.
 The list indices identify their successors without changing the position numbering.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorBlockVerifier
-import SchubertCounting.Paper.CountingAnchorPencilVerifierFP
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockVerifier
+public import SchubertCounting.Paper.CountingAnchorPencilVerifierFP
 
 /-!
 # The test of Theorem 6.16 runs in polynomial time
@@ -9,6 +11,8 @@ triple, the label and the basis: the pencil, its rows and columns, the packed va
 `Q_{ω,L}` and of `ω`, the application of Corollary 6.13 (the procedure of Theorem 6.12 on all
 blocks), the indices of the blocks read, and the final comparisons of packed values.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

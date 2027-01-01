@@ -1,7 +1,54 @@
-import SchubertCounting.GroupActions.Varieties.RelativeNormalization
-import Mathlib.RingTheory.NoetherNormalization
-import Mathlib.RingTheory.MvPolynomial.Localization
-import TauCeti.RingTheory.KrullDimension.FiniteType
+module
+
+public import SchubertCounting.GroupActions.Varieties.RelativeNormalization
+public import Mathlib.RingTheory.NoetherNormalization
+public import Mathlib.RingTheory.MvPolynomial.Localization
+public import TauCeti.RingTheory.KrullDimension.FiniteType
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Module.LocalizedModule.Int
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Subring.Units
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.GroupTheory.MonoidLocalization.UniqueFactorization
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Ideal
+public import Mathlib.RingTheory.KrullDimension.Regular
+public import Mathlib.RingTheory.LocalRing.ResidueField.Fiber
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.MvPowerSeries.LexOrder
+public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.MoveAdd
+public import Mathlib.Topology.WithTopology
+public import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+public import TauCeti.RingTheory.Catenary
+public import TauCeti.RingTheory.Congruence.Ring
+public import TauCeti.RingTheory.Ideal.Height
+public import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
+public import TauCeti.RingTheory.Ideal.Quotient.Operations
+public import TauCeti.RingTheory.KrullDimension.Basic
+public import TauCeti.Topology.Homeomorph.SetCongr
+public import TauCeti.Topology.KrullDimension.ClosedCover
 
 /-! # Polynomial parameters after localization
 
@@ -9,6 +56,8 @@ Noether normalization over a localized field can be chosen with parameters comin
 the original algebra. Multiplying every parameter by one invertible base element preserves
 both algebraic independence and integrality of the polynomial map.
 -/
+
+@[expose] public section
 
 open MvPolynomial
 
@@ -101,7 +150,7 @@ theorem exists_relative_normalization (M : Submonoid R) [IsLocalization M k]
   let g : Q →ₐ[k] B := aeval (fun i ↦ algebraMap A B (x i))
   have hdim : ringKrullDim B = n := by
     simpa only [Nat.card_fin] using
-      TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial g hx hint
+      TauCeti.ringKrullDim_eq_of_injective_of_isIntegral_mvPolynomial g.toRingHom hx hint
   have hf : Function.Injective f := injective_aeval_of_localized (B := B) x hinj hx
   have hcomm : g.toRingHom.comp (MvPolynomial.map (algebraMap R k)) =
       (algebraMap A B).comp f.toRingHom := aeval_localization_comp x

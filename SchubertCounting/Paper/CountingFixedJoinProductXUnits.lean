@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXDigit
-import SchubertCounting.Paper.CountingFixedJoinProductXOrder
-import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXDigit
+public import SchubertCounting.Paper.CountingFixedJoinProductXOrder
+public import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
 
 /-! # Fullness after the first-list digit at all product table points -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

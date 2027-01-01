@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialTau
+module
+
+public import SchubertCounting.Paper.CountingDifferentialTau
 
 /-!
 # Chart directions of the pair (the differential identity)
@@ -9,6 +11,8 @@ The products of the factors of Construction 2.22 are invertible (`factorProd_exi
 `δg = (δgA b - g δgB) gB⁻¹ = N g`, `N = δX X⁻¹ - g δY Y⁻¹ g⁻¹`, is lower, and by the tangent
 isomorphism of the pair its differential has `x`- and `y`-parts `(ξ_x, ξ_y)` (`IsDiff.pair_dirs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

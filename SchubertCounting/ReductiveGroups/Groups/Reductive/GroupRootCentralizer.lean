@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTorus
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTorus
 
 /-!
 # Torus points fixing a positive-root subgroup
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTorus
 Root characters evaluate conjugation on ordered root coordinates. If all
 supported characters have value one, every subgroup point is fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -19,7 +23,7 @@ theorem rootSubsetPoints_fixed (R : Set G.rootIndex)
     (z : WithConv (MonoidAlgebra K G.characters →ₐ[K] K))
     (hchar : ∀ i : G.rootCharacters R, z.ofConv (MonoidAlgebra.single i.val.val 1) = 1)
     (g : G.points) (hg : g ∈ G.rootSubsetPoints R hR) :
-    AlgHom.mapDomain G.torusSplit z * g * (AlgHom.mapDomain G.torusSplit z)⁻¹ = g := by
+    BialgHom.mapDomain G.torusSplit z * g * (BialgHom.mapDomain G.torusSplit z)⁻¹ = g := by
   classical
   have hmap := (congrArg (fun H : Subgroup G.points => g ∈ H)
     (G.rootSubsetPoints_eq R hR)).mp hg
@@ -37,16 +41,16 @@ theorem rootSubsetPoints_fixed (R : Set G.rootIndex)
     G.borelRootMaps_weight hxU (G.rootCharacters_closed R hR) l hl hall u hu
   have hc := borelRootSubsetProduct_torus_conj G.borelIdeal G.torusSplit G.split_surjective
     G.borelRootMaps hxU G.borelRootMaps_weight (G.rootCharacters R) l a z
-  have hc' : AlgHom.mapDomain G.torusSplit z *
+  have hc' : BialgHom.mapDomain G.torusSplit z *
       (borelRootSubsetProduct G.borelIdeal G.torusSplit G.split_surjective
         G.borelRootMaps hxU (G.rootCharacters R) l a).val *
-      (AlgHom.mapDomain G.torusSplit z)⁻¹ =
+      (BialgHom.mapDomain G.torusSplit z)⁻¹ =
       (borelRootSubsetProduct G.borelIdeal G.torusSplit G.split_surjective
         G.borelRootMaps hxU (G.rootCharacters R) l a).val := by
     simpa only [hchar, one_mul] using hc
   exact ((congrArg (fun q : G.unipotentPoints =>
-      AlgHom.mapDomain G.torusSplit z * q.val *
-        (AlgHom.mapDomain G.torusSplit z)⁻¹) ha).symm.trans hc').trans
+      BialgHom.mapDomain G.torusSplit z * q.val *
+        (BialgHom.mapDomain G.torusSplit z)⁻¹) ha).symm.trans hc').trans
     (congrArg Subtype.val ha)
 
 end ReductiveGroups.ReductiveGroupData

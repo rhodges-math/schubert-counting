@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockHighProduct
+module
+
+public import SchubertCounting.Paper.CountingBlockHighProduct
 
 /-! # The two component matrices in an opposite block-sum chart -/
+
+@[expose] public section
 
 namespace Counting
 

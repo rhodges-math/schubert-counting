@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingLinearizeCodeEntry
-import SchubertCounting.Paper.CountingLinearizeCodeHold
-import SchubertCounting.Paper.CountingLinearizeAnchor
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+module
+
+public import SchubertCounting.Paper.CountingLinearizeCodeEntry
+public import SchubertCounting.Paper.CountingLinearizeCodeHold
+public import SchubertCounting.Paper.CountingLinearizeAnchor
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
 
 /-!
 # The code of the pencil of `Lin(Σ)` (Lemma 6.10)
@@ -15,6 +17,8 @@ deterministic polynomial time (Lemma 6.10).
 * `coeffs_lin_entry`: the entries of `linCoeffs` are those decided by `linPlus` and `linMinus`.
 * `linPencilCode_eq`: **the code of the pencil.**
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

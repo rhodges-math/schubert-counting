@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeWord
-import SchubertCounting.Paper.CountingRankFiniteMain
-import SchubertCounting.Paper.CountingRankLeadingMem
-import SchubertCounting.Paper.CountingRankLeadingTest
+module
+
+public import SchubertCounting.Paper.CountingPrimeWord
+public import SchubertCounting.Paper.CountingRankFiniteMain
+public import SchubertCounting.Paper.CountingRankLeadingMem
+public import SchubertCounting.Paper.CountingRankLeadingTest
 
 /-!
 # Evaluation at generic matrices for the anchor generators
@@ -18,6 +20,8 @@ common size, applied to computations of `H⁻¹`, of `H H⁻¹ - I` and of
   has a nonzero coefficient at `π^o`.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open SkewFields Matrix CostChange
@@ -33,7 +37,7 @@ theorem rightRank_zero {m n E : Type*} [Fintype n] [DivisionRing E] :
 theorem eq_zero_of_rank_eq_zero {m n R : Type*} [Fintype n] [Field R]
     {M : Matrix m n R} (h : M.rank = 0) : M = 0 := by
   classical
-  rw [Matrix.rank, Submodule.finrank_eq_zero] at h
+  rw [← Matrix.finrank_range_mulVecLin, Submodule.finrank_eq_zero] at h
   ext i j
   have hm : M.mulVecLin (Pi.single j 1) ∈ LinearMap.range M.mulVecLin :=
     LinearMap.mem_range_self _ _
@@ -120,7 +124,7 @@ theorem exists_gen_word {Hi : Matrix (Fin s) (Fin s) (Laur (SkewD k r))}
     have h := RatExpr.Eval.add (eval_exprMul c X (eval_pencilSumExpr_L P) hHie i j)
       (RatExpr.Eval.const (c := ⇑c) (X := X) (if i = j then -1 else 0))
     convert h using 1
-    rw [hH, one_apply]
+    rw [hH, Matrix.one_apply]
     split_ifs <;> simp
   have hT : ∀ i j, (eT i j).Eval c X
       ((P.obsMat E0 e0 * wordMat Hi (P.rawMat k) w (Hi * P.sigmaMat)) i j) :=
@@ -157,7 +161,7 @@ theorem exists_gen_word {Hi : Matrix (Fin s) (Fin s) (Laur (SkewD k r))}
     have h0 := eq_zero_of_rank_eq_zero hr.symm
     have hy : ((∑ f, genRaw P ℓ f) * HGi) i j + cℓ (if i = j then -1 else 0) = 0 :=
       Matrix.ext fun α β => congrFun (congrFun h0 (0, α)) (0, β)
-    rw [one_apply]
+    rw [Matrix.one_apply]
     split_ifs at hy ⊢ with hij
     · rw [map_neg, map_one] at hy
       exact add_neg_eq_zero.mp hy

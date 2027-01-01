@@ -1,12 +1,16 @@
-import SchubertCounting.Paper.CountingSpanPivotSum
-import SchubertCounting.Paper.CountingThirdFlag
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.Paper.CountingSpanPivotSum
+public import SchubertCounting.Paper.CountingThirdFlag
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Pivots when processing a matrix from the bottom upwards
 
 An upper triangular row change preserves each preceding row space. Its effect on the
 next leading entry is the multiplication by the diagonal coefficient of that row.
 -/
+
+@[expose] public section
 
 namespace Counting
 

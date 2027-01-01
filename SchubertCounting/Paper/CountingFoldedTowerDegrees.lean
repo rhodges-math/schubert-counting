@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedTupleProgram
-import SchubertCounting.Paper.CountingFoldedLastStep
+module
+
+public import SchubertCounting.Paper.CountingFoldedTupleProgram
+public import SchubertCounting.Paper.CountingFoldedLastStep
 
 /-! # Exact degrees and the fixed scalar choices in the coded tower -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFiniteDet
-import SchubertCounting.Paper.CountingRankOrdProd
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteDet
+public import SchubertCounting.Paper.CountingRankOrdProd
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # Changes of basis and their evaluations (for the leading-data test)
@@ -11,6 +13,8 @@ Tools for the proof of the leading-data test in the bases `G_V`, `G_R`:
 * `Counting.latOf_mul`, `Counting.col_mem_latOf`, `Counting.isIntMat_of_cols`: lattices and
   columns.
 -/
+
+@[expose] public section
 
 namespace Counting
 

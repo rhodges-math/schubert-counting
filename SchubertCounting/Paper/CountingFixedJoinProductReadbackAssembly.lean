@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductReadback
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductReadback
 
 /-! # Assembly of the first-list coefficient system at a passive table point -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

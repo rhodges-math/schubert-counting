@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCover
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelectedPointNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCover
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelectedPointNaturality
 
 /-!
 # Compatibility of quotient presentations on principal intersections
@@ -9,6 +11,8 @@ In particular it is not an extra field of the presentation-cover data.
 The intersection uses a tensor product over the source ring, so it retains
 all scheme structure over arbitrary commutative coefficient rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 

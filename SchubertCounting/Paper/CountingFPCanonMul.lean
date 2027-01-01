@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonProduct
-import SchubertCounting.Paper.CountingFPMagnusCost
+module
+
+public import SchubertCounting.Paper.CountingFPCanonProduct
+public import SchubertCounting.Paper.CountingFPMagnusCost
 
 /-!
 # Polynomial-time canonical products
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPMagnusCost
 The product representation is constructed by the cancellation iteration, the cut sum and the
 reduction filter. Computing its canonical form gives a result at the target rank bound.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

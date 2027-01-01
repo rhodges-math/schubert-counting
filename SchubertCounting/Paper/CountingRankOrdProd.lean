@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOrdAdd
+module
+
+public import SchubertCounting.Paper.CountingRankOrdAdd
 
 /-!
 # Additivity of `orddet`, continued
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingRankOrdAdd
 * `IsOrdDet.mul`: **`orddet(AB) = orddet A + orddet B`**;
 * `HasVol.unique`: the volume exponent of a lattice does not depend on the basis.
 -/
+
+@[expose] public section
 
 namespace Counting
 

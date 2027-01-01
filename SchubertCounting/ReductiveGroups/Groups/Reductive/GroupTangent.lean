@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
 
 /-!
 # Tangent and maximal-torus Lie algebras of a reductive group
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDif
 These infinitesimal structures precede the choice of a root base or of Weyl
 representatives.  Rational representation theory uses only this part.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingVectorBlocksRatCode
-import SchubertCounting.Paper.CountingVectorPacking
-import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
-import SchubertCounting.Paper.CountingRecoverDecode
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksRatCode
+public import SchubertCounting.Paper.CountingVectorPacking
+public import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
+public import SchubertCounting.Paper.CountingRecoverDecode
 
 /-!
 # The integer packing `enc` of Corollary 6.13 from the code of `ν`
@@ -20,6 +22,8 @@ degree bound `B = t h²`, we compute, as in the proof of Corollary 6.13:
 `vbExp_pack` identifies `a_i` with the packing `pack k d_ν β (ν(q_i))`, and `vbExp_wordFn` shows
 that the exponents are computed in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

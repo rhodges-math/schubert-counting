@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSevenCheck
+module
+
+public import SchubertCounting.Paper.CountingRankSevenCheck
 
 /-!
 # Consistency of two rank-seven labels for the second basis
@@ -7,6 +9,8 @@ Certificates for the labels `L₃` and `L₄` of Remark 5.26 with respect to the
 Monge basis `quadWeight`: the label values `Q`, the residual values `R`, and the finite checks
 of `seven_consistent_of_checks`.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

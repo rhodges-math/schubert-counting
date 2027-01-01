@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertHardness.PieriPositionLaws
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
-import Mathlib.GroupTheory.Perm.Cycle.Concrete
-import Mathlib.Data.List.FinRange
+module
+
+public import SchubertCounting.SchubertHardness.PieriPositionLaws
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
+public import Mathlib.GroupTheory.Perm.Cycle.Concrete
+public import Mathlib.Data.List.FinRange
 
 /-! # The permutations of the single-cycle Pieri construction
 
 The initial values are the marked triples prescribed in Section 2.2. The target is obtained by
 right multiplication by the one cycle through h and all a,b,g job triples.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupLeviPoints
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupLeviPoints
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
+public import Batteries.Linter
 
 /-!
 # Unipotent factors of standard Levi subgroups
@@ -9,6 +11,8 @@ import Batteries.Tactic.Lint
 The root logarithm coordinates outside the selected Levi support vanish for
 a centralizing point. The Borel torus--unipotent factorization then restricts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData
@@ -47,8 +51,8 @@ theorem unipotent_eq_one_of_torus_conj (u : G.points)
         G.finiteIndex G.torusIdeal G.borelIdeal G.borel_le_torus
         G.isMaximalTorus G.isBorel G.torusSplit G.split_surjective G.split_eq_zero
         G.reductive t ⟨u, hu⟩
-    have hp : (⟨AlgHom.mapDomain G.torusSplit t * u *
-        (AlgHom.mapDomain G.torusSplit t)⁻¹, huz⟩ : G.unipotentPoints) = ⟨u, hu⟩ :=
+    have hp : (⟨BialgHom.mapDomain G.torusSplit t * u *
+        (BialgHom.mapDomain G.torusSplit t)⁻¹, huz⟩ : G.unipotentPoints) = ⟨u, hu⟩ :=
       Subtype.ext (hf _ htmem)
     have hlogc := congrArg (G.borelRootBasis.coord i)
       ((congrArg (@borelRootUnipotentExponentialEquiv K G.coordinateAlgebra G.torusIndex
@@ -92,15 +96,15 @@ theorem levi_unipotent_eq (I : Set G.rootBase.support) :
     obtain ⟨z, hz, hzi⟩ := exists_leviCenter_character_two G.torusIdeal G.borelIdeal
       G.borel_le_torus G.isMaximalTorus G.isBorel G.torusSplit G.split_surjective
       G.split_eq_zero G.reductive I i hi
-    have hc := hL (AlgHom.mapDomain G.torusSplit z) ⟨z, rfl, hz⟩
-    have hraw : AlgHom.mapDomain G.torusSplit z * u *
-        (AlgHom.mapDomain G.torusSplit z)⁻¹ = u :=
+    have hc := hL (BialgHom.mapDomain G.torusSplit z) ⟨z, rfl, hz⟩
+    have hraw : BialgHom.mapDomain G.torusSplit z * u *
+        (BialgHom.mapDomain G.torusSplit z)⁻¹ = u :=
       (mul_inv_eq_iff_eq_mul).mpr hc
     obtain ⟨huz, hlog⟩ := BorelRootUnipotentExponentialEquiv.symm_torus_conjugate
       G.torusIdeal G.borelIdeal G.borel_le_torus G.isMaximalTorus G.isBorel G.torusSplit
       G.split_surjective G.split_eq_zero G.reductive z ⟨u, hU⟩
-    have heq : (⟨AlgHom.mapDomain G.torusSplit z * u *
-        (AlgHom.mapDomain G.torusSplit z)⁻¹, huz⟩ : G.unipotentPoints) = ⟨u, hU⟩ :=
+    have heq : (⟨BialgHom.mapDomain G.torusSplit z * u *
+        (BialgHom.mapDomain G.torusSplit z)⁻¹, huz⟩ : G.unipotentPoints) = ⟨u, hU⟩ :=
       Subtype.ext hraw
     have hlog' := (congrArg
       (borelRootUnipotentExponentialEquiv G.borelIdeal G.isBorel G.torusSplit

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartTransition
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChartTransition
 
 /-!
 # Determinant formulas for the chart transitions
@@ -9,6 +11,8 @@ adjugate expression divided by the selected determinant. Scalar extension
 preserves this expression whenever the determinant is a unit. These are
 ring-level formulas; no scheme coverage or representability is assumed.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

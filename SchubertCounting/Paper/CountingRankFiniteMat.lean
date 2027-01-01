@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankFiniteKey
-import SchubertCounting.Paper.CountingRankEvalDomainExpr
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteKey
+public import SchubertCounting.Paper.CountingRankEvalDomainExpr
 
 /-!
 # Matrices of computations at matrices (for evaluation at generic matrices)
@@ -11,6 +13,8 @@ evaluated entrywise (`Counting.evSerMat`); this is multiplicative and sends `dia
 determinant of order `0` (`Counting.det_order_eq_zero`), and the flattening of `diag(π^{μ_i} I_ℓ)`
 has determinant `π^{ℓ ∑ μ_i}` (`Counting.det_flatMat_diag`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

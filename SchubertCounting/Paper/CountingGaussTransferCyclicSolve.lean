@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicOperator
-import SchubertCounting.SkewFields.Systems
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicOperator
+public import SchubertCounting.SkewFields.Systems
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Solving the cyclic anchor system before splitting
@@ -10,6 +12,8 @@ source column to its tensor evaluation and is injective. An invertible
 split anchor therefore gives an injective, hence surjective, linear
 anchor map over the center.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

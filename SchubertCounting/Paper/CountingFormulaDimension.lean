@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLabelSpace
-import SchubertCounting.Paper.CountingWordsCoxeter
+module
+
+public import SchubertCounting.Paper.CountingLabelSpace
+public import SchubertCounting.Paper.CountingWordsCoxeter
 
 /-!
 # The dimension count `N = m + ℓ(w)`
@@ -13,6 +15,8 @@ space (2.10) and the `ℓ(w)` shear parameters of (2.10) together (§2.6).
 * `length_rev_mul_add`: `ℓ(w₀u) + ℓ(u) = ℓ(w₀)`, the number of strictly lower positions.
 * `card_allowedPos_add_numParams`: `m + ℓ(w) = N`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

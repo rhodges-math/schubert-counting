@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilCode
-import SchubertCounting.Paper.CountingAnchorPencilCosts
-import SchubertCounting.Paper.CountingFixedJoinScalarPublic
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilCode
+public import SchubertCounting.Paper.CountingAnchorPencilCosts
+public import SchubertCounting.Paper.CountingFixedJoinScalarPublic
 
 /-!
 # The anchor-pencil test of Theorem 6.16
@@ -15,6 +17,8 @@ the size bound `s + 1`, the test
 * accepts when `min_a {ν_min(C_{p,a}) + ω_a} = ω_p` at every nonanchor position `p`, comparing
   the packed values `λ(ν_min(C_{p,a}))` and `λ(ω_p) - λ(ω_a)` (`AtLeast`, `Attained`).
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

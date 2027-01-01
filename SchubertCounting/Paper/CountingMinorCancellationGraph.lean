@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingMinorCancellationLabel
-import SchubertCounting.Paper.CountingFormulaSpace
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationLabel
+public import SchubertCounting.Paper.CountingFormulaSpace
 
 /-! # The anchored incidence graph in the cancelled minor example -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -39,7 +43,7 @@ private theorem ex2_stabilizer_image_anchors (x y₁ y₂ y₃ s₁₁ s₂₂ s
   simp only [T, shear, Matrix.mul_apply, Fin.sum_univ_four, Matrix.add_apply,
     Matrix.single_apply, Matrix.one_apply]
   simp
-  repeat' (first | apply And.intro | exact True.intro)
+  repeat' apply And.intro
   all_goals ring
 
 /-- The four nonanchor outputs of the solved chart graph. The other entries

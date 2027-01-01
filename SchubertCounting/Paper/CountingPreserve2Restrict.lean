@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserveSetup
+module
+
+public import SchubertCounting.Paper.CountingPreserveSetup
 
 /-! # Restriction of scalars from `𝔅_F` to `𝔅` ((7.44))
 
@@ -14,6 +16,8 @@ with `𝔅`; this is `HasCentralBasis e₀`. Writing every `x ∈ 𝔅_F^a` as `
 * (7.44) `shrunk_restriction_dims`: if `dim_{𝔅_F} V > dim_{𝔅_F} W`, then
   `dim_𝔅 V > dim_𝔅 W`.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

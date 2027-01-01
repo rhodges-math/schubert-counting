@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankRoundMain
-import SchubertCounting.Paper.CountingLatticeFlat
+module
+
+public import SchubertCounting.Paper.CountingRankRoundMain
+public import SchubertCounting.Paper.CountingLatticeFlat
 
 /-! # Uniform actions on the copy index of a tensor pencil -/
+
+@[expose] public section
 
 namespace Counting
 

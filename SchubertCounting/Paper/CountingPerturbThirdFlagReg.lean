@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbTaylorRegTarget
-import SchubertCounting.Paper.CountingPerturbThirdFlagObs
+module
+
+public import SchubertCounting.Paper.CountingPerturbTaylorRegTarget
+public import SchubertCounting.Paper.CountingPerturbThirdFlagObs
 
 /-! # Normalized denominators over `RegRing σ K`
 
@@ -17,6 +19,8 @@ of rational functions regular at `0`, where the perturbed target `regTarget g B`
   normalized products `Δ_{ℓ,I} ∏_s d_{n-1-I_s}^h` of a prefix determinant with its corner
   denominators, under the hypothesis that the prefix fraction has integral Taylor coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting
 

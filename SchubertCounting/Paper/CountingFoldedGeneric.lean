@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedWrapPencil
-import SchubertCounting.Paper.CountingFoldedSemilinear
-import SchubertCounting.Paper.CountingRankIncreaseCycle
+module
+
+public import SchubertCounting.Paper.CountingFoldedWrapPencil
+public import SchubertCounting.Paper.CountingFoldedSemilinear
+public import SchubertCounting.Paper.CountingRankIncreaseCycle
 
 /-! # Fullness of the affine wrap before specialization -/
+
+@[expose] public section
 
 namespace Counting
 

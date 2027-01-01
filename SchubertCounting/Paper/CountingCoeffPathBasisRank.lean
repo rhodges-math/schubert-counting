@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisRun
-import SchubertCounting.Paper.CountingFPOptEchelonRank
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisRun
+public import SchubertCounting.Paper.CountingFPOptEchelonRank
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-!
 # Rank increases in the path basis searches
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRankSecondSub
 Column rank measures the right span of the columns. The same output rank is the
 dimension of the left span of the rows, by reading the rows in order.
 -/
+
+@[expose] public section
 
 namespace Counting
 

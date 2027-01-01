@@ -1,8 +1,12 @@
-import SchubertCounting.RelativizedClasses.WitnessCounts
-import Mathlib.SetTheory.Cardinal.NatCard
-import Mathlib.Data.Vector.Basic
+module
+
+public import SchubertCounting.RelativizedClasses.WitnessCounts
+public import Mathlib.SetTheory.Cardinal.NatCard
+public import Mathlib.Data.Vector.Basic
 
 /-! # Witness counts as cardinalities of accepted bitvectors -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

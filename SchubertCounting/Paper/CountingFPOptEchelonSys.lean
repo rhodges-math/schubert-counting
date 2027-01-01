@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptEchelonRank
-import SchubertCounting.Paper.CountingFPSkewRank
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonRank
+public import SchubertCounting.Paper.CountingFPSkewRank
 
 /-!
 # Realizing prefix rank queries by the original bordered system
@@ -9,6 +11,8 @@ prefix. On the bordered code this masks blocks past the row cutoff in each coeff
 matrix, so the ranks are computed by the rank algorithm for systems affine in the signed letters
 with the original system dimensions.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -28,8 +32,8 @@ theorem rowPrefixSys_output {K : Type*} [Field K] {g m p q : ℕ}
       rowPrefix (sys.outMat a * Qi * sys.inMat a) t := by
   ext i j
   by_cases hi : i.val < t
-  · simp [mul_apply, LinSystem.outMat, LinSystem.inMat, rowPrefixSys, rowPrefix, hi]
-  · simp [mul_apply, LinSystem.outMat, rowPrefixSys, rowPrefix, hi]
+  · simp [Matrix.mul_apply, LinSystem.outMat, LinSystem.inMat, rowPrefixSys, rowPrefix, hi]
+  · simp [Matrix.mul_apply, LinSystem.outMat, rowPrefixSys, rowPrefix, hi]
 
 /-- Copy the bordered system code, masking the unused output rows in each letter block. -/
 def rowPrefixSysCode (F : FieldCode) (z σ : List Bool) (g m p q t : ℕ) : List Bool :=

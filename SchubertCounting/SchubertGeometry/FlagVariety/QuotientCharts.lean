@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.GluedPoints
-import SchubertCounting.GroupActions.Varieties.BigCellCover
-import SchubertCounting.GroupActions.Varieties.Noetherian
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.GluedPoints
+public import SchubertCounting.GroupActions.Varieties.BigCellCover
+public import SchubertCounting.GroupActions.Varieties.Noetherian
 
 /-! # Local quotient morphisms
 
 Translated big cells give compatible unipotent coordinates for the flag scheme.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -15,10 +19,12 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem bigCellReduced : IsReduced (bigCellVariety G).toOver.left :=
+/-- The scheme of the big cell is reduced. -/
+theorem bigCellReduced : IsReduced (bigCellVariety G).toOver.left :=
   (bigCellVariety G).reduced
 
-private theorem bigCellNoetherian : IsNoetherian (bigCellVariety G).toOver.left :=
+/-- The scheme of the big cell is Noetherian. -/
+theorem bigCellNoetherian : IsNoetherian (bigCellVariety G).toOver.left :=
   GroupActions.Variety.noetherian (bigCellVariety G)
 
 attribute [local instance] bigCellReduced bigCellNoetherian

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMinorCancellationAnchors
-import SchubertCounting.Paper.CountingIncidenceRowCoordinates
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationAnchors
+public import SchubertCounting.Paper.CountingIncidenceRowCoordinates
 
 /-! # The anchor determinant and the coefficients of the equation for `g_43` (Example 5.1)
 
@@ -13,16 +15,21 @@ The anchor rows `11, 22, 31, 41, 42, 44` of `Inc(q)` are matched in order with i
   `Δ_{43,41} = -y_1y_2` and `Δ_{43,42} = -y_1y_2(y_1+y_3)`.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Matrix
 
 variable {K : Type*} [Field K]
 
-private def ex2Cols : Fin 6 → AllowedPos ex2Z :=
+/-- The allowed positions `11, 22, 33, 42, 43, 44` of the second example, in increasing
+order. -/
+def ex2Cols : Fin 6 → AllowedPos ex2Z :=
   ![ex2Col11, ex2Col22, ex2Col33, ex2Col42, ex2Col43, ex2Col44]
 
-private def ex2Anchors : Fin 6 → ex2ExampleLabel.Anchor :=
+/-- The anchors `11, 22, 31, 41, 42, 44` of the second example label, in increasing order. -/
+def ex2Anchors : Fin 6 → ex2ExampleLabel.Anchor :=
   ![⟨ex2Pos11, by decide⟩, ⟨ex2Pos22, by decide⟩, ⟨ex2Pos31, by decide⟩,
     ⟨ex2Pos41, by decide⟩, ⟨ex2Pos42, by decide⟩, ⟨ex2Pos44, by decide⟩]
 

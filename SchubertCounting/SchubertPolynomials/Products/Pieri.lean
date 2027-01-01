@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Products.PieriQuadratic
-import SchubertCounting.Permutations.Statistics.ColumnIdentity
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.PieriQuadratic
+public import SchubertCounting.Permutations.Statistics.ColumnIdentity
 
 /-! # The two-box column Pieri rule
 
@@ -7,6 +9,8 @@ The rank-two cancellation identity evaluates the elementary quadratic
 multiplication matrix. Its identity column identifies the quadratic class
 with the Schubert basis vector of the two-box column permutation.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -21,7 +25,7 @@ theorem coinvariantColumn_eq_basis {n : ℕ} (cut : Fin (n - 1)) (hcut : 0 < cut
   have h := coinvariantColumn_mul_basis_coordinates cut (1 : Equiv.Perm (Fin n)) w
   rw [coinvariantSchubertBasis_one, mul_one] at h
   rw [h, Module.Basis.repr_self, Finsupp.single_apply]
-  exact ite_congr (propext ((columnPieriStep_one_iff cut hcut w).trans eq_comm))
+  exact ite_congr (propext (columnPieriStep_one_iff cut hcut w))
     (fun _ => rfl) (fun _ => rfl)
 
 /-- Multiplication by a two-box column counts each crossing-cover endpoint once. -/

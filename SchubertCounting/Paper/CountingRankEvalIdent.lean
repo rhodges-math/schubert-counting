@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankEvalSys
-import SchubertCounting.Paper.CountingRankStatements
-import Mathlib.Data.Matrix.Composition
+module
+
+public import SchubertCounting.Paper.CountingRankEvalSys
+public import SchubertCounting.Paper.CountingRankStatements
+public import Mathlib.Data.Matrix.Composition
 
 /-!
 # The common domain: rational identities at matrix substitutions
@@ -17,6 +19,8 @@ rank at most the order `q` of the defining square. At `Z`, its rank is at most `
 by the Schur complement every vector of the kernel of the bordered square is determined by its
 last slice, which `y - y'` kills: the kernel of `y - y'` has dimension `ℓ`, and `y = y'`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -125,7 +129,8 @@ theorem output_eq_zero_of_rank_le {Z : ι → Matrix (Fin ℓ) (Fin ℓ) K} {f :
   have h3 := Submodule.finrank_mono hφker
   have h4 := Submodule.finrank_le (LinearMap.ker y.mulVecLin)
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h4
-  have hrk : M.rank = finrank K (LinearMap.range M.mulVecLin) := rfl
+  have hrk : M.rank = finrank K (LinearMap.range M.mulVecLin) :=
+    (Matrix.finrank_range_mulVecLin M).symm
   simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_unit, Fintype.card_fin] at h1
   have htop : LinearMap.ker y.mulVecLin = ⊤ := by
     apply Submodule.eq_top_of_finrank_eq

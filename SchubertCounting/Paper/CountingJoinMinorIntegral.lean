@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingJoinMinorOpposite
-import SchubertCounting.Paper.CountingJoinMinorSpace
-import SchubertCounting.Paper.CountingOrderPriceGraph
+module
+
+public import SchubertCounting.Paper.CountingJoinMinorOpposite
+public import SchubertCounting.Paper.CountingJoinMinorSpace
+public import SchubertCounting.Paper.CountingOrderPriceGraph
 
 /-! # Integral coordinate witnesses from minimum-order full minors -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

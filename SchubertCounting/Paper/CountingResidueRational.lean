@@ -1,7 +1,19 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import SchubertCounting.Paper.CountingResidueMonomial
+module
+
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import SchubertCounting.Paper.CountingResidueMonomial
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.SetTheory.Cardinal.Subfield
 
 /-! # Residues of the rational field at independent values -/
+
+@[expose] public section
 
 namespace Counting
 

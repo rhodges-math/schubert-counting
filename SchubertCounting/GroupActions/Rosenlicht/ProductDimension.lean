@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Rosenlicht.ProductFibres
-import SchubertCounting.GroupActions.Varieties.GenericBaseFibres
-import SchubertCounting.GroupActions.Varieties.FiniteDimension
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.ProductFibres
+public import SchubertCounting.GroupActions.Varieties.GenericBaseFibres
+public import SchubertCounting.GroupActions.Varieties.FiniteDimension
 
 /-!
 # Dimension of products of irreducible varieties
@@ -9,6 +11,8 @@ A nonempty open subset over an algebraically closed field contains a rational
 point. Evaluating the generic fibre dimension formula for the product projection
 at such a point gives the sum of the dimensions of its factors.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory Topology
 

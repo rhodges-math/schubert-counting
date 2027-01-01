@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateFrames
 
 /-!
 # Finite projectivity from sheaf frames on principal opens
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateF
 The local hypotheses are sheaf isomorphisms. Quasicoherence, finite
 projectivity of global sections, and constant stalk rank are conclusions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

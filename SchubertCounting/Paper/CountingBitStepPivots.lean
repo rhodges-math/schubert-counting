@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepIntegral
+module
+
+public import SchubertCounting.Paper.CountingBitStepIntegral
 
 /-! # The pivot submatrix of Lemma 8.19
 
@@ -6,6 +8,8 @@ The pivot columns `J` of the row reduction are independent; some rows `I` give a
 submatrix `R_{I,J}` of size the rank `r` of `R`, and whenever the order test (8.20) holds the
 integral solution is `x_J = R_{I,J}⁻¹ z_I` with all other coordinates zero.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Classes.ReducedWords
-import SchubertCounting.Permutations.Finitary.Longest
+module
+
+public import SchubertCounting.Permutations.Classes.ReducedWords
+public import SchubertCounting.Permutations.Finitary.Longest
 
 /-! # A descending word between successive longest elements
 
@@ -18,6 +20,8 @@ reduced expression for the product of the size-n and size-(n+1) longest elements
 The word is empty at size zero. Numerical descending order of its letters is
 distinct from the length-decreasing sorting-word predicate.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

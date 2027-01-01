@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueChartEquations
+module
+
+public import SchubertCounting.Paper.CountingResidueChartEquations
 
 /-! # The incidence chart on an arbitrary invertible row minor -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

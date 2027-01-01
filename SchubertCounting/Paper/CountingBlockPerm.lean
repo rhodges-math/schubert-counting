@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertPolynomials.Products.BlockSum
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.BlockSum
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Permutations on consecutive disjoint blocks -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -84,7 +88,9 @@ theorem exists_blockPosition {m : ℕ} {j : ℕ+} (hj : m < (j : ℕ)) :
   exact ⟨i, congrArg Subtype.val hi⟩
 
 open Classical in
-private noncomputable def shiftPermEquiv (m : ℕ) (w : FinitaryPerm ℕ+) : Equiv.Perm ℕ+ :=
+/-- The permutation of `ℕ+` that fixes the first `m` positions and acts by `w` on the block
+positions after them. -/
+noncomputable def shiftPermEquiv (m : ℕ) (w : FinitaryPerm ℕ+) : Equiv.Perm ℕ+ :=
   Equiv.Perm.ofSubtype ((blockSuffix m).permCongr w.val)
 
 open Classical in

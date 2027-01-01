@@ -1,10 +1,14 @@
-import SchubertCounting.RelativizedClasses.Padding
-import SchubertCounting.RelativizedClasses.Randomized
-import Mathlib.Data.Finset.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import SchubertCounting.RelativizedClasses.Padding
+public import SchubertCounting.RelativizedClasses.Randomized
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 
 /-! # Polynomial padding of randomized counting verifiers -/
+
+@[expose] public section
 
 noncomputable section
 

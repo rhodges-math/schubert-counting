@@ -1,12 +1,17 @@
-import SchubertCounting.FPFields.TabField
+module
+
+public import SchubertCounting.FPFields.TabField
 
 /-! # Recovering the identity in an arbitrary binary field basis -/
+
+@[expose] public section
 
 namespace FPFields
 
 open Complexity FPLinearAlgebra Finset
 
-private def binaryPrimeCode : FieldCode :=
+/-- The code of the binary prime field `ZMod 2` by unary representatives. -/
+def binaryPrimeCode : FieldCode :=
   zmodCode (fun _ => 2) (UnaryFn.const 2) (fun _ => Nat.prime_two)
 
 /-- Solve multiplication by the first basis vector with that same vector as the right side. -/

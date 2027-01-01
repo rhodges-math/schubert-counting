@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.ClosureStability
-import SchubertCounting.GroupActions.Actions.InvariantSubvarieties
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.ClosureStability
+public import SchubertCounting.GroupActions.Actions.InvariantSubvarieties
 
 /-! # Algebraic actions on Schubert strata
 
 The invariant reduced strata inherit the Borel and torus actions from the flag variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
@@ -15,13 +19,15 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem cellStable (w : G.weylGroup) (b : (GroupActions.borelVariety G).points)
+/-- Each Borel point moves the points of a Schubert cell within that cell. -/
+theorem cellStable (w : G.weylGroup) (b : (GroupActions.borelVariety G).points)
     (y : (schubertCell G w).points) :
     b • GroupActions.Variety.mapPoints (schubertCellInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (schubertCellInclusion G w)) :=
   schubertCell_stable G w b ⟨y, rfl⟩
 
-private theorem varietyStable (w : G.weylGroup) (b : (GroupActions.borelVariety G).points)
+/-- Each Borel point moves the points of a Schubert variety within that variety. -/
+theorem varietyStable (w : G.weylGroup) (b : (GroupActions.borelVariety G).points)
     (y : (schubertVariety G w).points) :
     b • GroupActions.Variety.mapPoints (schubertInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (schubertInclusion G w)) :=
@@ -49,13 +55,15 @@ instance schubertBorelEquivariant (w : G.weylGroup) :
     IsModHom (GroupActions.borelVariety G).toOver (schubertInclusion G w) :=
   GroupActions.Variety.modObjOfInvariant_isModHom _ _ _ _ (varietyStable G w)
 
-private theorem cellTorusStable (w : G.weylGroup) (t : (GroupActions.torusVariety G).points)
+/-- Each torus point moves the points of a Schubert cell within that cell. -/
+theorem cellTorusStable (w : G.weylGroup) (t : (GroupActions.torusVariety G).points)
     (y : (schubertCell G w).points) :
     t • GroupActions.Variety.mapPoints (schubertCellInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (schubertCellInclusion G w)) :=
   schubertCell_torus_stable G w t ⟨y, rfl⟩
 
-private theorem varietyTorusStable (w : G.weylGroup) (t : (GroupActions.torusVariety G).points)
+/-- Each torus point moves the points of a Schubert variety within that variety. -/
+theorem varietyTorusStable (w : G.weylGroup) (t : (GroupActions.torusVariety G).points)
     (y : (schubertVariety G w).points) :
     t • GroupActions.Variety.mapPoints (schubertInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (schubertInclusion G w)) :=

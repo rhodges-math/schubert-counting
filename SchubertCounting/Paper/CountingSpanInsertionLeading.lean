@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanInsert
+module
+
+public import SchubertCounting.Paper.CountingSpanInsert
 
 /-! # Embedding the leading square during full insertion -/
+
+@[expose] public section
 
 namespace Counting
 

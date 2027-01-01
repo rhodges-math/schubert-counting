@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingLetterRankAffine
-import SchubertCounting.Paper.CountingLetterRankFull
-import SchubertCounting.Paper.CountingRankNormAlgo
-import Mathlib.Data.Nat.Log
+module
+
+public import SchubertCounting.Paper.CountingLetterRankAffine
+public import SchubertCounting.Paper.CountingLetterRankFull
+public import SchubertCounting.Paper.CountingRankNormAlgo
+public import Mathlib.Data.Nat.Log
 
 /-! # Full affine substitutions over small finite extensions
 
@@ -9,6 +11,8 @@ Rank improvement and rounding use a finite working field large enough for the
 trial scalars. A logarithmic-degree extension suffices, and the last-group
 pencil can be specialized affinely in the same field.
 -/
+
+@[expose] public section
 
 namespace Counting
 

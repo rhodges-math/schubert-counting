@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeEquiv
-import SchubertCounting.Paper.CountingPrimeSelect
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingPrimeEquiv
+public import SchubertCounting.Paper.CountingPrimeSelect
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-!
 # The test at one prime (what we need from a prime field)
@@ -23,6 +25,8 @@ costs (`primeDelta` is `Δ(π)`, `primeNum` are the scaled Cramer numerators
 (ii) for a consistent label, every prime at which the leading coefficient of `Δ` survives is
 retained. `PrimeTestInFP` asks for such a `g` in `FP`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

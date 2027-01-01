@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicValuedSolutions
-import SchubertCounting.Paper.CountingSpanLexFibreBound
-import SchubertCounting.Paper.CountingSpanFormulaReal
-import SchubertCounting.Paper.CountingSpanChartDescent
+module
+
+public import SchubertCounting.Paper.CountingCyclicValuedSolutions
+public import SchubertCounting.Paper.CountingSpanLexFibreBound
+public import SchubertCounting.Paper.CountingSpanFormulaReal
+public import SchubertCounting.Paper.CountingSpanChartDescent
 
 /-! # The size of every label fiber of a valued target -/
+
+@[expose] public section
 
 namespace Counting
 

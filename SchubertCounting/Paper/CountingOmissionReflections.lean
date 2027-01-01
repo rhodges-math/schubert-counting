@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTriangleLatticeCost
-import SchubertCounting.Paper.CountingGenericDeodhar
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeCost
+public import SchubertCounting.Paper.CountingGenericDeodhar
 
 /-! # Sequences of pivot reflections at omitted positions
 
@@ -11,6 +13,8 @@ at the omitted positions of a distinguished subexpression, in the positions
 the same reflections in reverse order retraces the sequence with negated second increments,
 and computes the edge contribution (4.18) of a single reflection.
 -/
+
+@[expose] public section
 
 namespace Counting
 

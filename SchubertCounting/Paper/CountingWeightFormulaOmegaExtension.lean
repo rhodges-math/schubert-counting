@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferExtension
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferExtension
+public import SchubertCounting.Paper.CountingSpanValue
 
 /-!
 # Extending a valuation with divisible values to an algebraic extension
@@ -9,6 +11,8 @@ valuation `v` on `F` with values in an ordered `ℚ`-vector space `Γ`, a valuat
 dominating that of `v` defines an extension of `v` with values in `Γ`. A nonzero `h ∈ E` has
 some power `h^m` with the same value as some `f ∈ F^×`, and its value is `v(f)/m`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

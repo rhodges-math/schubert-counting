@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilTopology
-import SchubertCounting.SchubertIntersections.PluckerProjectionCharts
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilTopology
+public import SchubertCounting.SchubertIntersections.PluckerProjectionCharts
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
 
 /-! # Transport of a polynomial scalar chart to a Schubert pencil
 
@@ -8,6 +10,8 @@ A chart of the incidence space and its affine coordinates have the same
 fixed-matrix pencil section. Restriction of their open embeddings transports
 the regular polynomial scalar chart to the geometric pencil projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

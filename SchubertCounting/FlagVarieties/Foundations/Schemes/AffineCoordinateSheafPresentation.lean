@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
 
 /-!
 # Source-preserving presentation of an affine quotient sheaf
@@ -8,6 +10,8 @@ associated quotient is identified with the given sheaf by its
 global sections and the tilde counit. The sheaf epimorphism is
 retained throughout.
 -/
+
+@[expose] public section
 
 noncomputable section
 

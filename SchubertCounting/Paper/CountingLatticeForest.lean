@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeKron
-import SchubertCounting.Paper.CountingLatticeIncidence
+module
+
+public import SchubertCounting.Paper.CountingLatticeKron
+public import SchubertCounting.Paper.CountingLatticeIncidence
 
 /-!
 # Forest multipliers (perturbing every incidence)
@@ -23,6 +25,8 @@ so that `L_e Y_f R_v = I_h` on every unmarked incidence (`forest_old`, `forest_n
 * `incSquare_apply`: the entries of the incidence square; **`transform`**: `L H_ℓ(Y) R` is the
   square with the marked perturbations only, `y_g ↦ y_g markM_g` acting on the right.
 -/
+
+@[expose] public section
 
 namespace Counting
 

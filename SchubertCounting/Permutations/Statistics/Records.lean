@@ -1,6 +1,9 @@
-import SchubertCounting.Permutations.Finitary.Finite
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+module
+
+public import SchubertCounting.Permutations.Finitary.Finite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+public import Mathlib.Data.List.Enum
 
 /-! # Records of finitary permutations
 
@@ -16,6 +19,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 Positions and values are positive integers. Every position beyond the support bound is
 a record, so the tail sum may be truncated at the positive forward-stability bound.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

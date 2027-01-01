@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.CompleteSymmetric
-import Lean.Elab.Tactic.Omega
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.CompleteSymmetric
+public import Lean.Elab.Tactic.Omega
 
 /-! # Triangular relations in the symmetric ideal
 
@@ -11,6 +13,8 @@ the degree-(r+1) polynomial in the remaining variables is a triangular relation.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

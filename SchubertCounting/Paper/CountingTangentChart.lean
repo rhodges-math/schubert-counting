@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentFlags
-import SchubertCounting.Paper.CountingFormsDiagonal
+module
+
+public import SchubertCounting.Paper.CountingTangentFlags
+public import SchubertCounting.Paper.CountingFormsDiagonal
 
 /-!
 # The tensor of a chart: definitions and the diagonal blocks
@@ -19,6 +21,8 @@ has the root `(p, c) = (σ(i), σ(i + 1))` and the row `ρ_j(l) = l_c - Ad_{q_j}
 * `factorProd_mul_apply_diag`: the diagonal blocks of `g κ` are `Γ* (dΦ* κ)`; this is the
   statement that the diagonal acts on the chart through the rows `ρ_j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

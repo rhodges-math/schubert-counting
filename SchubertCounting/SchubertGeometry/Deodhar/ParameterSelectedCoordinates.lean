@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterSteps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterSteps
 
 /-! # Selected-step parameter coordinates
 
 Decreasing and omitted steps retain the old coordinates and read the appended coordinate
 as the additive parameter in the product identification.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions BruhatIntervals
 open CartesianMonoidalCategory MonoidalCategory

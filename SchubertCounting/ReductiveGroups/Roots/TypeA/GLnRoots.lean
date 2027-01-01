@@ -1,5 +1,8 @@
-import SchubertCounting.ReductiveGroups.GLn.RootCoordinates
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.RootCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.RootSpace
 
 /-!
 # The coordinate roots of a general linear group
@@ -7,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootDecomposition
 The roots defined by the reductive-group tangent construction are indexed by ordered
 pairs of distinct coordinate labels. Their positive roots have increasing coordinate labels.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferWeight
-import SchubertCounting.Paper.CountingCentralMultivarOre
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferWeight
+public import SchubertCounting.Paper.CountingCentralMultivarOre
 
 /-! # Weighted Gauss valuation for polynomials over a valued division ring -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 
@@ -15,6 +19,7 @@ open scoped Classical in
 private theorem coefficient_one (m : σ →₀ ℕ) :
     (1 : Polys K σ).coeff m = if 0 = m then 1 else 0 := by
   rw [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 open scoped Classical in
 private theorem coefficient_mul (f g : Polys K σ) (m : σ →₀ ℕ) :
@@ -67,7 +72,8 @@ private theorem gauss_ne_top {f : Polys K σ} (hf : f ≠ 0) :
   rw [he]
   exact fun hh => (Finsupp.mem_support_iff.mp hm) ((weightedTerm_eq_top v ω).mp hh)
 
-private theorem gauss_one : weightedGauss v ω (1 : Polys K σ) = 0 := by
+/-- The weighted Gauss value of the constant polynomial `1` is zero. -/
+theorem gauss_one : weightedGauss v ω (1 : Polys K σ) = 0 := by
   classical
   apply le_antisymm
   · simpa [weightedTerm, coefficient_one] using
@@ -79,7 +85,8 @@ private theorem gauss_one : weightedGauss v ω (1 : Polys K σ) = 0 := by
       simp
     · simp
 
-private theorem gauss_add (f g : Polys K σ) :
+/-- The weighted Gauss value of a sum is at least the minimum of the values of the summands. -/
+theorem gauss_add (f g : Polys K σ) :
     min (weightedGauss v ω f) (weightedGauss v ω g) ≤ weightedGauss v ω (f + g) := by
   refine (le_weightedGauss_iff v ω).mpr fun m => ?_
   calc

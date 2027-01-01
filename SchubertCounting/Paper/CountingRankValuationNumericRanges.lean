@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuationProjected
+module
+
+public import SchubertCounting.Paper.CountingRankValuationProjected
 
 /-! # Concatenating numerical checks on fixed scalar replay data -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

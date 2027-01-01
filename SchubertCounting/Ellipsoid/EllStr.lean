@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.DyadicSize
-import SchubertCounting.Ellipsoid.WordStepEq
-import SchubertCounting.Ellipsoid.VecLoop
+module
+
+public import SchubertCounting.Ellipsoid.DyadicSize
+public import SchubertCounting.Ellipsoid.WordStepEq
+public import SchubertCounting.Ellipsoid.VecLoop
 
 /-!
 # The ellipsoid run on strings
@@ -21,6 +23,8 @@ words of width `W`. The round then rebuilds every entry with the word operations
 
 * `Ellipsoid.EllData`, `Ellipsoid.EllData.query`, `Ellipsoid.EllData.entry`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

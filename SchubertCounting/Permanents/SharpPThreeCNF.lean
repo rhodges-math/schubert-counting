@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.MatrixCNFWrite
-import SchubertCounting.Permanents.BoundedCNFExtension
+module
+
+public import SchubertCounting.Permanents.MatrixCNFWrite
+public import SchubertCounting.Permanents.BoundedCNFExtension
 
 /-! # Parsimonious width-three formulas for polynomial witness counts
 
 The tableau formula retains its declared variables. Padding initializes every extra
 variable to false, and the width-three conversion adds uniquely forced gate outputs.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

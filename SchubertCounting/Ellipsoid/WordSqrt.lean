@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.WordSem
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.Ellipsoid.WordSem
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Integer square roots of words
@@ -19,6 +21,8 @@ computes `⌊√n⌋` (`Ellipsoid.sqrtW_eq`).
 
 * `Ellipsoid.sqrtLoop_eq`, `Ellipsoid.WordFn.sqrtW`, `Ellipsoid.sqrtW_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

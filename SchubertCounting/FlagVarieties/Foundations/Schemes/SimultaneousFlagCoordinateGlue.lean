@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinatePointMap
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagChartPointFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinatePointMap
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagChartPointFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
 
 /-!
 # Overlap compatibility of a flag's simultaneous coordinate charts
@@ -9,6 +11,8 @@ The local point maps on two product-denominator opens agree over their
 tensor-product intersection, because both classify the same original
 quotient flag after base change.
 -/
+
+@[expose] public section
 
 noncomputable section
 

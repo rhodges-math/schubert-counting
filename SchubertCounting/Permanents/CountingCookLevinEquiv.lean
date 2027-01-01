@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.CountingCookLevinVerifier
-import SchubertCounting.Permanents.CountingCookLevinFibers
-import SchubertCounting.RelativizedClasses.WitnessCounts
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinVerifier
+public import SchubertCounting.Permanents.CountingCookLevinFibers
+public import SchubertCounting.RelativizedClasses.WitnessCounts
 
 /-!
 # Parsimonious correspondence for free witness tableaux
@@ -8,6 +10,8 @@ import SchubertCounting.RelativizedClasses.WitnessCounts
 The complete finite satisfying assignments correspond bijectively to accepted fixed-width
 witnesses. The inverse uses the deterministic trace, including every inactive slot and choice bit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

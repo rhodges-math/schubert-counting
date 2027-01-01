@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogSquare
-import SchubertCounting.Paper.CountingValueLatticeField
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogSquare
+public import SchubertCounting.Paper.CountingValueLatticeField
 
 /-! # Logarithmic Jacobian changes between rational coordinate systems -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

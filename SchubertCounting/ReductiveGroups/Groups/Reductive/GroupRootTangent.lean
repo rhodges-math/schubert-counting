@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSupport
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootLogDifferential
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSupport
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootLogDifferential
 
 /-!
 # Tangent spaces of closed root-support groups
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootLogDiffe
 Logarithm-coordinate equations cut out the prescribed span of root tangents.
 For a singleton positive support the subgroup tangent is its root weight space.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

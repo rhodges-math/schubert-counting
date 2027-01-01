@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.LocalQuotientFactor
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.LocalQuotientFactor
 
 /-!
 # Factors specified on a pullback open cover
@@ -7,6 +9,8 @@ This formulation accepts local factors between the pullbacks to
 the domains of an arbitrary scheme open cover. It produces the same
 unique global factor, and recovers every local factor by pullback.
 -/
+
+@[expose] public section
 
 noncomputable section
 

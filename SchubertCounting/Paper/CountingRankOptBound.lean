@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-!
 # The volume bound of the optimum formula
@@ -13,6 +15,8 @@ has volume exponent multiplied by `h`, additivity gives `h (vol R - vol V) ≤ o
 * `isOrdDet_conjPencil`: the conjugated pencil has order `orddet H(Y) - h (vol R - vol V)`;
 * `volume_bound`: **the volume bound** `h (vol R - vol V) ≤ orddet H(Y)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

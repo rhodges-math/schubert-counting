@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingWeights
+module
+
+public import SchubertCounting.Paper.CountingWeights
 
 /-! # The standard weight order on an interval block -/
+
+@[expose] public section
 
 namespace Counting
 

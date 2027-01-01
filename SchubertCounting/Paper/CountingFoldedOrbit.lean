@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedGeneric
+module
+
+public import SchubertCounting.Paper.CountingFoldedGeneric
 
 /-! # A long Frobenius orbit avoids every bad wrap -/
+
+@[expose] public section
 
 namespace Counting
 

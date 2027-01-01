@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingPerturbFactorLDU
-import SchubertCounting.Paper.CountingFormulaSpace
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Data.Fin.Tuple.Sort
+module
+
+public import SchubertCounting.Paper.CountingPerturbFactorLDU
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Data.Fin.Tuple.Sort
 
 /-! # Factoring the permutation pivot chart into opposite triangular frames -/
+
+@[expose] public section
 
 namespace Counting
 

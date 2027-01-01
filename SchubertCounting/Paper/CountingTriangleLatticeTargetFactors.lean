@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingTriangleLatticeTargetPivotValues
-import SchubertCounting.Paper.CountingTriangleLatticeIntegralFactors
-import SchubertCounting.Paper.CountingFullDifferentialPivotCoordinates
-import SchubertCounting.Paper.CountingValueLatticeBackstepMonge
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetPivotValues
+public import SchubertCounting.Paper.CountingTriangleLatticeIntegralFactors
+public import SchubertCounting.Paper.CountingFullDifferentialPivotCoordinates
+public import SchubertCounting.Paper.CountingValueLatticeBackstepMonge
 
 /-! # The displayed target tensor factors are integral bases -/
+
+@[expose] public section
 
 namespace Counting
 

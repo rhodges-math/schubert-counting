@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
-import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
-import Mathlib.CategoryTheory.Adjunction.Unique
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
+public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+public import Mathlib.CategoryTheory.Adjunction.Unique
 
 /-!
 # The two adjunctions behind affine associated-sheaf base change
@@ -11,6 +13,8 @@ pushforward and global sections with scalar restriction, respectively.
 The explicit scalar-action comparison identifies those right adjoints;
 uniqueness of left adjoints then gives the sheaf pullback isomorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

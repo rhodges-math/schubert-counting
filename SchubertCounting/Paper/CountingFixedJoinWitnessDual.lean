@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessAffine
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessAffine
 
 /-! # The left-witness bordered affine system -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

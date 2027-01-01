@@ -1,5 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafGlobal
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientLineSheafGlobal
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
+public import Mathlib.CategoryTheory.Limits.Final.Type
 
 /-!
 # Pullbacks of ordered quotient line sheaves
@@ -8,6 +11,8 @@ The pulled-back quotient uses Mathlib's sheaf pullback functor
 and canonical coproduct comparison. Local line frames pull back
 through the canonical restriction and composition isomorphisms.
 -/
+
+@[expose] public section
 
 noncomputable section
 

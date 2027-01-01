@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterWeightDecomposition
 
 /-!
 # Independence of torus-character tangent subspaces
@@ -11,6 +13,8 @@ character subspaces therefore form an independent family.
 
 * `ReductiveGroups.AffineGroupCharacterWeights.iSupIndep`: independence of all character spaces.
 -/
+
+@[expose] public section
 
 noncomputable section
 

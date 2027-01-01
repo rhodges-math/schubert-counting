@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
-import SchubertCounting.Paper.CountingRankRoundSpan
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+public import SchubertCounting.Paper.CountingRankRoundSpan
 
 /-!
 # The matrix of conjugates for rounding
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingRankRoundSpan
 The entries of the cyclic-diagonal change of coordinates are successive Frobenius images of
 the chosen basis vectors. This code works with any coded cyclic extension and basis.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

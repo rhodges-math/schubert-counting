@@ -1,12 +1,17 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ComponentSuccessor
-import SchubertCounting.SchubertGeometry.Deodhar.InitialComponent
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterAll
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ComponentSuccessor
+public import SchubertCounting.SchubertGeometry.Deodhar.InitialComponent
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterAll
 
 /-! # Parameter isomorphisms for components
 
 Distinguished subexpressions identify their parameter varieties with the intrinsic components,
 compatibly with the flag morphism.
 -/
+
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry
 namespace SchubertGeometry.Deodhar
@@ -82,7 +87,7 @@ private theorem prefixExists
         e (deodharPrefixInclusion G expression hred n))
 
 /-- The full parameter variety gives the intrinsic component with its flag morphism. -/
-private theorem componentExists
+theorem componentExists
     (hred : (weylCoxeterSystem G.rootBase).IsReduced word)
     (hd : IsDistinguished (weylCoxeterSystem G.rootBase) expression) :
     ∃ e : (deodharParameters G expression).toOver ≅

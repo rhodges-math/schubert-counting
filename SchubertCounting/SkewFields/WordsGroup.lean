@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.CostOrder
-import SchubertCounting.SkewFields.Deletion
-import SchubertCounting.SkewFields.MNSeriesInv
+module
+
+public import SchubertCounting.SkewFields.CostOrder
+public import SchubertCounting.SkewFields.Deletion
+public import SchubertCounting.SkewFields.MNSeriesInv
 
 /-! # The group `F × ℤ` and the field `K₀ = k((z))`
 
@@ -17,6 +19,8 @@ This file sets up the group `F × ℤ` and the field `K₀ = k((z))` of Laurent 
   ordered groups; it is a ring homomorphism. In particular `SkewFields.ExtGroup.zEmb` embeds
   `K₀` as the series supported on the central factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

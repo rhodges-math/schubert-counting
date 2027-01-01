@@ -1,5 +1,25 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.CompleteFlags
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.CompleteFlags
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-!
 # Complete flags of invertible matrices
@@ -17,6 +37,8 @@ the spans of successive initial columns.
 * `SchubertGeometry.MatrixFlags.matrixBasis_apply`: the basis vectors are the matrix columns.
 * `SchubertGeometry.MatrixFlags.matrixFlag_step`: each step spans the indicated initial columns.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags
 

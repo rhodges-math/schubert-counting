@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Realizations.Geometric
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Geometric
 
 /-!
 # Root cones and invariant forms
@@ -24,6 +26,8 @@ directions outside their span.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Chapter 4.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals
 
 variable {Index W : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -38,7 +42,7 @@ theorem simple_injective : Function.Injective cs.simple := by
   rw [geometricAction_simple, geometricAction_simple, geometricReflection_root_self,
     geometricReflection_apply] at hroot
   have hcoord := congrArg (fun vector : Index →₀ ℝ => vector i) hroot
-  simp only [geometricRoot, Finsupp.neg_apply, Finsupp.sub_apply, Finsupp.smul_apply,
+  simp only [geometricRoot, neg_apply, sub_apply, smul_apply,
     Finsupp.single_eq_same, Finsupp.single_eq_of_ne hne, smul_eq_mul, mul_zero, sub_zero] at hcoord
   linarith
 
@@ -76,7 +80,7 @@ theorem positiveCone_neg_eq_zero {x : V}
   have hfzero : f = 0 := by
     ext i
     have hcoord := congrArg (fun coefficients : Index →₀ ℝ => coefficients i) hsum
-    simp only [Finsupp.add_apply, Finsupp.zero_apply] at hcoord ⊢
+    simp only [add_apply, zero_apply] at hcoord ⊢
     have hfi := hf i
     have hgi := hg i
     linarith
@@ -111,7 +115,7 @@ theorem action_form (w : W) (x y : V) :
     rw [map_one]
     rfl
   · intro v i ih x y
-    rw [map_mul, LinearEquiv.mul_apply, LinearEquiv.mul_apply, ih,
+    rw [map_mul, mul_apply_eq_comp, mul_apply_eq_comp, ih,
       realization.action_simple_form]
 
 /-- Every root has squared length one in the geometric form. -/

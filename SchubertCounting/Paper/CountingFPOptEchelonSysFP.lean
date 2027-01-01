@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptEchelonSys
-import SchubertCounting.Paper.CountingFPOptEchelonFP
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonSys
+public import SchubertCounting.Paper.CountingFPOptEchelonFP
 
 /-!
 # The echelon pivot index on a linear-system code
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptEchelonFP
 The prefix-rank test applies the existing system rank algorithm to the masked output map.
 This gives the precise pivot index used to form the inverse minor.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

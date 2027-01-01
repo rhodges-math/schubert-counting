@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialExchange
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialExchange
 
 /-! # Logarithmic pivot costs in the full row coordinates -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

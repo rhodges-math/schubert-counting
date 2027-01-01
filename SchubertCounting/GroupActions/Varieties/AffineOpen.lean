@@ -1,11 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.AffineVariety
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import SchubertCounting.GroupActions.Varieties.DifferentialMaps
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
-import SchubertCounting.FlagVarieties.ForMathlib.UniversallyInjective
-import Mathlib.AlgebraicGeometry.Group.Affine
-import Mathlib.AlgebraicGeometry.Morphisms.Etale
-import Mathlib.AlgebraicGeometry.Morphisms.IsIso
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import SchubertCounting.GroupActions.Varieties.DifferentialMaps
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+public import SchubertCounting.FlagVarieties.ForMathlib.UniversallyInjective
+public import Mathlib.AlgebraicGeometry.Group.Affine
+public import Mathlib.AlgebraicGeometry.Morphisms.Etale
+public import Mathlib.AlgebraicGeometry.Morphisms.IsIso
+public import Mathlib.RingTheory.Coalgebra.CoassocSimps
 
 /-!
 # Affine open immersions from rational points
@@ -18,6 +21,8 @@ open immersion.
 
 * `SchubertGeometry.affineOpenImmersion_of_points`: the rational-point criterion.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormulaLift
+module
+
+public import SchubertCounting.Paper.CountingFormulaLift
 
 /-!
 # The `|det 𝓔|` chart solutions of a consistent label (proof of Theorem 1.5)
@@ -9,6 +11,8 @@ each lifts uniquely to the valuation ring (Hensel lifting), since the Jacobian i
   solution iff `r` solves the normalized system;
 * `card_labelSolutions`: the chart solutions with values `W` are `|det 𝓔|` in number.
 -/
+
+@[expose] public section
 
 namespace Counting
 

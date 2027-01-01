@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
 
 /-! # Exact passive affine output and integrality for the product table -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

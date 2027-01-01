@@ -1,13 +1,24 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalMatrixTorus
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
-import TauCeti.Algebra.Bialgebra.GroupLike.Map
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalMatrixTorus
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
+public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+public import TauCeti.Algebra.Coalgebra.Basic
+public import TauCeti.Algebra.Coalgebra.Comodule.Weight.Regular
+public import TauCeti.Algebra.Coalgebra.Subcoalgebra.RegularSubcomodule
+public import TauCeti.GroupTheory.Finiteness
+import all TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Map
 
 /-!
 # Diagonal Torus Subgroup
 
 The defining ideal and exact tangent criterion for the concrete
 diagonal torus in the general-linear group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -41,8 +52,8 @@ theorem DiagonalMatrixHopfIdeal.quotient_groupLikeSpanned :
         (diagonalMatrixHopfIdeal (K := K) n)) := by
   let δ := (diagonalTorusCoordinateMap (R := K) (N := n)).hom
   let e := TauCeti.HopfIdeal.kerLiftBialgEquiv δ diagonalTorusCoordinateMap_surjective
-  exact TauCeti.GroupLike.groupLikeSetSpan_eq_top_of_surjective
-    e.symm.toBialgHom e.symm.surjective
+  exact CoalgHom.groupLikeSetSpan_eq_top_of_surjective
+    e.symm.toBialgHom.toCoalgHom e.symm.surjective
     (TauCeti.MonoidAlgebra.groupLikeSetSpan_eq_top K
       (Multiplicative (ULift.{u} (Fin n) →₀ ℤ)))
 
@@ -50,7 +61,7 @@ theorem DiagonalMatrixHopfIdeal.quotient_groupLikeSpanned :
 
 ```lean
 d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient
+      (CommHopfAlgCat.mkQuotient
         (TauCeti.GeneralLinear.coordinateHopfAlgebra K n)
         (diagonalMatrixHopfIdeal (K := K) n)).hom).range ↔
       d ∈ (TauCeti.derivationCompLieHom (B := K)
@@ -62,7 +73,7 @@ theorem DiagonalTorusSubgroup.mem_diagonalMatrixHopfQuotient_iff
       (TauCeti.Bialgebra.CounitAlgebra K
         (TauCeti.GeneralLinear.coordinateHopfAlgebra K n) K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient
+      (CommHopfAlgCat.mkQuotient
         (TauCeti.GeneralLinear.coordinateHopfAlgebra K n)
         (diagonalMatrixHopfIdeal (K := K) n)).hom).range ↔
       d ∈ (TauCeti.derivationCompLieHom (B := K)
@@ -81,7 +92,7 @@ theorem DiagonalTorusSubgroup.diagonalMatrixHopfQuotient_iff_matrix
       (TauCeti.Bialgebra.CounitAlgebra K
         (TauCeti.GeneralLinear.coordinateHopfAlgebra K n) K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient
+      (CommHopfAlgCat.mkQuotient
         (TauCeti.GeneralLinear.coordinateHopfAlgebra K n)
         (diagonalMatrixHopfIdeal (K := K) n)).hom).range ↔
       ∀ i j : Fin n, i ≠ j → TauCeti.GeneralLinear.tangentMatrix n d i j = 0 := by

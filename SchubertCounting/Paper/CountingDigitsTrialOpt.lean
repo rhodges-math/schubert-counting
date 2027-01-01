@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialLemma
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialLemma
 
 /-!
 # The trial range, upper inclusions for the optimization data
@@ -16,6 +18,8 @@ there implies the same bound over the original field (`isOrdGe_map`, `mem_piLat_
 For the trial range, `vol S_R - vol S_V = md`, and `|d' - md| ≤ B` by the bound on the change of
 the optimum under a change of costs.
 -/
+
+@[expose] public section
 
 namespace Counting
 

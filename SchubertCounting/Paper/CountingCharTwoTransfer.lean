@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCharTwoScalarBound
-import SchubertCounting.Paper.CountingCharTwoScalarTest
-import SchubertCounting.Paper.CountingIncidenceOperator
+module
+
+public import SchubertCounting.Paper.CountingCharTwoScalarBound
+public import SchubertCounting.Paper.CountingCharTwoScalarTest
+public import SchubertCounting.Paper.CountingIncidenceOperator
 
 /-!
 # Scalar reduction modulo a prime for the incidence graph
@@ -10,6 +12,8 @@ Using it with the separate anchor variables supplies the determinant bound
 in the scalar transfer. Only the flag-geometry span implication is needed
 along the path of real p-adic coefficient costs.
 -/
+
+@[expose] public section
 
 namespace Counting
 

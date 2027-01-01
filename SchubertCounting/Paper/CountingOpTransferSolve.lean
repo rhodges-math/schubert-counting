@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferStat
-import SchubertCounting.Paper.CountingOpTransferLinear
+module
+
+public import SchubertCounting.Paper.CountingOpTransferStat
+public import SchubertCounting.Paper.CountingOpTransferLinear
 
 /-! # The solution over the division algebra `D` (proof of Proposition 5.36)
 
@@ -11,6 +13,8 @@ Replace each Deodhar parameter `q_i` by `q_i (1 + H_i) ∈ D` (`xD`, `yD`); view
   anchor `a` (`exists_supported_solution`); `sol_image`: for it, `(L_F S L_G⁻¹)_p = G_p`,
   `G = Ψ^(h)_𝒜(q, 𝐗, 𝐘, T)`, at every lower triangular position `p`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

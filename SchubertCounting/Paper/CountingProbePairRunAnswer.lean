@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunDigits
-import SchubertCounting.Paper.CountingProbePairRunScale
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunDigits
+public import SchubertCounting.Paper.CountingProbePairRunScale
 
 /-!
 # The answers of the run (proof of Theorem 6.12)
@@ -17,6 +19,8 @@ the minimum entry order of that block of `A_a(S_X, S_Y)⁻¹`, hence of `A_a(�
 * `zeroBlock_answer`: a block vanishing at `α = 0` has minimum entry order `+∞` at `a`.
 * `runBlock_answer`: the order stored by every run is the minimum entry order at `a`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

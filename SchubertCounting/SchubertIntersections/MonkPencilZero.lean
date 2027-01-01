@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.MonkPencilMembers
-import SchubertCounting.SchubertIntersections.MonkShortIncidences
-import SchubertCounting.SchubertIntersections.PluckerCoverSupport
+module
+
+public import SchubertCounting.SchubertIntersections.MonkPencilMembers
+public import SchubertCounting.SchubertIntersections.MonkShortIncidences
+public import SchubertCounting.SchubertIntersections.PluckerCoverSupport
 
 /-! # The zero pencil member is the crossing-cover endpoint
 
@@ -9,6 +11,8 @@ zero section. The Plücker restriction classifies these as exactly the crossing
 covers, with longest reversal converting the second Schubert label to the
 coefficient convention.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

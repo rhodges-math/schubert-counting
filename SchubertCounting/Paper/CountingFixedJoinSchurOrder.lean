@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDetOrderBlocks
-import SchubertCounting.Paper.CountingLetterRankOrder
+module
+
+public import SchubertCounting.Paper.CountingDetOrderBlocks
+public import SchubertCounting.Paper.CountingLetterRankOrder
 
 /-! # Orders of the square and its scalar border at full evaluation tuples -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

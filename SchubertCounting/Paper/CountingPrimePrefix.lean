@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeList
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Paper.CountingPrimeList
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Consecutive primes up to a product threshold
@@ -7,6 +9,8 @@ import SchubertCounting.LinearProgramming.Vectors.Search
 The exclusive bound on the prime values is the least one at which their product exceeds the
 threshold. The Chebyshev bound in `CountingPrimeList` supplies a polynomial search range.
 -/
+
+@[expose] public section
 
 namespace Counting
 

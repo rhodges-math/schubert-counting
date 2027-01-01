@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
-import SchubertCounting.CompactIncidence.Embedding
-import Mathlib.Data.List.OfFn
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+public import SchubertCounting.CompactIncidence.Embedding
+public import Mathlib.Data.List.OfFn
 
 /-!
 # Products of adjacent disk rotations
@@ -16,6 +18,8 @@ Every factor is unitary, so every word product is unitary.
 
 * `diskWord_mem_unitaryGroup` states unitarity of every word product.
 -/
+
+@[expose] public section
 
 noncomputable section
 

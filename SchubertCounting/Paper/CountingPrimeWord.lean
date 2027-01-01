@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeExprMat
-import SchubertCounting.Paper.CountingLatticeWord
+module
+
+public import SchubertCounting.Paper.CountingPrimeExprMat
+public import SchubertCounting.Paper.CountingLatticeWord
 
 /-!
 # The anchor generators as matrices of computations
@@ -10,6 +12,8 @@ The anchor generators `(H⁻¹A_{f_r}) ⋯ (H⁻¹A_{f_1}) H⁻¹ Σ e_j` are th
 Given computations of `H⁻¹`, the matrix is a matrix of computations (`Counting.wordExprM`) whose
 values in any ring are the same products of values (`Counting.eval_wordExprM`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

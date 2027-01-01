@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.Basic
-import Mathlib.Data.PNat.Basic
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Basic
+public import Mathlib.Data.PNat.Basic
 
 /-! # Adjacent divided differences on positive indices
 
@@ -18,6 +20,8 @@ variables have the usual divided differences.
 The positive index `i` exchanges `i` and `i+1`. Multiplication conventions do not
 enter this polynomial definition.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

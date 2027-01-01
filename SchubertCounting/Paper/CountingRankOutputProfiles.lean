@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankLabelCodes
-import SchubertCounting.Paper.CountingRankFirstRows
-import SchubertCounting.Paper.CountingRankSecondRows
+module
+
+public import SchubertCounting.Paper.CountingRankLabelCodes
+public import SchubertCounting.Paper.CountingRankFirstRows
+public import SchubertCounting.Paper.CountingRankSecondRows
 
 /-! # Register readback of each appendix output profile -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

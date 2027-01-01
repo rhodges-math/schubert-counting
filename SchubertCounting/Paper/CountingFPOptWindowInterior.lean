@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptWindowBasis
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowBasis
 
 /-!
 # The interior test on the reduced column basis
@@ -7,6 +9,8 @@ On the pivot rows of a reduced basis, a vector reads off its coefficients. The h
 coordinate vectors therefore belong to the span exactly when they occur as columns.
 The lower-degree condition is a zero test on the first slots.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

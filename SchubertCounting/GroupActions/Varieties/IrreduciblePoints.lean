@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.Basic
-import Mathlib.Topology.Irreducible
+module
+
+public import SchubertCounting.GroupActions.Varieties.Basic
+public import Mathlib.Topology.Irreducible
 
 /-! # Irreducibility of rational points
 
 Rational points are dense in a variety over an algebraically closed field, and their
 induced Zariski topology preserves irreducibility.
 -/
+
+@[expose] public section
 
 open AlgebraicGeometry Topology
 

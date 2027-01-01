@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFullDifferentialCornerValues
-import SchubertCounting.Paper.CountingFullDifferentialLeadingPivots
-import SchubertCounting.Paper.CountingFullDifferentialTargetTensor
-import SchubertCounting.Paper.CountingFullDifferentialReversingRows
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialCornerValues
+public import SchubertCounting.Paper.CountingFullDifferentialLeadingPivots
+public import SchubertCounting.Paper.CountingFullDifferentialTargetTensor
+public import SchubertCounting.Paper.CountingFullDifferentialReversingRows
 
 /-! # The advancing row pivots are the consecutive Monge corner pivots -/
+
+@[expose] public section
 
 namespace Counting
 

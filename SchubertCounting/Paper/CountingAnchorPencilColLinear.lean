@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingCentralMultivarCoeffMap
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.RingTheory.Localization.Integer
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarCoeffMap
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.Localization.Integer
 
 /-!
 # Gauss values of polynomials
@@ -16,6 +18,8 @@ polynomial is the least cost of a monomial in its support.
 * `renameFrac`, `renameFrac_algebraMap`: the field map induced by an injective renaming of the
   indeterminates, which is the renaming of variables on polynomials.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 
@@ -79,7 +83,9 @@ variable {K V₁ V₂ : Type*} [Field K] {f : V₁ → V₂}
 local notation "TF₁" => FractionRing (MvPolynomial V₁ K)
 local notation "TF₂" => FractionRing (MvPolynomial V₂ K)
 
-private theorem rename_frac_injective (hf : Function.Injective f) :
+/-- An injective renaming of the indeterminates, followed by the inclusion into the fraction field,
+is injective. -/
+theorem rename_frac_injective (hf : Function.Injective f) :
     Function.Injective ((algebraMap (MvPolynomial V₂ K) TF₂).comp (rename (R := K) f).toRingHom) :=
   (IsFractionRing.injective _ _).comp (rename_injective _ hf)
 

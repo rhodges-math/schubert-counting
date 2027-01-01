@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
-import SchubertCounting.Paper.CountingFixedJoinZeroOutputSpec
-import SchubertCounting.Paper.CountingFixedJoinZeroBorderSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
+public import SchubertCounting.Paper.CountingFixedJoinZeroOutputSpec
+public import SchubertCounting.Paper.CountingFixedJoinZeroBorderSpec
 
 /-! # The executable initial product table encodes the typed order state -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

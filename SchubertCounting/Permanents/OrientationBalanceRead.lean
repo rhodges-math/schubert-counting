@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.OrientationBalanceWire
-import SchubertCounting.Permanents.OrientationSubdivisionRead
+module
+
+public import SchubertCounting.Permanents.OrientationBalanceWire
+public import SchubertCounting.Permanents.OrientationSubdivisionRead
 
 /-! # Polynomial-time reads after balancing the bipartition targets -/
+
+@[expose] public section
 
 namespace Permanents
 

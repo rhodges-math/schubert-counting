@@ -1,6 +1,32 @@
-import SchubertCounting.SkewFields.CanonicalGreedy
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.SkewFields.CanonicalGreedy
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-! # The suffix span of a linear representation
 
@@ -15,6 +41,8 @@ span; the spans increase until they stabilize, which happens within `n` rounds b
 Cost: each round eliminates at most `n (1 + |A|)` vectors of length `n`, so the whole
 computation uses `O(|A| n⁴)` field operations.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

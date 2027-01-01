@@ -1,9 +1,13 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductWindows
-import SchubertCounting.Paper.CountingJoinCongruenceBlocked
-import SchubertCounting.LinearProgramming.Vectors.Matrix
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductWindows
+public import SchubertCounting.Paper.CountingJoinCongruenceBlocked
+public import SchubertCounting.LinearProgramming.Vectors.Matrix
 
 /-! # Coded constant tuples at base and join points -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

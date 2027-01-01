@@ -1,6 +1,10 @@
-import SchubertCounting.SchubertIntersections.CellIncidenceTopology
+module
+
+public import SchubertCounting.SchubertIntersections.CellIncidenceTopology
 
 /-! # Incidence coordinates in continuously parametrized flag charts -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -10,13 +14,16 @@ open FlagVarieties Topology
 
 variable {n : ℕ}
 
-private abbrev Frame (n : ℕ) := Matrix.GeneralLinearGroup (Fin n) ℂ
+/-- Invertible complex `n × n` matrices, used as frames of flags. -/
+abbrev Frame (n : ℕ) := Matrix.GeneralLinearGroup (Fin n) ℂ
 
 /-- The flag of a chosen invertible frame. -/
 def frameFlag (g : Frame n) : CoordinateFlag ℂ n :=
   matrixFlag g.val ((Matrix.isUnit_iff_isUnit_det _).mp g.isUnit)
 
-private theorem frameFlag_transport {a b g : Frame n}
+/-- If `a⁻¹ * g * b` is upper triangular, then `g⁻¹` transports the flag of `a` to the flag
+of `b`. -/
+theorem frameFlag_transport {a b g : Frame n}
     (h : ((a⁻¹ * g * b : Frame n) : Matrix (Fin n) (Fin n) ℂ).IsUpperTriangular) :
     flagTransport n (g⁻¹, frameFlag a) = frameFlag b :=
   (matrixFlag_units_inv_transport_eq_iff g a b).mpr h
@@ -27,7 +34,8 @@ variable {X Y Z : Type*}
 abbrev FramedIncidenceProduct (n : ℕ) (X Y Z : Type*) :=
   X × Y × Z × UpperUnits n ℂ × UpperUnits n ℂ
 
-private abbrev frameIncidence (a : X → Frame n) (b : Y → Frame n) (c : Z → Frame n) :=
+/-- The three-flag incidence for the flags of three framed families. -/
+abbrev frameIncidence (a : X → Frame n) (b : Y → Frame n) (c : Z → Frame n) :=
   threeFlagIncidence (Set.range (frameFlag ∘ a)) (Set.range (frameFlag ∘ b))
     (Set.range (frameFlag ∘ c))
 
@@ -64,7 +72,9 @@ theorem framedIncidencePoint_third (a : X → Frame n) (b : Y → Frame n) (c : 
   apply frameFlag_transport
   simpa only [mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one] using d.2.2.2.2.prop
 
-private theorem framedIncidencePoint_injective (a : X → Frame n) (b : Y → Frame n)
+/-- If the three frame-flag maps are injective, then the framed incidence parametrization is
+injective. -/
+theorem framedIncidencePoint_injective (a : X → Frame n) (b : Y → Frame n)
     (c : Z → Frame n) (ha : Function.Injective (frameFlag ∘ a))
     (hb : Function.Injective (frameFlag ∘ b)) (hc : Function.Injective (frameFlag ∘ c)) :
     Function.Injective (framedIncidencePoint a b c) := by
@@ -91,7 +101,8 @@ private theorem framedIncidencePoint_injective (a : X → Frame n) (b : Y → Fr
       using heq
   rw [hB, hC]
 
-private theorem framedIncidencePoint_surjective (a : X → Frame n) (b : Y → Frame n)
+/-- Every point of the framed incidence comes from the framed product. -/
+theorem framedIncidencePoint_surjective (a : X → Frame n) (b : Y → Frame n)
     (c : Z → Frame n) : Function.Surjective (framedIncidencePoint a b c) := by
   rintro ⟨⟨P, g, h⟩, ⟨x, hx⟩, ⟨y, hy⟩, ⟨z, hz⟩⟩
   have hb : ((((a x)⁻¹ * g * b y : Frame n) : Matrix (Fin n) (Fin n) ℂ)).IsUpperTriangular := by
@@ -124,32 +135,32 @@ def framedIncidenceHomeomorph (a : X → Frame n) (b : Y → Frame n) (c : Z →
     have hflag := ea.continuous.comp (continuous_fst :
       Continuous (Prod.fst : FramedIncidenceProduct n X Y Z → X))
     exact hflag.prodMk
-      (((ha.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd.snd.snd.fst)
+      (((ha.comp continuous_fst).mul (continuous_subtypeVal.comp continuous_snd.snd.snd.fst)
         |>.mul (hb.comp continuous_snd.fst).inv).prodMk
-      ((ha.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd.snd.snd.snd)
+      ((ha.comp continuous_fst).mul (continuous_subtypeVal.comp continuous_snd.snd.snd.snd)
         |>.mul (hc.comp continuous_snd.snd.fst).inv))
   · have heq (q : frameIncidence a b c) :
         (framedIncidencePoint a b c (e.symm q)).val = q.val :=
       congrArg Subtype.val (e.apply_symm_apply q)
     have h₁ : Continuous (fun q => (e.symm q).1) := by
       apply ea.continuous_iff.mpr
-      exact (continuous_fst.comp continuous_subtype_val).congr fun q =>
+      exact (continuous_fst.comp continuous_subtypeVal).congr fun q =>
         (congrArg Prod.fst (heq q)).symm
     have h₂ : Continuous (fun q => (e.symm q).2.1) := by
       apply eb.continuous_iff.mpr
-      apply ((continuous_inverseTranslateSecond n).comp continuous_subtype_val).congr
+      apply ((continuous_inverseTranslateSecond n).comp continuous_subtypeVal).congr
       intro q
       exact (congrArg (inverseTranslateSecond n) (heq q)).symm.trans
         (framedIncidencePoint_second a b c (e.symm q))
     have h₃ : Continuous (fun q => (e.symm q).2.2.1) := by
       apply ec.continuous_iff.mpr
-      apply ((continuous_inverseTranslateThird n).comp continuous_subtype_val).congr
+      apply ((continuous_inverseTranslateThird n).comp continuous_subtypeVal).congr
       intro q
       exact (congrArg (inverseTranslateThird n) (heq q)).symm.trans
         (framedIncidencePoint_third a b c (e.symm q))
     have hB : Continuous (fun q => (e.symm q).2.2.2.1) := by
-      apply IsInducing.subtypeVal.continuous_iff.mpr
-      apply (((ha.comp h₁).inv.mul (continuous_snd.fst.comp continuous_subtype_val)).mul
+      apply IsEmbedding.subtypeVal.continuous_iff.mpr
+      apply (((ha.comp h₁).inv.mul (continuous_snd.fst.comp continuous_subtypeVal)).mul
         (hb.comp h₂)).congr
       intro q
       have he := congrArg (fun x => (a (e.symm q).1)⁻¹ * x.2.1 * b (e.symm q).2.1) (heq q)
@@ -157,8 +168,8 @@ def framedIncidenceHomeomorph (a : X → Frame n) (b : Y → Frame n) (c : Z →
       simpa only [framedIncidencePoint, mul_assoc,
         inv_mul_cancel_left, inv_mul_cancel, mul_one] using he.symm
     have hC : Continuous (fun q => (e.symm q).2.2.2.2) := by
-      apply IsInducing.subtypeVal.continuous_iff.mpr
-      apply (((ha.comp h₁).inv.mul (continuous_snd.snd.comp continuous_subtype_val)).mul
+      apply IsEmbedding.subtypeVal.continuous_iff.mpr
+      apply (((ha.comp h₁).inv.mul (continuous_snd.snd.comp continuous_subtypeVal)).mul
         (hc.comp h₃)).congr
       intro q
       have he := congrArg (fun x => (a (e.symm q).1)⁻¹ * x.2.2 * c (e.symm q).2.2.1) (heq q)

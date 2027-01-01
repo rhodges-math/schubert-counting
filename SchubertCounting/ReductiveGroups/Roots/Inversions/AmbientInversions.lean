@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.RootSpanCoordinates
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionTransport
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordLength
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.RootSpanCoordinates
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionTransport
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordLength
 
 /-!
 # Distinct-word inversions in an arbitrary ambient root-pairing module
@@ -9,6 +11,8 @@ The triangular calculation on the root submodule supplies the same
 sign, inversion, independence, and natural non-sum conclusions without
 `P.IsRootSystem`. All conclusions concern the existing Weyl action
 and existing root sets in `M`. -/
+
+@[expose] public section
 
 noncomputable section
 

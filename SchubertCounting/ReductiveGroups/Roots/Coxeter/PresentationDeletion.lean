@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
 
 /-!
 # Deletion and reduced subwords before presentation injectivity
@@ -12,6 +14,8 @@ These are statements in the Weyl group, not equalities in the formal
 Coxeter presentation; completeness of its braid relations is
 `weylCoxeterPresentationMap_injective` (`Roots/PresentationWordPropertyCoxeter.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -82,7 +86,7 @@ theorem simpleWeylWord_has_reduced_sublist (b : P.Base) (l : List b.support) :
         m.length = rootInversionCount b (simpleWeylWord b l) := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro l hlength
       by_cases hred : rootInversionCount b (simpleWeylWord b l) = l.length
       · exact ⟨l, List.Sublist.refl _, rfl, hred.symm⟩

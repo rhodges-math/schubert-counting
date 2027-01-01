@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLocalCoverPos
-import SchubertCounting.Paper.CountingLocalChartInj
+module
+
+public import SchubertCounting.Paper.CountingLocalCoverPos
+public import SchubertCounting.Paper.CountingLocalChartInj
 
 /-!
 # The chart covers the tangent space of `R_{a,z}`
@@ -13,6 +15,8 @@ The proof counts dimensions: the chart variations form a space of dimension
 `chartDiff_eq_zero_of_upper`), and they lie in `𝔟⁺ ∩ (𝔟⁻ + gA 𝔟⁺ gA⁻¹)`, whose dimension is at
 most the same number by transversality (`finrank_upper_inf_sup`, `𝔟⁺ + 𝔟⁻ = 𝔤𝔩_n`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

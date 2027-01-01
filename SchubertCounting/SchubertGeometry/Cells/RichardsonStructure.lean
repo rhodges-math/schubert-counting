@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonDimension
-import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
-import SchubertCounting.SchubertGeometry.Cells.Decomposition
-import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonDimension
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
+public import SchubertCounting.SchubertGeometry.Cells.Decomposition
+public import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
 
 /-! # Richardson varieties and their Bruhat strata
 
 Closure order, integral dimension, the dense open stratum and the disjoint
 scheme-point partition describe the geometry of Richardson intersections.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups Topology
 namespace SchubertGeometry

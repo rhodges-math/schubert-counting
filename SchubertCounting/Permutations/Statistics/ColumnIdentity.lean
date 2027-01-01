@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
 
 /-! # Two-box column endpoints with a fixed suffix
 
@@ -6,6 +8,8 @@ When the last positions are fixed, the first crossing cover is adjacent to the c
 cover with a different left endpoint must cross from the preceding position
 to the right endpoint of that adjacent pair.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

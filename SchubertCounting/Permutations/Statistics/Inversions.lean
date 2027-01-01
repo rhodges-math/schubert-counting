@@ -1,7 +1,9 @@
-import SchubertCounting.Permutations.Statistics.Records
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Prod
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
+module
+
+public import SchubertCounting.Permutations.Statistics.Records
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Prod
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
 
 /-! # Inversions and length
 
@@ -16,6 +18,8 @@ import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
 All inversions lie within the forward-stability bound. The membership theorem
 removes this truncation, and finite extension preserves the inversion count.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

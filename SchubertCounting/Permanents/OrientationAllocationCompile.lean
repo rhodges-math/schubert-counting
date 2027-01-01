@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationJobRead
-import SchubertCounting.Permanents.OrientationAllocationIntervals
+module
+
+public import SchubertCounting.Permanents.OrientationJobRead
+public import SchubertCounting.Permanents.OrientationAllocationIntervals
 
 /-! # Correctness of the graph-to-interval endpoint compiler
 
 Consecutive edge, prefix and forced-job labels identify both endpoint arrays with one finite
 capacity-two interval problem. Its allocation count has the original graph's orientation residue.
 -/
+
+@[expose] public section
 
 noncomputable section
 

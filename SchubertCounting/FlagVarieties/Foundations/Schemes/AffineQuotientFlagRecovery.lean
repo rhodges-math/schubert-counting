@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagRing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagRing
 
 /-!
 # Recovering every original affine quotient sheaf from its ring flag
@@ -8,6 +10,8 @@ quotient maps. At each step, the existing coordinate quotient sheaf is
 isomorphic to the given target, and the isomorphism preserves the
 source morphism rather than only its kernel or its rank.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.FiniteDimension
+module
+
+public import SchubertCounting.GroupActions.Varieties.FiniteDimension
 
 /-! # Dimension of proper closed subsets
 
@@ -10,6 +12,8 @@ The proof appends the whole variety to every chain of irreducible closed subsets
 * `GroupActions.Variety.closed_dim_lt`: proper closed subsets have smaller dimension.
 * `GroupActions.Variety.closed_eq_univ`: a closed subset of full dimension is the whole variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open TopologicalSpace.IrreducibleCloseds
@@ -33,7 +37,7 @@ theorem closed_dim_lt {C : Set X.scheme} (hC : IsClosed C) (hproper : C ≠ Set.
   let whole : IrreducibleCloseds X.scheme :=
     ⟨Set.univ, IrreducibleSpace.isIrreducible_univ X.scheme, isClosed_univ⟩
   let f : WithTop (IrreducibleCloseds C) → IrreducibleCloseds X.scheme :=
-    WithTop.recTopCoe whole (map (Subtype.val : C → X.scheme) continuous_subtype_val)
+    WithTop.recTopCoe whole (map (Subtype.val : C → X.scheme) continuous_subtypeVal)
   have hf : StrictMono f := by
     apply WithTop.strictMono_iff.mpr
     refine ⟨map_strictMono_of_isInducing IsInducing.subtypeVal, ?_⟩
@@ -51,7 +55,7 @@ theorem closed_dim_lt {C : Set X.scheme} (hC : IsClosed C) (hproper : C ≠ Set.
     exact hproper (Set.Subset.antisymm (Set.subset_univ C) hwhole)
   have hdim : topologicalKrullDim C + 1 ≤ X.dim := by
     have h := Order.krullDim_le_of_strictMono f hf
-    rw [Order.krullDim_WithTop] at h
+    rw [Order.krullDim_withTop] at h
     exact h
   have htop : topologicalKrullDim C ≠ ⊤ := by
     intro h

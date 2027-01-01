@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedWrapped
-import SchubertCounting.Paper.CountingFoldedTensorBlocks
+module
+
+public import SchubertCounting.Paper.CountingFoldedWrapped
+public import SchubertCounting.Paper.CountingFoldedTensorBlocks
 
 /-! # The cyclic action on the full tensor pencil -/
+
+@[expose] public section
 
 namespace Counting
 

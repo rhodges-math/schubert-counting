@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
 
 /-! # The first local recurrence equations of the second scalar profile cache -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

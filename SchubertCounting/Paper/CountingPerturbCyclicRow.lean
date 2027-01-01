@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCyclicBorder
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicBorder
 
 /-!
 # Integrality of the rows of `U⁻¹`
@@ -14,6 +16,8 @@ a row integral after division by its scalar center `N⁻¹ (last, x)`, and zero 
 zero (`border_row_integral`). The row `r` of the perturbed `U⁻¹` on the rows `r, …, n` is such a
 row: it kills the first `n-r` block columns, and its diagonal block is `I_h`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.RegularFunctions
-import Mathlib.RingTheory.Spectrum.Prime.Topology
+module
+
+public import SchubertCounting.SchubertIntersections.RegularFunctions
+public import Mathlib.RingTheory.Spectrum.Prime.Topology
 
 /-!
 # From analytic flag points to Zariski points
@@ -15,6 +17,8 @@ in the needed direction without identifying them.
 * `continuous_flagSchemePoint` gives continuity to the flag scheme.
 * `isClosed_preimage_flagScheme` pulls algebraic closed loci back to analytic flags.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -84,7 +88,7 @@ theorem orbitMap_glPointOfMatrix {n : ℕ} (g : Matrix.GeneralLinearGroup (Fin n
   congr 1
   apply Set.image_congr
   intro i _
-  simp only [Matrix.toLin'_apply, Pi.basisFun_apply,
+  simp only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply,
     Matrix.mulVec_single_one]
 
 /-- The analytic coordinate flag maps continuously to its underlying Zariski scheme point. -/

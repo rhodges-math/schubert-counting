@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankChart
-import SchubertCounting.Paper.CountingIncidenceRealize
+module
+
+public import SchubertCounting.Paper.CountingRankChart
+public import SchubertCounting.Paper.CountingIncidenceRealize
 
 /-! # The interleaved update order in the rank-fourteen example -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

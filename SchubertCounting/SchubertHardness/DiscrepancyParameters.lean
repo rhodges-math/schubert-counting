@@ -1,11 +1,18 @@
-import SchubertCounting.SchubertHardness.Parameters
-import Mathlib.Tactic.Positivity
+module
+
+public import SchubertCounting.SchubertHardness.Parameters
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
 
 /-! # The least mesh exponent for discrepancy descriptions
 
 The dyadic mesh bounds and the half-exponent saving are monotone integer conditions.
 Their least simultaneous solution is a maximum of the mesh bound and twice the saving budget.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

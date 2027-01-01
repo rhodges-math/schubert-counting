@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertPolynomials.Products.BlockSum
-import SchubertCounting.SchubertPolynomials.Coinvariants.QuotientBasis
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
-import Mathlib.Data.List.Induction
-import Mathlib.Data.List.Pairwise
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.BlockSum
+public import SchubertCounting.SchubertPolynomials.Coinvariants.QuotientBasis
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
+public import Mathlib.Data.List.Induction
+public import Mathlib.Data.List.Pairwise
 
 /-! # Schubert classes for factors on separated cuts -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

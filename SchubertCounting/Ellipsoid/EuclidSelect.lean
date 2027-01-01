@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.EuclidConv
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.Ellipsoid.EuclidConv
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Selecting the closest convergent with bounded denominator
@@ -23,6 +25,8 @@ with the continued fraction method in place of simultaneous approximation).
 
 * `Ellipsoid.selRun_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

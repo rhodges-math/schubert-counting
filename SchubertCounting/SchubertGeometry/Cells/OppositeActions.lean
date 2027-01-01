@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.Actions
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Actions
 
 /-! # Algebraic actions on opposite Schubert strata
 
 Opposite Borel and torus actions restrict to the opposite Schubert strata.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
@@ -14,7 +18,8 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem oppositeCellStable (w : G.weylGroup)
+/-- Each opposite Borel point moves the points of an opposite Schubert cell within that cell. -/
+theorem oppositeCellStable (w : G.weylGroup)
     (b : (GroupActions.oppositeBorelVariety G).points)
     (y : (oppositeSchubertCell G w).points) :
     b • GroupActions.Variety.mapPoints (oppositeSchubertCellInclusion G w) y ∈
@@ -23,7 +28,9 @@ private theorem oppositeCellStable (w : G.weylGroup)
   exact MulAction.mem_orbit_of_mem_orbit b
     (GroupActions.orbitPointsEquiv _ _ (weylFlagPoint G w) y).property
 
-private theorem oppositeVarietyStable (w : G.weylGroup)
+/-- Each opposite Borel point moves the points of an opposite Schubert variety within that
+variety. -/
+theorem oppositeVarietyStable (w : G.weylGroup)
     (b : (GroupActions.oppositeBorelVariety G).points)
     (y : (oppositeSchubertVariety G w).points) :
     b • GroupActions.Variety.mapPoints (oppositeSchubertInclusion G w) y ∈
@@ -52,13 +59,15 @@ instance oppositeSchubertBorelEquivariant (w : G.weylGroup) :
     IsModHom (GroupActions.oppositeBorelVariety G).toOver (oppositeSchubertInclusion G w) :=
   GroupActions.Variety.modObjOfInvariant_isModHom _ _ _ _ (oppositeVarietyStable G w)
 
-private theorem oppositeCellTorusStable (w : G.weylGroup)
+/-- Each torus point moves the points of an opposite Schubert cell within that cell. -/
+theorem oppositeCellTorusStable (w : G.weylGroup)
     (t : (GroupActions.torusVariety G).points) (y : (oppositeSchubertCell G w).points) :
     t • GroupActions.Variety.mapPoints (oppositeSchubertCellInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (oppositeSchubertCellInclusion G w)) :=
   oppositeSchubertCell_torus_stable G w t ⟨y, rfl⟩
 
-private theorem oppositeVarietyTorusStable (w : G.weylGroup)
+/-- Each torus point moves the points of an opposite Schubert variety within that variety. -/
+theorem oppositeVarietyTorusStable (w : G.weylGroup)
     (t : (GroupActions.torusVariety G).points) (y : (oppositeSchubertVariety G w).points) :
     t • GroupActions.Variety.mapPoints (oppositeSchubertInclusion G w) y ∈
       Set.range (GroupActions.Variety.mapPoints (oppositeSchubertInclusion G w)) :=

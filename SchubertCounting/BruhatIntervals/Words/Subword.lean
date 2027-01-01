@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Words.Subexpression
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
 
 /-!
 # Subexpressions and subwords
@@ -26,11 +28,14 @@ this way. Their products agree.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Section 2.2.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals
 
 variable {S W : Type*} [Group W] {M : CoxeterMatrix S} (cs : CoxeterSystem M W)
 
-private def selectedLetters : List S → List Bool → List S
+/-- The subword of the letters of a word at the positions marked `true` by a choice list. -/
+def selectedLetters : List S → List Bool → List S
   | i :: word, choice :: choices =>
     if choice then i :: selectedLetters word choices else selectedLetters word choices
   | _, _ => []

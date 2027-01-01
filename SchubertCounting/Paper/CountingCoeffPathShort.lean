@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathReach
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathReach
 
 /-!
 # Short path bases
@@ -8,6 +10,8 @@ path extensions. Until then the dimension strictly increases. A basis of a full
 reachable space can therefore be chosen from paths of length at most one less than
 the dimension.
 -/
+
+@[expose] public section
 
 namespace Counting
 

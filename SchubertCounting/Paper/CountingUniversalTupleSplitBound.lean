@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingUniversalTupleSplit
-import SchubertCounting.Paper.CountingCyclicSplitFraction
-import SchubertCounting.Paper.CountingLetterRankFlatRank
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleSplit
+public import SchubertCounting.Paper.CountingCyclicSplitFraction
+public import SchubertCounting.Paper.CountingLetterRankFlatRank
 
 /-! # A shrinking subspace forces singularity in the ordinary split model -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -10,7 +14,9 @@ open Matrix Module SkewFields CentralMultivar GaussSeries MvPolynomial
 
 variable {D F J : Type*} [DivisionRing D] [Field F] [Fintype J] [DecidableEq J] {l h a : ℕ}
 
-private abbrev FoldedGenVars (l h : ℕ) := Fin l × Fin h × Fin h
+/-- The index set `Fin l × Fin h × Fin h` of the generic variables, one for each letter and
+each matrix entry. -/
+abbrev FoldedGenVars (l h : ℕ) := Fin l × Fin h × Fin h
 
 private noncomputable def foldedFracCoeffs :
     D →+* Frac D (FoldedGenVars l h) := ofPoly.comp AddMonoidAlgebra.singleZeroRingHom

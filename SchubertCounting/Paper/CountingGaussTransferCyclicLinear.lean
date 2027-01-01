@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicLaurBasis
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicLaurBasis
 
 /-!
 # Finite linear coordinates for the cyclic division algebra
@@ -7,6 +9,8 @@ Base Laurent scalars act as scalar matrices before splitting. The wrapped
 Laurent coordinates are linear over that scalar field and give a basis
 indexed by the cyclic diagonal and the constant extension basis.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -63,7 +67,8 @@ noncomputable def cyclicLaurCoordinateLinearEquiv (σ : L ≃ₐ[k] L) (hσ : σ
       cyclicLaurMatrix_first_col]
     simp only [laurExpand, Matrix.smul_apply, smul_eq_mul, map_mul, mul_assoc, Finset.mul_sum]
 
-private def matrixRowCoordinates (m : ℕ) (F : Type*) [Field F] :
+/-- Square matrices as functions on pairs of indices, as a linear equivalence. -/
+def matrixRowCoordinates (m : ℕ) (F : Type*) [Field F] :
     Matrix (Fin (m + 1)) (Fin (m + 1)) F ≃ₗ[F] (Fin (m + 1) × Fin (m + 1) → F) where
   toFun M := fun p => M p.1 p.2
   invFun f := fun i j => f (i, j)

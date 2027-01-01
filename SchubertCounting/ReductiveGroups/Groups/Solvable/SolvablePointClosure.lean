@@ -1,6 +1,56 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordClosure
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSeparatingFamily
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordClosure
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordSeparatingFamily
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Module.SnakeLemma
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.LeftExact
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.RingTheory.Ideal.IsPrincipal
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.WithTopology
+public import TauCeti.Algebra.Algebra.Subalgebra.Basic
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.Commutator
+public import TauCeti.Algebra.HopfAlgebra.TensorShear
+public import TauCeti.Algebra.Module.LinearMap.EndQuotient
+public import TauCeti.Algebra.Module.LocalizedModule.Basic
+public import TauCeti.Algebra.Module.Projective.LinearMap
+public import TauCeti.Algebra.Module.Submodule.Map
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.GroupTheory.Index.Exact
+public import TauCeti.LinearAlgebra.Dual.Divisibility
+public import TauCeti.LinearAlgebra.Exact
+public import TauCeti.LinearAlgebra.Isomorphisms
+public import TauCeti.LinearAlgebra.Quotient.Basic
+public import TauCeti.LinearAlgebra.Submodule.Quotient
+public import TauCeti.LinearAlgebra.TensorProduct.Quotient
+public import TauCeti.LinearAlgebra.TensorProduct.Tower
+public import TauCeti.RingTheory.Flat.FractionRing
+public import TauCeti.RingTheory.Flat.NonZeroDivisors
+public import TauCeti.RingTheory.Flat.TensorProduct
+public import TauCeti.RingTheory.Flat.TorsionFree
+public import TauCeti.RingTheory.Ideal.Colon
+public import TauCeti.RingTheory.Ideal.Extended
+public import TauCeti.RingTheory.Ideal.Maps
+public import TauCeti.RingTheory.Ideal.Operations
+public import TauCeti.RingTheory.Ideal.Span.Pair
+public import TauCeti.RingTheory.Regular.IsSMulRegular
+public import TauCeti.RingTheory.Regular.Pair
+public import TauCeti.RingTheory.RingHom.Quotient
+public import TauCeti.RingTheory.TensorProduct.LiftEquiv
 
 /-!
 # Solvable Point Closure
@@ -9,6 +59,8 @@ Solvability passes from a subgroup of rational points to its reduced
 closed subgroup, uniformly for every commutative value algebra. The proof
 uses separation by the original point subgroup, not a density assertion
 about all points of the closure. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -37,7 +89,8 @@ def vanishingQuotientPoint (g : S) :
 theorem vanishingQuotientPoint_mk (g : S) (b : B) :
     (vanishingQuotientPoint S g).ofConv
       (Ideal.Quotient.mkₐ K (HopfIdeal.vanishingIdeal S).toIdeal b) = g.val.ofConv b :=
-  rfl
+  CommHopfAlgCat.liftQuotientPoint_mk (CommHopfAlgCat.of K B) (HopfIdeal.vanishingIdeal S)
+    (CommAlgCat.of K K) g.val _ b
 
 /-- The equality is
 

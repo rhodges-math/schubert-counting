@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep2Update
-import SchubertCounting.Paper.CountingPreserve2Uni
+module
+
+public import SchubertCounting.Paper.CountingBitStep2Update
+public import SchubertCounting.Paper.CountingPreserve2Uni
 
 /-! # Output preservation from the square test of Proposition 7.40
 
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingPreserve2Uni
 * `outputPreservation_uni`: the same for the tuple of Construction 7.36 under the hypotheses of
   Proposition 7.40 (`squareTest_uni_at`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

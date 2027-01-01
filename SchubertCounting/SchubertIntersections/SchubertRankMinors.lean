@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Schubert.Orbit
-import SchubertCounting.SchubertIntersections.ForMathlib.RectangularDeterminant
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.Orbit
+public import SchubertCounting.SchubertIntersections.ForMathlib.RectangularDeterminant
 
 /-!
 # Rank minors in the Schubert orbit kernel
@@ -18,6 +20,8 @@ pair ring. They belong to the proved kernel defining the Schubert pullback.
 * `coordinateMinor_mem_schubertOrbitIdeal` proves the universal minor vanishing.
 * `schubertPreimageIdeal.coordinateMinor_mem` transfers it to the Schubert ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

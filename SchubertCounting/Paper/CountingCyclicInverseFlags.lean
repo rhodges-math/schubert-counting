@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicRotateCharts
-import SchubertCounting.Paper.CountingCyclicFactors
+module
+
+public import SchubertCounting.Paper.CountingCyclicRotateCharts
+public import SchubertCounting.Paper.CountingCyclicFactors
 
 /-! # Recovering the pair of flags before rotation -/
+
+@[expose] public section
 
 namespace Counting
 

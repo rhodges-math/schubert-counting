@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingJoinMinorWitnessPencil
-import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
+module
+
+public import SchubertCounting.Paper.CountingJoinMinorWitnessPencil
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCompression
 
 /-! # Affine realizations of the selected-minor coordinates -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

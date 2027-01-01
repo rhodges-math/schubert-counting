@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialEquivariance
-import SchubertCounting.Paper.CountingDifferentialDual
+module
+
+public import SchubertCounting.Paper.CountingDifferentialEquivariance
+public import SchubertCounting.Paper.CountingDifferentialDual
 
 /-!
 # The form `D R_g D*` and its symmetric part (the differential identity)
@@ -14,6 +16,8 @@ The form `⟨φ, D R_g D* ψ⟩` is `IsDiff.form`. Its symmetric sum is `⟨φ, 
 of `𝒦` (`IsDiff.form_symm`): this is the first computation in the proof of the differential identity
 `D R_g D* = 𝒦`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

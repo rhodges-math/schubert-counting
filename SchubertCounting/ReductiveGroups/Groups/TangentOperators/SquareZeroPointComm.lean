@@ -1,14 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroTangentPoint
-import SchubertCounting.ReductiveGroups.Lie.Roots.SquareZeroCommutator
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointConvolutionUnits
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointSquareZeroComm
-import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Naturality
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroTangentPoint
+public import SchubertCounting.ReductiveGroups.Lie.Roots.SquareZeroCommutator
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointConvolutionUnits
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointSquareZeroComm
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Naturality
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Square Zero Point Commutator
 
 The point commutator on two independent square-zero parameters
 has mixed coefficient equal to the original tangent Lie bracket. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -73,7 +78,7 @@ private theorem tangentValueConv_lie
 square-zero tangent point of their Lie bracket at the product
 parameter.  -/
 theorem squareZeroTangentPoint_commutator
-    (d e : Derivation K B (C (K := K) (B := B)))
+    (d e : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K))
     (a b : A) (ha : a * a = 0) (hb : b * b = 0) :
     ⁅squareZeroTangentPoint d a ha, squareZeroTangentPoint e b hb⁆ =
       squareZeroTangentPoint ⁅d, e⁆ (a * b) (by

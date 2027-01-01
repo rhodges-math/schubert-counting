@@ -1,10 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import Mathlib.Algebra.Polynomial.Roots
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import Mathlib.Algebra.Polynomial.Roots
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Ga Affine Group Point Injectivity
 
 A nonzero tangent makes an additive-group point map injective. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -33,7 +38,7 @@ private theorem GaAffineGroupPoints.eq_one_imp_tangent_zero
     change p.eval (n • t) = (Polynomial.C (Coalgebra.counit (R := K) b)).eval (n • t)
     rw [Polynomial.eval_C, gaPolynomialEquiv_eval_point]
     have hb := congrArg (fun f : WithConv (B →ₐ[K] K) => f.ofConv b) hpow
-    simpa [gaAffineGroupPoints, TauCeti.AlgHom.mapDomain_apply_apply] using hb
+    simpa [gaAffineGroupPoints, BialgHom.mapDomain_apply_apply] using hb
   have hc : p.coeff 1 = 0 := by rw [hconst]; simp
   apply (TauCeti.Bialgebra.CounitAlgebra.algEquivSelf K B K).injective
   change TauCeti.Bialgebra.CounitAlgebra.algEquivSelf K B K

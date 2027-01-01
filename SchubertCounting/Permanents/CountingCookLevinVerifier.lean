@@ -1,8 +1,10 @@
-import SchubertCounting.Permanents.CountingCookLevinDecode
-import SchubertCounting.Permanents.CountingCookLevinFixedWitness
-import SchubertCounting.Permanents.CountingCookLevinParameters
-import SchubertCounting.Permanents.CountingCookLevinMachine
-import SchubertCounting.Permanents.CountingCookLevinWitnessRead
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinDecode
+public import SchubertCounting.Permanents.CountingCookLevinFixedWitness
+public import SchubertCounting.Permanents.CountingCookLevinParameters
+public import SchubertCounting.Permanents.CountingCookLevinMachine
+public import SchubertCounting.Permanents.CountingCookLevinWitnessRead
 
 /-!
 # Satisfying tableaux and accepted verifier witnesses
@@ -10,6 +12,8 @@ import SchubertCounting.Permanents.CountingCookLevinWitnessRead
 The decoded suffix of a satisfying tableau is accepted by the original deterministic verifier.
 Conversely, every accepted fixed-width suffix has its explicit canonical finite trace assignment.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

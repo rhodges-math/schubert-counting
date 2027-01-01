@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
-import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellRankOne
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
+public import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellRankOne
 
 /-!
 # Root-data Bruhat multiplication relations
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellRankOne
 The fixed Borel, torus and rank-one root maps give a Bruhat system whose word
 representatives coincide with the Weyl representatives of the reductive datum.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

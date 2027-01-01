@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverEquality
 
 /-!
 # Descent of factor maps through a quotient on an open cover
@@ -8,6 +10,8 @@ annihilate the kernel of the first. An epimorphic first map therefore gives
 a unique global factor in the abelian category of module sheaves. Common
 source equations and local epimorphisms force compatibility of the factors.
 -/
+
+@[expose] public section
 
 noncomputable section
 

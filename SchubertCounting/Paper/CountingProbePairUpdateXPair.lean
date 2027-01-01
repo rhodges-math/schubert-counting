@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXOrd
-import SchubertCounting.Paper.CountingProbePairUpdateXCore
-import SchubertCounting.Paper.CountingProbePairUpdateYPair
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXOrd
+public import SchubertCounting.Paper.CountingProbePairUpdateXCore
+public import SchubertCounting.Paper.CountingProbePairUpdateYPair
 
 /-! # Proposition 8.35 for the exponents of `𝖷`
 
@@ -15,6 +17,8 @@ gives the coefficients of (8.37); `isTable_finish` reads off `d'`.
 * `xUpdates_of`: the same in the form `XUpdates` used in the proof of Theorem 6.12.
 * `two_list_update`: Proposition 8.35 for both lists with `b = ps`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

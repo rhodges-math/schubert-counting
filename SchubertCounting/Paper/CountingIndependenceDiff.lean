@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIndependenceEuler
+module
+
+public import SchubertCounting.Paper.CountingIndependenceEuler
 
 /-!
 # The differential from the Euler derivations
@@ -11,6 +13,8 @@ at the local solutions this gives the differential `D` of the three charts, and 
 tangent lift gives `D (g_e E_e) = ∑_i (L⁻¹)_{i e} (∂_i Q) / Q` (`exists_isDiff_euler`): this is
 `L_Q = D L_g` in relative target coordinates.
 -/
+
+@[expose] public section
 
 namespace Counting
 

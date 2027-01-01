@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Flags.LocalizedCoordinateChart
-import Mathlib.AlgebraicGeometry.Cover.Open
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Flags.LocalizedCoordinateChart
+public import Mathlib.AlgebraicGeometry.Cover.Open
 
 /-!
 # Finite-projective quotients have selected affine chart covers
@@ -10,6 +12,8 @@ normalized matrix presentations. The data below record those
 presentations, and their existence is derived from the quotient itself.
 The cover can be empty over the zero ring. No global quotient basis is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

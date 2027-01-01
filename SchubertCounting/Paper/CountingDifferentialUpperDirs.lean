@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialPair
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPair
 
 /-!
 # Chart variations in the upper orbit (the differential identity)
@@ -8,6 +10,8 @@ A chart `X(q) P_z` with invertible parameters lies in `B⁺ P_a B⁺` over every
 orbit tangent: `δ(X P_z) = N X P_z + X P_z β` with `N, β` upper (`chartDiff_upper`). Together
 with `chartDiff_lower` this is the tangency of the chart to both orbits through its flag.
 -/
+
+@[expose] public section
 
 namespace Counting
 

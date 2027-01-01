@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.CellNormalForm
-import SchubertCounting.FlagVarieties.Charts.FieldCover
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
+module
+
+public import SchubertCounting.SchubertIntersections.CellNormalForm
+public import SchubertCounting.FlagVarieties.Charts.FieldCover
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
 
 /-!
 # Elementary cell decomposition of complete flags
@@ -14,6 +16,8 @@ form then supplies the inversion coordinates of its cell.
 * `exists_inBigCell` gives a permutation pivot chart for every field-valued flag.
 * `exists_cellFlag_eq` places every flag in an affine cell parametrization.
 -/
+
+@[expose] public section
 
 noncomputable section
 

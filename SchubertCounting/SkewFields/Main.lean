@@ -1,55 +1,57 @@
-import SchubertCounting.SkewFields.MNSeriesInv
-import SchubertCounting.SkewFields.CostOrder
-import SchubertCounting.SkewFields.Closure
-import SchubertCounting.SkewFields.Deletion
-import SchubertCounting.SkewFields.RightRank
-import SchubertCounting.SkewFields.Pencil
-import SchubertCounting.SkewFields.AffineRank
-import SchubertCounting.SkewFields.Systems
-import SchubertCounting.SkewFields.Realization
-import SchubertCounting.SkewFields.OrderChange
-import SchubertCounting.SkewFields.Constants
-import SchubertCounting.SkewFields.CanonicalTestComplete
-import SchubertCounting.SkewFields.CanonicalArith
-import SchubertCounting.SkewFields.FullSupport
-import SchubertCounting.SkewFields.FullFree
-import SchubertCounting.SkewFields.FullLeast
-import SchubertCounting.SkewFields.TightClosure
-import SchubertCounting.SkewFields.WordsCoeff
-import SchubertCounting.SkewFields.Hankel
-import SchubertCounting.SkewFields.HankelInverse
-import SchubertCounting.SkewFields.ProductCanon
-import SchubertCounting.SkewFields.InverseSpec
-import SchubertCounting.SkewFields.InversePieces
-import SchubertCounting.SkewFields.TightValue
-import SchubertCounting.SkewFields.TightLoss
-import SchubertCounting.SkewFields.TightCoeff
-import SchubertCounting.SkewFields.TightPrimary
-import SchubertCounting.SkewFields.TightSystem
-import SchubertCounting.SkewFields.TightFull
-import SchubertCounting.SkewFields.MagnusAutomaton
-import SchubertCounting.SkewFields.MagnusIndep
-import SchubertCounting.SkewFields.MagnusRuns
-import SchubertCounting.SkewFields.MagnusSearch
-import SchubertCounting.SkewFields.MagnusCompare
-import SchubertCounting.SkewFields.MagnusBounds
-import SchubertCounting.SkewFields.SystemsPivot
-import SchubertCounting.SkewFields.SystemsSquare
-import SchubertCounting.SkewFields.SystemsBorder
-import SchubertCounting.SkewFields.SystemsRank
-import SchubertCounting.SkewFields.LayersValue
-import SchubertCounting.SkewFields.DivisionPencil
-import SchubertCounting.SkewFields.LetterRank
-import SchubertCounting.SkewFields.LetterRankSeries
-import SchubertCounting.SkewFields.LetterRankOuter
-import SchubertCounting.SkewFields.MNSeriesScale
-import SchubertCounting.SkewFields.FreeExtension
-import SchubertCounting.SkewFields.FreeExtensionMap
-import SchubertCounting.SkewFields.FreeExtensionBasis
-import SchubertCounting.SkewFields.FreeExtensionSpan
-import SchubertCounting.SkewFields.FreeExtensionCoordinates
-import SchubertCounting.SkewFields.FreeExtensionScale
-import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
+module
+
+public import SchubertCounting.SkewFields.MNSeriesInv
+public import SchubertCounting.SkewFields.CostOrder
+public import SchubertCounting.SkewFields.Closure
+public import SchubertCounting.SkewFields.Deletion
+public import SchubertCounting.SkewFields.RightRank
+public import SchubertCounting.SkewFields.Pencil
+public import SchubertCounting.SkewFields.AffineRank
+public import SchubertCounting.SkewFields.Systems
+public import SchubertCounting.SkewFields.Realization
+public import SchubertCounting.SkewFields.OrderChange
+public import SchubertCounting.SkewFields.Constants
+public import SchubertCounting.SkewFields.CanonicalTestComplete
+public import SchubertCounting.SkewFields.CanonicalArith
+public import SchubertCounting.SkewFields.FullSupport
+public import SchubertCounting.SkewFields.FullFree
+public import SchubertCounting.SkewFields.FullLeast
+public import SchubertCounting.SkewFields.TightClosure
+public import SchubertCounting.SkewFields.WordsCoeff
+public import SchubertCounting.SkewFields.Hankel
+public import SchubertCounting.SkewFields.HankelInverse
+public import SchubertCounting.SkewFields.ProductCanon
+public import SchubertCounting.SkewFields.InverseSpec
+public import SchubertCounting.SkewFields.InversePieces
+public import SchubertCounting.SkewFields.TightValue
+public import SchubertCounting.SkewFields.TightLoss
+public import SchubertCounting.SkewFields.TightCoeff
+public import SchubertCounting.SkewFields.TightPrimary
+public import SchubertCounting.SkewFields.TightSystem
+public import SchubertCounting.SkewFields.TightFull
+public import SchubertCounting.SkewFields.MagnusAutomaton
+public import SchubertCounting.SkewFields.MagnusIndep
+public import SchubertCounting.SkewFields.MagnusRuns
+public import SchubertCounting.SkewFields.MagnusSearch
+public import SchubertCounting.SkewFields.MagnusCompare
+public import SchubertCounting.SkewFields.MagnusBounds
+public import SchubertCounting.SkewFields.SystemsPivot
+public import SchubertCounting.SkewFields.SystemsSquare
+public import SchubertCounting.SkewFields.SystemsBorder
+public import SchubertCounting.SkewFields.SystemsRank
+public import SchubertCounting.SkewFields.LayersValue
+public import SchubertCounting.SkewFields.DivisionPencil
+public import SchubertCounting.SkewFields.LetterRank
+public import SchubertCounting.SkewFields.LetterRankSeries
+public import SchubertCounting.SkewFields.LetterRankOuter
+public import SchubertCounting.SkewFields.MNSeriesScale
+public import SchubertCounting.SkewFields.FreeExtension
+public import SchubertCounting.SkewFields.FreeExtensionMap
+public import SchubertCounting.SkewFields.FreeExtensionBasis
+public import SchubertCounting.SkewFields.FreeExtensionSpan
+public import SchubertCounting.SkewFields.FreeExtensionCoordinates
+public import SchubertCounting.SkewFields.FreeExtensionScale
+public import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
 
 /-! # Linear algebra over the free skew field
 
@@ -68,3 +70,5 @@ elements; Gaussian elimination over a division ring by pivots with the Schur com
 its bordered form, and ranks with independent rows and columns; leveled matrices of squares above a
 potential.
 -/
+
+@[expose] public section

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairBlocksOrders
-import SchubertCounting.Paper.CountingBitStep3Recover
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksOrders
+public import SchubertCounting.Paper.CountingBitStep3Recover
 
 /-! # Lemma 8.29, second comparison: `A_α(S_X, 𝖸)` against `A_α(S_X, S_Y)`
 
@@ -11,6 +13,8 @@ Proposition 7.48 with `η_r = e_{(r,i)}^T`, `η_c = e_{(c,j)}` and (8.1) give eq
 orders for the blocks in row `(r, i)` and column `(c, j)` of `N(𝖸)⁻¹` and `N(S_Y)⁻¹`; taking the
 minimum over the `p²` pairs `(i, j)` gives `second_blocks`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

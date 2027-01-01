@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerInterpolation
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerInterpolation
 
 /-!
 # Nilpotent Power Linear Coefficient
 
 The tangent of the binomial power polynomial is itself an explicit
 finite polynomial in the original algebra element.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingJoinCongruenceTables
-import SchubertCounting.Paper.CountingJoinCongruenceWindows
-import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
+module
+
+public import SchubertCounting.Paper.CountingJoinCongruenceTables
+public import SchubertCounting.Paper.CountingJoinCongruenceWindows
+public import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
 
 /-! # The exact digit update from finite stored windows -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicAlgebra
-import SchubertCounting.Paper.CountingGaussTransferCyclicBasis
-import SchubertCounting.SkewFields.LetterRankOuter
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicAlgebra
+public import SchubertCounting.Paper.CountingGaussTransferCyclicBasis
+public import SchubertCounting.SkewFields.LetterRankOuter
 
 /-!
 # Laurent coordinates for the split cyclic algebra
@@ -10,6 +12,8 @@ Laurent field. Combining it with the wrapped cyclic diagonals identifies the
 coordinates in the division algebra with the split coordinates used for
 generic tensor substitution.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -76,7 +80,7 @@ theorem laurCoordinate_laurExpand (b : Basis ι k L) (x : ι → Laur k) (i : ι
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hij
-    simp [hij]
+    simp [Ne.symm hij]
   · simp
 
 private theorem cycMap_laurBaseMap (τ : L ≃ₐ[k] L) (x : Laur k) :

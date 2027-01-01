@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpSpec
+module
+
+public import SchubertCounting.Paper.CountingFPImpSpec
 
 /-!
 # The tests of the search for an improving product as rank queries
@@ -13,6 +15,8 @@ systems affine in the signed letters answers:
 * `Counting.FPNormRank.not_le_iff_finrank_lt`: `T ⊄ U` iff `dim U < dim (U + T)`;
 * `Counting.FPNormRank.map_ker_sup`: `P₁(ker A₁) + P₂(ker A₂) = [P₁ P₂](ker diag(A₁, A₂))`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

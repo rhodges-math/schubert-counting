@@ -1,12 +1,18 @@
-import SchubertCounting.FPFields.TabOneCoords
+module
+
+public import SchubertCounting.FPFields.TabOneCoords
 
 /-! # Polynomial-time normalization of field tables and coordinate blocks -/
+
+@[expose] public section
 
 namespace FPFields
 
 open Complexity FPLinearAlgebra LinearProgramming
 
-private def oldBasisVectorS (n p : ℕ) (u : List Bool) (i : ℕ) : List Bool :=
+/-- The old coordinates of the `i`-th vector of the identity-first basis: the code `u` of the
+identity for `i = 0`, and otherwise the old basis vector in slot `binaryBasisSwap p i`. -/
+def oldBasisVectorS (n p : ℕ) (u : List Bool) (i : ℕ) : List Bool :=
   if i = 0 then u else
     (List.range n).flatMap fun j => ucode 2 (if j = binaryBasisSwap p i then 1 else 0)
 

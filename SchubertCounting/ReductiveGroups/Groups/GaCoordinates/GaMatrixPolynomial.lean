@@ -1,12 +1,52 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
-import SchubertCounting.ReductiveGroups.Lie.Exponential.PolyOneParameterExponential
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
-import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaPolynomialCoordinate
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.PolyOneParameterExponential
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Data.Fintype.CardEmbedding
+public import Mathlib.Data.Matrix.Reflection
+public import Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology
+public import Mathlib.LinearAlgebra.Matrix.Vec
+public import Mathlib.Logic.Equiv.Embedding
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.Module.Simple
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Baire.CompleteMetrizable
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+public import TauCeti.Algebra.Algebra.Subalgebra.Matrix
+public import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+public import TauCeti.Algebra.BigOperators.Finset.Pairs
+public import TauCeti.Algebra.Group.Torsion
+public import TauCeti.Algebra.Star.Basic
+public import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
+public import TauCeti.LinearAlgebra.Matrix.Congruence
+public import TauCeti.LinearAlgebra.Matrix.ConjTranspose
+public import TauCeti.LinearAlgebra.Matrix.Diagonal
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
+public import TauCeti.LinearAlgebra.Matrix.Intertwining
+public import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+public import TauCeti.Logic.Equiv.Basic
 
 /-!
 # Ga Matrix Polynomial
 
 Additive-group morphisms into GL have polynomial matrix coordinates. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -28,7 +68,7 @@ def gaMatrixPoints
       SymmetricAlgebra K K) :
     Multiplicative K →* (Matrix (Fin n) (Fin n) K)ˣ :=
   ((TauCeti.GeneralLinear.pointsMulEquiv (R := K) (A := K) n).toMonoidHom.comp
-    (TauCeti.AlgHom.mapDomain φ)).comp
+    (BialgHom.mapDomain φ)).comp
       (TauCeti.AdditiveGroup.gaPointsMulEquiv (R := K) (A := K)).symm.toMonoidHom
 
 omit [CharZero K] in
@@ -56,7 +96,7 @@ theorem gaMatrixPolynomial_eval_points
   have hpoint := TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear
     (R := K) n (q.ofConv.comp (φ :
       TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] SymmetricAlgebra K K))
-  simpa [gaMatrixPoints, q, Function.comp_def, TauCeti.AlgHom.mapDomain_apply,
+  simpa [gaMatrixPoints, q, Function.comp_def, BialgHom.mapDomain_apply,
     TauCeti.GeneralLinear.pointsMulEquiv_apply] using hpoint
 
 /-- The point homomorphism from `𝔾ₐ` into `GLₙ` is a finite matrix

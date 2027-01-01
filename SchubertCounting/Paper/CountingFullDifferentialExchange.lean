@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeSquare
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeSquare
 
 /-! # Division-free logarithmic exchange costs -/
+
+@[expose] public section
 
 namespace Counting.FullDifferential
 

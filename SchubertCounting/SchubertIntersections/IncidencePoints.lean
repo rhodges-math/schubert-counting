@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.AlgebraicIncidence
-import SchubertCounting.SchubertIntersections.MatrixSchemePoints
-import SchubertCounting.SchubertIntersections.IncidenceProper
+module
+
+public import SchubertCounting.SchubertIntersections.AlgebraicIncidence
+public import SchubertCounting.SchubertIntersections.MatrixSchemePoints
+public import SchubertCounting.SchubertIntersections.IncidenceProper
 
 /-!
 # Complex points of algebraic flag incidence
@@ -19,6 +21,8 @@ recover the original flag and translating matrices.
 * `ambientPoint_flagProjection` recovers the given flag.
 * `ambientPoint_matrix₂` and `ambientPoint_matrix₃` recover the translating matrices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

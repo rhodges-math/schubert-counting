@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankSys
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSys
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
 # A bordered system for the reduced column basis
@@ -9,6 +11,8 @@ Let the original basis be the output `C Q⁻¹ B`. Adjoin the selected output eq
 the minor `C_I Q⁻¹ B`. Consequently the new output is the original basis multiplied on
 the right by the inverse of its selected minor.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

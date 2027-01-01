@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.TripleCharts
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.TripleCharts
 
 /-!
 # The cocycle of flag chart transitions
@@ -15,6 +17,8 @@ for scheme gluing.
 
 * `SchubertGeometry.flagTripleTransition_cycle`: three cyclic changes give the identity.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

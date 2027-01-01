@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCyclicRow
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicRow
 
 /-! # The rotation values of the rotated target
 
@@ -18,6 +20,8 @@ columns `cs y = y`) deleting its last column and the row `x`, resp. the row `0`
 * **`val_adj_border`**: the value of that cofactor is the cost of its increasing matching;
 * **`val_invU_row`**: `ν W_{r,r+x} + ∑_{y<k} ν g_{r+1+y, y} = ∑_{y<k} ν g_{r + x.succAbove y, y}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

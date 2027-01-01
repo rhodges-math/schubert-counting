@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanAdjRows
-import SchubertCounting.Paper.CountingSpanSwapTensor
+module
+
+public import SchubertCounting.Paper.CountingSpanAdjRows
+public import SchubertCounting.Paper.CountingSpanSwapTensor
 
 /-! # The tensor correction of adjacent row exchanges -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductCanon
+module
+
+public import SchubertCounting.SkewFields.ProductCanon
 
 /-! # The stack recursion
 
@@ -19,6 +21,8 @@ Splitting a return at its last excursion gives the recursion
 
 Cost: `r₀²` iterations, each with `(1 + |𝒜|) |𝒜|` products of four `r₀ × r₀` matrices.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -63,7 +67,7 @@ omit [DecidableEq ι] [Fintype ι] [DecidableEq σ] in
 /-- A nonzero entry of a product comes from nonzero entries of the factors. -/
 theorem exists_of_mul_ne_zero {A B : Matrix σ σ K} {i j : σ}
     (h : (A * B) i j ≠ 0) : ∃ a, A i a ≠ 0 ∧ B a j ≠ 0 := by
-  rw [mul_apply] at h
+  rw [Matrix.mul_apply] at h
   obtain ⟨a, -, ha⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   exact ⟨a, left_ne_zero_of_mul ha, right_ne_zero_of_mul ha⟩
 
@@ -102,7 +106,7 @@ theorem ret_of_stackIter {t : ℕ} {h : Option (ι × Bool)} {i j : σ}
   | zero => exact absurd rfl hne
   | succ t ih =>
     change (R.stackStep (R.stackIter t) h) i j ≠ 0 at hne
-    rw [stackStep, add_apply] at hne
+    rw [stackStep, Matrix.add_apply] at hne
     by_cases hij : (1 : Matrix σ σ K) i j = 0
     · rw [hij, zero_add] at hne
       obtain ⟨ℓ, -, hℓ⟩ := exists_of_stackSum_ne_zero hne
@@ -191,7 +195,7 @@ theorem le_card_of_stackDiff {a : ι → ℤ} (hc : R.PositiveCycles a) {t : ℕ
   | succ t ih =>
     rw [stackDiff_succ] at hne
     obtain ⟨ℓ, -, hℓ⟩ := exists_of_stackSum_ne_zero hne
-    rw [add_apply] at hℓ
+    rw [Matrix.add_apply] at hℓ
     by_cases h₁ : (R.stackDiff t h * R.trans ℓ * R.stackIter (t + 1) (some ℓ) *
         R.trans (letterInv ℓ)) i j = 0
     · rw [h₁, zero_add] at hℓ
@@ -217,7 +221,7 @@ theorem stackStep_stackMat {a : ι → ℤ} (hc : R.PositiveCycles a) :
   have : R.stackDiff (Fintype.card (σ × σ)) h i j = 0 := by
     by_contra hne
     exact absurd (R.le_card_of_stackDiff hc hne) (not_le.mpr (R.card_nestSet_lt_card hc _))
-  rw [stackDiff, sub_apply, sub_eq_zero] at this
+  rw [stackDiff, Matrix.sub_apply, sub_eq_zero] at this
   exact this
 
 end LinRep

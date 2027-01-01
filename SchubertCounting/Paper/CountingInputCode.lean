@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingConsistencyTestTriple
-import SchubertCounting.SchubertHardness.PermutationCodes
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestTriple
+public import SchubertCounting.SchubertHardness.PermutationCodes
 
 /-!
 # The input code of Theorem 1.1 (§6.4)
@@ -19,6 +21,8 @@ the encoding of [HY26] of the same triple (`rankCode_entryCode`); it is a valid 
 `Schubert(x)` is the value at `rankCode x` of `Schubert` on the encoding of [HY26]
 (`schubertCat_eq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

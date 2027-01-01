@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
 
 /-!
 # Arbitrary affine base change of selected quotient sheaves
@@ -8,6 +10,8 @@ These are equalities of sheaf morphisms under geometric pullback along
 coordinate labels. Target transitions follow by cancelling the
 pulled-back quotient epimorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

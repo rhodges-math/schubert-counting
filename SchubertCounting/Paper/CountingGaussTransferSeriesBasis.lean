@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferSplitSeries
-import Mathlib.LinearAlgebra.Basis.VectorSpace
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSplitSeries
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 /-!
 # Extending a finite division-ring basis to central series
@@ -8,6 +10,8 @@ Adjoining central series variables to the cyclic algebra retains its finite
 basis. The coefficients of a series expand in that basis, and the same
 finite coordinate expansion reconstructs the series.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -85,7 +89,7 @@ theorem seriesBasisCoord_expand (b : Basis ι k D) (x : ι → MNSeries G k) (i 
   rw [Finset.sum_eq_single i]
   · simp
   · intro j _ hij
-    simp [hij]
+    simp [Ne.symm hij]
   · simp
 
 /-- The original finite basis gives an equivalence over the central series

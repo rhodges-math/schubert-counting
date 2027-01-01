@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
 
 /-!
 # Transport of closed positive-root sets
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
 Positive integral root closure is preserved by Weyl transport followed by restriction
 to positive roots, and by intersection with a linear submodule.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

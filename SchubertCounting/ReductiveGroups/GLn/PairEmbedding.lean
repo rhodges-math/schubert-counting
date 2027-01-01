@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.Data.Matrix.PEquiv
-import Mathlib.Data.Matrix.Block
-import SchubertCounting.ReductiveGroups.GLn.TwoByTwo
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.Data.Matrix.PEquiv
+public import Mathlib.Data.Matrix.Block
+public import SchubertCounting.ReductiveGroups.GLn.TwoByTwo
 
 /-! # Embedding a two-dimensional general linear group along a pair of coordinates -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 open FlagVarieties.Foundations

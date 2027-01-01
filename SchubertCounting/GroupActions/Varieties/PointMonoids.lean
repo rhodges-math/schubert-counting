@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Actions.Points
-import Mathlib.Tactic.FastInstance
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
+public import Mathlib.Tactic.FastInstance
 
 /-! # The canonical monoid structure on rational points
 
@@ -7,6 +9,8 @@ The unit already exists for every monoid object; an antipode is only required fo
 inversion. Transferring this monoid through the existing point equivalence preserves
 the unit of the existing group structure whenever the latter is present.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GroupActions.Variety

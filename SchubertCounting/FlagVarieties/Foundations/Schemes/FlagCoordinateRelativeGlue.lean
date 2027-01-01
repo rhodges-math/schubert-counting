@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinateRelative
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinateRelative
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
 
 /-! # Overlap descent for relative flag points -/
+
+@[expose] public section
 
 noncomputable section
 

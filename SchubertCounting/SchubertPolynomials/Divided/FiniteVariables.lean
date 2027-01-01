@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Divided.FiniteRelations
-import SchubertCounting.Permutations.Finitary.Finite
-import Mathlib.Algebra.MvPolynomial.Variables
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.FiniteRelations
+public import SchubertCounting.Permutations.Finitary.Finite
+public import Mathlib.Algebra.MvPolynomial.Variables
 
 /-! # Initial finite variable intervals
 
@@ -18,6 +20,8 @@ large initial interval. The embedding intertwines adjacent divided differences.
 Finite variable zero corresponds to positive variable one, using `positiveIndex`.
 The interval can be chosen above any prescribed natural-number bound.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

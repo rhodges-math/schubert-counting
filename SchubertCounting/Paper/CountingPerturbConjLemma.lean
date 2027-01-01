@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingPerturbConjRich
-import SchubertCounting.Paper.CountingPerturbCyclicRot
-import SchubertCounting.Paper.CountingPerturbCyclicPert
-import SchubertCounting.Paper.CountingPerturbCyclicInverse
-import SchubertCounting.Paper.CountingPerturbCyclicTarget
-import SchubertCounting.Paper.CountingGenericThirdChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjRich
+public import SchubertCounting.Paper.CountingPerturbCyclicRot
+public import SchubertCounting.Paper.CountingPerturbCyclicPert
+public import SchubertCounting.Paper.CountingPerturbCyclicInverse
+public import SchubertCounting.Paper.CountingPerturbCyclicTarget
+public import SchubertCounting.Paper.CountingGenericThirdChart
 
 /-! # A cyclic change of the three flags
 
@@ -23,6 +25,8 @@ as propositions:
   to the first variation (the relative diagonal action is the identity plus integral terms in
   the multipliers, with derivative `(l_c - l_p)` on the multipliers).
 -/
+
+@[expose] public section
 
 universe u
 

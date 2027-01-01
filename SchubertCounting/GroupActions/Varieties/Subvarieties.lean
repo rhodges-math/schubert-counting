@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
-import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+module
+
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 
 /-! # Closed subvarieties
 
@@ -17,6 +19,8 @@ vanishing ideal sheaf. This structure gives another variety over the same field.
 * `GroupActions.Variety.closedInclusion_range`: the inclusion has the prescribed closed image.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
 namespace GroupActions.Variety
@@ -27,7 +31,8 @@ universe u
 
 variable {K : Type u} [Field K] (X : GroupActions.Variety K) (Z : Closeds X.scheme)
 
-private theorem reduced_vanishing_subscheme :
+/-- The closed subscheme cut out by the vanishing ideal of a closed set is reduced. -/
+theorem reduced_vanishing_subscheme :
     IsReduced (Scheme.IdealSheafData.vanishingIdeal Z).subscheme := by
   let I := Scheme.IdealSheafData.vanishingIdeal Z
   have (U : X.scheme.affineOpens) : IsReduced (I.subschemeCover.openCover.X U) := by

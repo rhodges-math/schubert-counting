@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankWalkRootCache
+module
+
+public import SchubertCounting.Paper.CountingRankWalkRootCache
 
 /-! # The two checked tables of rank-fourteen component roots -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

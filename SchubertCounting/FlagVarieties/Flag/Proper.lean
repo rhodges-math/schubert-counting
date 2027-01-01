@@ -1,8 +1,16 @@
-import SchubertCounting.FlagVarieties.Flag.Basic
-import Mathlib.AlgebraicGeometry.ValuativeCriterion
-import Mathlib.AlgebraicGeometry.Morphisms.Proper
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.LocalRing.Module
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Basic
+public import Mathlib.AlgebraicGeometry.ValuativeCriterion
+public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.LocalRing.Module
+public import Mathlib.Algebra.Category.Ring.Epi
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+public import Mathlib.RingTheory.Ideal.IsPrincipal
+public import Mathlib.RingTheory.RingHom.Injective
 
 /-!
 # Properness of the flag scheme
@@ -15,6 +23,8 @@ flag `W•` of `Lⁿ` extends to the flag of saturations `Wⱼ ∩ Vⁿ` of `V�
 free, hence flat (a valuation ring is Bézout) and then free (`V` is local). Its rank is
 `dim_L (Lⁿ / Wⱼ)`, because `Lⁿ / Wⱼ` is its localization at the nonzero elements of `V`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

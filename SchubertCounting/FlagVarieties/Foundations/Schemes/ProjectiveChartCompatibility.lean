@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineScaling
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLineScaling
 
 /-! # Restricting the Proj chart morphisms to a common basic open -/
+
+@[expose] public section
 
 noncomputable section
 

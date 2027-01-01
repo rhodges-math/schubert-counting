@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidencePencil
+module
+
+public import SchubertCounting.Paper.CountingIncidencePencil
 
 /-!
 # The completed incidence pencil
@@ -7,6 +9,8 @@ The extra columns use fresh letters in the second group and enter only the
 final observation equations. The update equations are the same ones used
 for an individual row square.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

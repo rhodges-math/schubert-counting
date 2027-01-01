@@ -1,17 +1,21 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieRootIndex
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanRootDecomposition
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterLieRootIndex
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableCartanRootDecomposition
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.CommonKernel.Basic
 
 /-!
 # Borel Root Generated
 
 Mixed original-torus and integrated original-Borel-root generators,
 all inside the fixed Borel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -32,7 +36,7 @@ abbrev borelRootVectorIndex
   Σ α : M, {d : 𝔤 // α ≠ 1 ∧
     d ∈ affineGroupCharacterWeightSpace π α ∧
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range}
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range}
 
 /-- The unique Ga morphism integrating a fixed Borel character
 vector,. -/
@@ -111,6 +115,7 @@ theorem borelRootGenerators_torusTangent_mem
   have hzero : π b = 0 :=
     CommHopfAlgCat.commonKernelHopfIdeal_toIdeal_le_ker
       (borelRootGeneratorFamily J π hπ) none hb
+  simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
   change t (π b) = 0
   rw [hzero, map_zero]
 
@@ -165,6 +170,7 @@ theorem borelRootGenerators_tangent_eq
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro b hb
     obtain ⟨t, rfl⟩ := hd
+    simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
     change t (π b) = 0
     rw [(hker b).2 (hJI hb), map_zero]
   have hHG : H ≤ G := by

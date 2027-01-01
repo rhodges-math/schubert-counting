@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPreserveDescent
-import SchubertCounting.Paper.CountingRankOptEnlarge
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingPreserveDescent
+public import SchubertCounting.Paper.CountingRankOptEnlarge
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-! # Integral normalization (Lemma 7.45, (7.46), (7.47))
 
@@ -16,6 +18,8 @@ A pencil `A` over `𝔅((π))` with `A(𝖦)` invertible is brought, by invertib
 * **Lemma 7.45** `integral_normalization`: the procedure terminates since the determinant
   order at `𝖦` is a nonnegative integer (Lemma 7.25) which strictly decreases.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 
@@ -94,7 +98,7 @@ private theorem normalize_nat (e₀ : R →+* R₀) (he : FixedDescends e₀)
     ∃ P Q : Matrix (Fin a) (Fin a) (Laur R), IsUnit P ∧ IsUnit Q ∧
       (∀ i, IsIntMat (P * C i * Q)) ∧ IsUnit (sqGeneric (fun i => redMat (P * C i * Q)) H) := by
   induction d using Nat.strong_induction_on generalizing C with
-  | h d ih =>
+  | ind d ih =>
     by_cases hr : IsUnit (sqGeneric (fun i => redMat (C i)) H)
     · exact ⟨1, 1, isUnit_one, isUnit_one, by simpa using hC, by simpa using hr⟩
     obtain ⟨V, hV⟩ := hT.exists_loss ha _ hr

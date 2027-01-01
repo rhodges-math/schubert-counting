@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
-import Mathlib.Data.Set.Card
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionsWords
+public import Mathlib.Data.Set.Card
 
 /-!
 # Minimal lengths of distinct simple words from inversion counts
@@ -15,6 +17,8 @@ system. The final theorem here compares all word lengths directly;
 the Coxeter system on the root-theoretic Weyl group is constructed in
 `Roots/PresentationWordPropertyCoxeter.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

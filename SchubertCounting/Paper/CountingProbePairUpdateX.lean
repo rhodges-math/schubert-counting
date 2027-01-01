@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairUpdateY
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateY
 
 /-! # The update of the first list (Proposition 8.35, case `𝖷`): readback and congruence
 
@@ -20,6 +22,8 @@ columns `γ v` (in Proposition 8.35, `(r, u)`, `(c, v)` for `u, v ≤ q`).
   `π^{2b} A_{α'}`-block below `k`. The readback of `R`, `C` and `C M_i R` from the table is
   Lemma 8.16 entrywise (`Π ⊗ Id_q`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

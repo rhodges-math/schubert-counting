@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationForcedSites
+module
+
+public import SchubertCounting.Permanents.OrientationForcedSites
 
 /-! # The ordered edge, prefix and forced job blocks
 
@@ -6,13 +8,17 @@ Edges precede the deadline jobs numbered by `finSigmaFinEquiv`, followed by the 
 singleton jobs. Their total cardinality is twice the number of sites under the target-sum equality.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace Permanents
 
 open scoped Classical BigOperators
 
-private def orientationJobBlocks {V E s : ℕ} (b : Fin V → ℕ) :
+/-- The orientation jobs as a sum of numbered blocks of edges, site-ordered prefix jobs and
+site-ordered forced jobs. -/
+def orientationJobBlocks {V E s : ℕ} (b : Fin V → ℕ) :
     OrientationTwoJob (E := E) s b ≃
       Fin ((E + ∑ site, deadlineBlockMultiplicity s (fun _ => 0) b site) + V * s) :=
   ((((Equiv.refl (Fin E)).sumCongr finSigmaFinEquiv).trans finSumFinEquiv).sumCongr

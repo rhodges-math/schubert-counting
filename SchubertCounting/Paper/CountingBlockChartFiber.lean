@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockChartPattern
+module
+
+public import SchubertCounting.Paper.CountingBlockChartPattern
 
 /-! # Checking the block chart equations -/
+
+@[expose] public section
 
 namespace Counting
 

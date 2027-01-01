@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOnePairs
-import Mathlib.Data.Fintype.Card
+module
+
+public import SchubertCounting.Permanents.ExactlyOnePairs
+public import Mathlib.Data.Fintype.Card
 
 /-! # Consecutive addresses for the padded variable pairs
 
 Variable fibres occupy consecutive blocks in variable order. The prefix of their padded sizes
 and the within-fibre rank identify each existing pair by a unique bounded natural address.
 -/
+
+@[expose] public section
 
 noncomputable section
 

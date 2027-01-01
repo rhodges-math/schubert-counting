@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOrderIncidenceCoeffSpec
-import SchubertCounting.Paper.CountingOrderIncidenceHolderSpec
-import SchubertCounting.Paper.CountingPrimeChartAnc
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceCoeffSpec
+public import SchubertCounting.Paper.CountingOrderIncidenceHolderSpec
+public import SchubertCounting.Paper.CountingPrimeChartAnc
 
 /-!
 # Writing the anchor pencil (Lemma 6.10, in polynomial time)
@@ -14,6 +16,8 @@ coefficient, holder and anchor readers.
 * `rowsCode`: the rows `ρ_p`, for the lower positions in order.
 * `columnCode`: the column `σ_a` of the `a`th initial unknown.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

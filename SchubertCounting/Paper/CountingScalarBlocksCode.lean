@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarPublic
-import SchubertCounting.Paper.CountingAnchorPencilPacket
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarPublic
+public import SchubertCounting.Paper.CountingAnchorPencilPacket
 
 /-!
 # The procedure of Theorem 6.12 for all blocks
@@ -14,6 +16,8 @@ followed by the `t` answers, one per column, each listing the `t` orders of that
 * `productBlocksRawS`: the answers for all `t²` blocks.
 * `productColumnRawS_FP`: the answers for one coordinate column are computed in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting.ScalarBlocks
 

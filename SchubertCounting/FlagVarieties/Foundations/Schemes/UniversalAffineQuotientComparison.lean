@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientSourceMap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientSourceMap
 
 /-!
 # Comparing the two affine quotient sheaves on the derived cover
@@ -11,6 +13,8 @@ Descent then identifies the quotient sheaves globally, preserving
 the original labelled source. No global basis or presentation cover is
 part of the input, and the result is independent of the derived cover.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
-import TauCeti.RingTheory.FiniteType.PointSeparation
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularGroup
+public import TauCeti.RingTheory.FiniteType.PointSeparation
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Closed subgroups of `GL_n` through their matrix points
@@ -29,6 +32,8 @@ used below to compare closed subgroups of `GL_n` through their matrix points.
 * J. S. Milne, *Algebraic Groups* (2017), §§1.a, 1.c and Appendix A.
 * The Stacks Project, Tag 00FV (Hilbert Nullstellensatz).
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.GLn

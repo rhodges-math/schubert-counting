@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartNaturality
-import SchubertCounting.FlagVarieties.Foundations.Schemes.MatrixOverlapMap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.MatrixOverlapMap
 
 /-!
 # Universal regular maps for selected-coordinate overlaps
@@ -10,6 +12,8 @@ exactly the applicability condition at every algebra-valued point, and
 the regular inverse-block map evaluates to the quotient transition.
 No representing Grassmannian scheme or global gluing is assumed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

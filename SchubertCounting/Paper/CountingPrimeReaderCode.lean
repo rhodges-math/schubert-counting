@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeReadCode
-import SchubertCounting.Paper.CountingPrimeOut
-import SchubertCounting.Paper.CountingConsistencyTestCheck
+module
+
+public import SchubertCounting.Paper.CountingPrimeReadCode
+public import SchubertCounting.Paper.CountingPrimeOut
+public import SchubertCounting.Paper.CountingConsistencyTestCheck
 
 /-!
 # The reading at `θ = 0` on strings
@@ -19,6 +21,8 @@ checks at `θ = 0` (`ReadChecks`) are written on the codes:
 This file also decodes the output of the leading-data test (`rdEnt_leadEnc`, entries out of range
 read as `[]`) and bounds the degrees involved by the length of the input.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -116,7 +120,8 @@ private theorem idx_div_mod {i a ℓ : ℕ} (ha : a < ℓ) :
   · rw [Nat.add_comm, Nat.add_mul_div_right _ _ hℓ, Nat.div_eq_of_lt ha, Nat.zero_add]
   · rw [Nat.add_comm, Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt ha]
 
-private theorem pos_of_lt_mul' {k : ℕ} (h : k < t * ℓ) : 0 < ℓ :=
+/-- If some `k` is less than `t * ℓ`, then `ℓ` is positive. -/
+theorem pos_of_lt_mul' {k : ℕ} (h : k < t * ℓ) : 0 < ℓ :=
   Nat.pos_of_ne_zero fun h0 => by rw [h0, Nat.mul_zero] at h; exact Nat.not_lt_zero _ h
 
 private theorem idx_lt {i a : ℕ} (hi : i < t) (ha : a < ℓ) : i * ℓ + a < t * ℓ :=

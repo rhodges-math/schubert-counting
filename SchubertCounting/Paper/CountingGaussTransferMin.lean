@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferRigidity
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferRigidity
+public import Mathlib.Tactic.Ring
 
 /-!
 # Finite Gauss minima along a varying cost
@@ -9,6 +11,8 @@ minimizing terms in a family of quotients, the possible costs form a closed
 interval and the orders are affine there. The finitely many choices provide the
 cover used in the auxiliary-cost rigidity argument.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -91,6 +95,7 @@ private noncomputable def ratioPiece
   domain := {h ∈ I | (∀ i j, (num i (a.1 i)).eval h ≤ (num i j).eval h) ∧
       ∀ j, (den a.2).eval h ≤ (den j).eval h}
   closed := by
+    show IsClosed (I ∩ {h | _})
     apply hc.inter
     have hN : IsClosed (⋂ i, ⋂ j, {h : ℝ | (num i (a.1 i)).eval h ≤ (num i j).eval h}) :=
       isClosed_iInter fun i => isClosed_iInter fun j =>
@@ -174,6 +179,7 @@ private noncomputable def entryRatioPiece (I : Set ℝ) (hc : IsClosed I) (ho : 
     (∀ j, (num i (a i).1).eval h ≤ (num i j).eval h) ∧
     (∀ j, (den i (a i).2).eval h ≤ (den i j).eval h)}
   closed := by
+    show IsClosed (I ∩ {h | _})
     apply hc.inter
     have hN : IsClosed (⋂ i, ⋂ j, {h : ℝ | (num i (a i).1).eval h ≤ (num i j).eval h}) :=
       isClosed_iInter fun i => isClosed_iInter fun j =>

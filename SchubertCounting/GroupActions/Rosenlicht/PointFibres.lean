@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Mathlib.AlgebraicGeometry.Fiber
-import Mathlib.AlgebraicGeometry.Morphisms.Separated
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 
 /-!
 # Fibres over rational points
@@ -9,6 +11,8 @@ A rational point of a separated variety is a closed immersion. Its pullback
 has the same underlying fibre, and therefore the same dimension, as the
 scheme-theoretic fibre at the corresponding point.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
 

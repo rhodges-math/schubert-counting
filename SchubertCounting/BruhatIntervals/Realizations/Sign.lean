@@ -1,6 +1,8 @@
-import SchubertCounting.BruhatIntervals.Realizations.Alternating
-import SchubertCounting.BruhatIntervals.Words.Alternating
-import SchubertCounting.BruhatIntervals.Words.Parabolic
+module
+
+public import SchubertCounting.BruhatIntervals.Realizations.Alternating
+public import SchubertCounting.BruhatIntervals.Words.Alternating
+public import SchubertCounting.BruhatIntervals.Words.Parabolic
 
 /-!
 # Root signs and Coxeter length
@@ -26,6 +28,8 @@ assumption on the group or its set of simple indices.
   Theorem 4.2.5 and Corollary 4.2.6.
 -/
 
+@[expose] public section
+
 namespace BruhatIntervals.Realization
 
 variable {Index W V : Type*} [Group W] {matrix : CoxeterMatrix Index}
@@ -42,7 +46,7 @@ theorem action_simpleRoot_positive (w : W) (i : Index)
     h (cs.length w) w rfl i hascent
   intro n
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro w hlen i hascent
     by_cases hw : w = 1
     · subst w
@@ -87,7 +91,7 @@ theorem action_simpleRoot_positive (w : W) (i : Index)
       rw [← halternating, hword]
     rw [haltprod] at hcoeff
     refine ⟨realization.action_mem_roots _ (realization.simpleRoot_mem_roots i), ?_⟩
-    rw [hprod, map_mul, LinearEquiv.mul_apply, hcoeff, map_add, map_smul, map_smul]
+    rw [hprod, map_mul, mul_apply_eq_comp, hcoeff, map_add, map_smul, map_smul]
     exact realization.positiveCone_add
       (realization.positiveCone_smul ha hpi) (realization.positiveCone_smul hb hpj)
 
@@ -97,7 +101,7 @@ theorem action_simpleRoot_negative (w : W) (i : Index)
     -realization.action w (realization.simpleRoot i) ∈ realization.positiveRoots := by
   have hpos := realization.action_simpleRoot_positive (w * cs.simple i) i
     (cs.isRightDescent_iff_not_isRightDescent_mul.mp hdesc)
-  simpa only [map_mul, LinearEquiv.mul_apply, realization.action_simple_root, map_neg] using hpos
+  simpa only [map_mul, mul_apply_eq_comp, realization.action_simple_root, map_neg] using hpos
 
 /-- The image of a simple root is positive exactly when its simple generator is a right ascent. -/
 theorem action_simpleRoot_positive_iff (w : W) (i : Index) :

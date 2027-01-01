@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanKernel
 
 /-!
 # Solving linear systems by Gauss–Jordan elimination
@@ -18,6 +20,8 @@ solution exactly when the last column carries no pivot; then the solution with f
 * `FPLinearAlgebra.solves_solveVec`: if the last column is free, `solveVec` is a solution.
 * `FPLinearAlgebra.not_solves`: otherwise there is no solution.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.HeightFilteredSolvable
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.HeightFilteredSolvable
 
 /-!
 # Finite Positive Grading Solvable
 
 Finite positive gradings force solvability by a height filtration. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

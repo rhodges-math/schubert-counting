@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeChartColsEq
-import SchubertCounting.Paper.CountingRecoverIndexFP
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartColsEq
+public import SchubertCounting.Paper.CountingRecoverIndexFP
 
 /-!
 # Positions, allowed positions and their ranks, computed
@@ -11,6 +13,8 @@ number of allowed positions before it (`Counting.PrimeChart.alRk_of`), and the a
 given rank is found by search (`Counting.PrimeChart.alPos_of`, by the general
 `Counting.PrimeChart.firstIdx_rank`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

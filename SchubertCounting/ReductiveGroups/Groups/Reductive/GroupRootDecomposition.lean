@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusZeroWeight
 
 /-!
 # The torus and root subspaces of a reductive group tangent algebra
@@ -12,6 +14,8 @@ the original tangent algebra.
 
 * `ReductiveGroups.ReductiveGroupData.tangent_eq_torus_sup_roots`: the complete root sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 

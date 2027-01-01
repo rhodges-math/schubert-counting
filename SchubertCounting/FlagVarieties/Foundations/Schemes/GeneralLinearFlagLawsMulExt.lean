@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsMulScheme
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsMulScheme
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
 
 /-!
 # Affine factorization of products of two flag actions
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
 Every affine point over the coefficient base in the double-action product factors through
 two general-linear algebra points and a quotient ring flag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts
@@ -21,9 +25,9 @@ a ring flag. -/
 theorem generalLinearFlagDouble_affine_factor
     (f : Spec (CommRingCat.of B) ⟶ generalLinearFlagDoubleProduct R n)
     (hb : (f ≫ generalLinearFlagOuterCoordinate R n) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) =
+      Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))) =
       Spec.map (CommRingCat.ofHom (algebraMap R B))) :
-    ∃ (k l : GLCoord R n →ₐ[R] B)
+    ∃ (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
       (P : RingFlag B (Fin n → B) n),
       f = generalLinearFlagDoubleOfAffine R n B k l P := by
   have hinnerBase : (f ≫ generalLinearFlagInnerProduct R n) ≫

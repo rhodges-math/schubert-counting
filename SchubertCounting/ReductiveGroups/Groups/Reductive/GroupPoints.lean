@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupData
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupData
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Order
 
 /-!
 # Rational points of reductive groups
@@ -18,6 +20,8 @@ subgroups by vanishing of their Hopf ideals.
 
 * `ReductiveGroups.ReductiveGroupData.torus_le_borel`: the torus lies in the Borel subgroup.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,59 @@
-import Complexitylib.Encoding.DataEncode
-import Mathlib.Data.Nat.Size
-import Mathlib.Tactic.Common
+module
+
+public import Complexitylib.Encoding.DataEncode
+public import Mathlib.Data.Nat.Size
+public import Mathlib.Tactic.Common
+public import Aesop.Forward.State.Initial
+public import Aesop.RuleTac
+public import Aesop.Script.Check
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.Array.Basic
+public import Batteries.Data.BinomialHeap.Basic
+public import Batteries.Data.UInt
+public import Batteries.Lean.Expr
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.Meta.SavedState
+public import Batteries.Lean.Meta.UnusedNames
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Tactic.Alias
+public import Batteries.Tactic.PermuteGoals
+public import Batteries.Tactic.SeqFocus
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Tactic.Ext
+public import Lean.Elab.Tactic.RCases
+public import Lean.Exception
+public import Lean.Meta.AppBuilder
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.Match.MatcherInfo
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Simp.Attr
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.CrossRefAttribute
 
 /-!
 # Binary encodings of triples of natural-number lists
@@ -8,6 +61,8 @@ import Mathlib.Tactic.Common
 The encoding is the serialized list of the three lists. Its length is the total length of the
 entry encodings plus the enclosing brackets.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

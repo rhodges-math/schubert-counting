@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingIncidenceRowCoordinates
-import SchubertCounting.Paper.CountingGenericCharts
-import SchubertCounting.Paper.CountingFormsBasic
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+module
+
+public import SchubertCounting.Paper.CountingIncidenceRowCoordinates
+public import SchubertCounting.Paper.CountingGenericCharts
+public import SchubertCounting.Paper.CountingFormsBasic
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
 
 /-! # The incidence equations in flag coordinates over a ring -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

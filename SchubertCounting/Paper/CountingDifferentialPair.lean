@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialPairRep
-import SchubertCounting.Paper.CountingTangentOneChartWord
+module
+
+public import SchubertCounting.Paper.CountingDifferentialPairRep
+public import SchubertCounting.Paper.CountingTangentOneChartWord
 
 /-!
 # The alternating part on the pair (the differential identity)
@@ -12,6 +14,8 @@ formula (`oneChart`) evaluates both in the charts, the chart pullbacks are `ψ_x
 (`IsDiff.chartPull_pair`), and the result is the alternating part of `𝒦` on `x, y`
 (`kForm_alt_pair`): `IsDiff.form_alt_pair`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

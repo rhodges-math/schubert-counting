@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingOrderInterpRankInput
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpRankInput
 
 /-! # The tabular rank run on a packed affine system -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

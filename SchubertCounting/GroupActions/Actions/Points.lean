@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Mathlib.Algebra.Group.Action.TransferInstance
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
-import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Mathlib.Algebra.Group.Action.TransferInstance
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 
 /-! # Rational points of algebraic group actions
 
@@ -22,6 +24,8 @@ an action of this group on the rational points of the variety.
 
 Algebraic actions use `CategoryTheory.ModObj` in the category of schemes over the base field.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj

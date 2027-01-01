@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbCenterInverse
-import SchubertCounting.Paper.CountingPerturbValued
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterInverse
+public import SchubertCounting.Paper.CountingPerturbValued
 
 /-! # The formal inverse, its uniqueness and its integrality
 
@@ -11,6 +13,8 @@ coefficients (`map_formalInv`), so it has its coefficients in every subring cont
 part has an integral inverse, then the formal inverse is integral** (`formalInv_mem_intSeries`):
 an invertible reduction gives an integral formal inverse by recursion on degree.
 -/
+
+@[expose] public section
 
 namespace Counting
 

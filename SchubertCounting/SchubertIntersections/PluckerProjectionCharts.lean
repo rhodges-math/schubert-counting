@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertIntersections.PencilLevelSet
-import SchubertCounting.SchubertIntersections.PolynomialLocalInverse
+module
+
+public import SchubertCounting.SchubertIntersections.PencilLevelSet
+public import SchubertCounting.SchubertIntersections.PolynomialLocalInverse
 
 /-! # Scalar sections of polynomial local coordinate charts
 
 Fixing the matrix parameters and the pencil equation in a local coordinate
 map leaves a local homeomorphism to its scalar parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 

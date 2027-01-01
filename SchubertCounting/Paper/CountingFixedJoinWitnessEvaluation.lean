@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessDual
-import SchubertCounting.Paper.CountingFixedJoinReadback
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessDual
+public import SchubertCounting.Paper.CountingFixedJoinReadback
 
 /-! # Evaluating the selected-minor systems over a passive division ring -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

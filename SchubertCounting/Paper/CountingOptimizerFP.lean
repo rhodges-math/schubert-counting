@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingLatticeOptimizer
-import SchubertCounting.LinearProgramming.Vectors.Blocks
-import Complexitylib.Classes.P
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.Paper.CountingLatticeOptimizer
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
+public import Complexitylib.Classes.P
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # The lattice optimizer in polynomial time (statement)
@@ -23,6 +25,8 @@ The input of the lattice optimizer over the prime fields `𝔽_p`, as a bit stri
   polynomial in the input length; this includes `p` (the bit cost is polynomial in the
   characteristic `p₀`), the sizes of the descriptions and the bit lengths of the costs.
 -/
+
+@[expose] public section
 
 namespace Counting
 

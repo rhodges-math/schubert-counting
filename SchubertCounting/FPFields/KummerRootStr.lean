@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.KummerMath
-import SchubertCounting.FPFields.ArtinSchreierStr
+module
+
+public import SchubertCounting.FPFields.KummerMath
+public import SchubertCounting.FPFields.ArtinSchreierStr
 
 /-!
 # Taking prime-order roots in a coded finite field
@@ -8,6 +10,8 @@ Factor the binomial and read the root of a linear factor. In the presence of a p
 of unity, the degree of the factor decides if a root exists. When the order of the current
 element is divisible by the prime, each successful step multiplies its order by that prime.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -58,7 +62,7 @@ theorem rootStepS_spec {c : F.K z} (hc : c ≠ 0) :
       ((∃ a : F.K z, a ^ l = c) → r ^ l = c) ∧ ((∀ a : F.K z, a ^ l ≠ c) → r = c) := by
   let f : (F.K z)[X] := X ^ l - C c
   have hfm : f.Monic := monic_X_pow_sub_C c hl.ne_zero
-  have hfd : f.natDegree = l := natDegree_X_pow_sub_C
+  have hfd : f.natDegree = l := natDegree_X_pow_sub_C _
   have hsq : Squarefree f := (separable_X_pow_sub_C c hl0 hc).squarefree
   obtain ⟨g, hgm, hgi, hgd, hg⟩ := facRun_spec (F := F) (P := P) (Dd := D) (TK := T)
     (hP := hP) z b henc ht h1 hfm (hfd.symm ▸ hl.pos) hfd.le hsq

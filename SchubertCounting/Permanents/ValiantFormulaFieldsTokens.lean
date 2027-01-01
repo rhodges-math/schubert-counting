@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.ValiantFormulaFields
+module
+
+public import SchubertCounting.Permanents.ValiantFormulaFields
 
 /-! # Aligned tokens in an encoded SAT formula -/
+
+@[expose] public section
 
 namespace Permanents
 

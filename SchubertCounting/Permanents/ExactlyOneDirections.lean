@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOnePathVertices
-import SchubertCounting.Permanents.ExactlyOnePairCycle
+module
+
+public import SchubertCounting.Permanents.ExactlyOnePathVertices
+public import SchubertCounting.Permanents.ExactlyOnePairCycle
 
 /-! # Directions determined by a Boolean variable assignment
 
 The two doubled-path directions agree, and the exterior directions at A encode the variable
 value. At the first constraint vertex the incoming incidences are exactly the true literals.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOrderSystem
-import SchubertCounting.Paper.CountingCompletionEntrySys
+module
+
+public import SchubertCounting.Paper.CountingFPOrderSystem
+public import SchubertCounting.Paper.CountingCompletionEntrySys
 
 /-!
 # Coefficients of the leveled system at zero costs
@@ -9,6 +11,8 @@ changes the potential by the letter's value. Conjugating by the diagonal powers 
 the square at zero costs. Input d has potential m + d and the output has potential zero.
 Consequently the zero-cost output is the coefficient of π at the requested level.
 -/
+
+@[expose] public section
 
 namespace Counting
 

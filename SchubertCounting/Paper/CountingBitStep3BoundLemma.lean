@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep3BoundSchur
+module
+
+public import SchubertCounting.Paper.CountingBitStep3BoundSchur
 
 /-! # Lemma 8.3 (the bit bound) for a tuple passing the square test
 
@@ -17,6 +19,8 @@ The proof of Lemma 8.3:
 4. by (8.5) and (8.6) for `A` and `L`, the two orders on the right increase by amounts in
    `[0, (a-1) h_*]` and `[0, a h_*]`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

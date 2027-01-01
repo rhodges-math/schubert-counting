@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPSkewRank
-import SchubertCounting.Paper.CountingRankNormAlgo
+module
+
+public import SchubertCounting.Paper.CountingFPSkewRank
+public import SchubertCounting.Paper.CountingRankNormAlgo
 
 /-!
 # The matrix `M(Y)` of the normalized-rank algorithm as one linear system
@@ -19,6 +21,8 @@ entries of `Y` are scalars, so they pass through the inverse of the square.
   with inverse `diag(Q_f⁻¹ ⊗ I_h)`;
 * `Counting.FPNormRank.rank_tensSys`: **the rank of its output is the rank of `M(Y)` over `𝔻_K`**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

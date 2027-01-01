@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateRefinement
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafCoordinateRefinement
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafPresentation
 
 /-!
 # The Grassmannian point of an affine locally free quotient
@@ -9,6 +11,8 @@ rank-d sheaf trivializations. Finite projectivity and rank of global
 sections are proved, and the resulting associated quotient preserves the
 original epimorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

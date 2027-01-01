@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarProfile
-import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarProfile
+public import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
 
 /-! # The one-digit output comparison over a split coefficient division ring -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.Paper.CountingIndependenceSpan
-import SchubertCounting.Paper.CountingIndependenceValues
-import SchubertCounting.Paper.CountingFormulaSetup
-import Mathlib.LinearAlgebra.Matrix.DotProduct
+module
+
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.Paper.CountingIndependenceSpan
+public import SchubertCounting.Paper.CountingIndependenceValues
+public import SchubertCounting.Paper.CountingFormulaSetup
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
 
 /-!
 # The Euler derivations at a valued target
@@ -21,6 +23,8 @@ the variations `∂_i g` span the lower matrices: the coordinate variation `g_e 
 solutions this defines the differential `D`, and uniqueness of the tangent lift gives
 `D (g_e E_e) = ∑_i (L⁻¹)_{i e} (∂_i Q) / Q`, i.e. `L_Q = D L_g` (`exists_isDiff_euler`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -114,7 +118,7 @@ theorem exists_integral_rightInv {d e : ℕ} (L : Matrix (Fin d) (Fin e) (IterPu
   have hWm : ∀ i k, W i k ∈ integers m := fun i k => algebraMap_mem_integers m _
   -- The Gram matrix `Ω Ωᵀ` of independent rows is invertible.
   have hG : LinearIndependent ℚ fun k => (Ω * Ωᵀ) k := by
-    refine Matrix.linearIndependent_rows_iff_isUnit.2 ((Matrix.isUnit_iff_isUnit_det _).2
+    refine linearIndependent_row_iff_isUnit.2 ((Matrix.isUnit_iff_isUnit_det _).2
       (isUnit_iff_ne_zero.2 fun h0 => ?_))
     obtain ⟨v, hv, hGv⟩ := Matrix.exists_mulVec_eq_zero_iff.2 h0
     have h1 : Ωᵀ *ᵥ v = 0 := by

@@ -1,12 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusInvariantSubspaceDecomposition
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusInvariantSubspaceDecomposition
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Torus Matrix Invariant Subspace
 
 The standard matrix comodule, corestricted along a split-torus
 coordinate representation, and its point and tangent operators. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -53,7 +59,7 @@ def standardMatrixComodule (K : Type*) [Field K] (n : ℕ) :
       GeneralLinear.coordinateHopfAlgebra_comul_X]
     simp_rw [TensorProduct.sum_tmul]
     simp only [map_sum]
-    simp only [LinearEquiv.coe_coe, TensorProduct.assoc_tmul]
+    simp only [LinearEquiv.coe_toLinearMap, TensorProduct.assoc_tmul]
     simp_rw [TensorProduct.tmul_sum]
     rw [Finset.sum_comm]
   lTensor_counit_comp_coact := by
@@ -119,7 +125,7 @@ theorem torusMatrixPointOperator_eq_matrix
   rw [torusMatrixCoact_basis K n q j]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.id_apply,
     AlgHom.toLinearMap_apply, TensorProduct.rid_tmul,
-    Matrix.toLin'_apply, Pi.basisFun_apply]
+    Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply]
   ext i
   simp [Matrix.mulVec, dotProduct, Pi.single_apply]
 
@@ -150,7 +156,7 @@ theorem torusMatrixTangentOperator_eq_matrix
   rw [torusMatrixCoact_basis K n q j]
   simp only [map_sum, TensorProduct.map_tmul, LinearMap.id_apply,
     LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
-    TensorProduct.rid_tmul, Matrix.toLin'_apply, Pi.basisFun_apply]
+    TensorProduct.rid_tmul, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply]
   ext i
   rw [Finset.sum_apply]
   simp only [Pi.smul_apply, Pi.single_apply]

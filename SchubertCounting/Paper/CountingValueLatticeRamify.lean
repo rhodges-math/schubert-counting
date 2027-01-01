@@ -1,9 +1,13 @@
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingValueLatticeField
-import SchubertCounting.Paper.CountingValueLatticeLabel
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingValueLatticeField
+public import SchubertCounting.Paper.CountingValueLatticeLabel
 
 /-! # The ramification index of a chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

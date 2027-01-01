@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalDifferentialRank
-import SchubertCounting.Paper.CountingConormalMotion
-import SchubertCounting.Paper.CountingConormalOneForm
+module
+
+public import SchubertCounting.Paper.CountingConormalDifferentialRank
+public import SchubertCounting.Paper.CountingConormalMotion
+public import SchubertCounting.Paper.CountingConormalOneForm
 
 /-! # The conormal dimension bound in invertible-frame coordinates -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -19,7 +23,8 @@ private theorem trace_frame_coordinates (D : Derivation K L L) (G ξ : Mat)
     (hG : IsUnit G) :
     LinearMap.trace L V (Matrix.toLin' (G * ξᵀ) * Matrix.toLin' (matrixMotion D G)) =
       ∑ i, ∑ j, ξ i j * D (G i j) := by
-  rw [Module.End.mul_eq_comp, ← Matrix.toLin'_mul, Matrix.trace_toLin'_eq, matrixMotion,
+  rw [Module.End.mul_eq_comp, Matrix.toLin'_apply', Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+    Matrix.trace_mulVecLin_eq, matrixMotion,
     ← Matrix.mul_assoc, Matrix.trace_mul_comm _ G⁻¹, Matrix.mul_assoc G,
     Matrix.nonsing_inv_mul_cancel_left G _ ((Matrix.isUnit_iff_isUnit_det G).mp hG)]
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Matrix.transpose_apply,

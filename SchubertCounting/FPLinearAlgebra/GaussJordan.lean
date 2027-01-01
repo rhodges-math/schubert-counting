@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Vectors.Search
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Search
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Gauss–Jordan elimination over a field
@@ -26,6 +28,8 @@ kernel as the input (`FPLinearAlgebra.rowsKill_gjRun`).
 
 * `FPLinearAlgebra.rowsKill_gjRun`: the run has the kernel of its input.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

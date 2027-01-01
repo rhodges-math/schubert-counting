@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankTraceWords
+module
+
+public import SchubertCounting.Paper.CountingRankTraceWords
 
 /-!
 # Signed recurrence terms on permutation words
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingRankTraceWords
 The three lists are the rising, falling and compensation terms of the
 last-descent recurrence. Packing their endpoints preserves each term.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 
@@ -24,7 +28,9 @@ structure SignedTerm (α : Type*) where
 def SignedTerm.map {α β : Type*} (f : α → β) (t : SignedTerm α) : SignedTerm β :=
   ⟨t.sign, f t.left, f t.right⟩
 
-private def expand {α : Type*} (gap : α → Position → Position → Bool)
+/-- The rising, falling and compensation terms of the last-descent recurrence for the pair `(p, q)`
+at the descent `(r, s)`, for a given gap test and exchange of two positions. -/
+def expand {α : Type*} (gap : α → Position → Position → Bool)
     (swap : α → Position → Position → α) (p q : α) (r s : Position) : List (SignedTerm α) :=
   let b := swap q r s
   let positions := List.finRange 14

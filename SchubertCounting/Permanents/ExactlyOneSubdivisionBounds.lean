@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOneDegrees
-import SchubertCounting.Permanents.ExactlyOneOrientationSize
+module
+
+public import SchubertCounting.Permanents.ExactlyOneDegrees
+public import SchubertCounting.Permanents.ExactlyOneOrientationSize
 
 /-! # Target bounds and balance after subdivision
 
 Old vertices preserve their incidence degrees and targets, while each new vertex has degree
 two and target one. The total target sum equals the number of subdivided labelled edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 

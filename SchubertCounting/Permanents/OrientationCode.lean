@@ -1,8 +1,12 @@
-import SchubertCounting.Permanents.OrientationSubdivisionRead
-import SchubertCounting.Permanents.ExactlyOneCNFCode
-import SchubertCounting.Encodings.NaturalRecord
+module
+
+public import SchubertCounting.Permanents.OrientationSubdivisionRead
+public import SchubertCounting.Permanents.ExactlyOneCNFCode
+public import SchubertCounting.Encodings.NaturalRecord
 
 /-! # Polynomial-time encoding of all edges and targets of the orientation graph -/
+
+@[expose] public section
 
 namespace Permanents
 

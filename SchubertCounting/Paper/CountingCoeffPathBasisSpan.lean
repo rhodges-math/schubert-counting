@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisScan
-import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisScan
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 /-!
 # Independence and span in a retained path list
@@ -7,6 +9,8 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 The independence test retains original paths. Each discarded path is in the span of
 the paths retained so far, so a scan preserves the span of its candidate list.
 -/
+
+@[expose] public section
 
 namespace Counting
 

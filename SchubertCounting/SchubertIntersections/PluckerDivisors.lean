@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertIntersections.PluckerTriangular
-import SchubertCounting.SchubertIntersections.CellDecomposition
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerTriangular
+public import SchubertCounting.SchubertIntersections.CellDecomposition
 
 /-! # The flag locus defined by a Plücker coordinate
 
 Upper change of frame preserves vanishing, so the normalized coordinate defines a
 locus of flags. Its membership test is the same determinant in every invertible frame.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

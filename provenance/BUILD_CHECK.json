@@ -1,26 +1,20 @@
 {
  "success": true,
- "verified_utc": "2026-12-29T22:22:32.471404+00:00",
- "lean_toolchain": "leanprover/lean4:v4.35.0-rc3",
- "mathlib_rev": "b2bf051988bf69448bce88722cc09a05fea31662",
- "tauceti_rev": "48fe7a5f9ba49e3b1c11a72f54f665abc128b36a",
+ "verified_utc": "2027-01-01T18:15:54.941717+00:00",
+ "lean_toolchain": "leanprover/lean4:v4.37.0",
+ "mathlib_rev": "b19a33db3379b26e9dd8e640ee93c4f0548fca0a",
+ "tauceti_rev": "a02847bdf0813dc023556012e50e2688e974750e",
  "entry": "SchubertCounting.Paper.Audit",
- "local_modules": 4193,
+ "local_modules": 4194,
  "vendored_complexitylib_modules": 228,
- "source_lines": 497042,
- "build_method": "python build.py --jobs 3: lake build of the imported Tau Ceti modules and of the vendored complexitylib library, then all local sources compiled with lake env lean and dependency-sensitive source fingerprints (resumed: see resumed_build)",
- "lake_phase_seconds": 15.22,
- "build_seconds": 1715.56,
+ "source_lines": 549412,
+ "build_method": "python build.py --jobs 16 --parallel-kernel: lake build of the imported Tau Ceti modules and of the vendored complexitylib library, then all local sources compiled with lake env lean and dependency-sensitive source fingerprints",
+ "lake_phase_seconds": 122.52,
+ "build_seconds": 1423.71,
  "copied_local_olean_files": 0,
- "public_dependencies": "Pinned public Lake dependencies (lake-manifest.json): .lake/packages is a directory junction to the .lake/packages of a development project, which holds the same revisions, with Mathlib objects from the public Mathlib build cache.",
+ "public_dependencies": "Pinned public Lake dependencies (lake-manifest.json): .lake/packages is a read-only folder of the same revisions, prepared once from this lake-manifest.json, with Mathlib objects from the public Mathlib build cache and the imported Tau Ceti modules built from source. No compiled local module was reused.",
  "origin_kinds": {
-  "unchanged": 4193
- },
- "resumed_build": {
-  "method": "python build.py --jobs 3 --resume in the tree of the previous clean build: a module is kept only if its dependency-sensitive source fingerprint matches a successful compilation recorded there; every other module is recompiled",
-  "kept_modules": 4040,
-  "recompiled_modules": 153,
-  "previous_clean_build_seconds": 30708
+  "unchanged": 4194
  },
  "nonfatal_compiler_warnings": 0,
  "endpoint_audit": {
@@ -33,9 +27,9 @@
   ]
  },
  "environment_axiom_audit": {
-  "local_declarations": 62249,
-  "theorems": 45044,
-  "definitions": 16625,
+  "local_declarations": 63267,
+  "theorems": 46038,
+  "definitions": 16649,
   "axioms_declared": [],
   "reachable_axioms": [
    "Classical.choice",
@@ -45,7 +39,10 @@
  },
  "linters": {
   "command": "#lint in SchubertCounting (Batteries default linters)",
-  "declarations": 34082,
+  "declarations": 34074,
   "errors": 0
- }
+ },
+ "local_environment_notes": [
+  "Built in a Linux container (Podman) on a 16-core machine."
+ ]
 }

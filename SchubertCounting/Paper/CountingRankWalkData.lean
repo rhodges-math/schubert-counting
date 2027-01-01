@@ -1,9 +1,13 @@
+module
+
 /-!
 # Traversals of the two appendix forests
 
 A code below one hundred and five chooses an output as a root. The later
 codes select a retained pair, with the parity selecting its orientation.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

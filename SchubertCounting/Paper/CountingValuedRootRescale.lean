@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValuedChartRoot
-import SchubertCounting.Paper.CountingSpanDiagLiftBasic
+module
+
+public import SchubertCounting.Paper.CountingValuedChartRoot
+public import SchubertCounting.Paper.CountingSpanDiagLiftBasic
 
 /-! # Diagonal rescaling of the two simple root subgroups -/
+
+@[expose] public section
 
 namespace Counting
 

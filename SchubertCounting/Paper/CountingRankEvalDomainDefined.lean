@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankEvalDomainGeneric
-import SchubertCounting.Paper.CountingRankEvalDomainExpr
-import SchubertCounting.Paper.CountingRankEvalPencil
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainGeneric
+public import SchubertCounting.Paper.CountingRankEvalDomainExpr
+public import SchubertCounting.Paper.CountingRankEvalPencil
 
 /-!
 # Definedness at generic matrices (for the common domain)
@@ -12,6 +14,8 @@ over `𝔻` (rank formula for affine pencils); a common invertible evaluation at
 invertibility at the generic matrices of size `ℓ` (`isUnit_flat_generic`), and then every expression
 is defined there (`exists_evalR_of_invNodes`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

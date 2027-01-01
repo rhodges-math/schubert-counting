@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMarshRietschChart
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschChart
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-! # The subspaces of a flag given by a matrix
 
@@ -8,6 +10,8 @@ Over a division ring `D`, column vectors form a right `D`-vector space, that is,
 the first `k` columns of `X`. Two invertible matrices represent the same flag exactly when all
 these subspaces agree (`sameFlag_iff_flagSubspace_eq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

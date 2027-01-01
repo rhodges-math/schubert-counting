@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyBraid
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyBraid
 
 /-!
 # Formal equality of reduced simple words
@@ -13,6 +15,8 @@ The conclusion is an equality in the canonical Coxeter presentation. No
 Coxeter system on the Weyl group, presentation injectivity, or word
 property is assumed. The ambient module need not be spanned by roots.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -41,7 +45,7 @@ theorem presentationWordProd_eq_of_reduced (b : P.Base)
         (simpleCoxeterMatrix b).toCoxeterSystem.wordProd k := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro l k hlen hl hk heq
       have same_last (p q : List b.support) (s : b.support)
           (hp_lt : p.length < n)

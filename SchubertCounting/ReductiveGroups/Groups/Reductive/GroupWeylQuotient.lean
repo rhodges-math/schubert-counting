@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatDisjoint
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
-import Mathlib.GroupTheory.QuotientGroup.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatDisjoint
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
+public import Mathlib.GroupTheory.QuotientGroup.Basic
 
 /-!
 # Weyl representatives in the torus normalizer quotient
@@ -9,6 +11,8 @@ Multiplication of chosen representatives modulo the torus gives a homomorphism
 from the root-system Weyl group into the torus normalizer quotient. A representative
 in the torus lies in the Borel, so this homomorphism is injective.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

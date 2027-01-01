@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatGraded
 
 /-!
 # Bruhat subwords of every reduced adjacent word
@@ -9,6 +11,8 @@ The adjacent lifting property either removes the same descent below or skips
 that letter. Thus every lower Bruhat permutation has a reduced subword in any
 chosen reduced expression, not only the canonical least-descent expression.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

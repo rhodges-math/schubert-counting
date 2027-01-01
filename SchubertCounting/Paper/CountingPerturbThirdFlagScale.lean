@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagChart
 
 /-! # Scaling the arguments
 
@@ -8,6 +10,8 @@ blocks integral (`scaleBlk_int`), keeps their constant term `I_h` (`scaleBlk_con
 with simultaneous conjugation (`scaleBlk_conj`). Hence the bound for the third chart applies
 to the scaled family.
 -/
+
+@[expose] public section
 
 namespace Counting
 

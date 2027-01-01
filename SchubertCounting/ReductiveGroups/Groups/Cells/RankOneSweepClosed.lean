@@ -1,6 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import SchubertCounting.ReductiveGroups.Algebra.ProjectiveLineElimination
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import SchubertCounting.ReductiveGroups.Algebra.ProjectiveLineElimination
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductCoordinates
+import all TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 
 /-!
 # Rank One Sweep Closed
@@ -15,6 +18,8 @@ limit point `g n`, lies in `Y` is closed. This is the step "closed
 right-B-stable `Y` has closed `Y P_s`" once the rank-one relation of the
 parabolic `P_s = B ∪ B n B` is chosen; that relation is an explicit premise
 here. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

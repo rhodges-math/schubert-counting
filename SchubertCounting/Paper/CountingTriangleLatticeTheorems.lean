@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingThirdFlagFactor
-import SchubertCounting.Paper.CountingTriangleLatticeIndices
+module
+
+public import SchubertCounting.Paper.CountingThirdFlagFactor
+public import SchubertCounting.Paper.CountingTriangleLatticeIndices
 
 /-! # Opposition, the third flag, and the three-flag value basis -/
+
+@[expose] public section
 
 namespace Counting
 

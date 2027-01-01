@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.GLn.GroupData
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.Algebra.Group.Units.Hom
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.GroupData
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.Algebra.Group.Units.Hom
 
 /-!
 # Permutation points of the general linear group
@@ -8,6 +10,8 @@ import Mathlib.Algebra.Group.Units.Hom
 The matrix homomorphism uses the column-to-row convention: column `j` has its unit entry in
 row `σ j`. The point is obtained through the canonical point equivalence.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 

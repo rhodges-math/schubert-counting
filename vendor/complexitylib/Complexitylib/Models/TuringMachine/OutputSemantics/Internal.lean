@@ -1,3 +1,6 @@
+-- Modified for the schubert-counting release (2027): proof-only edits for Lean 4.37.0 and
+-- Mathlib v4.37.0. Upstream: SamuelSchlesinger/complexitylib at d29dc5d. The
+-- upstream hash and the exact diff are recorded in vendor/complexitylib/UPSTREAM_SOURCES.json.
 /-
 Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -71,15 +74,17 @@ theorem runCfg_of_halted_internal (tm : TM n) {c : Cfg n tm.Q}
     (hhalt : tm.halted c) (steps : ℕ) : tm.runCfg c steps = c := by
   induction steps with
   | zero => rfl
-  | succ steps ih => rw [runCfg, ih, TM.step, ite_eq_left hhalt, Option.getD_none]
+  | succ steps ih =>
+      rw [runCfg]; dsimp only; rw [ih, TM.step, ite_eq_left hhalt, Option.getD_none]
 
 theorem runCfg_of_reachesIn_internal (tm : TM n) {c c' : Cfg n tm.Q} {steps : ℕ}
     (hreach : tm.reachesIn steps c c') : tm.runCfg c steps = c' := by
   induction hreach with
   | zero => rfl
   | @step c c'' steps c' hstep _ ih =>
-      rw [show steps + 1 = 1 + steps from by omega, runCfg_add_internal, runCfg, runCfg,
-        hstep, Option.getD_some, ih]
+      rw [show steps + 1 = 1 + steps from by omega, runCfg_add_internal, runCfg, runCfg]
+      dsimp only
+      rw [hstep, Option.getD_some, ih]
 
 /-- The bounded evaluator's endpoint is reachable in some number of actual
 transitions no greater than its clock. -/
@@ -90,6 +95,7 @@ theorem runCfg_reachesIn_internal (tm : TM n) (c : Cfg n tm.Q) (time : ℕ) :
   | succ time ih =>
       obtain ⟨steps, hsteps, hreach⟩ := ih
       rw [runCfg]
+      dsimp only
       cases hstep : tm.step (tm.runCfg c time) with
       | none =>
           rw [Option.getD_none]

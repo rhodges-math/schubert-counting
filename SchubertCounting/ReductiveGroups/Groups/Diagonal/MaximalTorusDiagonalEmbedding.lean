@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusPointsCriterion
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulDiagonalInter
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusPointsCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalTorusSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulDiagonalInter
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
 
 /-!
 # Maximal Torus Diagonal Embedding
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDiffere
 A maximal torus inside the original affine group absorbs a
 faithful diagonalizable intersection. Pointwise diagonality is upgraded to
 a coordinate-ideal inclusion before maximality is applied. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -41,7 +45,7 @@ theorem MaximalTorus.tangent_of_diagonal_embedding
     (hd : ∃ v : Fin n → K,
       affineGroupMatrixDifferential n ρ d = Matrix.diagonal v) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) I).hom).range := by
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) I).hom).range := by
   let A := TauCeti.FiniteTypeCommHopfAlgCat.of K
     (TauCeti.GeneralLinear.coordinateHopfAlgebra K n)
   let C := TauCeti.FiniteTypeCommHopfAlgCat.of K B
@@ -65,7 +69,7 @@ theorem MaximalTorus.tangent_of_diagonal_embedding
     rw [hv, Matrix.diagonal_apply_ne _ hij]
   have hJt : TauCeti.derivationComp (B := K) ρ d ∈
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient A.obj J).hom).range :=
+        (CommHopfAlgCat.mkQuotient A.obj J).hom).range :=
     (DiagonalTorusSubgroup.diagonalMatrixHopfQuotient_iff_matrix n _).mpr hmatrix
   exact MaximalTorus.of_faithful_diagonalizableIntersection
     A C ρ hρ I J hI hJI

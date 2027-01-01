@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankLabels
-import SchubertCounting.Paper.CountingRankExhaustion
+module
+
+public import SchubertCounting.Paper.CountingRankLabels
+public import SchubertCounting.Paper.CountingRankExhaustion
 
 /-! # Exhaustion by the two concrete Appendix labels -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

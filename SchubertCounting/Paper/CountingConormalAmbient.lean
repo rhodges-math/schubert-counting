@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingConormalAffineProduct
-import SchubertCounting.Paper.CountingConormalCoordinateChange
-import SchubertCounting.Paper.CountingConormalOverProductOpen
-import SchubertCounting.Paper.CountingFlagPivotDimension
+module
+
+public import SchubertCounting.Paper.CountingConormalAffineProduct
+public import SchubertCounting.Paper.CountingConormalCoordinateChange
+public import SchubertCounting.Paper.CountingConormalOverProductOpen
+public import SchubertCounting.Paper.CountingFlagPivotDimension
 
 /-! # The pivot open cover of the flag and endomorphism product -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -118,7 +122,8 @@ def conormalAmbientPivotFactor (w : ι → Equiv.Perm (Fin n)) :
   | none => 𝟙 _
   | some a => (flagPivotLiftIso k).hom ≫ flagPolynomialPivotOver k (w a)
 
-private instance conormalPivotFactor_isOpenImmersion (w : ι → Equiv.Perm (Fin n))
+/-- Each factor of a product pivot chart is an open immersion. -/
+instance conormalPivotFactor_isOpenImmersion (w : ι → Equiv.Perm (Fin n))
     (j : Option ι) :
     IsOpenImmersion (conormalAmbientPivotFactor k w j).left := by
   cases j with

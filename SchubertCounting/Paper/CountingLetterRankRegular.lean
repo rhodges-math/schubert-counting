@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankSecondSpan
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankSecondSpan
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-! # Multiplication matrices over the base field
 
@@ -9,13 +11,17 @@ A skew-field coefficient acts diagonally, and a scalar acts by the usual
 multiplication matrix of the constant field extension.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Matrix Module MulOpposite SkewFields
 
 noncomputable section
 
-private def rightEndMat {E : Type*} [DivisionRing E] {n : ℕ}
+/-- The matrix of a right-linear endomorphism of `Fin n → E`: column `j` is the image of
+the `j`th standard basis vector. -/
+def rightEndMat {E : Type*} [DivisionRing E] {n : ℕ}
     (f : Module.End Eᵐᵒᵖ (Fin n → E)) : Matrix (Fin n) (Fin n) E :=
   fun i j => f (Pi.single j 1) i
 
@@ -29,7 +35,8 @@ private theorem rightEndMat_mulVec {E : Type*} [DivisionRing E] {n : ℕ}
   funext i
   simp [rightEndMat, Matrix.mulVec, dotProduct, map_smul, smul_eq_mul_unop]
 
-private def rightEndMatHom (E : Type*) [DivisionRing E] (n : ℕ) :
+/-- Taking matrices of right-linear endomorphisms, as a ring homomorphism. -/
+def rightEndMatHom (E : Type*) [DivisionRing E] (n : ℕ) :
     Module.End Eᵐᵒᵖ (Fin n → E) →+* Matrix (Fin n) (Fin n) E where
   toFun := rightEndMat
   map_zero' := rfl
@@ -51,7 +58,9 @@ variable {k K : Type} [Field k] [Field K] [Algebra k K] {r d : ℕ}
 local instance extensionRightModule : Module (SkewD k r)ᵐᵒᵖ (SkewD K r) :=
   Module.compHom (SkewD K r) (extendD K r).op
 
-private def extensionCoord (b : Basis (Fin d) k K) :
+/-- The right `𝔻_k`-linear identification of `d`-tuples over `𝔻_k` with `𝔻_K` given by a
+basis of `K` over `k`. -/
+def extensionCoord (b : Basis (Fin d) k K) :
     (Fin d → SkewD k r) ≃ₗ[(SkewD k r)ᵐᵒᵖ] SkewD K r :=
   LinearEquiv.ofBijective
     { toFun := spanD b r
@@ -61,7 +70,9 @@ private def extensionCoord (b : Basis (Fin d) k K) :
         exact (spanD_mul_ext b v (unop c)).symm }
     ⟨spanD_injective b, exists_spanD b⟩
 
-private def extensionLeftMul : SkewD K r →+* Module.End (SkewD k r)ᵐᵒᵖ (SkewD K r) where
+/-- Left multiplication on `𝔻_K` by right `𝔻_k`-linear endomorphisms, as a ring
+homomorphism. -/
+def extensionLeftMul : SkewD K r →+* Module.End (SkewD k r)ᵐᵒᵖ (SkewD K r) where
   toFun x :=
     { toFun := fun y => x * y
       map_add' _ _ := mul_add _ _ _

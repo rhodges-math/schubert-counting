@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCharTwoGraph
-import SchubertCounting.Paper.CountingGaussTransferIdentityTensorTest
-import SchubertCounting.Paper.CountingGaussTransferTensor
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+module
+
+public import SchubertCounting.Paper.CountingCharTwoGraph
+public import SchubertCounting.Paper.CountingGaussTransferIdentityTensorTest
+public import SchubertCounting.Paper.CountingGaussTransferTensor
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 
 /-! # Minima of the scalar graph and its Cramer fractions -/
+
+@[expose] public section
 
 namespace Counting
 

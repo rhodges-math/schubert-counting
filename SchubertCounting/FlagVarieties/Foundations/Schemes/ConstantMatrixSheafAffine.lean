@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafNaturality
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingMatrixFlag
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ConstantMatrixSheafNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafBaseChangeCoordinates
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingMatrixFlag
 
 /-!
 # Affine coordinates of constant-matrix sheaf maps
@@ -9,6 +11,8 @@ import SchubertCounting.FlagVarieties.Foundations.Flags.RingMatrixFlag
 The sheaf isomorphism induced by an invertible constant matrix agrees with the associated-sheaf
 map of its coordinate linear equivalence.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -40,7 +44,7 @@ theorem constantMatrixSheafIso_specMap_hom
         (RingFlag.matrixBaseChange_isUnit L hL).invertible).toLinearMap
           (Pi.single i 1)) j := by
     intro i j
-    simp [Matrix.toLinearEquiv'_apply, Matrix.toLin'_apply,
+    simp [Matrix.toLinearEquiv'_apply,
       Matrix.mulVec, dotProduct, Pi.single_apply, k]
   have hp := coordinateSheafMap_pullback k
     (L.toLinearEquiv' hL.invertible).toLinearMap

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingUniversalTupleComputed
-import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleComputed
+public import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
 
 /-! # A passive generic model at any multiple of the computed size -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

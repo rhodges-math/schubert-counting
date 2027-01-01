@@ -1,13 +1,17 @@
-import SchubertCounting.Paper.CountingLetterRankShift
-import SchubertCounting.Paper.CountingRankEvalRank
-import SchubertCounting.Paper.CountingRankSecondMain
-import SchubertCounting.Paper.CountingRankIncreaseCycle
+module
+
+public import SchubertCounting.Paper.CountingLetterRankShift
+public import SchubertCounting.Paper.CountingRankEvalRank
+public import SchubertCounting.Paper.CountingRankSecondMain
+public import SchubertCounting.Paper.CountingRankIncreaseCycle
 
 /-! # Affine specialization in the last group
 
 After a scalar shift makes the constant-letter matrix invertible, right scaling
 of the tensor factor sets that matrix to the identity while preserving fullness.
 -/
+
+@[expose] public section
 
 namespace Counting
 

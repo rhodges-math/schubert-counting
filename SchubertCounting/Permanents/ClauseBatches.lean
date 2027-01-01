@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.MatrixCNFScan
-import SchubertCounting.Permanents.CountingCookLevinEncoding
+module
+
+public import SchubertCounting.Permanents.MatrixCNFScan
+public import SchubertCounting.Permanents.CountingCookLevinEncoding
 
 /-! # Clause batches with consecutive new variables
 
 The typed conversion processes clauses in order. A wire encoder reads any one clause
 directly and finds its first fresh variable from the sum of earlier batch sizes.
 -/
+
+@[expose] public section
 
 namespace Permanents
 
@@ -40,7 +44,9 @@ theorem clauseBatches_snd (fresh : ℕ → ℕ) (emit : ℕ → Clause → CNF) 
   induction f generalizing n with
   | nil => rfl
   | cons c rest ih =>
-    rw [clauseBatches, ih, List.length_cons, List.range_succ_eq_map, List.flatMap_cons,
+    rw [clauseBatches]
+    dsimp only
+    rw [ih, List.length_cons, List.range_succ_eq_map, List.flatMap_cons,
       List.flatMap_map]
     simp only [clauseBatchWidth, List.take_zero, List.map_nil, List.sum_nil, Nat.add_zero,
       List.getElem?_cons_zero, Option.getD_some]

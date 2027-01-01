@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathProjection
-import SchubertCounting.Paper.CountingCoeffCompressTruncPaths
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathProjection
+public import SchubertCounting.Paper.CountingCoeffCompressTruncPaths
 
 /-!
 # Path maps for restriction followed by quotient
@@ -8,6 +10,8 @@ A source path column lifts to the reachable restriction and projects to the
 reduced source. A target path row restricts to the reachable target and factors
 through the reduced target. These maps transfer linear relations between paths.
 -/
+
+@[expose] public section
 
 namespace Counting
 

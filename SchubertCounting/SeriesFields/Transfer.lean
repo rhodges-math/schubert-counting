@@ -1,7 +1,14 @@
-import SchubertCounting.SeriesFields.ValueIndependence
-import Mathlib.FieldTheory.IsAlgClosed.Classification
-import Mathlib.Analysis.Complex.Cardinality
-import Mathlib.SetTheory.Cardinal.Rat
+module
+
+public import SchubertCounting.SeriesFields.ValueIndependence
+public import Mathlib.FieldTheory.IsAlgClosed.Classification
+public import Mathlib.Analysis.Complex.Cardinality
+public import Mathlib.SetTheory.Cardinal.Rat
+public import Mathlib.Algebra.Algebra.ZMod
+public import Mathlib.Algebra.MonoidAlgebra.Cardinal
+public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import Mathlib.Algebra.Polynomial.Cardinal
+public import Mathlib.RingTheory.Algebraic.Cardinality
 
 /-!
 # Transfer from `𝔽` to `ℂ`
@@ -13,6 +20,8 @@ fixing `k₀` (`IsAlgClosed.equivOfTranscendenceBasis`, constructed over `k₀`)
 algebraic independence of elements with `ℚ`-independent values, this transfers statements about
 general points over `k₀` from `ℂ` to `IterPuiseux b`.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

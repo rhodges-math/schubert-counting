@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionGraph
-import SchubertCounting.Paper.CountingCyclicReadChart
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionGraph
+public import SchubertCounting.Paper.CountingCyclicReadChart
 
 /-! # Recovery of the field of a chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

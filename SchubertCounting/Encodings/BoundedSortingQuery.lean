@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.AdjacentSortingLoop
-import SchubertCounting.Encodings.InversionCount
+module
+
+public import SchubertCounting.Encodings.AdjacentSortingLoop
+public import SchubertCounting.Encodings.InversionCount
 
 /-!
 # Polynomial-time bounded sorting-word metadata
@@ -7,6 +9,8 @@ import SchubertCounting.Encodings.InversionCount
 A capped parsed vector fits one fixed polynomial word width. Its inversion count determines
 the number of iterations used to query the reverse of the least-descent sorting word.
 -/
+
+@[expose] public section
 
 noncomputable section
 

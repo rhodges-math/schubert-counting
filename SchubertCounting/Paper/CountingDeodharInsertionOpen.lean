@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharOpenEquiv
-import Mathlib.AlgebraicGeometry.OpenImmersion
+module
+
+public import SchubertCounting.Paper.CountingDeodharOpenEquiv
+public import Mathlib.AlgebraicGeometry.OpenImmersion
 
 /-! # The characteristic-free insertion-word Deodhar torus as a dense open subscheme -/
+
+@[expose] public section
 
 namespace Counting
 

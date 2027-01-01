@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbFactorLDU
-import SchubertCounting.Paper.CountingPerturbCornerTau
+module
+
+public import SchubertCounting.Paper.CountingPerturbFactorLDU
+public import SchubertCounting.Paper.CountingPerturbCornerTau
 
 /-! # The factorization (4.3) of the perturbed target
 
@@ -15,6 +17,8 @@ For a lower target `g` with strictly Monge values and integral blocks `B` with c
 series (`exists_factor_pertTarget`), and its relative blocks of `τ` and `τ⁻¹` are integral
 (`exists_tau_pert`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

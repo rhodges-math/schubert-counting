@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.RationalTangent
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+module
+
+public import SchubertCounting.GroupActions.Varieties.RationalTangent
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 /-! # Smooth morphisms and tangent rank
 
@@ -7,6 +9,8 @@ Formal smoothness of a smooth morphism's stalk map lifts tangent vectors at rati
 points. A smooth projection followed by a preimmersion therefore has tangent rank equal
 to the tangent dimension of the intermediate scheme.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialFactor
+module
+
+public import SchubertCounting.Paper.CountingDifferentialFactor
 
 /-!
 # A cyclic change of the three flags: the rotated target and the rotated flags
@@ -21,6 +23,8 @@ Everything is stated for representatives over any ring of blocks `Q`, with expli
   `P H c = R(g) (D_g⁻¹ P F)`, and the new third flag `(τ V τ⁻¹)⁻¹ P H = τ G` up to `B⁺`. The third
   row is the same step applied to the second row, with the factorization `rotTarget_factor`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

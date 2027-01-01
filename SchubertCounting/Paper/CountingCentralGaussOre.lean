@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCentralGaussValued
-import SchubertCounting.Paper.CountingCentralMultivarOps
-import SchubertCounting.Paper.CountingCentralMultivarRight
+module
+
+public import SchubertCounting.Paper.CountingCentralGaussValued
+public import SchubertCounting.Paper.CountingCentralMultivarOps
+public import SchubertCounting.Paper.CountingCentralMultivarRight
 
 /-! # The Gauss valuation on the division ring of central fractions -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 
@@ -18,21 +22,25 @@ local notation "P" => Polys D σ
 local notation "F" => Frac D σ
 local notation "G" => Multiplicative ((WithTop Γ)ᵒᵈ)
 
-private abbrev polynomialVal : Valuation P G := (weightedGaussVal v w).toValuation
+/-- The weighted Gauss valuation on polynomials, as a multiplicative valuation. -/
+abbrev polynomialVal : Valuation P G := (weightedGaussVal v w).toValuation
 
-private theorem polynomialVal_ne_zero {p : P} (hp : p ≠ 0) : polynomialVal v w p ≠ 0 := by
+/-- A nonzero polynomial has nonzero weighted Gauss value. -/
+theorem polynomialVal_ne_zero {p : P} (hp : p ≠ 0) : polynomialVal v w p ≠ 0 := by
   obtain ⟨d, hd, hval⟩ := exists_weightedGauss_eq v w hp
   change weightedGauss v w p ≠ ⊤
   rw [hval]
   exact fun h => Finsupp.mem_support_iff.mp hd ((weightedTerm_eq_top v w).mp h)
 
-private def denominatorValue : P⁰ →* Gˣ where
+/-- The weighted Gauss values of nonzero polynomials, as units of the value group. -/
+def denominatorValue : P⁰ →* Gˣ where
   toFun s :=
     Units.mk0 (polynomialVal v w s) (polynomialVal_ne_zero v w (nonZeroDivisors.coe_ne_zero s))
   map_one' := Units.ext (by simp)
   map_mul' a b := Units.ext (by simp)
 
-private def fractionMulValue : F →* G :=
+/-- The weighted Gauss valuation extended multiplicatively to the central fractions. -/
+def fractionMulValue : F →* G :=
   OreLocalization.universalMulHom (polynomialVal v w).toMonoidHom (denominatorValue v w)
     fun _ => rfl
 
@@ -40,7 +48,8 @@ private def fractionMulValue : F →* G :=
     fractionMulValue v w (ofPoly p) = polynomialVal v w p :=
   OreLocalization.universalMulHom_commutes _ _ _
 
-private theorem fractionMulValue_add (x y : F) :
+/-- The extended weighted Gauss value of a sum is at most the larger of the two values. -/
+theorem fractionMulValue_add (x y : F) :
     fractionMulValue v w (x + y) ≤ max (fractionMulValue v w x) (fractionMulValue v w y) := by
   obtain ⟨p, q, hq, hx⟩ := exists_clear_left x
   obtain ⟨r, s, hs, hy⟩ := exists_clear_left y

@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwapLength
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
-import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
-import Mathlib.Data.Fin.Rev
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentSwapLength
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # Adjacent sorting words and their lengths
@@ -9,6 +11,8 @@ import Mathlib.Data.Fin.Rev
 Successive adjacent swaps define the action of a word on a permutation. Descending words remove
 one inversion per step, and a reduced sorting word reaches the identity.
 -/
+
+@[expose] public section
 
 namespace Schubert
 
@@ -140,7 +144,7 @@ theorem exists_reducedWord_to_refl (w : FinPermutation n) :
         word.length = w.length := by
   generalize hm : w.length = m
   induction m using Nat.strong_induction_on generalizing w with
-  | h m ih =>
+  | ind m ih =>
       by_cases hw : w = Equiv.refl (Fin n)
       · subst w
         refine ⟨[], rfl, ?_⟩

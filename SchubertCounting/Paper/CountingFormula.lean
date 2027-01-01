@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaFiber
-import SchubertCounting.Paper.CountingFormulaBruhat
+module
+
+public import SchubertCounting.Paper.CountingFormulaFiber
+public import SchubertCounting.Paper.CountingFormulaBruhat
 
 /-!
 # Theorem 1.5: the positive formula for Schubert coefficients
@@ -18,6 +20,8 @@ independence of the parameter values at every solution through `ParamIndependenc
 * `card_chartSolution_eq_formulaSum`: the chart solutions are `∑ |det 𝓔|` in number.
 * `schubert_count_formula`: **Theorem 1.5**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

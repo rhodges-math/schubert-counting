@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
-import SchubertCounting.Permutations.Statistics.ExchangeLength
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.ColumnPieri
+public import SchubertCounting.Permutations.Statistics.ExchangeLength
 
 /-! # Root weights on two upward transpositions
 
@@ -7,6 +9,8 @@ The cut indicator and the signed endpoint root give the coefficient of
 `D_cut² - sum Xi²` along a two-step strong Bruhat path. Covers are characterized
 by a finite gap-free ascent, using the one-based finitary exchange criterion.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

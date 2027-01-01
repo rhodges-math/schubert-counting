@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
-import SchubertCounting.Paper.CountingFixedJoinProductXOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
+public import SchubertCounting.Paper.CountingFixedJoinProductXOrder
 
 /-!
 # The middle matrix `A_α(S_X, Y)` of Lemma 8.29 after splitting
@@ -18,6 +20,8 @@ every inverse block of the ordinary evaluation `A_α(S_X, Y)` are read from `M(S
 * `middleSquare_profile`: every inverse block of `A_α(S_X, Y)` has the order and invertible
   initial matrix of the corresponding block of `M(X)` (Lemma 8.29 (i)).
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

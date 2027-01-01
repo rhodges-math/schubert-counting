@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.EligibleCounts
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+public import SchubertCounting.Permanents.EligibleCounts
+public import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! # Eligible counts inside the consecutive vertex blocks
 
 Each vertex contributes its excess only at the deadline ending its block. Every site of that
 block therefore sees the same suffix excess.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialOrder
-import SchubertCounting.Paper.CountingShears
-import SchubertCounting.SchubertIntersections.CellCoordinates
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialOrder
+public import SchubertCounting.Paper.CountingShears
+public import SchubertCounting.SchubertIntersections.CellCoordinates
 
 /-! # Recovering affine partial Schubert coordinates from retained quotients -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -57,7 +61,7 @@ theorem partial_cell_coordinate_from_quotient (d : Fin s → Fin (n + 1))
     change z ∈ ((matrixFlag (cellMatrix w x) (cellMatrix_isUnit_det w x)).step (d k)).toSubmodule
     rw [matrixFlag_step]
     refine ⟨(Pi.basisFun A (Fin n)) j, Submodule.subset_span ⟨j, hk, rfl⟩, ?_⟩
-    rw [Pi.basisFun_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one]
+    rw [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
     rfl
   have hs : z - δ ∈ tailSpan w (d k).val := by
     rw [mem_tailSpan_iff]

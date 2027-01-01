@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
 
 /-! # Transposition-labelled divisor matrices
 
@@ -6,6 +8,8 @@ An ordered crossing transposition is determined by its two endpoint
 permutations. Reindexing the finite Monk matrix by its transpositions gives
 the edge-labelled formula, including the empty and full initial sums.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

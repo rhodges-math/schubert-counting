@@ -1,11 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.StepMapFibres
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.GroupActions.Varieties.ProductImages
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.StepMapFibres
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.GroupActions.Varieties.ProductImages
+
 /-! # Images of the three Deodhar parameter steps
 
 The zero section, punctured reciprocal factor, and full additive factor cut out the successor
 component after imposing the preceding component condition.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry
@@ -61,13 +66,9 @@ private theorem preiso_range {K : Type u} [Field K] {A B F : Variety K}
     obtain ⟨a, rfl⟩ := (pointsHomeomorph e).surjective b
     exact ⟨a, mapPoints_comp e.hom f a⟩
 
-private theorem preimage_raw {α β : Type*} {A : Set α} (f : α → β) (S : Set β)
-    (h : A = f ⁻¹' S) : A = (fun x => S (f x)) := h
-
 private theorem finish_range {α : Type*} {A B C D T : Set α}
-    (hAB : A = B ∩ T) (hBC : B = C)
-    (hCD : (fun x => C x ∧ T x) = D) : A = D :=
-  hAB.trans ((congrArg (fun B : Set α => fun x => B x ∧ T x) hBC).trans hCD)
+    (hAB : A = B ∩ T) (hBC : B = C) (hCD : C ∩ T = D) : A = D := by
+  rw [hAB, hBC, hCD]
 
 private theorem preiso_surjective {K : Type u} [Field K] {A F : Variety K}
     {R : Over (Spec (CommRingCat.of K))} (e : A.toOver ≅ R) (r : F.toOver ≅ R) :
@@ -75,7 +76,7 @@ private theorem preiso_surjective {K : Type u} [Field K] {A F : Variety K}
   (pointsHomeomorph (e ≪≫ r.symm)).surjective
 
 private theorem surjective_filter {α β : Type*} (f : α → β) (Q : β → Prop)
-    (hf : Function.Surjective f) (hq : ∀ x, Q x) : Set.range f = Q :=
+    (hf : Function.Surjective f) (hq : ∀ x, Q x) : Set.range f = {x | Q x} :=
   Set.ext (fun x => iff_of_true (hf x) (hq x))
 
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
@@ -110,8 +111,13 @@ private theorem word_successor_mem
 
 private theorem successor_range
     (hred : (weylCoxeterSystem G.rootBase).IsReduced word) (n : ℕ) :
-    type_of% (Set.ext (fun y : (wordCell G word (n + 1)).points =>
-      (word_successor_mem G expression hred n y).symm)) :=
+    (mapPoints (wordCellStep G word hred n)) ⁻¹'
+        Set.range (mapPoints (deodharPrefixInclusion G expression hred n)) ∩
+      {y | mapPoints (X := wordCell G word (n + 1)) (Y := flagVariety G)
+        (schubertCellInclusion G (simpleWeylWord G.rootBase (word.take (n + 1)))) y ∈
+          Set.range (mapPoints (oppositeSchubertCellInclusion G
+            (expression.prefixProd (weylCoxeterSystem G.rootBase) (n + 1))))} =
+      Set.range (mapPoints (deodharPrefixInclusion G expression hred (n + 1))) :=
   Set.ext (fun y : (wordCell G word (n + 1)).points =>
     (word_successor_mem G expression hred n y).symm)
 
@@ -136,13 +142,14 @@ private theorem positive_filter
     (hn : n ∈ positiveSteps (weylCoxeterSystem G.rootBase) expression) (F : Variety K)
     (r : F.toOver ≅ (deodharParameters G (expression.take n.val)).toOver ⊗
       (additiveVariety K).toOver) :
-    type_of% (Set.ext (fun x : F.points =>
-      (Set.ext_iff.mp ((preiso_range (deodharPositiveStepIso G expression n hn)
-        (lift (𝟙 (deodharParameters G (expression.take n.val)).toOver)
-          (toUnit (deodharParameters G (expression.take n.val)).toOver ≫
-            (additiveVariety K).pointsEquivOverHom (additivePointsEquiv K 0)) ≫ r.inv)).trans
-        (zeroSection_points_range (deodharParameters G (expression.take n.val)) F r)) x).trans
-          (positiveStep_fibre G expression n m hm hd hn F r x).symm)) :=
+    Set.range (mapPoints ((deodharPositiveStepIso G expression n hn).hom ≫
+      lift (𝟙 (deodharParameters G (expression.take n.val)).toOver)
+        (toUnit (deodharParameters G (expression.take n.val)).toOver ≫
+          (additiveVariety K).pointsEquivOverHom (additivePointsEquiv K 0)) ≫ r.inv)) =
+      {x | mapPoints (r.hom ≫ m ≫
+        schubertCellInclusion G (simpleWeylWord G.rootBase (word.take (n.val + 1)))) x ∈
+          Set.range (mapPoints (oppositeSchubertCellInclusion G
+            (expression.prefixProd (weylCoxeterSystem G.rootBase) (n.val + 1))))} :=
     Set.ext (fun x : F.points =>
       (Set.ext_iff.mp ((preiso_range (deodharPositiveStepIso G expression n hn)
         (lift (𝟙 (deodharParameters G (expression.take n.val)).toOver)
@@ -193,9 +200,13 @@ theorem positiveRange
       (mapPoints (X := wordCell G word (n.val + 1))
         (Y := wordCell G word n.val) (wordCellStep G word hred n.val)) ⁻¹'
         Set.range (mapPoints (deodharPrefixInclusion G expression hred n.val))) :
-    type_of% (finish_range (positive_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
-      (successor_range G expression hred n.val)) :=
-  finish_range (positive_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
+    Set.range (mapPoints (((deodharPositiveStepIso G expression n hn).hom ≫
+      lift (𝟙 (deodharParameters G (expression.take n.val)).toOver)
+        (toUnit (deodharParameters G (expression.take n.val)).toOver ≫
+          (additiveVariety K).pointsEquivOverHom (additivePointsEquiv K 0)) ≫ r.inv) ≫
+        r.hom ≫ m)) =
+      Set.range (mapPoints (deodharPrefixInclusion G expression hred (n.val + 1))) :=
+  finish_range (positive_image G expression n m hm hd hn F r) hfull
     (successor_range G expression hred n.val)
 
 include hm in
@@ -220,12 +231,14 @@ private theorem equal_filter
     (hn : n ∈ equalSteps (weylCoxeterSystem G.rootBase) expression) (F : Variety K)
     (r : F.toOver ≅ (deodharParameters G (expression.take n.val)).toOver ⊗
       (additiveVariety K).toOver) :
-    type_of% (Set.ext (fun x : F.points =>
-      (Set.ext_iff.mp (reciprocalFactor_points_range
-        (deodharParameters G (expression.take n.val)) F
-        (deodharParameters G (expression.take (n.val + 1))) r
-        (deodharEqualStepIso G expression n hn)) x).trans
-          (equalStep_fibre G expression n m hm hd hn F r x).symm)) :=
+    Set.range (mapPoints ((deodharEqualStepIso G expression n hn).hom ≫
+      (𝟙 (deodharParameters G (expression.take n.val)).toOver ⊗ₘ
+        ((puncturedAdditiveInvIso K).hom ≫
+          (additiveVariety K).openInclusion (additiveNonzero K))) ≫ r.inv)) =
+      {x | mapPoints (r.hom ≫ m ≫
+        schubertCellInclusion G (simpleWeylWord G.rootBase (word.take (n.val + 1)))) x ∈
+          Set.range (mapPoints (oppositeSchubertCellInclusion G
+            (expression.prefixProd (weylCoxeterSystem G.rootBase) (n.val + 1))))} :=
   Set.ext (fun x : F.points =>
     (Set.ext_iff.mp (reciprocalFactor_points_range
       (deodharParameters G (expression.take n.val)) F
@@ -269,9 +282,10 @@ theorem negativeRange
       (mapPoints (X := wordCell G word (n.val + 1))
         (Y := wordCell G word n.val) (wordCellStep G word hred n.val)) ⁻¹'
         Set.range (mapPoints (deodharPrefixInclusion G expression hred n.val))) :
-    type_of% (finish_range (negative_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
-      (successor_range G expression hred n.val)) :=
-  finish_range (negative_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
+    Set.range (mapPoints (((deodharNegativeStepIso G expression n hn).hom ≫ r.inv) ≫
+        r.hom ≫ m)) =
+      Set.range (mapPoints (deodharPrefixInclusion G expression hred (n.val + 1))) :=
+  finish_range (negative_image G expression n m hm hd hn F r) hfull
       (successor_range G expression hred n.val)
 
 include hm in
@@ -316,9 +330,13 @@ theorem equalRange
       (mapPoints (X := wordCell G word (n.val + 1))
         (Y := wordCell G word n.val) (wordCellStep G word hred n.val)) ⁻¹'
         Set.range (mapPoints (deodharPrefixInclusion G expression hred n.val))) :
-    type_of% (finish_range (equal_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
-      (successor_range G expression hred n.val)) :=
-  finish_range (equal_image G expression n m hm hd hn F r) (preimage_raw _ _ hfull)
+    Set.range (mapPoints (((deodharEqualStepIso G expression n hn).hom ≫
+      (𝟙 (deodharParameters G (expression.take n.val)).toOver ⊗ₘ
+        ((puncturedAdditiveInvIso K).hom ≫
+          (additiveVariety K).openInclusion (additiveNonzero K))) ≫ r.inv) ≫
+        r.hom ≫ m)) =
+      Set.range (mapPoints (deodharPrefixInclusion G expression hred (n.val + 1))) :=
+  finish_range (equal_image G expression n m hm hd hn F r) hfull
       (successor_range G expression hred n.val)
 
 end

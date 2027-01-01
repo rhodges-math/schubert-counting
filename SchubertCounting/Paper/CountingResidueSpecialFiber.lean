@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLocalFree
+module
+
+public import SchubertCounting.Paper.CountingResidueLocalFree
 
 /-! # Localizing the special fiber -/
+
+@[expose] public section
 
 namespace Counting
 

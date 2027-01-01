@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinComputedModel
-import SchubertCounting.Paper.CountingFixedJoinComputedPair
-import SchubertCounting.Paper.CountingFixedJoinScalarDetOrder
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderModelSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinComputedModel
+public import SchubertCounting.Paper.CountingFixedJoinComputedPair
+public import SchubertCounting.Paper.CountingFixedJoinScalarDetOrder
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderModelSpec
 
 /-! # The computed finite-field batch of scalar inverse orders -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -13,7 +17,8 @@ noncomputable section
 
 attribute [local irreducible] cycS
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance scalarComputedCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 
@@ -72,7 +77,8 @@ def productScalarIntrinsicOrder {E : Type} [Field E] {g r s : ℕ}
   detOrder (twoGroupCostedPencil (productOrderBorder C u v) a) -
     detOrder (twoGroupCostedPencil C a)
 
-private abbrev batchOrdinalCost {t : ℕ} (cost : ℕ → ℤ) (i : Fin t) : ℤ := cost i.val
+/-- The cost of an index in `Fin t`, read from a cost function on the natural numbers. -/
+abbrev batchOrdinalCost {t : ℕ} (cost : ℕ → ℤ) (i : Fin t) : ℤ := cost i.val
 
 /-- A failed batch is precisely a singular square. For a full square, the batch
 returns every order with its finite signed values fitting the advertised width. -/

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserveNormalize
+module
+
+public import SchubertCounting.Paper.CountingPreserveNormalize
 
 /-! # Preservation of determinant orders at the generic tuple, a tuple and its constant joins
 
@@ -11,6 +13,8 @@ over `K`. Hence `orddet N(𝖦) = orddet N(T) = orddet N(T(B)) = 0`, and
 The evaluations at tuples over `K` are expressed as `letterTensorLaur` with the identity
 coefficient map (`tensMat_eq_laur`), so the basis change formula applies uniformly.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

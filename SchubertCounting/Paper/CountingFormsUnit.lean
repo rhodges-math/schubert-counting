@@ -1,5 +1,7 @@
-import Mathlib.Algebra.Module.BigOperators
-import SchubertCounting.Paper.CountingFormsUnitri
+module
+
+public import Mathlib.Algebra.Module.BigOperators
+public import SchubertCounting.Paper.CountingFormsUnitri
 
 /-!
 # Integrality of `𝒦` and its inverse
@@ -13,6 +15,8 @@ elements and for the reduction this shows that `𝒦` and its inverse are integr
 the form of the reduced rows. Finally `𝒦` and its inverse preserve the lists of scalar matrices
 (`kForm_isScalarList`, `exists_isScalarList_kForm`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

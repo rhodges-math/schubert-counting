@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ProjectiveChartsScheme
-import SchubertCounting.GroupActions.Varieties.ProjectiveChartsInverse
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.GroupActions.Varieties.ProjectiveChartsScheme
+public import SchubertCounting.GroupActions.Varieties.ProjectiveChartsInverse
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Batteries.Linter
 
 /-! # Rational points from homogeneous vectors
 
@@ -9,6 +11,8 @@ Homogeneous polynomial evaluation associates a rational point of projective spac
 nonzero vector. Its homogeneous vanishing ideal, invariance under nonzero scalar
 multiplication, and affine chart coordinates describe this construction over every field.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GroupActions
@@ -66,12 +70,14 @@ private theorem rational_point_ext (X : GroupActions.Variety K)
         (Scheme.descResidueField_stalkClosedPointTo_fromSpecResidueField K X.scheme q.val)).trans
           q.property
 
-private def globalEval (v : ι → K) :
+/-- Evaluation of polynomials at `v`, with values in the global sections of `Spec K`. -/
+def globalEval (v : ι → K) :
     MvPolynomial ι K →+* Γ(Spec (CommRingCat.of K), ⊤) :=
   (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom.comp (eval v)
 
 omit [Finite ι] in
-private theorem eval_irrelevant (v : ι → K) (hv : v ≠ 0) :
+/-- Evaluation at a nonzero vector sends the irrelevant ideal to the unit ideal. -/
+theorem eval_irrelevant (v : ι → K) (hv : v ≠ 0) :
     (HomogeneousIdeal.irrelevant (homogeneousSubmodule ι K)).toIdeal.map (globalEval v) =
       ⊤ := by
   obtain ⟨j, hj⟩ : ∃ j, v j ≠ 0 := Function.ne_iff.mp hv
@@ -83,12 +89,14 @@ private theorem eval_irrelevant (v : ι → K) (hv : v ≠ 0) :
   rw [eval_X]
   exact (isUnit_iff_ne_zero.mpr hj).map (Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom
 
-private def vectorMorphism (v : ι → K) (hv : v ≠ 0) :
+/-- The `K`-point of projective space with homogeneous coordinates given by a nonzero vector `v`. -/
+def vectorMorphism (v : ι → K) (hv : v ≠ 0) :
     Spec (CommRingCat.of K) ⟶ GroupActions.projectiveScheme K ι :=
   Proj.fromOfGlobalSections (homogeneousSubmodule ι K) (globalEval v) (eval_irrelevant v hv)
 
 omit [Finite ι] in
-private theorem vectorMorphism_base (v : ι → K) (hv : v ≠ 0) :
+/-- The point given by a nonzero vector is a section of the structure morphism to `Spec K`. -/
+theorem vectorMorphism_base (v : ι → K) (hv : v ≠ 0) :
     vectorMorphism v hv ≫ GroupActions.projectiveToSpec K ι = 𝟙 _ := by
   rw [GroupActions.projectiveToSpec, ← Category.assoc]
   change (Proj.fromOfGlobalSections (homogeneousSubmodule ι K) (globalEval v)

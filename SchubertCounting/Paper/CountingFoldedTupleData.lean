@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedSquareModel
-import SchubertCounting.Paper.CountingFoldedTableEmbeddings
+module
+
+public import SchubertCounting.Paper.CountingFoldedSquareModel
+public import SchubertCounting.Paper.CountingFoldedTableEmbeddings
 
 /-! # Concrete field and basis witnesses for the coded fixed tuple -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

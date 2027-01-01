@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartRunEq
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartRunEq
 
 /-!
 # The shears of the two charts, computed
@@ -12,6 +14,8 @@ before it at `i + 1` and `i`). On the input of a triple:
   (`Counting.PrimeChart.chartSteps_get_of`).
 All are polynomial-time numbers.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

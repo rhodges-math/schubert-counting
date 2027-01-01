@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellAbstract
-import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellDefs
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootClosedSubsetGroup
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellAbstract
+public import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellDefs
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootClosedSubsetGroup
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
 
 /-! # Positive root subgroup points in a Borel subgroup -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -56,7 +60,7 @@ theorem IsRootSl2Pair.conj_partner
       affineGroupCharacterWeightSpace π α⁻¹) ≠ 0 := by
     intro hz
     exact hp.partner_tangent_ne_zero (congrArg Subtype.val hz)
-  obtain ⟨μ, hμ⟩ := (finrank_eq_one_iff_of_nonzero' _ h0).mp hfin ⟨_, hmem⟩
+  obtain ⟨μ, hμ⟩ := (finrank_eq_one_iff_of_ne_zero' _ h0).mp hfin ⟨_, hmem⟩
   have hμx : affineGroupAdjointRepresentation (rootReflectionPoint x y)
       (gaAffineGroupTangent x) = μ • gaAffineGroupTangent y := (congrArg Subtype.val hμ).symm
   exact ⟨μ * c, GaAffineGroupPoints.conjugate_of_tangent_eq x y _ μ hμx c⟩
@@ -111,10 +115,10 @@ theorem BorelRootSubsetPoints.singleton_eq_gaParameterPoint
       affineGroupCharacterWeightSpace π kα.val) ≠ 0 := by
     intro hz
     exact hp.tangent_ne_zero (congrArg Subtype.val hz)
-  obtain ⟨μ, hμ⟩ := (finrank_eq_one_iff_of_nonzero' _ h0).mp hfin ⟨_, hxc kα⟩
+  obtain ⟨μ, hμ⟩ := (finrank_eq_one_iff_of_ne_zero' _ h0).mp hfin ⟨_, hxc kα⟩
   have hμx : affineGroupAdjointRepresentation (1 : WithConv (B →ₐ[K] K))
       (gaAffineGroupTangent (xc kα)) = μ • gaAffineGroupTangent x := by
-    rw [map_one, Module.End.one_apply]
+    rw [map_one, one_apply_eq_self]
     exact (congrArg Subtype.val hμ).symm
   have hconj := GaAffineGroupPoints.conjugate_of_tangent_eq (xc kα) x 1 μ hμx (a ⟨kα, hkα⟩)
   rw [one_mul, inv_one, mul_one] at hconj

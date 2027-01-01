@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerPencil
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencil
+public import Mathlib.Tactic.Group
 
 /-! # Polynomial clearing of the common-frame pencil
 
@@ -7,6 +9,8 @@ The two cell frames differ from the common frame by upper factors. Multiplying
 by their two initial diagonal products clears the inverse frame characters and
 gives a polynomial expression in the two cell frames and upper factors.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

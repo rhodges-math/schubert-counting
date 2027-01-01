@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonCancel
+module
+
+public import SchubertCounting.Paper.CountingFPCanonCancel
 
 /-!
 # Matrix entry arithmetic on field codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPCanonCancel
 A matrix product entry is a field dot product over a unary bounded range. Using the same
 entry computation for each factor gives the products in the simultaneous return recursion.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

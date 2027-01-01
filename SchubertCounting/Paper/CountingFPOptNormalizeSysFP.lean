@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPOptNormalizeSys
-import SchubertCounting.Paper.CountingFPOptColumnFP
-import SchubertCounting.Paper.CountingFPOptEchelonNormFP
+module
+
+public import SchubertCounting.Paper.CountingFPOptNormalizeSys
+public import SchubertCounting.Paper.CountingFPOptColumnFP
+public import SchubertCounting.Paper.CountingFPOptEchelonNormFP
 
 /-!
 # Normalizing arbitrary rectangular system codes in polynomial time
@@ -9,6 +11,8 @@ The output rank gives the number of columns to retain. Prefix rank tests find th
 independent columns and the first independent rows of that basis. The augmented system
 then returns the reduced column basis.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

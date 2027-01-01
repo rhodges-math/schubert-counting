@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLinearizeRun
-import SchubertCounting.Paper.CountingIncidenceShears
+module
+
+public import SchubertCounting.Paper.CountingLinearizeRun
+public import SchubertCounting.Paper.CountingIncidenceShears
 
 /-! # The updates of `Lin(Σ)` compute `L_F⁻¹ g L_G`
 
@@ -12,6 +14,8 @@ updates the array holds the lower triangular entries of `S = L_F⁻¹ g L_G`.
 * `ringInverse_facProd`: `L_F⁻¹ = ∏ (Id - xᵢ E_{aᵢbᵢ})`, in decreasing order of `i`.
 * `foldl_upds`: all updates.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralLength
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralSigns
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralLength
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.DihedralSigns
 
 /-!
 # The rank-two common-descent reduction
@@ -10,6 +12,8 @@ negative. Each appended simple reflection therefore lowers inversion
 count by one. Applying the proved braid-word length gives the common-descent
 diamond required for the presentation word-property argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSelectedEquations
-import SchubertCounting.Paper.CountingFixedJoinWitnessBounds
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSelectedEquations
+public import SchubertCounting.Paper.CountingFixedJoinWitnessBounds
 
 /-! # Specializing each left block of the first-list integral witness -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

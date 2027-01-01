@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorPackingOrder
-import SchubertCounting.Ellipsoid.WordSem
+module
+
+public import SchubertCounting.Paper.CountingVectorPackingOrder
+public import SchubertCounting.Ellipsoid.WordSem
 
 /-!
 # The final comparisons of Theorem 6.16
@@ -7,6 +9,8 @@ import SchubertCounting.Ellipsoid.WordSem
 The condition `min_a {ν_min(C_{p,a}) + ω_a} = ω_p` is checked one anchor at a time, and each
 comparison of decoded valuations is a comparison of packed integers.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

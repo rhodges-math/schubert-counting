@@ -1,8 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootFamilyIndep
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSupportDrop
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootSpan
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootFamilyIndep
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSupportDrop
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootSpan
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
 
 /-!
 # Levi Borel Unipotent
@@ -14,6 +16,8 @@ center of the standard Levi subgroup `L_I`, and `L_I = C_G(Z_I)`. We use this
 as the definition of `L_I` on K-points. The points of the original Ga-only
 Borel subgroup `U` centralizing `Z_I` are exactly `U_{Φ_I^+}`. -/
 
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups
 
@@ -24,12 +28,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 section Defs
 
@@ -53,7 +51,7 @@ the Borel base. -/
 def leviCenterPoints
     (Isimple : Set (borelRootBase I J hJI hI hJ π hπ hker hB).support) :
     Set (WithConv (B →ₐ[K] K)) :=
-  {g | ∃ t : WithConv (MonoidAlgebra K M →ₐ[K] K), g = AlgHom.mapDomain π t ∧
+  {g | ∃ t : WithConv (MonoidAlgebra K M →ₐ[K] K), g = BialgHom.mapDomain π t ∧
     ∀ j ∈ Isimple, t.ofConv (MonoidAlgebra.single
       (rootCharacter I hI π hπ hker hB j.val) 1) = 1}
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPreserveSetup
-import SchubertCounting.Paper.CountingFixedJoinAssembly
-import SchubertCounting.Paper.CountingFixedJoinConstant
-import SchubertCounting.Paper.CountingRankOrdTrunc
+module
+
+public import SchubertCounting.Paper.CountingPreserveSetup
+public import SchubertCounting.Paper.CountingFixedJoinAssembly
+public import SchubertCounting.Paper.CountingFixedJoinConstant
+public import SchubertCounting.Paper.CountingRankOrdTrunc
 
 /-! # The setting of §8.1: bits, congruences, the block row `R` and block column `C`
 
@@ -20,6 +22,8 @@ The objects of §8.1 in the setting of §7.3 (`Counting.Preserve`): a pencil
 * `OutputOrders T H a`: the conclusion of Proposition 7.48 for all pencils of size
   `a`; `BitBound m H a`: the conclusion of Lemma 8.3.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

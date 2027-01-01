@@ -1,6 +1,9 @@
-import SchubertCounting.SkewFields.NCSeries
-import Mathlib.GroupTheory.FreeGroup.Reduce
-import Mathlib.Algebra.Group.Units.Basic
+module
+
+public import SchubertCounting.SkewFields.NCSeries
+public import Mathlib.GroupTheory.FreeGroup.Reduce
+public import Mathlib.Algebra.Group.Units.Basic
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
 /-! # The Magnus expansion of the free group
 
@@ -14,6 +17,8 @@ nonidentity element as `U_{i_1}^{e_1} ⋯ U_{i_r}^{e_r}` with consecutive indice
 `e_j ≠ 0` (`SkewFields.exists_runs`). A monomial with `r` runs must take one run from each factor,
 so the coefficient at `ξ_{i_1} ⋯ ξ_{i_r}` is `∏ e_j ≠ 0` (`SkewFields.NCSeries.coeff_prod_runs`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

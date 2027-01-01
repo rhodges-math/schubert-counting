@@ -1,8 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateRelativeMorphism
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineUniversalRecovery
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalFamily
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateRelativeMorphism
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineUniversalRecovery
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalFamily
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyComparison
 
 /-!
 # Affine universal classification of quotient-sheaf flags
@@ -12,6 +14,8 @@ simultaneous principal presentations. Their derived classifying map recovers
 each original quotient and all adjacent arrows. No chosen basis, chart
 compatibility, or existence of a classifying map is an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

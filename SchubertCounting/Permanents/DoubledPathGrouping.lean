@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.DoubledOrientationCounts
+module
+
+public import SchubertCounting.Permanents.DoubledOrientationCounts
 
 /-! # Grouping orientations by the common count on each doubled path
 
 A direction with constant forward count along each path consists of that count, one independent
 labelled pair per segment, and its exterior directions. The grouping retains all edge labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -67,7 +71,9 @@ private theorem expand_group (segments : ℕ) (hsegments : 0 < segments)
   · cases parallel <;> rfl
   · rfl
 
-private theorem dataDirections_injective (segments : ℕ) (hsegments : 0 < segments) :
+/-- For a positive number of segments, grouped path data are determined by their expanded edge
+directions. -/
+theorem dataDirections_injective (segments : ℕ) (hsegments : 0 < segments) :
     Function.Injective (doubledPathDataDirections (P := P) (O := O) (segments := segments)) := by
   rintro ⟨leftCounts, leftPatterns, leftOutside⟩ ⟨rightCounts, rightPatterns, rightOutside⟩ h
   have hcounts : leftCounts = rightCounts := by

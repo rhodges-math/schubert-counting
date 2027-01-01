@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanRealLabels
-import SchubertCounting.Paper.CountingSpanScaledPolynomial
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabels
+public import SchubertCounting.Paper.CountingSpanScaledPolynomial
 
 /-! # Scaled forms of the denominator and Cramer numerators -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankDigitExpr
+module
+
+public import SchubertCounting.Paper.CountingRankDigitExpr
 
 /-!
 # Orders of generic determinants at two costs (for the weight-change bounds)
@@ -15,6 +17,8 @@ the distance `nℓ` (`abs_order_shift_le`). Dividing by `Δ^{nℓ}`: if the dete
 square at costs `a` and `a'`, multiplied by `ℓ`, is the order of the generic determinant
 (evaluation at generic matrices), the two orders satisfy `|d' - m d| ≤ n` (`abs_detOrder_sub_le`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

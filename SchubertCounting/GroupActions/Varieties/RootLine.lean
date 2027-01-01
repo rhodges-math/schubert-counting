@@ -1,13 +1,17 @@
-import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
-import SchubertCounting.GroupActions.Varieties.AdditiveVariety
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
+public import SchubertCounting.GroupActions.Varieties.AdditiveVariety
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 /-! # Additive parameters on root lines
 
 A nonzero additive map whose tangent lies in a closed singleton root subgroup identifies
 that subgroup with the additive line. The isomorphism preserves its specified parameter.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups
 namespace GroupActions
@@ -20,7 +24,9 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (ht : ∀ b ∈ G.rootSubsetIdeal {r} hR, gaAffineGroupTangent φ b = 0)
   (hφ : gaAffineGroupTangent φ ≠ 0)
 
-private theorem polynomialEndo_injective {F : Type*} [Field F]
+/-- A surjective algebra endomorphism of a polynomial ring in one variable over a field is
+injective. -/
+theorem polynomialEndo_injective {F : Type*} [Field F]
     (f : Polynomial F →ₐ[F] Polynomial F) (hf : Function.Surjective f) :
     Function.Injective f := by
   have he (p : Polynomial F) : f p = p.comp (f Polynomial.X) := by
@@ -40,21 +46,28 @@ private theorem polynomialEndo_injective {F : Type*} [Field F]
   · apply (hdeg ?_).elim
     rw [hz.2, Polynomial.natDegree_C]
 
-@[instance_reducible] private def rootLineUnique :
+/-- The positive roots in the singleton `{r}` form a one-element type, with element `r`. -/
+@[instance_reducible] def rootLineUnique :
     Unique {s : G.rootIndex // G.rootBase.IsPos s ∧ s ∈ ({r} : Set _)} where
   default := ⟨r, hr, Set.mem_singleton r⟩
   uniq s := Subtype.ext (Set.mem_singleton_iff.mp s.property.2)
 
-private def rootLinePolynomial : G.rootSubsetAlgebra {r} hR ≃ₐ[K] Polynomial K := by
+/-- The coordinate algebra of the root subgroup of a single positive root is a polynomial ring in
+one variable. -/
+def rootLinePolynomial : G.rootSubsetAlgebra {r} hR ≃ₐ[K] Polynomial K := by
   letI := rootLineUnique G r hr
   exact (G.rootSubsetCoordinateEquiv {r} hR).trans (MvPolynomial.uniqueAlgEquiv K _)
 
-private def rootLinePullback : G.rootSubsetAlgebra {r} hR →ₐ[K] SymmetricAlgebra K K :=
+/-- The comorphism of `φ` on the coordinate algebra of the root subgroup of `r`, which exists
+because the tangent of `φ` vanishes on the ideal of that subgroup. -/
+def rootLinePullback : G.rootSubsetAlgebra {r} hR →ₐ[K] SymmetricAlgebra K K :=
   Ideal.Quotient.liftₐ (G.rootSubsetIdeal {r} hR).toIdeal φ.toAlgHom
     ((gaMorphism_kills_hopfIdeal_iff φ _).mpr ht)
 
 include hφ in
-private theorem rootLinePullback_surjective :
+/-- If the tangent of `φ` is nonzero, the comorphism from the coordinate algebra of the root
+subgroup of `r` to that of the additive line is surjective. -/
+theorem rootLinePullback_surjective :
     Function.Surjective (rootLinePullback G r hR φ ht) := by
   intro b
   obtain ⟨a, ha⟩ := gaMorphism_surjective_of_tangent_ne_zero φ hφ b

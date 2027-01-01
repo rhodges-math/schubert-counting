@@ -1,7 +1,11 @@
-import SchubertCounting.Encodings.BoundedSortingQuery
-import Mathlib.Data.Fintype.Card
+module
+
+public import SchubertCounting.Encodings.BoundedSortingQuery
+public import Mathlib.Data.Fintype.Card
 
 /-! # Recovering an ordered finite code with prefix counts -/
+
+@[expose] public section
 
 namespace Encodings
 

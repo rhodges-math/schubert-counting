@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFormulaSpace
-import SchubertCounting.Paper.CountingFormulaEval
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import SchubertCounting.Paper.CountingFormulaSpace
+public import SchubertCounting.Paper.CountingFormulaEval
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 
 /-!
 # The quotient argument in the proof of Theorem 1.5
@@ -16,6 +18,8 @@ positions lie in the same coset if their target values agree modulo the span of 
 * `exists_lowest_column`: in this sum the summand of lowest value is unique, and its value is
   that of `g_e det M_I(q)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

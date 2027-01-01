@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeAgreeXStep
-import SchubertCounting.Paper.CountingProbePairRunIter
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeXStep
+public import SchubertCounting.Paper.CountingProbePairRunIter
 
 /-!
 # One iteration on windows is the iteration step `IterStep` of the run
@@ -12,6 +14,8 @@ a table `T'` with `IterStep … T T'` (for the Gauss–Jordan solutions `ySol`, 
 * `tblFlag_zero`: the normalization bit of the run is the bit `ε_0` of both lists.
 * `tblIter_iterStep`: **one iteration on windows is `IterStep`**.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

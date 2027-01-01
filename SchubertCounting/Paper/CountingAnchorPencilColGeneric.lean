@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilColConv
-import SchubertCounting.Paper.CountingAnchorPencilColBase
-import SchubertCounting.Paper.CountingOpTransferGeneric
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColConv
+public import SchubertCounting.Paper.CountingAnchorPencilColBase
+public import SchubertCounting.Paper.CountingOpTransferGeneric
 
 /-!
 # The common source of the two descriptions of `𝐌`
@@ -16,6 +18,8 @@ the operator incidence matrix `𝐌` of (5.34) and the operator anchor matrix `�
 * `isUnit_baseAnchor_iff_gen`: `𝐌_𝒜` is invertible over `K(q, 𝐗, 𝐘, T)` exactly when it is over
   `K(q, 𝐗, 𝐘)`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 
@@ -111,7 +115,9 @@ theorem castFirst_injective : Function.Injective (castFirst u v w h) := by
 /-- The inclusion `K(𝐗, 𝐘) → K(𝐗, 𝖱, 𝐘)`. -/
 def coeffEmbed : TF₀ →+* TF := renameFrac (castFirst_injective u v w h)
 
-private theorem pencilPoly_injective :
+/-- Splitting the base polynomials, renaming the central indeterminates along `qIdx` and including
+the coefficients by `coeffEmbed` is an injective map into `K(𝐗, 𝖱, 𝐘)(q, t)`. -/
+theorem pencilPoly_injective :
     Function.Injective ((ofPoly : Polys TF Idx →+* F).comp
       ((AddMonoidAlgebra.mapRingHom (Idx →₀ ℕ) (coeffEmbed u v w K h)).comp
         ((rename (qIdx u v w)).toRingHom.comp

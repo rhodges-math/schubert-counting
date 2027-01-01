@@ -1,6 +1,10 @@
-import SchubertCounting.LinearProgramming.Words.Basic
+module
+
+public import SchubertCounting.LinearProgramming.Words.Basic
 
 /-! # Signed determinant-order input and output words -/
+
+@[expose] public section
 
 namespace Counting.OrderDigitPort
 

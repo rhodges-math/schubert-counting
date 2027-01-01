@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import SchubertCounting.Paper.CountingGaussTransferNorm
-import SchubertCounting.Paper.CountingSpanChartDescent
-import SchubertCounting.Paper.CountingCyclicReadChart
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import SchubertCounting.Paper.CountingGaussTransferNorm
+public import SchubertCounting.Paper.CountingSpanChartDescent
+public import SchubertCounting.Paper.CountingCyclicReadChart
 
 /-! # A generic flag target in any characteristic -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -19,7 +23,9 @@ local notation "P" => MvPolynomial (LowerPos n) k
 local notation "F" => FractionRing P
 local notation "CField" => GenericChartField n k
 
-private noncomputable def genericChartPolynomialMap : P →+* CField :=
+/-- The inclusion of the polynomials in the lower target entries into the generic chart
+field. -/
+noncomputable def genericChartPolynomialMap : P →+* CField :=
   (algebraMap F CField).comp (algebraMap P F)
 
 /-- The lower triangular matrix of coordinate variables over the generic chart field. -/
@@ -68,7 +74,10 @@ theorem exists_genericChartValuation (ω : LowerPos n → ℝ) :
 
 variable {n k}
 
-private theorem exists_genericChartEmbedding {K : Type} [Field K] [IsAlgClosed K] [Algebra k K]
+/-- A lower triangular matrix over an algebraically closed field whose lower entries are
+algebraically independent is the image of the generic chart target under a ring
+homomorphism. -/
+theorem exists_genericChartEmbedding {K : Type} [Field K] [IsAlgClosed K] [Algebra k K]
     (T : Matrix (Fin n) (Fin n) K) (hT : IsLowerTri T)
     (hAlg : AlgebraicIndependent k (fun e : LowerPos n => T e.row e.col)) :
     ∃ ψ : CField →+* K, (genericChartTarget n k).map ψ = T := by

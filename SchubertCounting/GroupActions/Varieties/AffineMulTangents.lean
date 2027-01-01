@@ -1,5 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.AffineMultiplication
-import SchubertCounting.GroupActions.Varieties.PointHopfTangents
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineMultiplication
+public import SchubertCounting.GroupActions.Varieties.PointHopfTangents
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-! # The differential of affine multiplication
 
@@ -11,6 +14,8 @@ At the identity this identifies the differential with addition of the two includ
 * `GroupActions.projectLeft_comp_affineMulMap`: the first counit projection recovers its factor.
 * `GroupActions.projectRight_comp_affineMulMap`: the second counit projection recovers its factor.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -38,9 +43,7 @@ theorem projectLeft_comp_affineMulMap (f : H →ₐc[R] A) (g : H →ₐc[R] B) 
     ext h
     simp [φ, TauCeti.Bialgebra.TensorProduct.projectLeft_tmul,
       CoalgHomClass.counit_comp_apply, Algebra.smul_def]
-  have h := TauCeti.Bialgebra.toConv_comp_comulAlgHom φ
-  simp only [TauCeti.Bialgebra.TensorProduct.includeLeft_toAlgHom,
-    TauCeti.Bialgebra.TensorProduct.includeRight_toAlgHom] at h
+  have h := AlgHom.toConv_comp_comulAlgHom φ
   change WithConv.toConv (φ.comp (Bialgebra.comulAlgHom R H)) =
     WithConv.toConv (φ.comp Algebra.TensorProduct.includeLeft) *
       WithConv.toConv (φ.comp Algebra.TensorProduct.includeRight) at h
@@ -65,9 +68,7 @@ theorem projectRight_comp_affineMulMap (f : H →ₐc[R] A) (g : H →ₐc[R] B)
   have hright : φ.comp Algebra.TensorProduct.includeRight = g.toAlgHom := by
     ext h
     simp [φ, TauCeti.Bialgebra.TensorProduct.projectRight_tmul]
-  have h := TauCeti.Bialgebra.toConv_comp_comulAlgHom φ
-  simp only [TauCeti.Bialgebra.TensorProduct.includeLeft_toAlgHom,
-    TauCeti.Bialgebra.TensorProduct.includeRight_toAlgHom] at h
+  have h := AlgHom.toConv_comp_comulAlgHom φ
   change WithConv.toConv (φ.comp (Bialgebra.comulAlgHom R H)) =
     WithConv.toConv (φ.comp Algebra.TensorProduct.includeLeft) *
       WithConv.toConv (φ.comp Algebra.TensorProduct.includeRight) at h
@@ -118,7 +119,7 @@ theorem affineMulTangent_prod (f : H →ₐc[R] A) (g : H →ₐc[R] B)
       TauCeti.derivationComp f d.1 + TauCeti.derivationComp g d.2 := by
   ext h
   apply (TauCeti.Bialgebra.CounitAlgebra.algEquivSelf R H R).injective
-  rw [Derivation.add_apply, map_add, TauCeti.algEquivSelf_derivationComp_apply,
+  rw [add_apply, map_add, TauCeti.algEquivSelf_derivationComp_apply,
     TauCeti.algEquivSelf_derivationComp_apply]
   have hf := AlgHom.congr_fun (projectLeft_comp_affineMulMap f g) h
   have hg := AlgHom.congr_fun (projectRight_comp_affineMulMap f g) h
@@ -126,7 +127,7 @@ theorem affineMulTangent_prod (f : H →ₐc[R] A) (g : H →ₐc[R] B)
   have hp := congrArg (fun δ => TauCeti.Bialgebra.CounitAlgebra.algEquivSelf R
       (A ⊗[R] B) R (δ (affineMulMap f.toAlgHom g.toAlgHom h)))
     (Derivation.tensorProductLieEquiv_symm_apply (R := R) (B := R) d)
-  simp only [Derivation.add_apply, map_add, TauCeti.algEquivSelf_derivationComp_apply] at hp
+  simp only [add_apply, map_add, TauCeti.algEquivSelf_derivationComp_apply] at hp
   erw [hf, hg] at hp
   calc
     _ = TauCeti.Bialgebra.CounitAlgebra.algEquivSelf R (A ⊗[R] B) R

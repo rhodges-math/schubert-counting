@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Charts.BigCellPoints
-import SchubertCounting.FlagVarieties.LineBundle.Model
+module
+
+public import SchubertCounting.FlagVarieties.Charts.BigCellPoints
+public import SchubertCounting.FlagVarieties.LineBundle.Model
 
 /-!
 # The big cell functions
@@ -11,6 +13,8 @@ import SchubertCounting.FlagVarieties.LineBundle.Model
 * `FlagVarieties.isUnit_map_bigCellFunction_iff`: a point `g` of `GLₙ` lies over the big cell of
   `v` (i.e. `g · E•` is in the big cell) iff `f_v(g)` is a unit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

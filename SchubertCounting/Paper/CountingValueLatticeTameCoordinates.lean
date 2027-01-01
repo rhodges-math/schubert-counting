@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueTame
-import SchubertCounting.Paper.CountingResidueTorusPoints
-import SchubertCounting.Paper.CountingResidueSpecialK
+module
+
+public import SchubertCounting.Paper.CountingResidueTame
+public import SchubertCounting.Paper.CountingResidueTorusPoints
+public import SchubertCounting.Paper.CountingResidueSpecialK
 
 /-! # Tame lifting in Laurent coordinates -/
+
+@[expose] public section
 
 namespace Counting
 

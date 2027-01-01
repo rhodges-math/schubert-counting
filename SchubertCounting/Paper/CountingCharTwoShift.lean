@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCharTwoRoot
-import Mathlib.Order.Filter.AtTopBot.Basic
+module
+
+public import SchubertCounting.Paper.CountingCharTwoRoot
+public import Mathlib.Order.Filter.AtTopBot.Basic
 
 /-!
 # Translation around a root of the assigned value
@@ -8,6 +10,8 @@ A shift by an element with at least the variable cost preserves the Gauss
 valuation. After shifting by a root, all terms have positive variable
 degree and the Gauss value tends to infinity with the variable cost.
 -/
+
+@[expose] public section
 
 namespace Counting
 

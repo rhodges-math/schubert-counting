@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeSquareChart
-import SchubertCounting.Paper.CountingAdmissible
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareChart
+public import SchubertCounting.Paper.CountingAdmissible
 
 /-!
 # The square system of a label: `Δ = det M_J` and the square response
@@ -14,6 +16,8 @@ square system at the parameters `q = (x, y)`:
 * `labelResponse`: **the square response** `G = M M_J⁻¹ = E H⁻¹ I_J` (columns: the allowed
   positions matched with the anchors), whenever `Δ` is a unit.
 -/
+
+@[expose] public section
 
 namespace Counting
 

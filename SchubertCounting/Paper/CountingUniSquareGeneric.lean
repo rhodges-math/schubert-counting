@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingUniSquareCentral
-import SchubertCounting.Paper.CountingUniSquareSplit
-import SchubertCounting.Paper.CountingSquareTestUniversal
-import Mathlib.Data.Matrix.Composition
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.RingTheory.Localization.FractionRing
+module
+
+public import SchubertCounting.Paper.CountingUniSquareCentral
+public import SchubertCounting.Paper.CountingUniSquareSplit
+public import SchubertCounting.Paper.CountingSquareTestUniversal
+public import Mathlib.Data.Matrix.Composition
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.RingTheory.Localization.FractionRing
 
 /-! # Invertibility at a tuple gives generic invertibility, by a splitting field
 
@@ -22,6 +24,8 @@ center `Z`. Let `Ω` be a splitting field with `ι : E ↪ Mat_r(Ω)` (`exists_s
 * `generic_of_tuple`: with the block repetition `Y^{(c)} = Y ⊕ ⋯ ⊕ Y`, invertibility of `A(Y)`
   gives generic invertibility at every size `h c`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

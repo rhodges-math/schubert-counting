@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinOrderReadSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinOrderReadSpec
 
 /-! # Correctness of composing the two group solves in one digit -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

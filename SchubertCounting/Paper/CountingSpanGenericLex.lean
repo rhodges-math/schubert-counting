@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanGenericValuation
-import SchubertCounting.SeriesFields.ValueIndependence
-import SchubertCounting.SeriesFields.Tower
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericValuation
+public import SchubertCounting.SeriesFields.ValueIndependence
+public import SchubertCounting.SeriesFields.Tower
 
 /-! # Lexicographic realization of the geometric generic target -/
+
+@[expose] public section
 
 namespace Counting
 

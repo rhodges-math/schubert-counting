@@ -1,6 +1,89 @@
-import SchubertCounting.TorusEquations.Monomial
-import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
-import TauCeti.LinearAlgebra.Matrix.SmithNormalForm
+module
+
+public import SchubertCounting.TorusEquations.Monomial
+public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+public import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Int
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Group.Subgroup
+public import Mathlib.Algebra.Order.Hom.Units
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Asymptotics.Prod
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Connected
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Finset.Grade
+public import Mathlib.Data.Finset.Pairwise
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.GroupTheory.Perm.DomMulAct
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Embedding
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
+public import TauCeti.Algebra.BigOperators.Fin
+public import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+public import TauCeti.Algebra.BigOperators.Finset.Pairs
+public import TauCeti.Algebra.BigOperators.Finset.PartialSum
+public import TauCeti.Algebra.BigOperators.Finset.Powerset
+public import TauCeti.Algebra.GCDMonoid.Fin2Tuple
+public import TauCeti.Data.Fin.PartialProd
+public import TauCeti.Data.Fin.PrefixCount
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Finset.Basic
+public import TauCeti.Data.Finset.Card
+public import TauCeti.Data.Finset.Sort
+public import TauCeti.Data.Fintype.Card.Embedding
+public import TauCeti.Data.Fintype.Sort
+public import TauCeti.Data.Set.PowersetCard
+public import TauCeti.Data.SignType.Basic
+public import TauCeti.LinearAlgebra.Basis.Exact
+public import TauCeti.LinearAlgebra.Exact
+public import TauCeti.LinearAlgebra.LinearMap.Range
+public import TauCeti.LinearAlgebra.Matrix.Determinant.Rectangular
+public import TauCeti.LinearAlgebra.Matrix.Diagonal
+public import TauCeti.LinearAlgebra.Matrix.Divisibility
+public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Equivalence
+public import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Diagonal
+public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Equivalence
+public import TauCeti.Logic.Equiv.Basic
+public import TauCeti.Logic.Equiv.Fin.Rotate
 
 /-!
 # The number of solutions of a monomial system on a torus
@@ -17,6 +100,8 @@ equations `y i ^ δ i = c' i` have `δ i` solutions each, by the `δ i`-th roots
 `∏ i, δ i = |det P|`.
 -/
 
+@[expose] public section
+
 namespace TorusEquations
 
 open Matrix
@@ -30,7 +115,7 @@ theorem card_rootsOfUnity_of_isAlgClosed {n : ℕ} (hn : 0 < n) :
     Nat.card (rootsOfUnity n K) = n := by
   have : NeZero n := ⟨hn.ne'⟩
   have : NeZero (n : K) := ⟨by exact_mod_cast hn.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot K n
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot K n
   exact hζ.card_rootsOfUnity
 
 /-- A power equation `t ^ n = c` with `n > 0` and `c` a unit has exactly `n` solutions in `Kˣ`. -/

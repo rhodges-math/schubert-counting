@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableRootSubset
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableRootSubset
 
 /-!
 # Borel Root Obstruction
 
 Opposite torus characters cannot both occur inside one solvable
 Lie subalgebra of the reductive tangent. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

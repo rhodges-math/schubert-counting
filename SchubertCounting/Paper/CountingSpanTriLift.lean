@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanTriOrders
+module
+
+public import SchubertCounting.Paper.CountingSpanTriOrders
 
 /-! # The lift in any triangular order -/
+
+@[expose] public section
 
 namespace Counting
 

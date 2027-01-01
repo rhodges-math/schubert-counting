@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingCompletionCols
-import SchubertCounting.Paper.CountingCompletionRetain
-import Mathlib.Data.Nat.Nth
+module
+
+public import SchubertCounting.Paper.CountingCompletionCols
+public import SchubertCounting.Paper.CountingCompletionRetain
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Data.List.GetD
+public import Mathlib.Order.Interval.Set.Monotone
 
 /-!
 # Finite tests on `D_p`
@@ -11,6 +15,8 @@ A row restricted to `D_c = {s : ρ(s) < c}` is tested by its values at finitely 
 * `Counting.suffixMaskL`: its values at the listed suffixes of primary value below `c`, zero at
   the others.
 -/
+
+@[expose] public section
 
 namespace Counting
 

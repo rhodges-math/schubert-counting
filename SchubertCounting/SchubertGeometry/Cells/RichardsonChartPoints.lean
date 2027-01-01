@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.RootFactors
-import SchubertCounting.SchubertGeometry.Cells.OppositeActions
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RootFactors
+public import SchubertCounting.SchubertGeometry.Cells.OppositeActions
 
 /-! # Opposite-unipotent representatives of opposite-cell points
 
 The torus-unipotent factorization of the opposite Borel lets its torus factor act on the right
 of a Weyl representative. This gives opposite-unipotent representatives of every cell point.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups GroupActions
 namespace SchubertGeometry

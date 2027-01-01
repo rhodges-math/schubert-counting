@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalRootWeightRealization
-import SchubertCounting.ReductiveGroups.Lie.Exponential.InjectiveAdjointExponential
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalRootWeightRealization
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.InjectiveAdjointExponential
 
 /-!
 # Root Adjoint Exponential
 
 The finite exponential of a root-vector adjoint action in a split Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 

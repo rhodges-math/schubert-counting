@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseCollect
+module
+
+public import SchubertCounting.SkewFields.InverseCollect
 
 /-! # The inverse of `I - ∑_ℓ N_ℓ [ℓ]` from the return sums
 
@@ -9,6 +11,8 @@ recursion gives `Z_w = [w = ε] I + ∑_ℓ Z_{w ℓ⁻¹} N_ℓ`, with `w ℓ�
 series with coefficients `Z_w` (`SkewFields.LinRep.stackSeries`) therefore satisfies
 `Z (I - ∑_ℓ N_ℓ [ℓ]) = I` (`SkewFields.LinRep.stackSeries_mul`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,7 @@ omit [DecidableEq ι] [Fintype ι] in
 -/
 theorem eval_collect (C : Option (ι × Bool) → Matrix σ σ K) (i j : σ) (w : Word ι) :
     (R.collect C (Pi.single i 1) (Pi.single j 1)).eval w = R.stackProd C w i j := by
-  simp [eval, collect, mat, stackProd, mulVec, dotProduct, Pi.single_apply, mul_apply]
+  simp [eval, collect, mat, stackProd, mulVec, dotProduct, Pi.single_apply, Matrix.mul_apply]
 
 omit [Fintype ι] in
 /-- Cancelling a letter against its inverse at the end of a reduced word gives the word. -/
@@ -136,8 +140,8 @@ theorem stackSeries_mul (hc : R.PositiveCycles a) :
   refine MNSeries.coeff_injective (funext fun g => ?_)
   set w := ((costProj a).π g).toWord with hw
   have hred : FreeGroup.IsReduced w := isReduced_toWord
-  rw [coeff_stackSeries, add_apply, MNSeries.coeff_add, R.stackProd_eq (R.stackStep_stackMat hc)
-    hred, add_apply]
+  rw [coeff_stackSeries, Matrix.add_apply, MNSeries.coeff_add,
+    R.stackProd_eq (R.stackStep_stackMat hc) hred, Matrix.add_apply]
   congr 1
   · have e : w = [] ↔ g = 1 := by rw [hw, toWord_eq_nil_iff, costProj_π_eq_one]
     by_cases hg : g = 1
@@ -145,7 +149,7 @@ theorem stackSeries_mul (hc : R.PositiveCycles a) :
       by_cases hij : i = j
       · subst hij; rw [one_apply_eq, one_apply_eq, MNSeries.coeff_one, ite_eq_left hg]
       · rw [one_apply_ne hij, one_apply_ne hij, MNSeries.coeff_zero]
-    · rw [ite_eq_right (mt e.mp hg), zero_apply]
+    · rw [ite_eq_right (mt e.mp hg), Matrix.zero_apply]
       by_cases hij : i = j
       · subst hij; rw [one_apply_eq, MNSeries.coeff_one, ite_eq_right hg]
       · rw [one_apply_ne hij, MNSeries.coeff_zero]
@@ -153,12 +157,12 @@ theorem stackSeries_mul (hc : R.PositiveCycles a) :
         (FreeGroup.mk (w ++ [letterInv ℓ])).toWord := fun ℓ => by
       rw [_root_.map_mul, _root_.map_inv, wordElt, (costProj a).π_σ, ← mul_mk, mk_letterInv, hw,
         mk_toWord]
-    rw [mul_apply, coeff_finsetSum, Matrix.sum_apply]
+    rw [Matrix.mul_apply, coeff_finsetSum, Matrix.sum_apply]
     simp only [letterMat, Finset.mul_sum, coeff_finsetSum, coeff_mul_of_mul_C,
       coeff_stackSeries, key]
     rw [Finset.sum_comm]
     refine Finset.sum_congr rfl fun ℓ _ => ?_
-    rw [mul_apply]
+    rw [Matrix.mul_apply]
 
 end LinRep
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionIsolate
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionIsolate
 
 /-!
 # Invertibility of the complementary minor
@@ -7,6 +9,8 @@ Once the bottom pivot column is isolated, Laplace expansion along that
 column proves that deleting the bottom row and pivot column
 leaves an invertible smaller matrix.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

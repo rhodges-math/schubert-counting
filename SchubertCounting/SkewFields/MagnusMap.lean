@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.Magnus
-import Mathlib.Algebra.BigOperators.Ring.List
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.SkewFields.Magnus
+public import Mathlib.Algebra.BigOperators.Ring.List
+public import Mathlib.Tactic.Ring
 
 /-! # Injectivity of the Magnus expansion
 
@@ -11,6 +13,8 @@ a product of `r` series in single variables, and its coefficient at `ξ_{i_1} �
 `∏ e_j ≠ 0`, since a monomial with `r` runs must take one run from each factor
 (`SkewFields.NCSeries.coeff_prod_runs`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

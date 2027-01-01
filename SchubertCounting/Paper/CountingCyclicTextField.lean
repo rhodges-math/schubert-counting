@@ -1,7 +1,12 @@
-import SchubertCounting.Paper.CountingCyclicFixedField
-import Mathlib.LinearAlgebra.Vandermonde
-import Mathlib.LinearAlgebra.Matrix.Nondegenerate
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingCyclicFixedField
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-! # The field `K = k(a₁, …, a_h, b)` and its cyclic automorphism
 
@@ -16,6 +21,8 @@ gives `K(T)` and `F(T)` of Lemma 5.28.
 * `linearIndependent_aPow`, `aPowBasis`: `1, a₁, …, a₁^{h-1}` is an `F`-basis of `K` (proof of
   Lemma 5.27).
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 

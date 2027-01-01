@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairBlocksRealMap
-import SchubertCounting.Paper.CountingProbePairBlocksSetup
-import SchubertCounting.Paper.CountingGenRealField
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksRealMap
+public import SchubertCounting.Paper.CountingProbePairBlocksSetup
+public import SchubertCounting.Paper.CountingGenRealField
 
 /-! # The algebra `E ∋ Y_j` of Lemma 8.29: Proposition 5.31 with no scalars
 
@@ -13,6 +15,8 @@ Let `h = m + 1`. Proposition 5.31(i) with the scalar tuple empty and the generic
   `realZ j`; it is well defined since `K[𝖷, 𝖸] = K[𝖸][𝖷] → Ω[𝖷]` is injective.
 * `realYAlgebra K m_F m_G m : YAlgebra K m_F m_G (m + 1)`, the input `R` of Lemma 8.29.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 
@@ -59,7 +63,7 @@ theorem realToGen_const (x : K) :
     realToGen K mF mG m (algebraMap K _ x) = algebraMap ΩY _ (algebraMap K ΩY x) := by
   rw [IsScalarTower.algebraMap_apply K (MvPolynomial (TensorVars (Fin mF) (Fin mG) (m + 1)
     (m + 1)) K), MvPolynomial.algebraMap_eq, realToGen_poly, realGenPoly, RingHom.comp_apply,
-    RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, sumRingEquiv_C,
+    RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, sumRingEquiv_C,
     map_C, IsScalarTower.algebraMap_apply ΩY (MvPolynomial U ΩY),
     MvPolynomial.algebraMap_eq]
   congr 2
@@ -72,7 +76,7 @@ theorem realToGen_first (i : Fin mF) :
   ext p q
   rw [Matrix.map_apply, tensorGenericFirst, Matrix.map_apply, tensorPolyFirst, realToGen_poly,
     realGenPoly, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, sumRingEquiv_X_inl, map_X]
+    RingHom.coe_coe, sumRingEquiv_X_inl, map_X]
   rfl
 
 /-- `realToGen` sends `𝖸_j` to `Y_j = realZ j ∈ E ⊆ Mat_h(Ω)`. -/
@@ -83,7 +87,7 @@ theorem realToGen_second (j : Fin mG) :
   ext p c
   rw [Matrix.map_apply, tensorGenericSecond, Matrix.map_apply, tensorPolySecond, realToGen_poly,
     realGenPoly, RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, sumRingEquiv_X_inr, map_C, Matrix.map_apply,
+    RingHom.coe_coe, sumRingEquiv_X_inr, map_C, Matrix.map_apply,
     IsScalarTower.algebraMap_apply ΩY (MvPolynomial U ΩY), MvPolynomial.algebraMap_eq]
   congr 2
   have h := congrFun (congrFun (genZ_map K m Empty (Fin mG) j) p) c

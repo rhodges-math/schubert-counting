@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.CellMinors
-import SchubertCounting.SchubertIntersections.SchubertRankMinors
-import Mathlib.LinearAlgebra.Matrix.Transvection
+module
+
+public import SchubertCounting.SchubertIntersections.CellMinors
+public import SchubertCounting.SchubertIntersections.SchubertRankMinors
+public import Mathlib.LinearAlgebra.Matrix.Transvection
 
 /-! # Plücker coordinates normalized at a permutation flag
 
@@ -8,6 +10,8 @@ The selected permutation pivots order the rows of a column minor. This normaliza
 makes the coordinate equal to one on the associated affine cell. A crossing elementary
 curve replaces exactly one pivot and has coordinate equal to its parameter.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

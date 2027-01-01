@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserveAugment
+module
+
+public import SchubertCounting.Paper.CountingPreserveAugment
 
 /-! # Normalizing a pencil together with its row and column (proof of Proposition 7.48)
 
@@ -10,6 +12,8 @@ orders of `N` and `A` by the same amount, so `orddet Ã(𝖦) = 0` and `\overlin
 The outputs are unchanged at every evaluation, and after rescaling the column by `π^(-c)` and the
 row by `π^c` both are integral (`exists_rescale`).
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

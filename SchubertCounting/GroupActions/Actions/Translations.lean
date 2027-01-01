@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Actions.OrbitMap
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitMap
 
 /-! # Left translations and orbit morphisms
 
@@ -6,6 +8,8 @@ The regular action of a group variety gives its left translations. Associativity
 algebraic action makes each orbit morphism commute with translation of the group and
 translation of the acted-on variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

@@ -1,8 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCharHeights
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChart
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
-import SchubertCounting.ReductiveGroups.Geometry.DiagonalPolynomialWeights
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCharHeights
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordWeights
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootProductChart
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCharacterMonomialRelations
+public import SchubertCounting.ReductiveGroups.Geometry.DiagonalPolynomialWeights
 
 /-!
 # Product Polynomial Equiv
@@ -11,6 +13,8 @@ The ordered root-product logarithm, in the dual coordinates of
 the original root tangent basis, is a positive-weight triangular polynomial
 automorphism. Positive weights are the root heights for the base selected
 by the Borel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -22,12 +26,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 omit [IsAlgClosed K] [CharZero K] [Finite ι] in
 private theorem splitTorus_point_finsupp_prod
@@ -117,9 +115,6 @@ theorem BorelRootProductLogarithm.coeff_single_basis
   have hej : (⟨gaAffineGroupTangent (x j), hxU j⟩ : rootTangentSpace J π hπ) = e j :=
     Subtype.ext (he j).symm
   rw [hej, Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply]
-  by_cases hij : i = j
-  · simp [hij]
-  · simp [hij, Ne.symm hij]
 
 /-- **Polynomial inversion of the ordered root product.** For the
 original root tangent basis and every duplicate-free list containing every

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingGenericCountLabelTransfer
-import SchubertCounting.Paper.CountingGenericCountModel
-import SchubertCounting.Paper.CountingResidueComplexFormula
-import SchubertCounting.Paper.CountingCyclicChartPairs
-import SchubertCounting.Paper.CountingMembershipVanish
+module
+
+public import SchubertCounting.Paper.CountingGenericCountLabelTransfer
+public import SchubertCounting.Paper.CountingGenericCountModel
+public import SchubertCounting.Paper.CountingResidueComplexFormula
+public import SchubertCounting.Paper.CountingCyclicChartPairs
+public import SchubertCounting.Paper.CountingMembershipVanish
 
 /-! # The generic Richardson pair count in arbitrary characteristic -/
+
+@[expose] public section
 
 namespace Counting
 

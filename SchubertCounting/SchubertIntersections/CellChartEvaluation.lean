@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.CellChartPoint
+module
+
+public import SchubertCounting.SchubertIntersections.CellChartPoint
 
 /-!
 # Regular incidence frames at their cell points
@@ -8,6 +10,8 @@ to the normalized cell representatives, and the two regular parameter matrices
 evaluate to the given translating matrices. Constant sections retain their
 specified complex values.
 -/
+
+@[expose] public section
 
 noncomputable section
 

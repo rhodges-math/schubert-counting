@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessTransfer
-import SchubertCounting.Paper.CountingFixedJoinWitnessIdentity
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessTransfer
+public import SchubertCounting.Paper.CountingFixedJoinWitnessIdentity
 
 /-! # Specialization of a product of affine Laurent outputs -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

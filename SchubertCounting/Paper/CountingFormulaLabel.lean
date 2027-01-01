@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaAnchors
-import SchubertCounting.Paper.CountingFormulaResidue
+module
+
+public import SchubertCounting.Paper.CountingFormulaAnchors
+public import SchubertCounting.Paper.CountingFormulaResidue
 
 /-!
 # Each solution determines a consistent label (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ satisfies (2.37). This gives the label `solutionLabel` of the solution:
 * `values_solutionLabel`: its values (2.37) are `W`;
 * `isConsistent_solutionLabel`: it is consistent (Definition 2.38).
 -/
+
+@[expose] public section
 
 namespace Counting
 

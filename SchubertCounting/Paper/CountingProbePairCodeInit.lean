@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeStep
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeStep
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilCode
 
 /-!
 # The start of the run of Theorem 6.12: `A_0(S_X, S_Y)` and its inverse
@@ -15,6 +17,8 @@ block `(r, c)` of the inverse from the window with that block at `π^0` and zero
 * `initEntryS`, `initMatS`, `idMatS`, `initInvS`, `initInvertS`, `initWindowS`, `blockZeroS`:
   the same on codes.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 
@@ -73,8 +77,7 @@ theorem isUnit_of_rank_eq {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix n 
   rw [← Matrix.mulVec_surjective_iff_isUnit]
   have htop : LinearMap.range M.mulVecLin = ⊤ :=
     Submodule.eq_top_of_finrank_eq (by
-      change M.rank = _
-      rw [h, Module.finrank_fintype_fun_eq_card])
+      rw [Matrix.finrank_range_mulVecLin, h, Module.finrank_fintype_fun_eq_card])
   intro v
   obtain ⟨w, hw⟩ := LinearMap.range_eq_top.mp htop v
   exact ⟨w, hw⟩

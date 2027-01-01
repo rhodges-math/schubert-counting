@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCharTwoCyclicScalar
-import SchubertCounting.Paper.CountingCharTwoRealCriterion
+module
+
+public import SchubertCounting.Paper.CountingCharTwoCyclicScalar
+public import SchubertCounting.Paper.CountingCharTwoRealCriterion
 
 /-! # The scalar cyclic endpoint in characteristic zero -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

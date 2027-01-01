@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingTensorGaussRefine
-import Mathlib.Algebra.Order.Monoid.Prod
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussRefine
+public import Mathlib.Algebra.Order.Monoid.Prod
 
 /-! # Primary Gauss values at arbitrary central costs
 
 The refined exponent order chooses one least monomial. Projecting its value to
 the primary group recovers the Gauss minimum, even at costs with ties.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

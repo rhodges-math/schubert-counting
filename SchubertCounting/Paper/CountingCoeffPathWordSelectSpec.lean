@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCoeffPathWordSelect
-import SchubertCounting.Paper.CountingRankRoundMain
-import SchubertCounting.Paper.CountingRankSecondBound
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordSelect
+public import SchubertCounting.Paper.CountingRankRoundMain
+public import SchubertCounting.Paper.CountingRankSecondBound
 
 /-! # Exact packing and rank of selected path panels -/
+
+@[expose] public section
 
 namespace Counting
 

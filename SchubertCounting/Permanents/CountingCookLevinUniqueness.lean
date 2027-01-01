@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinAtoms
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinAtoms
 
 /-!
 # Uniqueness of tableau state variables
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinAtoms
 The existing tableau represents its complete trace under the recorded choice bits. Equal choices
 give the same trace, and the one-hot state constraints then fix every state variable uniquely.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

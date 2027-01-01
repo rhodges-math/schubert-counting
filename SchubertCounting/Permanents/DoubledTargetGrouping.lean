@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.DoubledPathRepresentatives
-import SchubertCounting.Permanents.DoubledPathGroupingCount
+module
+
+public import SchubertCounting.Permanents.DoubledPathRepresentatives
+public import SchubertCounting.Permanents.DoubledPathGroupingCount
 
 /-! # Counting target orientations by doubled-path profiles
 
 The target equations can be checked on one representative of each common-count group.
 Grouping retains exactly the labelled segment multiplicity, so mixed groups vanish in low bits.
 -/
+
+@[expose] public section
 
 noncomputable section
 

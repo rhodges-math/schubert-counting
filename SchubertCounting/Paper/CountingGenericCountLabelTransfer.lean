@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGenericCountGraphSupport
-import SchubertCounting.Paper.CountingCyclicScalarCharZero
+module
+
+public import SchubertCounting.Paper.CountingGenericCountGraphSupport
+public import SchubertCounting.Paper.CountingCyclicScalarCharZero
 
 /-! # Characteristic-independent labels for an arbitrary valued coefficient field -/
+
+@[expose] public section
 
 namespace Counting
 

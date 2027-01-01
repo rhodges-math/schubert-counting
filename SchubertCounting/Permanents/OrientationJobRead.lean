@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.OrientationJobNumbering
-import SchubertCounting.Permanents.OrientationPrefixRead
+module
+
+public import SchubertCounting.Permanents.OrientationJobNumbering
+public import SchubertCounting.Permanents.OrientationPrefixRead
 
 /-! # Endpoint readback for every ordered allocation job
 
 The edge, deadline and singleton blocks use the same consecutive numbering as the interval
 writer. Both inclusive endpoint readers therefore recover each finite job's half-open interval.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.PolynomialOneParameterRecurrence
-import SchubertCounting.ReductiveGroups.Lie.Exponential.PolynomialExponentialUniqueness
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.PolynomialOneParameterRecurrence
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.PolynomialExponentialUniqueness
 
 /-!
 # Polynomial One Parameter Exponential
 
 Polynomial matrix one-parameter groups are finite exponentials. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

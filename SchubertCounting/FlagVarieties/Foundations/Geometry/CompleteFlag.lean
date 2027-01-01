@@ -1,6 +1,8 @@
-import Mathlib.LinearAlgebra.Basis.Flag
-import Mathlib.LinearAlgebra.StdBasis
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
+module
+
+public import Mathlib.LinearAlgebra.Basis.Flag
+public import Mathlib.LinearAlgebra.StdBasis
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
 
 /-!
 # Complete flags in a coordinate vector space
@@ -13,6 +15,8 @@ No representability claim is made here: constructing the scheme representing
 this functor is deliberately kept separate from the linear-algebraic object
 and from the later affine-patch construction.
 -/
+
+@[expose] public section
 
 namespace Schubert
 
@@ -93,7 +97,8 @@ theorem stepNat_fin (F : CompleteFlag K n) (j : Fin (n + 1)) :
 
 /-- Every ordered basis determines a complete flag by taking successive
 spans. -/
-def ofBasis (b : Module.Basis (Fin n) K (CoordinateSpace K n)) : CompleteFlag K n where
+noncomputable def ofBasis (b : Module.Basis (Fin n) K (CoordinateSpace K n)) :
+    CompleteFlag K n where
   step := b.flag
   step_zero := b.flag_zero
   step_last := b.flag_last

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismLocalCharts
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismLocalCharts
 
 /-!
 # Principal presentation covers of incoming affine scheme maps
@@ -7,6 +9,8 @@ The local matrices are recovered from an arbitrary map over the coefficient
 base using the open charts and the fully faithful Spec functor.
 The cover and all local factorization equations are proved to exist.
 -/
+
+@[expose] public section
 
 noncomputable section
 

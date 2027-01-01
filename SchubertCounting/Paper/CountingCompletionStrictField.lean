@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionStrictSubst
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictSubst
+public import Mathlib.FieldTheory.Finite.Extension
 
 /-!
 # Large fields for the proof that the least pair is homogeneous
@@ -10,6 +12,8 @@ import Mathlib.FieldTheory.Finite.Extension
 * `eq_zero_of_zpow_eq_one`: if `λ^n = 1` for all `λ ∈ K^×` and `|n| + 1 < |K|`, then `n = 0`;
 * `exists_coeffL_lower`: the exponents of a series are bounded below.
 -/
+
+@[expose] public section
 
 namespace Counting
 

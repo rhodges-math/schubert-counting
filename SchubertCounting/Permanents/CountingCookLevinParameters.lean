@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinSlots
-import SchubertCounting.RelativizedClasses.Lengths
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinSlots
+public import SchubertCounting.RelativizedClasses.Lengths
 
 /-!
 # Uniform parameters for fixed-width witness tableaux
@@ -7,6 +9,8 @@ import SchubertCounting.RelativizedClasses.Lengths
 The verifier runs for its explicit polynomial budget on the zero witness template. Its position
 bound and exact finite variable count are polynomial-time unary functions of the original input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

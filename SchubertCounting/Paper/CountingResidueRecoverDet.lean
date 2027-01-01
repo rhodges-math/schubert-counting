@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import SchubertCounting.Paper.CountingResidueRecoverUnique
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
 
 /-! # Recovered anchor differences force a full-rank exponent matrix -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,9 @@
-import SchubertCounting.BruhatIntervals.Demazure.Order
-import SchubertCounting.BruhatIntervals.Demazure.ParabolicGreedy
-import SchubertCounting.BruhatIntervals.Words.Parabolic
+module
+
+public import SchubertCounting.BruhatIntervals.Demazure.Order
+public import SchubertCounting.BruhatIntervals.Demazure.ParabolicGreedy
+public import SchubertCounting.BruhatIntervals.Words.Parabolic
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # Greatest parabolic elements below a Coxeter element
@@ -23,6 +26,8 @@ element. It is computed by retaining the letters indexed by the parabolic subset
 * J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
   Sections 1.10 and 5.10.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

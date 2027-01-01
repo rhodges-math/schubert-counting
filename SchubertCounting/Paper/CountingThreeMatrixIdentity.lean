@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingColumnExchangeForms
-import SchubertCounting.Paper.CountingTriangleLatticeTheorems
-import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
+module
+
+public import SchubertCounting.Paper.CountingColumnExchangeForms
+public import SchubertCounting.Paper.CountingTriangleLatticeTheorems
+public import SchubertCounting.Paper.CountingTriangleLatticeDivisionColumnChange
 
 /-! # The three-matrix identity
 
@@ -13,6 +15,8 @@ identity (4.36)
 follows the text: the right side of (4.36) is invariant under simultaneous adjacent column
 exchanges, which reduces it to the triple `(g, I, P_{w₀} Λ)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

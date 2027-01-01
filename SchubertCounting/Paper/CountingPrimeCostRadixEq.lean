@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeCostRadix
-import SchubertCounting.Paper.CountingPrimeCostBound
+module
+
+public import SchubertCounting.Paper.CountingPrimeCostRadix
+public import SchubertCounting.Paper.CountingPrimeCostBound
 
 /-! # The integer costs read from a prime input
 
@@ -7,6 +9,8 @@ The flat scan of the digits is the scan of all pairs of parameters and value coo
 It therefore reads the magnitude in the cost radix. Reading the two digit lists in
 this radix gives the costs of the parameters and of the target positions.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharOpenPoints
-import SchubertCounting.Paper.CountingValuedChartUnique
+module
+
+public import SchubertCounting.Paper.CountingDeodharOpenPoints
+public import SchubertCounting.Paper.CountingValuedChartUnique
 
 /-! # Polynomial numerator and denominator lists for any word chart -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanInsertionBlock
-import SchubertCounting.Paper.CountingSpanInsertionLeading
-import Mathlib.Data.List.GetD
+module
+
+public import SchubertCounting.Paper.CountingSpanInsertionBlock
+public import SchubertCounting.Paper.CountingSpanInsertionLeading
+public import Mathlib.Data.List.GetD
 
 /-! # The full insertion product as a word with all swaps omitted -/
+
+@[expose] public section
 
 namespace Counting
 

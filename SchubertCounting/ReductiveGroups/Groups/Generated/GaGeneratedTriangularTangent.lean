@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedMatrixTangent
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableGaMatrixUnipotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedMatrixTangent
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableGaMatrixUnipotence
 
 /-!
 # Ga Generated Triangular Tangent
 
 Ga tangents upper triangular in one representation generate a
 subgroup with unitriangular points and strictly triangular tangent image. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -35,11 +39,11 @@ theorem GaGeneratedPoint.matrixUpperGap_of_tangents_upper
     (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (hX : ∀ i, matrixUpperGap 0 (affineGroupMatrixDifferential n ρ (gaAffineGroupTangent (x i))))
     (g : gaGeneratedPointSubgroup x) :
-    matrixUpperGap 1 ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g.val) :
+    matrixUpperGap 1 ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g.val) :
       Matrix (Fin n) (Fin n) K) - 1) := by
   let F : WithConv (B →ₐ[K] K) →* (Matrix (Fin n) (Fin n) K)ˣ :=
     (GeneralLinear.pointsMulEquiv (R := K) (A := K) n).toMonoidHom.comp
-      (AlgHom.mapDomain ρ)
+      (BialgHom.mapDomain ρ)
   have hgen (i : ι) (t : Multiplicative K) :
       matrixUpperGap 1 ((F (gaAffineGroupPoints (x i) t) : Matrix (Fin n) (Fin n) K) - 1) := by
     let D := affineGroupMatrixDifferential n ρ (gaAffineGroupTangent (x i))
@@ -50,7 +54,7 @@ theorem GaGeneratedPoint.matrixUpperGap_of_tangents_upper
       simp only [Matrix.smul_apply, hu a b hab, smul_zero]
     have hpoint := GaAffineGroupPoints.matrix_eq_exponential n (x i) ρ t.toAdd
     change matrixUpperGap 1 ((GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ (gaAffineGroupPoints (x i) t)) : Matrix (Fin n) (Fin n) K) - 1)
+      (BialgHom.mapDomain ρ (gaAffineGroupPoints (x i) t)) : Matrix (Fin n) (Fin n) K) - 1)
     simp only [ofAdd_toAdd] at hpoint
     rw [hpoint]
     exact matrixUpperGap_exp_sub_one hscaled (hnil.smul t.toAdd)

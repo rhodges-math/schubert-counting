@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschInduction
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschInduction
 
 /-! # Lemma 4.38(i): the bijection onto the open Richardson variety
 
@@ -8,6 +10,8 @@ distinguished subexpression with arbitrary product and its parameters. Restricti
 normal form `G_ℓ = L_ℓ P_{γ_(ℓ)}` of (4.40), the flag lies in `R°_{γ,τ}` exactly when the
 subexpression has product `γ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

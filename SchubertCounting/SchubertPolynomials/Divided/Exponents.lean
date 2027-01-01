@@ -1,7 +1,89 @@
-import Mathlib.Data.Finsupp.Basic
-import Lean.Elab.Tactic.Omega
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import Mathlib.Data.Finsupp.Basic
+public import Lean.Elab.Tactic.Omega
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Rename
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Pairwise
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Int.CharZero
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.TypeStar
 
 /-! # Two-variable exponent replacements
 
@@ -20,6 +102,8 @@ provide the exponent API for polynomial divided differences.
 The variable carrier is arbitrary. Distinctness of the two variables is explicit
 where a replacement at the second position could overwrite the first.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -61,13 +145,13 @@ theorem single_add_replace_left (a : σ →₀ ℕ) {i j : σ} (hij : i ≠ j) (
   ext k
   by_cases hki : k = i
   · subst k
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, replaceExponents_left a hij]
+    simp only [add_apply, Finsupp.single_eq_same, replaceExponents_left a hij]
     omega
   · by_cases hkj : k = j
     · subst k
-      simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hij.symm,
+      simp only [add_apply, Finsupp.single_eq_of_ne hij.symm,
         replaceExponents_right, zero_add]
-    · simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hki,
+    · simp only [add_apply, Finsupp.single_eq_of_ne hki,
         replaceExponents_other a i j _ _ hki hkj, zero_add]
 
 /-- Adding one at the second variable increments the second replacement exponent. -/
@@ -77,13 +161,13 @@ theorem single_add_replace_right (a : σ →₀ ℕ) {i j : σ} (hij : i ≠ j) 
   ext k
   by_cases hki : k = i
   · subst k
-    simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hij,
+    simp only [add_apply, Finsupp.single_eq_of_ne hij,
       replaceExponents_left a hij, zero_add]
   · by_cases hkj : k = j
     · subst k
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same, replaceExponents_right]
+      simp only [add_apply, Finsupp.single_eq_same, replaceExponents_right]
       omega
-    · simp only [Finsupp.add_apply, Finsupp.single_eq_of_ne hkj,
+    · simp only [add_apply, Finsupp.single_eq_of_ne hkj,
         replaceExponents_other a i j _ _ hki hkj, zero_add]
 
 /-- Multiplying a coefficient-one replacement monomial by the first variable shifts its exponent. -/

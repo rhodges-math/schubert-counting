@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.Bases
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.Bases
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
 /-!
 # Linear changes of coordinates on complete flags
@@ -17,6 +19,8 @@ For matrix flags, this transport is left multiplication of the representing matr
   compose.
 * `SchubertGeometry.MatrixFlags.matrixFlag_left_mul`: left multiplication transports matrix flags.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags
 

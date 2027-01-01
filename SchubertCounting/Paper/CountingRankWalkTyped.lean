@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankWalkFirstTopology
-import SchubertCounting.Paper.CountingRankWalkSecondTopology
+module
+
+public import SchubertCounting.Paper.CountingRankWalkFirstTopology
+public import SchubertCounting.Paper.CountingRankWalkSecondTopology
 
 /-! # Typed vertices, parents and components of both rank-fourteen walks -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -39,7 +43,8 @@ theorem exampleWalkProfile_lookup (second : Bool) (i : Fin 412) :
   obtain ⟨row, profile, hr, hp, _⟩ := walkRow_exists second i
   simp only [exampleWalkProfile, exampleWalkStep, hr, Option.getD_some, hp]
 
-private theorem exampleWalkRow_valid (second : Bool) (i : Fin 412) :
+/-- Every traversal row passes the checks `WalkRowValid` for its parent and component. -/
+theorem exampleWalkRow_valid (second : Bool) (i : Fin 412) :
     WalkRowValid exampleOutputs.toArray (walkProfileTable second) (walkStepTable second)
       (walkPositions (walkStepTable second)) i.val (exampleWalkStep second i)
         (exampleWalkProfile second i) := by
@@ -50,7 +55,8 @@ private theorem exampleWalkRow_valid (second : Bool) (i : Fin 412) :
 def exampleWalkVertex (second : Bool) (i : Fin 412) : Fin 412 :=
   ⟨(exampleWalkStep second i).vertex, (exampleWalkRow_valid second i).1⟩
 
-private theorem exampleWalkVertex_position (second : Bool) (i : Fin 412) :
+/-- The traversal position of the vertex of row `i` is `i`. -/
+theorem exampleWalkVertex_position (second : Bool) (i : Fin 412) :
     walkPositionAt (walkPositions (walkStepTable second)) (exampleWalkVertex second i).val
       = i.val :=
   (exampleWalkRow_valid second i).2.1

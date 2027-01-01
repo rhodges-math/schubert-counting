@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPCanonKrylov
-import SchubertCounting.Paper.CountingFPCanonSpan
-import SchubertCounting.Paper.CountingFPCanonSolve
+module
+
+public import SchubertCounting.Paper.CountingFPCanonKrylov
+public import SchubertCounting.Paper.CountingFPCanonSpan
+public import SchubertCounting.Paper.CountingFPCanonSolve
 
 /-!
 # The selection test of a round on codes
@@ -14,6 +16,8 @@ vectors of the candidates before it in the order (`Counting.CanonFP.keptB`); the
 order is a comparison `cmp` of word codes, which is polynomial-time and decides the order on
 words of length at most `D`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

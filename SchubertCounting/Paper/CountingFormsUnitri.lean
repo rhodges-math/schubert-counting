@@ -1,5 +1,9 @@
-import SchubertCounting.Paper.CountingFormsDiagonal
-import Mathlib.RingTheory.Nilpotent.Basic
+module
+
+public import SchubertCounting.Paper.CountingFormsDiagonal
+public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Fintype.Order
 
 /-!
 # `𝒦` is invertible
@@ -9,6 +13,8 @@ is `f i` plus blocks `Γ_i Γ_j*` applied to the entries `f j` with `i < j`. Hen
 nilpotent, and `𝒦` is bijective (`kForm_bijective`), as used for the invertibility of the
 differential.
 -/
+
+@[expose] public section
 
 namespace Counting
 

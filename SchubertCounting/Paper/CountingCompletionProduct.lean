@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCompletionProdTerm
+module
+
+public import SchubertCounting.Paper.CountingCompletionProdTerm
 
 /-!
 # Multiplication by a series in the old space
@@ -15,6 +17,8 @@ as in the canonical completion.
   `K₀V`, where `S` is the Hankel rank of `A` over `K₀` and the factor `1 + |𝒜|` counts the
   last-letter records (`Option (ι × Bool)`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbGauss
-import Mathlib.RingTheory.Valuation.ExtendToLocalization
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.MvPolynomial.Basic
+module
+
+public import SchubertCounting.Paper.CountingPerturbGauss
+public import Mathlib.RingTheory.Valuation.ExtendToLocalization
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # The Gauss valuation on rational functions
@@ -11,6 +13,8 @@ difference of the two values on a quotient. The Gauss valuation of `CountingPert
 extends to the field of rational functions `K(b) = FractionRing (MvPolynomial σ K)`
 (`gaussValFrac`), with `ν(N / D) = ν N - ν D` (`gaussValFrac_mk'`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

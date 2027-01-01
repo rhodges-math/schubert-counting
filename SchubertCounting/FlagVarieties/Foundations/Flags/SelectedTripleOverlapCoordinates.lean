@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapLift
-import Mathlib.RingTheory.TensorProduct.Basic
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlapLift
+public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Joint parameters on the tensor-product triple-overlap ring
@@ -8,6 +10,8 @@ The two overlap rings are tensored over their common incidence chart ring.
 Their universal full-flag parameters agree, and the regular transition to
 the second chart lies in the determinant open for the third chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

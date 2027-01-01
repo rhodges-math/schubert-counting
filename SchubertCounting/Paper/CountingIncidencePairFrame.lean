@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGenericCountScheme
-import SchubertCounting.Paper.CountingPerturbConjRich
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.FlagVarieties.LineBundle.Model
+module
+
+public import SchubertCounting.Paper.CountingGenericCountScheme
+public import SchubertCounting.Paper.CountingPerturbConjRich
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.FlagVarieties.LineBundle.Model
 
 /-! # Ring-valued pair frames in the normalized Richardson intersection -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineLocallyFreeQuotientMorphism
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineLocallyFreeQuotientMorphism
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
 
 /-!
 # The universal quotient recovers every affine locally free quotient
@@ -9,6 +11,8 @@ kernel. Its pullback of the universal sheaf is identified with
 the given sheaf, preserving the original labelled quotient map. The
 source equation makes this isomorphism unique.
 -/
+
+@[expose] public section
 
 noncomputable section
 

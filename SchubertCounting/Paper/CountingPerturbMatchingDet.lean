@@ -1,8 +1,31 @@
-import SchubertCounting.Paper.CountingPerturbMatching
-import SchubertCounting.Paper.CountingPerturbValued
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Block
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import SchubertCounting.Paper.CountingPerturbMatching
+public import SchubertCounting.Paper.CountingPerturbValued
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import Mathlib.Algebra.Ring.GeomSum
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
 
 /-!
 # The block matching rule, the determinant
@@ -18,6 +41,8 @@ terms inside the blocks of `σ₀` (`nsmul_lt_blockCost`); those terms sum to
 `sgn(σ₀)^h ∏ M_{σ₀ j, j}^h det B_{σ₀ j, j}` (`det_blockPart`), and
 `sgn(σ₀) ∏ M_{σ₀ j, j} / det M` reduces to `1` (`val_det_sub_lt`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

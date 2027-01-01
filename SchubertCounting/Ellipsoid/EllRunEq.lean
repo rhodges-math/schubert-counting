@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.EllRun
+module
+
+public import SchubertCounting.Ellipsoid.EllRun
 
 /-!
 # What the string run computes
@@ -11,6 +13,8 @@ stores the final state of the dyadic run (`Ellipsoid.EllData.run_eq`).
 
 * `Ellipsoid.EllData.run_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

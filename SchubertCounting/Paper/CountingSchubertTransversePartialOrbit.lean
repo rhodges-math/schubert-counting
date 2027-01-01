@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialClosure
-import SchubertCounting.Paper.CountingSchubertTransversePartialImageChart
-import SchubertCounting.FlagVarieties.Charts.Cover
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialClosure
+public import SchubertCounting.Paper.CountingSchubertTransversePartialImageChart
+public import SchubertCounting.FlagVarieties.Charts.Cover
 
 /-! # Affine cell maps and translated partial Schubert scheme images -/
+
+@[expose] public section
 
 namespace Counting
 

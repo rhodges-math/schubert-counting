@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateIncidence
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateIncidence
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismPresentation
 
 /-!
 # Incidence-chart maps from a given ring flag
@@ -9,6 +11,8 @@ The map on each simultaneous principal open is induced by its unique joint
 incidence parameters. Its selected-chart step maps classify the original
 base-changed quotient kernels.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCandidateBaseChange
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaLieSolvableCandidate
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelCandidateBaseChange
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaLieSolvableCandidate
 
 /-!
 # Borel Solvable Root Saturation
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaLieSolvableCandidate
 Maximality of the fixed Borel forces every additive subgroup
 whose tangent lies in a solvable enlargement of its tangent to lie in that
 same Borel. Nonidentity character vectors have the required integration. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -48,6 +52,7 @@ theorem BorelSolvableRootSaturation.kills_of_solvable_tangent_enlargement
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro a ha
     obtain ⟨t, rfl⟩ := hd
+    simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
     change t (π a) = 0
     rw [(hker a).2 (hJI ha), map_zero]
   have hy : ∀ j, gaAffineGroupTangent (y j) ∈ S := by

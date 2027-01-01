@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsLevels
+module
+
+public import SchubertCounting.Paper.CountingChartsLevels
 
 /-!
 # Recovering the parameters from prefix solves
@@ -7,6 +9,8 @@ Helper facts for the recovery of the chart parameters: the products `λ_p` of th
 omissions (`prodOmit_take_succ`; left division recovers the parameters), the position of the `k`th
 omission, the next record, and the invertibility of the squares on the pivot rows.
 -/
+
+@[expose] public section
 
 namespace Counting
 

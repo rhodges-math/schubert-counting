@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Divided.FiniteWords
-import SchubertCounting.Permutations.Classes.FiniteWords
-import SchubertCounting.Permutations.Classes.LexWord
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.FiniteWords
+public import SchubertCounting.Permutations.Classes.FiniteWords
+public import SchubertCounting.Permutations.Classes.LexWord
 
 /-! # Reduced-word independence for finitary divided differences
 
@@ -23,6 +25,8 @@ The definition uses the lexicographic selector, but its value is independent of 
 
 L. Manivel, *Symmetric functions, Schubert polynomials and degeneracy loci*, Sections 2.3--2.5.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

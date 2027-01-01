@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRadicalNilpotence
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.AssociativeRadicalNilpotence
 
 /-!
 # Associative Radical Word Bound
 
 A uniform bound on mixed products from the radical bracket, independent of
 the chosen factors. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

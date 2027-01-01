@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Order.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import SchubertCounting.BruhatIntervals.Order.Basic
+public import Mathlib.Data.Set.Card
 
 /-!
 # Support of a Coxeter group element
@@ -26,6 +28,8 @@ indices for simple reflections. Words are mapped by `CoxeterSystem.simple` befor
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Section 2.2.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

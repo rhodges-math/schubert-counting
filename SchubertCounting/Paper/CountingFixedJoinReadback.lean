@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinMatrix
-import Mathlib.Data.Matrix.Basis
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinMatrix
+public import Mathlib.Data.Matrix.Basis
 
 /-! # Coefficient contractions from the upper output blocks -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

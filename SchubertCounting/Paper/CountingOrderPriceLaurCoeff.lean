@@ -1,12 +1,16 @@
-import SchubertCounting.Paper.CountingOrderPriceTensor
-import SchubertCounting.Paper.CountingIncidenceCompletionOrder
-import SchubertCounting.Paper.CountingCostedPencil
+module
+
+public import SchubertCounting.Paper.CountingOrderPriceTensor
+public import SchubertCounting.Paper.CountingIncidenceCompletionOrder
+public import SchubertCounting.Paper.CountingCostedPencil
 
 /-! # Laurent coefficients for the price queries
 
 Each typed letter carries its own power of the central Laurent parameter.
 The completed and individual row queries use the same incidence update coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunIter
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunIter
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
 
 /-!
 # The invertibility test at `α = 0` and the initial tables (proof of Theorem 6.12)
@@ -15,6 +17,8 @@ the inverse over `K`. For each nonzero block of that inverse, the stored minimum
 * `initTable`, `isTable_init`: the initial table of a nonzero block.
 * `runBlock_zero`: the blocks of `A_0(S_X, S_Y)⁻¹` are constant.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

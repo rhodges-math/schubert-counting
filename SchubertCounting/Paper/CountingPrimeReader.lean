@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeReaderCode
-import SchubertCounting.Paper.CountingPrimeReaderIdx
-import SchubertCounting.Paper.CountingPrimeTestSound
+module
+
+public import SchubertCounting.Paper.CountingPrimeReaderCode
+public import SchubertCounting.Paper.CountingPrimeReaderIdx
+public import SchubertCounting.Paper.CountingPrimeTestSound
 
 /-!
 # The reading at `θ = 0` on strings computes `readOut`
@@ -11,6 +13,8 @@ zero), and on the input `pair ((w, label), 1^{p₀}) (true :: leadEnc …)` the 
 `primeReader` is the reading `readOut` at `θ = 0` with `m` classes and the anchor columns
 `allowedRank (labelCol …)` (`primeReader_leadEnc`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicSharedCoordinates
-import SchubertCounting.Paper.CountingCyclicChartPairs
+module
+
+public import SchubertCounting.Paper.CountingCyclicSharedCoordinates
+public import SchubertCounting.Paper.CountingCyclicChartPairs
 
 /-! # Rotated parameter values depend only on the original label -/
+
+@[expose] public section
 
 namespace Counting
 

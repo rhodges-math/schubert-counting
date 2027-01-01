@@ -1,9 +1,22 @@
-import SchubertCounting.Paper.CountingGaussTransferRigidity
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.Algebra.AlgebraicCard
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Topology.Algebra.Polynomial
-import Mathlib.Tactic.FunProp
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferRigidity
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.Algebra.AlgebraicCard
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Tactic.FunProp
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.MonoidAlgebra.Cardinal
+public import Mathlib.Algebra.Polynomial.Cardinal
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 
 /-!
 # Real priorities and the open Monge inequalities
@@ -12,6 +25,8 @@ The strict Monge condition is open on real lower-position values. Evaluation
 at a small positive transcendental number gives an injective rational-linear
 map from the lexicographic coordinates to the reals.
 -/
+
+@[expose] public section
 
 namespace Counting
 

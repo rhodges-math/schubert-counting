@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOrderIncidenceBlock
-import SchubertCounting.Paper.CountingIncidenceSchedule
-import SchubertCounting.Paper.CountingRecoverIndex
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceBlock
+public import SchubertCounting.Paper.CountingIncidenceSchedule
+public import SchubertCounting.Paper.CountingRecoverIndex
 
 /-!
 # Numeric records of the incidence schedule
@@ -9,6 +11,8 @@ An update record contains the keys of its target and source positions and
 the index of its original chart letter. The records are read from the
 encoded triple by the same backwards chart scans as the matrix definitions.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

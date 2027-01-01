@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXPair
-import SchubertCounting.Paper.CountingProbePairBlocksClosed
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXPair
+public import SchubertCounting.Paper.CountingProbePairBlocksClosed
 
 /-! # Proposition 8.35 at the tuples of Construction 7.36
 
@@ -13,6 +15,8 @@ hypotheses.
 * `two_list_update_uni`: Proposition 8.35 for both lists.
 * `yUpdates_uni`, `xUpdates_uni`: the same in the form used in the proof of Theorem 6.12.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,16 +1,20 @@
-import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
-import SchubertCounting.GroupActions.Varieties.AdditiveVariety
-import SchubertCounting.GroupActions.Varieties.CoordinateOpens
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
-import SchubertCounting.GroupActions.Varieties.SmoothProducts
-import Mathlib.RingTheory.TensorProduct.MvPolynomial
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
+public import SchubertCounting.GroupActions.Varieties.AdditiveVariety
+public import SchubertCounting.GroupActions.Varieties.CoordinateOpens
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+public import SchubertCounting.GroupActions.Varieties.SmoothProducts
+public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 
 /-! # Charts for coordinate basic opens
 
 Polynomial coordinates split an affine space into its preceding coordinates and an additive
 line. Restricting such a chart to matching opens preserves the two projection morphisms.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped TensorProduct
@@ -20,7 +24,8 @@ namespace GroupActions.Variety
 variable {K : Type u} [Field K] [IsAlgClosed K]
 
 omit [IsAlgClosed K] in
-private theorem point_in_open (X : GroupActions.Variety K) (U : X.scheme.Opens)
+/-- A rational point of an open subvariety maps into that open. -/
+theorem point_in_open (X : GroupActions.Variety K) (U : X.scheme.Opens)
     (x : (X.openSubvariety U).points) :
     X.pointMap (mapPoints (X.openInclusion U) x) ∈ U := by
   have hx : X.pointMap (mapPoints (X.openInclusion U) x) ∈
@@ -172,7 +177,8 @@ universe v
 
 variable (K : Type (max u v)) [Field K] {κ : Type v} [Finite κ]
 
-private def lineCoordinateEquiv : SymmetricAlgebra K K ≃ₐ[K] MvPolynomial PUnit.{u+1} K :=
+/-- The coordinate ring of the additive line as the polynomial ring in one variable. -/
+def lineCoordinateEquiv : SymmetricAlgebra K K ≃ₐ[K] MvPolynomial PUnit.{u+1} K :=
   (ReductiveGroups.gaPolynomialEquiv K).trans (MvPolynomial.uniqueAlgEquiv K _).symm
 
 private theorem lineCoordinateEquiv_generator :
@@ -181,18 +187,24 @@ private theorem lineCoordinateEquiv_generator :
   apply (MvPolynomial.uniqueAlgEquiv K (PUnit.{u+1})).injective
   simp [lineCoordinateEquiv]
 
-private def splitCoordinateEquiv :
+/-- The tensor product of a polynomial ring with the coordinate ring of the additive line is the
+polynomial ring in one more variable. -/
+def splitCoordinateEquiv :
     MvPolynomial κ K ⊗[K] SymmetricAlgebra K K ≃ₐ[K]
       MvPolynomial (κ ⊕ PUnit.{u+1}) K :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl : MvPolynomial κ K ≃ₐ[K] _)
     (lineCoordinateEquiv K)).trans (MvPolynomial.tensorEquivSum K κ PUnit K)
 
-private instance splitTensorReduced :
+/-- The tensor product of a polynomial ring with the coordinate ring of the additive line is
+reduced. -/
+instance splitTensorReduced :
     IsReduced (MvPolynomial κ K ⊗[K] SymmetricAlgebra K K) :=
   isReduced_of_injective (splitCoordinateEquiv K).toRingHom
     (splitCoordinateEquiv K).injective
 
-private instance splitTensorFinite :
+/-- The tensor product of a polynomial ring with the coordinate ring of the additive line is of
+finite type. -/
+instance splitTensorFinite :
     Algebra.FiniteType K (MvPolynomial κ K ⊗[K] SymmetricAlgebra K K) :=
   Algebra.FiniteType.trans
     (inferInstance : Algebra.FiniteType K (MvPolynomial κ K))
@@ -309,7 +321,7 @@ private theorem affineBasic_mem {A : Type u} [CommRing A] [Algebra K A]
       affineVarietyPointsEquiv K A x a ≠ 0 := by
   obtain ⟨p, rfl⟩ := affinePointsEquiv.surjective x
   rw [show (affineVariety K A).pointMap (affinePointsEquiv p) =
-      (⟨RingHom.ker p, RingHom.ker_isPrime p⟩ : PrimeSpectrum A) from
+      (⟨RingHom.ker (RingHomClass.toRingHom p), RingHom.ker_isPrime _⟩ : PrimeSpectrum A) from
         affinePointsEquiv_prime p]
   change p a ≠ 0 ↔ (affinePointsEquiv.symm (affinePointsEquiv p)) a ≠ 0
   rw [Equiv.symm_apply_apply]
@@ -336,7 +348,8 @@ def openTopIso (X : Variety K) :
     (X.openSubvariety (⊤ : X.scheme.Opens)).toOver ≅ X.toOver :=
   Over.isoMk X.scheme.topIso (by rfl)
 
-private instance affineSpaceSmooth : Smooth (affineSpaceVariety K κ).toSpec := by
+/-- Affine space over `K` is smooth over `Spec K`. -/
+instance affineSpaceSmooth : Smooth (affineSpaceVariety K κ).toSpec := by
   change Smooth (Spec.map (CommRingCat.ofHom (algebraMap K (MvPolynomial κ K))))
   apply HasRingHomProperty.Spec_iff.mpr
   exact RingHom.smooth_algebraMap.mpr inferInstance

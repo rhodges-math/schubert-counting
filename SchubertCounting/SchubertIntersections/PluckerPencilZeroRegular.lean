@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryPoint
-import SchubertCounting.SchubertIntersections.PluckerPencilPoint
-import SchubertCounting.SchubertIntersections.MonkPencilZero
-import SchubertCounting.SchubertIntersections.GoodProjection
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryPoint
+public import SchubertCounting.SchubertIntersections.PluckerPencilPoint
+public import SchubertCounting.SchubertIntersections.MonkPencilZero
+public import SchubertCounting.SchubertIntersections.GoodProjection
 
 /-! # Regularity of the zero member of a generic Plücker pencil
 
@@ -9,6 +11,8 @@ Every zero-member flag belongs to a crossing-cover intersection. Generic
 balanced transversality gives its regular cell coordinates, and the simple
 normal Plücker coefficient places the point in the full regular region.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -19,7 +23,8 @@ open Schubert.FinPermutation
 
 attribute [local irreducible] pencilAmbientPoint pencilRegularRegion monkPencilMember
 
-private local instance zeroPencilAlgebra : Algebra (Polynomial ℂ) ℂ :=
+/-- The complex numbers as an algebra over complex polynomials, by evaluation at zero. -/
+local instance zeroRegularPencilAlgebra : Algebra (Polynomial ℂ) ℂ :=
   (Polynomial.evalRingHom (0 : ℂ)).toAlgebra
 
 /-- Generic endpoint intersections give regular polynomial-base points on the zero pencil member. -/

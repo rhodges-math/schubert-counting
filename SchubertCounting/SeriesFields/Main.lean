@@ -1,6 +1,8 @@
-import SchubertCounting.SeriesFields.TowerLift
-import SchubertCounting.SeriesFields.Euler
-import SchubertCounting.SeriesFields.Transfer
+module
+
+public import SchubertCounting.SeriesFields.TowerLift
+public import SchubertCounting.SeriesFields.Euler
+public import SchubertCounting.SeriesFields.Transfer
 
 /-! # Iterated Puiseux series
 
@@ -9,3 +11,5 @@ ordered lexicographically, valuation ring and residue map, lowest terms, algebra
 (Newton–Puiseux), unique lifting of Jacobian-invertible residue solutions, the Euler derivations,
 and the transfer isomorphism `𝔽 ≅ ℂ` over a countable subfield.
 -/
+
+@[expose] public section

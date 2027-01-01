@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForest
+module
+
+public import SchubertCounting.Paper.CountingRankForest
 
 /-! # Scalar readings of the profiles propagated along the rank-fourteen paths -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

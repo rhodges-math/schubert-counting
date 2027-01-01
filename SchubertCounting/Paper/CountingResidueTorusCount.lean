@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueCount
-import SchubertCounting.Paper.CountingResidueTorusUnits
+module
+
+public import SchubertCounting.Paper.CountingResidueCount
+public import SchubertCounting.Paper.CountingResidueTorusUnits
 
 /-! # Specialization to a full-rank Laurent binomial system -/
+
+@[expose] public section
 
 namespace Counting
 

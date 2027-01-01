@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressShift
-import SchubertCounting.Paper.CountingLetterRankNormalize
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressShift
+public import SchubertCounting.Paper.CountingLetterRankNormalize
 
 /-!
 # Normalizing and moving the two ends
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingLetterRankNormalize
 The Laurent base changes that make the pencil integral with full reduction preserve its
 output once they are absorbed into the two end maps.
 -/
+
+@[expose] public section
 
 namespace Counting
 

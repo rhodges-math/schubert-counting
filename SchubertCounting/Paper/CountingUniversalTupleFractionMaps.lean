@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCentralMultivarCoeffMap
-import SchubertCounting.Paper.CountingCyclicSplitFraction
-import SchubertCounting.Paper.CountingRationalVarMap
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarCoeffMap
+public import SchubertCounting.Paper.CountingCyclicSplitFraction
+public import SchubertCounting.Paper.CountingRationalVarMap
 
 /-! # Coefficient maps and splitting commute with adjoining central variables -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentOneChart
-import SchubertCounting.Paper.CountingChartsStabilizer
+module
+
+public import SchubertCounting.Paper.CountingTangentOneChart
+public import SchubertCounting.Paper.CountingChartsStabilizer
 
 /-!
 # The tensor of the charts `X(q) F_z`
@@ -9,6 +11,8 @@ The stabilizer property of the suffixes (`insertion_stabilizer_shear`) gives the
 (`selStable_chart`). Hence the formula for the tensor of a chart holds for the chart `q ↦ X(q) F_z`
 of every pair `z ≤ a` (`oneChart`), in the order of the forward product and with the roots of its
 shears. -/
+
+@[expose] public section
 
 namespace Counting
 

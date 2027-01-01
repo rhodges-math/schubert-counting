@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.FlagAction
-import SchubertCounting.SchubertIntersections.SchubertLoci
-import Mathlib.Topology.Maps.Proper.Basic
+module
+
+public import SchubertCounting.SchubertIntersections.FlagAction
+public import SchubertCounting.SchubertIntersections.SchubertLoci
+public import Mathlib.Topology.Maps.Proper.Basic
 
 /-!
 # Proper translated flag incidence
@@ -19,6 +21,8 @@ to the translating matrices is therefore proper, including for empty fibers.
 * `isClosed_threeFlagIncidence` gives analytic closedness.
 * `isProperMap_schubertIncidenceProjection` gives analytic properness for Schubert incidence.
 -/
+
+@[expose] public section
 
 noncomputable section
 

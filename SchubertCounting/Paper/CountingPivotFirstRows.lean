@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGaussian
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGaussian
 
 /-! # Reading the first two pivots in a prescribed row order -/
+
+@[expose] public section
 
 namespace Counting
 

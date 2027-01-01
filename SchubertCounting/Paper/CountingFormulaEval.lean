@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLabelValue
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.Paper.CountingLabelValue
+public import SchubertCounting.SeriesFields.Main
 
 /-!
 # Values of polynomials at points of independent values (§2.6)
@@ -12,6 +14,8 @@ of `f` (§2.6).
   summands is nonzero, with the value of `a₀`.
 * `aeval_ne_zero`, `valVec_aeval`: the value of `f(q)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

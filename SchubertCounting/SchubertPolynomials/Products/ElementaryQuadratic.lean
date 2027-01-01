@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
+public import Mathlib.Tactic.Ring
 
 /-! # The quadratic elementary polynomial in an initial interval
 
@@ -7,6 +9,8 @@ Twice the sum of pairwise products is the square of the initial variable
 sum minus the sum of the variable squares. This identity expresses the
 two-box column operator using divisor multiplication matrices.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerLinearCoefficient
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerLinearCoefficient
 
 /-!
 # Nilpotent Power Logarithm
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerLinearCoef
 The tangent coefficient of the finite power curve is the usual finite
 logarithmic series. These identities are algebraic; nilpotence will be used
 only when this series is related to the exponential. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingConormalAmbient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+module
+
+public import SchubertCounting.Paper.CountingConormalAmbient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
 
 /-! # The ambient chart morphisms represent the flags and cotangent endomorphisms -/
+
+@[expose] public section
 
 namespace Counting
 

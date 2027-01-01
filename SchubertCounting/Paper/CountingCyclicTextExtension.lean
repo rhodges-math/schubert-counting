@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextConstants
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextConstants
 
 /-! # The division algebra after a finite extension of the constants
 
@@ -9,6 +11,8 @@ matrices `D(a₁^i) S^j`, and `F' = (K')^σ = k'F`.
 * `constTensor_bijective`: extending scalars from `F` to `F'` gives `𝒟'`, i.e.
   `F' ⊗_F 𝒟 → 𝒟'` is an isomorphism.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 

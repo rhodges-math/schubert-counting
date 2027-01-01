@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverEnc
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverEnc
 
 /-!
 # The code of a simple extension of a coded field
@@ -17,6 +19,8 @@ library (rank, kernel basis, solving) hold over the extension.
 
 * `FPLinearAlgebra.FieldCode.extCodeOver F Ee c CS hE hCS hcs hpos hirr`.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

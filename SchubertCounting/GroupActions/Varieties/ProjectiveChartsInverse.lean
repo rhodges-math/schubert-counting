@@ -1,6 +1,10 @@
-import SchubertCounting.GroupActions.Varieties.ProjectiveCharts
+module
+
+public import SchubertCounting.GroupActions.Varieties.ProjectiveCharts
 
 /-! Dehomogenization in standard projective charts. -/
+
+@[expose] public section
 
 open MvPolynomial HomogeneousLocalization
 noncomputable section

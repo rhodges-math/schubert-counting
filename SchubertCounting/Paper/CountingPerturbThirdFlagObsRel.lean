@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagLemma
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagLemma
 
 /-! # The bound on the prefix fractions for observed blocks: Taylor coefficients
 
@@ -9,6 +11,8 @@ that the entry numerators are integral, so the Taylor coefficients are integral 
 presentation is `exists_obs_presentation`; the Gauss integrality is `gaussValFrac_obsF_nonneg`;
 together they give `obs_rel_mem`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

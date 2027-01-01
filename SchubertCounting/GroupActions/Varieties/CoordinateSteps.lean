@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.CoordinateCharts
+module
+
+public import SchubertCounting.GroupActions.Varieties.CoordinateCharts
 
 /-! # Steps in coordinate basic opens
 
 Adjoining one coordinate gives a product with the additive line or its nonzero-parameter open.
 These charts and coordinate reindexing preserve the coordinate functions and projections.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped TensorProduct
@@ -102,7 +106,6 @@ theorem coordinateUnitStepIso_projections (S : Finset κ) :
         (congrArg (fun f => (affineSpaceVariety K (κ ⊕ PUnit)).openInclusion
           (coordinateOpen K (coordinateStepUnit S)) ≫ f) (splitAffineIso_last K))
 
-omit [IsAlgClosed K] in
 private theorem coordinate_points {C A B : Variety K}
     (e : C.toOver ≅ A.toOver ⊗ B.toOver)
     (iC : C.toOver ⟶ (affineSpaceVariety K (κ ⊕ PUnit.{u+1})).toOver)
@@ -201,7 +204,9 @@ end GroupActions
 namespace GroupActions
 variable (K : Type u) [Field K] {ι κ : Type u} [Finite ι] [Finite κ]
 
-private def reindexAffineIso (e : ι ≃ κ) :
+/-- Renaming the coordinates along `e : ι ≃ κ` identifies the affine spaces with coordinates `ι` and
+`κ`. -/
+def reindexAffineIso (e : ι ≃ κ) :
     (affineSpaceVariety K ι).toOver ≅ (affineSpaceVariety K κ).toOver :=
   (algSpec (CommRingCat.of K)).mapIso (CommAlgCat.isoMk
     (MvPolynomial.renameEquiv K e.symm)).op
@@ -215,7 +220,9 @@ private theorem reindex_polynomial (e : ι ≃ κ) (S : Finset ι) (T : Finset �
   simp only [Finset.prod_map, Equiv.toEmbedding_apply, map_prod, MvPolynomial.rename_X,
     Equiv.symm_apply_apply]
 
-private theorem reindex_preimage (e : ι ≃ κ) (S : Finset ι) (T : Finset κ)
+/-- Under the renaming isomorphism, the preimage of the coordinate open of `T` is the coordinate
+open of the corresponding set `S`. -/
+theorem reindex_preimage (e : ι ≃ κ) (S : Finset ι) (T : Finset κ)
     (h : S.map e.toEmbedding = T) :
     (reindexAffineIso K e).hom.left ⁻¹ᵁ coordinateOpen K T = coordinateOpen K S := by
   apply TopologicalSpace.Opens.ext
@@ -224,7 +231,9 @@ private theorem reindex_preimage (e : ι ≃ κ) (S : Finset ι) (T : Finset κ)
       x.asIdeal ↔ (∏ j ∈ S, (MvPolynomial.X j : MvPolynomial ι K)) ∉ x.asIdeal
   rw [reindex_polynomial K e S T h]
 
-private def reindexSchemeIso (e : ι ≃ κ) (S : Finset ι) (T : Finset κ)
+/-- The renaming isomorphism restricted to the coordinate opens of corresponding sets of
+variables. -/
+def reindexSchemeIso (e : ι ≃ κ) (S : Finset ι) (T : Finset κ)
     (h : S.map e.toEmbedding = T) :
     (coordinateOpen K S).toScheme ≅ (coordinateOpen K T).toScheme :=
   (affineSpaceVariety K ι).scheme.isoOfEq (reindex_preimage K e S T h).symm ≪≫

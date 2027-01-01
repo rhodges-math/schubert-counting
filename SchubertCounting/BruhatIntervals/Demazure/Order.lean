@@ -1,4 +1,7 @@
-import SchubertCounting.BruhatIntervals.Demazure.Greedy
+module
+
+public import SchubertCounting.BruhatIntervals.Demazure.Greedy
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # Bruhat intervals of Demazure products
@@ -16,6 +19,8 @@ Starting the Demazure steps at any element gives the greatest product of the two
 * J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge University Press (1990),
   Section 5.10.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

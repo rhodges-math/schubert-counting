@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import TauCeti.RingTheory.FiniteType.PointSeparation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import TauCeti.RingTheory.FiniteType.PointSeparation
 
 /-! # Affine translations
 
@@ -9,6 +11,8 @@ Translations on a reduced affine group of finite type are coordinate algebra equ
 
 * `GroupActions.leftTranslationAlgEquiv`: the coordinate equivalence for left translation.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

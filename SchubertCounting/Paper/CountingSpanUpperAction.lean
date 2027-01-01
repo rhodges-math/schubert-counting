@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanSwapAction
+module
+
+public import SchubertCounting.Paper.CountingSpanSwapAction
 
 /-! # Upper triangular lifts and their product correction -/
+
+@[expose] public section
 
 namespace Counting
 

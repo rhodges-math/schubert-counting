@@ -1,12 +1,17 @@
-import SchubertCounting.Paper.CountingOrderInterpFractions
-import Mathlib.RingTheory.Polynomial.Opposites
-import Mathlib.Algebra.Group.Units.Opposite
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpFractions
+public import Mathlib.RingTheory.Polynomial.Opposites
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Tactic.NoncommRing
 
 /-! # Clearing the signed digits in the defining pencil
 
 Encode a signed digit by its successor in Fin 3. Multiplying the affine pencil by
 the polynomial variable gives a quadratic pencil and clears the only negative power.
 -/
+
+@[expose] public section
 
 namespace Counting
 

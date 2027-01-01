@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCompletionNormalCols
+module
+
+public import SchubertCounting.Paper.CountingCompletionNormalCols
 
 /-!
 # Starting bases and the auxiliary inverse
@@ -19,6 +21,8 @@ Two uses:
   on the number of new states.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open Matrix
@@ -29,12 +33,12 @@ variable {D : Type*} [DivisionRing D] {s : ℕ}
 theorem IsUnitri.mul {A B : Matrix (Fin s) (Fin s) (Laur D)} (hA : IsUnitri A) (hB : IsUnitri B) :
     IsUnitri (A * B) := by
   refine ⟨fun i j hij => ?_, fun i => ?_⟩
-  · rw [mul_apply]
+  · rw [Matrix.mul_apply]
     refine Finset.sum_eq_zero fun k _ => ?_
     rcases lt_or_ge i k with h | h
     · rw [hA.1 i k h, zero_mul]
     · rw [hB.1 k j (lt_of_le_of_lt h hij), mul_zero]
-  · rw [mul_apply, Finset.sum_eq_single i (fun k _ hk => ?_)
+  · rw [Matrix.mul_apply, Finset.sum_eq_single i (fun k _ hk => ?_)
       (fun h => absurd (Finset.mem_univ i) h), hA.2, hB.2, one_mul]
     rcases lt_or_gt_of_ne hk with h | h
     · rw [hB.1 k i h, mul_zero]
@@ -67,7 +71,7 @@ theorem rowTarget_sub_ord {W W' Lc M : Matrix (Fin s) (Fin s) (Laur D)} {dd : Fi
   set X : Matrix (Fin s) (Fin s) (Laur D) := W * M with hXd
   set S : Laur D := ∑ k ∈ Finset.univ.filter (· < i), J i k * X k j with hS
   have hsum : (W' * M) i j = X i j + S := by
-    rw [hWM, mul_apply, ← Finset.sum_filter_add_sum_filter_not Finset.univ (· < i), add_comm]
+    rw [hWM, Matrix.mul_apply, ← Finset.sum_filter_add_sum_filter_not Finset.univ (· < i), add_comm]
     congr 1
     rw [Finset.sum_eq_single i (fun k hk hki => ?_) (fun h => absurd
       (Finset.mem_filter.mpr ⟨Finset.mem_univ i, lt_irrefl i⟩) h), hJu.2 i, one_mul]

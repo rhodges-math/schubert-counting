@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
-import TauCeti.RingTheory.FiniteType.PointSeparation
-import TauCeti.RingTheory.TensorProduct.PointSeparation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Normal.Basic
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Quotient.Basic
+public import TauCeti.RingTheory.FiniteType.PointSeparation
+public import TauCeti.RingTheory.TensorProduct.PointSeparation
 
 /-!
 # Reduced Point Normality
 
 Pointwise normality detects scheme-level normality when the group and
 closed subgroup have reduced finite-type coordinate algebras. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -81,9 +85,9 @@ theorem isNormal_of_point_conjugation_stable
       exact hpoint.trans hfixed
   have hmem :
       TauCeti.HopfAlgebra.conjugationAlgHom (R := K) (H := B) b ∈
-        RingHom.ker (Algebra.TensorProduct.map (AlgHom.id K B) q) :=
+        RingHom.ker (RingHomClass.toRingHom (Algebra.TensorProduct.map (AlgHom.id K B) q)) :=
     RingHom.mem_ker.mpr ht
-  rw [TauCeti.HopfIdeal.ker_tensorProduct_map_id_quotient I.toIdeal] at hmem
+  rw [Ideal.ker_tensorProduct_map_id_quotient I.toIdeal] at hmem
   exact hmem
 
 end ReductiveGroups

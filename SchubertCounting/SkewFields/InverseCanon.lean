@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseReps
+module
+
+public import SchubertCounting.SkewFields.InverseReps
 
 /-! # Coefficient functions of `1`, monomials and full canonical data
 
@@ -8,6 +10,8 @@ import SchubertCounting.SkewFields.InverseReps
 * `SkewFields.IsFullCanon.trans_mul_trans_inv`: a full canonical representation of a series has
   `M_ℓ M_{ℓ⁻¹} = 0`, since the coefficient function vanishes on unreduced words.
 -/
+
+@[expose] public section
 
 noncomputable section
 

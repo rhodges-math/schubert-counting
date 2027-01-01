@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointMaps
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartRecovery
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointMaps
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartRecovery
 
 /-!
 # The glued affine flag presentations identify exactly the same original flags
@@ -9,6 +11,8 @@ Equality of every quotient gives the determinant overlap and its
 unique regular transition. Conversely, the global Grassmannian projections
 detect every quotient step. Both implications concern scheme maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

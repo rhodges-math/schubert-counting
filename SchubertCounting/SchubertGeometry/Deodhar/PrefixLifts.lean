@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
 
 /-! # Regular group lifts of parameter prefixes
 
 The ordered root product followed by its signed representative is a regular group-valued
 map. Its projection is the flag morphism of the parameter prefix.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj
@@ -13,7 +17,8 @@ noncomputable section
 open BruhatIntervals ReductiveGroups GroupActions GroupActions.Variety SchubertGeometry
 universe u
 
-private def constantMap {K : Type u} [Field K] (X H : Variety K) (h : H.points) :
+/-- The constant morphism from `X` to `H` with value the rational point `h`. -/
+def constantMap {K : Type u} [Field K] (X H : Variety K) (h : H.points) :
     X.toOver ⟶ H.toOver := toUnit X.toOver ≫ H.pointsEquivOverHom h
 
 private theorem constantMap_points {K : Type u} [Field K] (X H : Variety K)
@@ -37,7 +42,9 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K) {word : List G.rootBase.support}
   (expression : Subexpression word)
 
-private def affinePrefixLift (n : ℕ) :
+/-- The selected-root product morphism of the length-`n` prefix multiplied by the constant
+signed representative of that prefix. -/
+def affinePrefixLift (n : ℕ) :
     (affineSpaceVariety K (deodharIndex G expression)).toOver ⟶
       (reductiveVariety G).toOver :=
   subwordProductMorphism G expression n *

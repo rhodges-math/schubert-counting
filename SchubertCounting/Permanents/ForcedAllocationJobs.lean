@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.AllocationSlots
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
 
 /-! # Raising capacities by singleton jobs
 
 An extra job forced to a particular site raises that site's capacity by one. Removing all such
 jobs recovers the original allocation, so raising capacity-one sites to two preserves the count.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +37,9 @@ private theorem forcedJob_fiber (forced : S → Prop) (site : S) :
     rw [Nat.card_eq_fintype_card, Fintype.card_eq_zero_iff]
     exact ⟨fun job => h (job.property ▸ job.val.property)⟩
 
-private theorem forcedAssignment_fiber (a : J → S) (forced : S → Prop) (site : S) :
+/-- Adjoining one job at each forced site raises the number of jobs at a site by one exactly when
+the site is forced. -/
+theorem forcedAssignment_fiber (a : J → S) (forced : S → Prop) (site : S) :
     Nat.card {job : J ⊕ {site // forced site} // Sum.elim a Subtype.val job = site} =
       Nat.card {job // a job = site} + if forced site then 1 else 0 := by
   rw [Nat.card_congr Equiv.subtypeSum, Nat.card_sum]

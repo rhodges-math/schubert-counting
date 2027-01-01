@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbLink
-import SchubertCounting.Paper.CountingPerturbEquivariantConj
+module
+
+public import SchubertCounting.Paper.CountingPerturbLink
+public import SchubertCounting.Paper.CountingPerturbEquivariantConj
 
 /-! # Conjugation of the family `g(b)`
 
@@ -7,6 +9,8 @@ The block is equivariant under simultaneous conjugation of the arguments by `GL_
 conjugating all variables `b_f ↦ u b_f u⁻¹` conjugates every relative block of the family `g(b)`,
 `famPoly ↦ u famPoly u⁻¹` (`famPoly_conj`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

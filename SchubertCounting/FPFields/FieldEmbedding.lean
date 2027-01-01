@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.AdjoinStr
+module
+
+public import SchubertCounting.FPFields.AdjoinStr
 
 /-!
 # Reading the base field in extension coordinates
@@ -6,6 +8,8 @@ import SchubertCounting.FPFields.AdjoinStr
 In the basis of powers times the old basis, the base field is the subspace with zero
 coordinates above the old degree. The description persists along a tower of extensions.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

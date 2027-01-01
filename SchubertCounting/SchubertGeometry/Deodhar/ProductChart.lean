@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.CellTrivialization
-import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.CellTrivialization
+public import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
 
 /-! # Product charts for increasing cell projections
 
 The affine additive chart is the categorical product of the preceding cell and Ga.
 Under this isomorphism the increasing-cell projection is the first product projection.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups CartesianMonoidalCategory MonoidalCategory
 open scoped TensorProduct
@@ -16,12 +20,15 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroupData K) (w : G.weylGroup) (i : G.rootBase.support)
   (hw : G.rootBase.IsPos (G.rootSystem.weylGroupToPerm w i))
 
-private abbrev cellAlgebra := G.rootSubsetAlgebra (leftRootInversionIndices G.rootBase w)
+/-- The coordinate algebra of the root subgroup of left inversions of `w`. -/
+abbrev cellAlgebra := G.rootSubsetAlgebra (leftRootInversionIndices G.rootBase w)
   (LeftRootInversionIndices.isPositiveRootClosed G.rootBase w)
+/-- The cell coordinate algebra tensored with a polynomial ring is a domain. -/
 private theorem tensorDomain : IsDomain (cellAlgebra G w ⊗[K] SymmetricAlgebra K K) :=
   GroupActions.isDomain_tensorProduct
 attribute [local instance] tensorDomain
-private theorem tensorFinite :
+/-- The cell coordinate algebra tensored with a polynomial ring is of finite type. -/
+theorem tensorFinite :
     Algebra.FiniteType K (cellAlgebra G w ⊗[K] SymmetricAlgebra K K) :=
   Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType K (cellAlgebra G w))
     (inferInstance : Algebra.FiniteType (cellAlgebra G w)

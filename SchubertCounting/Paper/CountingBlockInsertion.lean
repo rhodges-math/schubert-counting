@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockChartPattern
+module
+
+public import SchubertCounting.Paper.CountingBlockChartPattern
 
 /-! # Insertion blocks for opposites of a block sum -/
+
+@[expose] public section
 
 namespace Counting
 

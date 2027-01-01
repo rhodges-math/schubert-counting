@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientDescent
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalMorphismUniqueness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientDescent
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalMorphismUniqueness
 
 /-!
 # Gluing local classifying morphisms of a quotient
@@ -9,6 +11,8 @@ Local classifying morphisms agree on scheme-theoretic overlaps because
 they induce the same universal quotients. Hence they glue over arbitrary
 intersections.
 -/
+
+@[expose] public section
 
 noncomputable section
 

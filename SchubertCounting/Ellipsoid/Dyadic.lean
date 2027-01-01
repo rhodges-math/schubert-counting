@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.Params
-import SchubertCounting.Ellipsoid.Vertices
+module
+
+public import SchubertCounting.Ellipsoid.Params
+public import SchubertCounting.Ellipsoid.Vertices
 
 /-!
 # The dyadic step
@@ -28,6 +30,8 @@ run (`Ellipsoid.dyadic_runStep`) as soon as `4^{−p} ≤ ε` and `d 4^{−p} �
 
 * `Ellipsoid.dyadic_runStep`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingBitStepTable
-import SchubertCounting.Paper.CountingBitStepRows
-import SchubertCounting.Paper.CountingDigitsBounded
+module
+
+public import SchubertCounting.Paper.CountingBitStepTable
+public import SchubertCounting.Paper.CountingBitStepRows
+public import SchubertCounting.Paper.CountingDigitsBounded
 
 /-! # Integral witnesses for the bit update (Lemma 8.21, (8.22))
 
@@ -11,6 +13,8 @@ for `θ, η_c` (whose least order is the generic minimum, by Proposition 7.48) w
 output of `A'` at `S`, whose order is at least the new generic minimum (Proposition 7.48), which
 is at most `a` smaller (Lemma 8.3).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

@@ -1,4 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugate
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugate
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
 
 /-!
 # Tangents of conjugated additive subgroups
@@ -6,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugate
 Precomposition of an additive-group coordinate map with conjugation differentiates
 to the adjoint transform of its tangent vector.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

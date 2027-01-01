@@ -1,8 +1,12 @@
-import SchubertCounting.GroupActions.Varieties.PointCotangent
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import SchubertCounting.Paper.CountingResidueFiberLength
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointCotangent
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import SchubertCounting.Paper.CountingResidueFiberLength
 
 /-! # Reducedness from first-order rigidity of finite algebras -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -15,7 +19,7 @@ private theorem pointIdeal_idempotent_of_unique_lift (f : A →ₐ[K] K)
       (TrivSqZeroExt.fstHom K K K).comp g = f}) : IsIdempotentElem (pointIdeal f) := by
   let e : Derivation K A (PointAlgebra f) ≃
       {g : A →ₐ[K] DualNumber K // (TrivSqZeroExt.fstHom K K K).comp g = f} :=
-    TauCeti.derivationToDualNumberEquivLift K A (PointAlgebra f)
+    TauCeti.derivationToTrivSqZeroExtEquivLift K A (PointAlgebra f) (M := PointAlgebra f)
   let _ : Subsingleton {g : A →ₐ[K] DualNumber K //
       (TrivSqZeroExt.fstHom K K K).comp g = f} := h
   have hd : Subsingleton (Module.Dual K (pointIdeal f).Cotangent) :=

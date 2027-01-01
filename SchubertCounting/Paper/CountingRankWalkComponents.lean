@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankWalkTyped
-import Mathlib.Logic.Relation
+module
+
+public import SchubertCounting.Paper.CountingRankWalkTyped
+public import Mathlib.Logic.Relation
 
 /-! # Output positions and components of the two rank-fourteen walks -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -22,7 +26,8 @@ private theorem exampleOutput_valid :
     exampleOutputs.all (fun v => decide (v < 412)) = true ∧ exampleOutputs.Nodup := by
   decide +kernel
 
-private theorem exampleOutput_inRange (i : Fin 105) :
+/-- Each of the 105 output variables is one of the 412 vertices. -/
+theorem exampleOutput_inRange (i : Fin 105) :
     exampleOutputs[i.val]?.getD 412 < 412 := by
   have hi : i.val < exampleOutputs.length := example_update_counts.2.2.2.symm ▸ i.isLt
   have h := List.all_eq_true.mp exampleOutput_valid.1 _ (List.getElem_mem hi)

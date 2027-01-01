@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpTens
+module
+
+public import SchubertCounting.Paper.CountingFPImpTens
 
 /-!
 # The improving-product subroutine from tensor ranks
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpTens
 Each test compares rank increments from chain matrices. The retaining test is evaluated
 only when no retained chain yields an improving product.
 -/
+
+@[expose] public section
 
 namespace Counting
 

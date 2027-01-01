@@ -1,14 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelQuotientReduced
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelPointsSolvable
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SolvableTangent
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootObstruction
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelQuotientReduced
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelPointsSolvable
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SolvableTangent
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootObstruction
 
 /-!
 # Borel Tangent
 
 Solvability of the fixed original geometric Borel's tangent
 and of its image in the original ambient tangent Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -34,7 +38,7 @@ theorem borel_tangentImage_isSolvable (J : TauCeti.HopfIdeal K B)
     (hJ : TauCeti.HopfIdeal.IsBorel K (CommHopfAlgCat.of K B) J) :
     LieAlgebra.IsSolvable
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
+        (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
   let _ := borelQuotient_tangent_isSolvable J hJ
   infer_instance
 

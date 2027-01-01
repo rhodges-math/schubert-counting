@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagClassification
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafClassification
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagClassification
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateSheafClassification
 
 /-!
 # Affine flag morphisms and original ring-valued flags
@@ -8,6 +10,8 @@ Pulling back the universal quotient family and taking its original
 affine coordinate kernels is inverse to the derived simultaneous-cover
 classifying morphism. Both inverse laws retain every original quotient map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

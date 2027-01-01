@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharRichardsonFrames
-import SchubertCounting.Paper.CountingDeodharPivotFactor
+module
+
+public import SchubertCounting.Paper.CountingDeodharRichardsonFrames
+public import SchubertCounting.Paper.CountingDeodharPivotFactor
 
 /-! # Removing an upper Borel factor on the opposite pivot open -/
+
+@[expose] public section
 
 namespace Counting
 

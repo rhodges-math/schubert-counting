@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
-import SchubertCounting.ReductiveGroups.Groups.Tangents.AdjointDifferentialNaturality
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLAdjointMatrix
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AffineGroupMatrixDifferential
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.AdjointDifferentialNaturality
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLAdjointMatrix
 
 /-!
 # Affine Group Adjoint Matrix
 
 The original affine group's adjoint action is carried by its
 representation differential to conjugation of matrices. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,9 +28,9 @@ theorem affineGroupMatrixDifferential_adjoint (n : ℕ)
     affineGroupMatrixDifferential n ρ
       (Derivation.adDerivation K
         ((TauCeti.Bialgebra.CounitAlgebra.pointsMulEquiv K B K).symm g) d) =
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ g) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
         Matrix (Fin n) (Fin n) K) * affineGroupMatrixDifferential n ρ d *
-      ((TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ g))⁻¹ :
+      ((TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g))⁻¹ :
         Matrix.GeneralLinearGroup (Fin n) K) := by
   rw [affineGroupMatrixDifferential_apply, derivationComp_adDerivation,
     generalLinear_tangentMatrix_adDerivation]

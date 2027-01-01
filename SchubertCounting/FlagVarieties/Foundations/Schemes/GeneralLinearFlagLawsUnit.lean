@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagEvaluation
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianLawsUnit
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagEvaluation
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannianLawsUnit
 
 /-!
 # Unit laws for the general-linear flag action
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmann
 The unit group point fixes every affine ring flag. The scheme-theoretic unit section has
 unit group coordinate and identity flag coordinate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

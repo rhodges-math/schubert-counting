@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPRoundGal
-import SchubertCounting.Paper.CountingFPNormRankCode
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+module
+
+public import SchubertCounting.Paper.CountingFPRoundGal
+public import SchubertCounting.Paper.CountingFPNormRankCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
 
 /-!
 # Solving the cyclic-diagonal systems for rounding
@@ -8,6 +10,8 @@ import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
 For each member of the substitution and each cyclic diagonal, solve one linear system with
 the matrix of conjugates. The solutions are the coefficients before the trial replacements.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

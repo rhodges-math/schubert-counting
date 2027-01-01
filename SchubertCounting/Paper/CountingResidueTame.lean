@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueSimple
-import SchubertCounting.Paper.CountingResidueTorusCount
+module
+
+public import SchubertCounting.Paper.CountingResidueSimple
+public import SchubertCounting.Paper.CountingResidueTorusCount
 
 /-! # Tame reduction of Laurent equations -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -24,7 +28,7 @@ noncomputable def integralPointResidueEval (f : B →ₐ[R] R) :
   let _ : Algebra κ (B ⧸ J) := Ideal.Quotient.algebraQuotientOfLEComap Ideal.le_comap_map
   let _ : IsScalarTower R κ (B ⧸ J) := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let g := (Algebra.ofId R κ).comp f
-  have hg : J ≤ RingHom.ker g := by
+  have hg : J ≤ RingHom.ker g.toRingHom := by
     apply Ideal.map_le_iff_le_comap.mpr
     intro r hr
     change residue R (f (algebraMap R B r)) = 0

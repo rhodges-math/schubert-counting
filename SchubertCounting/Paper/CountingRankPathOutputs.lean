@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingRankWalkComponents
-import SchubertCounting.Paper.CountingRankOutputValuations
-import SchubertCounting.Paper.CountingRankMongeCoordinates
-import SchubertCounting.Paper.CountingRankPathValues
-import SchubertCounting.Paper.CountingRankUpdateIncidence
+module
+
+public import SchubertCounting.Paper.CountingRankWalkComponents
+public import SchubertCounting.Paper.CountingRankOutputValuations
+public import SchubertCounting.Paper.CountingRankMongeCoordinates
+public import SchubertCounting.Paper.CountingRankPathValues
+public import SchubertCounting.Paper.CountingRankUpdateIncidence
 
 /-! # The original variables and incidence outputs of the two paths -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

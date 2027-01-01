@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
-import SchubertCounting.Paper.CountingTriangleLatticeCompatibility
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
+public import SchubertCounting.Paper.CountingTriangleLatticeCompatibility
 
 /-! # Adjacent row exchanges over a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,13 +1,53 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWords
-import Mathlib.Algebra.Category.CommAlgCat.Basic
-import Mathlib.Algebra.DualNumber
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedGroupWords
+public import Mathlib.Algebra.Category.CommAlgCat.Basic
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
+public import Batteries.Control.ForInStep.Lemmas
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.CompletionName
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Subring.Units
+public import Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts
+public import Mathlib.CategoryTheory.Limits.FullSubcategory
+public import Mathlib.CategoryTheory.Limits.Over
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.DSimpPercent
 
 /-!
 # Infinitesimal Word Parameters
 
 Independent square-zero parameters for all leaves of a balanced word.
 The full mixed coefficient is a linear map sending the full parameter to 1. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingDifferentialUnique
-import SchubertCounting.Paper.CountingTangentChart
-import SchubertCounting.Paper.CountingTangentDiagonal
-import SchubertCounting.Paper.CountingTangentOneChart
-import SchubertCounting.Paper.CountingFormsUnitri
+module
+
+public import SchubertCounting.Paper.CountingDifferentialUnique
+public import SchubertCounting.Paper.CountingTangentChart
+public import SchubertCounting.Paper.CountingTangentDiagonal
+public import SchubertCounting.Paper.CountingTangentOneChart
+public import SchubertCounting.Paper.CountingFormsUnitri
 
 /-!
 # The rows of `Γ` at a point of the three charts
@@ -16,6 +18,8 @@ diagonal factor. `ChartPoint.rows` assembles them, with indices `Sum.inl k` for 
 `chartDiff_rowDir` is the infinitesimal form of R-TE1: in the directions `ρ_j(l)` the chart
 moves by `l g - g l'`, `l' = l ∘ σ` for the selected permutation `σ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

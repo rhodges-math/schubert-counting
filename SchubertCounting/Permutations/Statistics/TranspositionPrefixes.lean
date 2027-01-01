@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
 
 /-! # Prefixes of minimal transposition factorizations
 
@@ -7,6 +9,8 @@ factorization attains that lower bound, every prefix also attains it.
 Consequently every forward step joins distinct cycles and the prefix
 cycle partitions only become coarser.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

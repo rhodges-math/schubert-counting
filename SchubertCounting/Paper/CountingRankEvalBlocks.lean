@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankEvalNoShrink
-import SchubertCounting.Paper.CountingRankEvalSys
+module
+
+public import SchubertCounting.Paper.CountingRankEvalNoShrink
+public import SchubertCounting.Paper.CountingRankEvalSys
 
 /-!
 # Block computations for the common invertible evaluation
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingRankEvalSys
 * `isUnit_block_of_isUnit`: each diagonal block of an invertible block-diagonal matrix over a
   field is invertible.
 -/
+
+@[expose] public section
 
 namespace Counting
 

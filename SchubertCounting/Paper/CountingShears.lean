@@ -1,6 +1,8 @@
-import Mathlib.Data.Matrix.Basis
-import Mathlib.Data.Matrix.PEquiv
-import SchubertCounting.Paper.CountingWordsScan
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.Data.Matrix.PEquiv
+public import SchubertCounting.Paper.CountingWordsScan
 
 /-!
 # Block shears and the factor product
@@ -19,6 +21,8 @@ matrix over `R`. The block matrix unit `E_{ij}(M)` is `Matrix.single i j M`, and
 * `scan_permBlock_mul_factorProd` and `isLowerUni_shearList_scan`: started from the state of
   the backwards scan of §2.4, the right factor is `P_z` and the shears are lower unitriangular.
 -/
+
+@[expose] public section
 
 namespace Counting
 

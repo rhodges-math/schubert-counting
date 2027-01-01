@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsLevel
+module
+
+public import SchubertCounting.Paper.CountingChartsLevel
 
 /-!
 # From a shorter product to the next insertion (recovery of the chart parameters)
@@ -11,6 +13,8 @@ invertible block in row `m + 1`, while the prefix of `G` vanishes in that row. A
 is therefore a full prefix solve with the last row adjoined to the chosen rows
 (`observation_liftObs`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

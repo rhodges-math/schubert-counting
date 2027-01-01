@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.AscendingRemainder
-import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
-import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.AscendingRemainder
+public import SchubertCounting.SchubertPolynomials.Divided.FiniteVariables
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinSpan
 
 /-! # Artin remainders of the symmetric-generator quotient
 
@@ -12,6 +14,8 @@ variable permutations, so every quotient class has an Artin representative.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

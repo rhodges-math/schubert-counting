@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
 
 /-!
 # Borel Root Point Unipotence
 
 The Borel's Ga-only subgroup satisfies the uniform matrix
 unipotence equation in every representation and every value algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -27,7 +31,7 @@ theorem BorelRootUnipotentPoint.matrix_pow_sub_one_eq_zero
     (g : WithConv (B →ₐ[K] A))
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B)
       (borelRootUnipotentHopfIdeal J π hπ) (CommAlgCat.of K A)) :
-    ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+    ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
       Matrix (Fin n) (Fin n) A) - 1) ^ n = 0 := by
   let S := (derivationCompLieHom (B := K)
     (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range
@@ -35,14 +39,14 @@ theorem BorelRootUnipotentPoint.matrix_pow_sub_one_eq_zero
   let q := (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
     (borelRootUnipotentHopfIdeal J π hπ)).hom
   obtain ⟨v, hv⟩ := hg
-  have hgv : AlgHom.mapDomain q v = g := hv
+  have hgv : BialgHom.mapDomain q v = g := hv
   have h := SolvableGaGeneratedQuotient.matrix_uniform_unipotent
     (borelRootVectorGa J π hπ) S
     (fun r => by rw [borelRootVectorGa_tangent]; exact r.2.property.2.2) n ρ v
-  have hcomp : AlgHom.mapDomain (q.comp ρ) v = AlgHom.mapDomain ρ g := by
-    rw [← hgv, AlgHom.mapDomain_comp]
+  have hcomp : BialgHom.mapDomain (q.comp ρ) v = BialgHom.mapDomain ρ g := by
+    rw [← hgv, BialgHom.mapDomain_comp]
     rfl
-  change ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain (q.comp ρ) v) :
+  change ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain (q.comp ρ) v) :
     Matrix (Fin n) (Fin n) A) - 1) ^ n = 0 at h
   rw [hcomp] at h
   exact h

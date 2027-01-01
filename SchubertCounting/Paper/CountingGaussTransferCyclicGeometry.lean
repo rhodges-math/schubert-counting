@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.Paper.CountingSpanChartValues
-import SchubertCounting.Paper.CountingGaussTransferBlockValues
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.Paper.CountingSpanChartValues
+public import SchubertCounting.Paper.CountingGaussTransferBlockValues
 
 /-!
 # The flag span condition for cyclic incidence
@@ -9,6 +11,8 @@ The split target blocks measure the values of a genuine cyclic incidence.
 The chart-span corollary applies to the latter, and the observed rows
 contribute the anchor values directly.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

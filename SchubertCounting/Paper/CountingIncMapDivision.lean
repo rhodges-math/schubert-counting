@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncMapDef
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingIncMapDef
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-! # The incidence condition over a division ring ((2.10) and (4.1))
 
@@ -17,6 +19,8 @@ its `i`th subspace; two matrices `A`, `A'` represent the same flag exactly when 
   `g = L_F S L_G⁻¹` for some `S ∈ im(pr_w)`, that is, `g ∈ im(ι_{L_F,L_G})`.
 * `division_incidence`: **(4.1)**, both equivalences.
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 

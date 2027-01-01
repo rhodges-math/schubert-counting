@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
-import SchubertCounting.SchubertIntersections.IncidenceImages
+module
+
+public import SchubertCounting.SchubertIntersections.CellIncidenceCoordinates
+public import SchubertCounting.SchubertIntersections.IncidenceImages
 
 /-!
 # Closed parameter images of Schubert boundaries
@@ -9,6 +11,8 @@ complex points are exactly the parameters where some intersection flag meets
 a boundary. Away from them every Schubert-incidence point has the
 unique open cell/Borel coordinates already constructed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
-import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
 
 /-!
 # Recovering a global quotient from local classifying maps
@@ -8,6 +10,8 @@ If a scheme morphism has the prescribed local classifying maps,
 its universal pullback recovers the original global quotient. Compatibility
 of the sheaf comparisons follows from their common epimorphic source.
 -/
+
+@[expose] public section
 
 noncomputable section
 

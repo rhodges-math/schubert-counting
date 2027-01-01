@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschSteps
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschSteps
 
 /-! # The steps of a subexpression
 
@@ -9,6 +11,8 @@ exactly when the subexpression is distinguished (`isDistinguished_iff_deodharVal
 valid list of steps arises this way (`stepsFrom_map_stepSelects`), and the prefixes of the steps
 multiply to the partial products (`deodharPerm_take_stepsFrom`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

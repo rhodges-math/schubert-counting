@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXFactor
-import SchubertCounting.Paper.CountingFixedJoinProductXDigit
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXFactor
+public import SchubertCounting.Paper.CountingFixedJoinProductXDigit
 
 /-! # Exact first-list product updates from the two specialized integral factors -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

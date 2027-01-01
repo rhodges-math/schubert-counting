@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedSubgroup
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedSubgroup
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
 
 /-!
 # Torus Ga Generator Family
 
 A mixed family consisting of one split torus and any family
 of additive-group morphisms into the same original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

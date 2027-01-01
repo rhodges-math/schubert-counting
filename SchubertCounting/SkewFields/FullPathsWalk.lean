@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.FullPaths
+module
+
+public import SchubertCounting.SkewFields.FullPaths
 
 /-! # Path products in a graph with positive cycles
 
@@ -11,6 +13,8 @@ The proof allows intermediate vertices one at a time
 (`SkewFields.walkSet`). A walk through a newly allowed vertex `v` factors into a first arrival,
 a list of nonempty first-return loops and a final departure (`SkewFields.walkSet_insert`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

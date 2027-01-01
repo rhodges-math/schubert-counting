@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
-import SchubertCounting.Paper.CountingFixedJoinSplitFullness
-import SchubertCounting.Paper.CountingFixedJoinScalarProfile
-import SchubertCounting.Paper.CountingLetterRankFlatRank
+module
+
+public import SchubertCounting.Paper.CountingUniversalTuplePassiveGeneric
+public import SchubertCounting.Paper.CountingFixedJoinSplitFullness
+public import SchubertCounting.Paper.CountingFixedJoinScalarProfile
+public import SchubertCounting.Paper.CountingLetterRankFlatRank
 
 /-! # Central generic active tuples before and after splitting -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

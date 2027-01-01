@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceSchedule
+module
+
+public import SchubertCounting.Paper.CountingIncidenceSchedule
 
 /-!
 # Letters in the incidence update schedule
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingIncidenceSchedule
 Each update uses the letter of its Deodhar parameter, independent of the
 number of coordinates changed by the corresponding shear.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

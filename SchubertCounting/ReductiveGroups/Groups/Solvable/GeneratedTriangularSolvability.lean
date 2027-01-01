@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.TriangularSolvable
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedSolvability
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.TriangularSolvable
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedSolvability
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Generated Triangular Solvability
 
 A common faithful triangular representation of the generators
 proves solvability of their generated subgroup and of its closed quotient. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -76,7 +81,7 @@ theorem ConnectedGeneratedPointSubgroup.isSolvable_of_triangular
     constructor
     · exact htri i p
     · have hi := htri i p⁻¹
-      let a := TauCeti.AlgHom.mapDomain (A := K) (f i).hom
+      let a := BialgHom.mapDomain (A := K) (f i).hom
       change matrixUpperGap 0 (ρ (a p⁻¹) : Matrix (Fin n) (Fin n) R) at hi
       rw [map_inv] at hi
       exact hi

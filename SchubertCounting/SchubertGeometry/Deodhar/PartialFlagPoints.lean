@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Deodhar.CellProjection
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.CellProjection
 
 /-! # Rational points of rank-one partial flags
 
 The Borel and its simple double coset form a subgroup. At an increasing simple step,
 projection to its coset space is injective on the preceding Schubert cell.
 -/
+
+@[expose] public section
 
 open ReductiveGroups
 namespace SchubertGeometry

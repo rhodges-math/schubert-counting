@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingLocalUpper
-import SchubertCounting.Paper.CountingLocalMinors
-import SchubertCounting.Paper.CountingIndependenceDiff
-import SchubertCounting.Paper.CountingIndependenceSetup
-import SchubertCounting.SeriesFields.ValueIndependence
+module
+
+public import SchubertCounting.Paper.CountingLocalUpper
+public import SchubertCounting.Paper.CountingLocalMinors
+public import SchubertCounting.Paper.CountingIndependenceDiff
+public import SchubertCounting.Paper.CountingIndependenceSetup
+public import SchubertCounting.SeriesFields.ValueIndependence
 
 /-!
 # Local solutions at a valued target
@@ -19,6 +21,8 @@ input of the proof of independence at every solution. The argument does not
 depend on the number `m` of variables of `𝔽`: `localTangentIsoAt` is the statement over
 `IterPuiseux m` for every `m`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

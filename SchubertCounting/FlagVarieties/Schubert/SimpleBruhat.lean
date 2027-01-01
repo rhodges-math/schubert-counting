@@ -1,7 +1,31 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
-import Mathlib.LinearAlgebra.Matrix.Transvection
-import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+public import Mathlib.LinearAlgebra.Matrix.Transvection
+public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+public import Mathlib.Tactic.Ring
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Signed adjacent Bruhat matrices
@@ -9,6 +33,8 @@ import Mathlib.Tactic.Ring
 Three transvections insert the block `[[t,-1],[1,0]]` at an adjacent pair.
 The resulting matrix has determinant one over every commutative ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 

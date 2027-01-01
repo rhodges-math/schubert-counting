@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
-import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
+public import SchubertCounting.GroupActions.Varieties.RootSubgroupPoints
 
 /-! # Root coordinates for Schubert cells
 
 The inversion-root subgroup is affine space and maps into the flag variety by its Weyl flag.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

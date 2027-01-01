@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptEchelonNormCode
-import SchubertCounting.Paper.CountingFPOptEchelonSysFP
+module
+
+public import SchubertCounting.Paper.CountingFPOptEchelonNormCode
+public import SchubertCounting.Paper.CountingFPOptEchelonSysFP
 
 /-!
 # Exact reduced-basis entries in polynomial time
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptEchelonSysFP
 Choose the pivot rows by prefix rank, build the bordered system on those rows, and read
 canonical entries of its output by the algorithm for systems affine in the signed letters.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

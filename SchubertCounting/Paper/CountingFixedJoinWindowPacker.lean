@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingFixedJoinCongruenceCode
-import SchubertCounting.LinearProgramming.Vectors.Matrix
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinCongruenceCode
+public import SchubertCounting.LinearProgramming.Vectors.Matrix
 
 /-! # Packing a selected family of join windows for the blocked solve -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

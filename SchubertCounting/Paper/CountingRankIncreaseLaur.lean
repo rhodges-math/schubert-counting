@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankIncreaseCycle
-import SchubertCounting.Paper.CountingRankSecondMove
+module
+
+public import SchubertCounting.Paper.CountingRankIncreaseCycle
+public import SchubertCounting.Paper.CountingRankSecondMove
 
 /-!
 # The cycle vector (increasing the normalized rank)
@@ -18,6 +20,8 @@ Instead of the Schur complement we exhibit `thl + 1` vectors in the image of
   kernel over `E((z))`;
 * `affZ_cycVec`: `M' ξ z^{-l} = ± (C_i ⊗ E_{ab}) x_{l-1} ⊗ e_0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

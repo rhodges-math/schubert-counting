@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Stability.LinearOperators
-import SchubertCounting.SchubertPolynomials.Divided.Unreduced
-import SchubertCounting.Permutations.Classes.WordExchange
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.LinearOperators
+public import SchubertCounting.SchubertPolynomials.Divided.Unreduced
+public import SchubertCounting.Permutations.Classes.WordExchange
 
 /-! # Extracting Schubert coordinates of linear products
 
@@ -10,6 +12,8 @@ An equal-length displayed word extracts the coordinate of its permutation produc
 even if the displayed word is not reduced. A linear factor is extracted by its
 deleted-letter expansion when the target length is one higher.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -34,7 +38,7 @@ theorem schubertFunctional_off_degree (w : FinitaryPerm ℕ+) {p : MvPolynomial 
     rw [map_zero]
     omega
   · rw [permutationDivided_zero_of_degree_lt w hp hg,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+      AddMonoidAlgebra.coeff_zero, zero_apply]
 
 /-- Equal-length word extraction gives the product-indexed Schubert delta. -/
 theorem wordDivided_schubert_coeff (word : List ℕ+) (u : FinitaryPerm ℕ+)
@@ -49,7 +53,7 @@ theorem wordDivided_schubert_coeff (word : List ℕ+) (u : FinitaryPerm ℕ+)
       apply hr
       exact ⟨rfl, by simpa only [he] using hlen⟩
     rw [wordDividedDifference_zero word hr, LinearMap.zero_apply,
-      AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply, ite_eq_right hn]
+      AddMonoidAlgebra.coeff_zero, zero_apply, ite_eq_right hn]
 
 /-- Extracting a deletion term multiplies its root coefficient by its Schubert delta. -/
 theorem wordDeletionTerm_coeff (a : ℕ+ →₀ R) (c : List ℕ+ × ℕ+ × List ℕ+)

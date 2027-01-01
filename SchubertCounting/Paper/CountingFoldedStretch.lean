@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedDimension
-import SchubertCounting.Paper.CountingCoeffPathRetainedMath
+module
+
+public import SchubertCounting.Paper.CountingFoldedDimension
+public import SchubertCounting.Paper.CountingCoeffPathRetainedMath
 
 /-! # The folded vanishing bound on stretches of powers -/
+
+@[expose] public section
 
 namespace Counting
 

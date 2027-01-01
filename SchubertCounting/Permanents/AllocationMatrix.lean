@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.AllocationSlots
-import SchubertCounting.Permanents.Interval
+module
+
+public import SchubertCounting.Permanents.AllocationSlots
+public import SchubertCounting.Permanents.Interval
 
 /-! # The matrix with two labelled places per site
 
 Each allowed site contributes two equal columns to the job matrix. Forgetting their order gives
 an allocation, and the two possible orders at every site give the factor two to the number of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 

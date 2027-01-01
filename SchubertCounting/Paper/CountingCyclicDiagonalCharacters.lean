@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicDiagonalChart
-import SchubertCounting.Paper.CountingFormulaUnique
+module
+
+public import SchubertCounting.Paper.CountingCyclicDiagonalChart
+public import SchubertCounting.Paper.CountingFormulaUnique
 
 /-! # The exponent rows under a diagonal change -/
+
+@[expose] public section
 
 namespace Counting
 

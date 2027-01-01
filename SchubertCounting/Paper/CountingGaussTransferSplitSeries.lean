@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferSeriesVal
-import SchubertCounting.SkewFields.LetterRankOuter
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSeriesVal
+public import SchubertCounting.SkewFields.LetterRankOuter
 
 /-!
 # Splitting a division ring coefficientwise in a central series
@@ -8,6 +10,8 @@ A splitting representation of the coefficient division ring extends to
 series. If the representation is injective, its least entry value is
 the leading exponent of the original series.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -18,12 +22,15 @@ section Split
 variable {G D E ι : Type*} [Group G] [LinearOrder G] [MulLeftMono G] [MulRightMono G]
 variable [Ring D] [Ring E] [Fintype ι] [DecidableEq ι]
 
-private def entryAddHom (i j : ι) : Matrix ι ι E →+ E where
+/-- The entry in row `i` and column `j` of a matrix, as an additive map. -/
+def entryAddHom (i j : ι) : Matrix ι ι E →+ E where
   toFun M := M i j
   map_zero' := rfl
   map_add' _ _ := rfl
 
-private def splitSeries (φ : D →+* Matrix ι ι E) (f : MNSeries G D) :
+/-- The matrix of series obtained by applying a ring homomorphism into matrices to each
+coefficient. -/
+def splitSeries (φ : D →+* Matrix ι ι E) (f : MNSeries G D) :
     Matrix ι ι (MNSeries G E) :=
   fun i j => MNSeries.mapCoeffAdd ((entryAddHom i j).comp φ.toAddMonoidHom) f
 
@@ -35,7 +42,8 @@ private theorem coeff_series_sum {α : Type*} (s : Finset α) (f : α → MNSeri
     (∑ x ∈ s, f x).coeff a = ∑ x ∈ s, (f x).coeff a :=
   map_sum (MNSeries.coeffHom a) f s
 
-private theorem splitSeries_mul (φ : D →+* Matrix ι ι E) (f g : MNSeries G D) :
+/-- Splitting a series into a matrix of series is multiplicative. -/
+theorem splitSeries_mul (φ : D →+* Matrix ι ι E) (f g : MNSeries G D) :
     splitSeries φ (f * g) = splitSeries φ f * splitSeries φ g := by
   classical
   apply Matrix.ext

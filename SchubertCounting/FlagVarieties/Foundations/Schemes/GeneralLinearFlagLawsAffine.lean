@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsUnit
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GrassmannianActionMatrixLaws
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsUnit
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GrassmannianActionMatrixLaws
 
 /-! Composition of the varying flag action on every affine algebra point. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-!
 # Partitions as anchor lists, and labels as data (§6.4)
@@ -9,6 +11,8 @@ values below `N` is the anchor map `jOf anc` on positions, and the checks are th
 Definition 2.34 on it (`jOf_le_iff`, `jOf_jOf_iff`, `card_fixed_jOf`). A label satisfying
 Definition 2.34 is determined by its anchor map and its exponent matrix (`ofData_eq`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

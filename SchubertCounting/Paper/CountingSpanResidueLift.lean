@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRealHenselPolynomial
-import SchubertCounting.Paper.CountingRealValCompletion
-import SchubertCounting.Paper.CountingPerturbEquivariantResidue
+module
+
+public import SchubertCounting.Paper.CountingRealHenselPolynomial
+public import SchubertCounting.Paper.CountingRealValCompletion
+public import SchubertCounting.Paper.CountingPerturbEquivariantResidue
 
 /-! # Lifting a simple residue root in a real-valued field extension -/
+
+@[expose] public section
 
 namespace Counting
 

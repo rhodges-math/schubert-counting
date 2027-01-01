@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingGaussTransferNestedValue
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferNestedValue
 
 /-! # Coefficient and mixer weights on nested ordinary rational fields -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

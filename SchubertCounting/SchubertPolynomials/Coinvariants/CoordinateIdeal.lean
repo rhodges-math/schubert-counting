@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRemainder
-import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricFunctionals
-import SchubertCounting.SchubertPolynomials.Basis.Support
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.ArtinRemainder
+public import SchubertCounting.SchubertPolynomials.Coinvariants.SymmetricFunctionals
+public import SchubertCounting.SchubertPolynomials.Basis.Support
 
 /-! # The symmetric ideal and supported Schubert coordinates
 
@@ -12,6 +14,8 @@ finite interval. The characterization holds over every commutative ring.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -29,7 +33,7 @@ theorem artin_eq_zero_of_coordinates {n : ℕ} {p : MvPolynomial ℕ+ R}
     p = 0 := by
   apply (schubertBasis R).repr.injective
   ext w
-  simp only [map_zero, Finsupp.zero_apply]
+  simp only [map_zero, zero_apply]
   by_cases hw : IsSupported n w
   · rw [schubertBasis_repr]
     exact hc w hw

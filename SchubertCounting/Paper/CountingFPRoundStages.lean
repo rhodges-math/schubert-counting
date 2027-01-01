@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPRoundCode
-import SchubertCounting.Paper.CountingFPRoundSquareSpec
-import SchubertCounting.Paper.CountingFPRoundEntry
+module
+
+public import SchubertCounting.Paper.CountingFPRoundCode
+public import SchubertCounting.Paper.CountingFPRoundSquareSpec
+public import SchubertCounting.Paper.CountingFPRoundEntry
 
 /-!
 # Cyclic coefficient and ordinary entry traces
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPRoundEntry
 The first and last loops move coefficients or entries without crossing the relevant rank
 threshold. Their output vectors consist of images of base-field scalars.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

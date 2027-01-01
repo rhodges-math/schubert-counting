@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenRealAlgValuation
-import SchubertCounting.Paper.CountingGenRealExtension
+module
+
+public import SchubertCounting.Paper.CountingGenRealAlgValuation
+public import SchubertCounting.Paper.CountingGenRealExtension
 
 /-! # Proposition 5.31: generic realization in a division algebra
 
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingGenRealExtension
   (ii) `generic_realization_valuation` and (iii) `realization_extension_text` for
   `D = cycText k m T`, `T = GVar m σq ρ`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenReal
 

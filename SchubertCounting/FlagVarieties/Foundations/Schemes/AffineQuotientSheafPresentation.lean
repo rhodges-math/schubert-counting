@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafSections
-import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
-import Mathlib.LinearAlgebra.Basis.Fin
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafSections
+public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import Mathlib.LinearAlgebra.Basis.Fin
 
 /-!
 # Affine presentations of quotient sheaves on a scheme
@@ -9,6 +11,8 @@ Restriction of an epimorphism of quasicoherent sheaves to an affine open is surj
 sections. The restriction and tilde isomorphisms associate an ordered module quotient pair
 to every quotient of the two-generator free sheaf.
 -/
+
+@[expose] public section
 
 noncomputable section
 

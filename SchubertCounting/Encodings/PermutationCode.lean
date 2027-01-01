@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.TokenStreams
-import SchubertCounting.Encodings.BoundedPermutations
+module
+
+public import SchubertCounting.Encodings.TokenStreams
+public import SchubertCounting.Encodings.BoundedPermutations
 
 /-!
 # Rank-prefixed permutation triple codes
@@ -8,6 +10,8 @@ The external stream starts with a positive rank and then three one-based permuta
 Its total parser checks every token, all permutation conditions and the exact end of the stream
 before translating entries to the existing zero-based binary triple encoding.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertPolynomials.Basis.DualFamily
-import SchubertCounting.SchubertPolynomials.Basis.FiniteIndices
-import SchubertCounting.SchubertPolynomials.Basis.ArtinSchubert
-import SchubertCounting.SchubertPolynomials.Stability.Duality
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.DualFamily
+public import SchubertCounting.SchubertPolynomials.Basis.FiniteIndices
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinSchubert
+public import SchubertCounting.SchubertPolynomials.Stability.Duality
 
 /-!
 # The finite Schubert basis
@@ -21,6 +23,8 @@ The monomial basis has factorial cardinality. Biorthogonality then constructs
 the Schubert basis over every commutative ring.
 -/
 
+@[expose] public section
+
 namespace SchubertPolynomial
 
 noncomputable section
@@ -29,12 +33,14 @@ open scoped Classical BigOperators
 
 variable {R : Type*} [CommRing R]
 
-private def finiteVector (R : Type*) [CommRing R] (n : ℕ) (w : Equiv.Perm (Fin n)) :
+/-- The Schubert polynomial of a finite permutation as an element of the Artin span. -/
+def finiteVector (R : Type*) [CommRing R] (n : ℕ) (w : Equiv.Perm (Fin n)) :
     artinSpan R n :=
   ⟨schubert R (FinitaryPerm.ofFinite n w),
     schubert_mem_artinSpan _ (FinitaryPerm.isSupported_ofFinite n w)⟩
 
-private def finiteFunctional (R : Type*) [CommRing R] (n : ℕ)
+/-- The Schubert coefficient functional of a finite permutation restricted to the Artin span. -/
+def finiteFunctional (R : Type*) [CommRing R] (n : ℕ)
     (w : Equiv.Perm (Fin n)) : artinSpan R n →ₗ[R] R :=
   (schubertFunctional R (FinitaryPerm.ofFinite n w)).comp (artinSpan R n).subtype
 

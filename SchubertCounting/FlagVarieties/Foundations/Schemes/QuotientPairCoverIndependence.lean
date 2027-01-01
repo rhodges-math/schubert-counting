@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairScheme
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairScheme
 
 /-! # Independence of the covering family for quotient-frame morphisms -/
+
+@[expose] public section
 
 noncomputable section
 

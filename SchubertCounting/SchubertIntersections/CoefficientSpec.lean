@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.FramedIntersections
-import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
+module
+
+public import SchubertCounting.SchubertIntersections.FramedIntersections
+public import SchubertCounting.SchubertIntersections.PrincipalGoodParameters
 
 /-! # The complete generic-intersection coefficient specification
 
@@ -8,6 +10,8 @@ has a nonempty principal polynomial open of finite flag intersections of that si
 The ordinary indices w₀u,w₀v,w are the opposite-Schubert conventions; the customary
 identification with the cohomological structure constant is recorded in documentation only.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

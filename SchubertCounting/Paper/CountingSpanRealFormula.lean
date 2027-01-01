@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanGenericLabelCard
-import SchubertCounting.Paper.CountingSpanRealGenericCount
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericLabelCard
+public import SchubertCounting.Paper.CountingSpanRealGenericCount
 
 /-! # Summing the real chart fibers over consistent labels -/
+
+@[expose] public section
 
 namespace Counting
 

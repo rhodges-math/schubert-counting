@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointInverseSpec
-import SchubertCounting.Paper.CountingCoeffPathPointFactors
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointInverseSpec
+public import SchubertCounting.Paper.CountingCoeffPathPointFactors
 
 /-!
 # Exact affine system for a path coefficient
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathPointFactors
 A coefficient is the off-diagonal block in the inverse of a two-state-block
 unitriangular matrix. The last coefficient number is reserved for the identity.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicFixedScalar
-import SchubertCounting.Paper.CountingGaussTransferCyclicAnchorData
-import SchubertCounting.Paper.CountingGaussTransferIdentityTensorTest
-import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicFixedScalar
+public import SchubertCounting.Paper.CountingGaussTransferCyclicAnchorData
+public import SchubertCounting.Paper.CountingGaussTransferIdentityTensorTest
+public import SchubertCounting.Paper.CountingGaussTransferGaussSubstitution
 
 /-! The zero-increment split graph test is the scalar Gauss graph test. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

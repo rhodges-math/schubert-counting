@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.Bases
-import SchubertCounting.SchubertGeometry.MatrixFlags.AdaptedBasis
-import Mathlib.LinearAlgebra.Matrix.Basis
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.Bases
+public import SchubertCounting.SchubertGeometry.MatrixFlags.AdaptedBasis
+public import Mathlib.LinearAlgebra.Matrix.Basis
 
 /-!
 # Matrix representatives of complete flags
@@ -14,6 +16,8 @@ An adapted basis, written as the columns of an invertible matrix, represents the
 * `SchubertGeometry.MatrixFlags.exists_matrixFlag_eq`: every complete flag has an invertible
   matrix representative.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags
 

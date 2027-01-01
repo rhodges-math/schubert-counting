@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderMinStep
+module
+
+public import SchubertCounting.Paper.CountingOrderMinStep
 
 /-!
 # The deletion algorithm computes the determinant order
@@ -10,6 +12,8 @@ invariant gives `ord_π det A_α(X, Y) = h² e` for the accumulator `e`, or `+�
 
 * `orderMinRawS_correct`: the packed answer is the normalized determinant order at `h = h_0`.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

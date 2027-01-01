@@ -1,4 +1,6 @@
-import SchubertCounting.Encodings.Parse
+module
+
+public import SchubertCounting.Encodings.Parse
 
 /-!
 # Unary list encodings
@@ -7,6 +9,8 @@ A natural number is written as a list of true symbols. Serializing three lists w
 is injective, has length linear in the sum and number of entries, and admits polynomial-time access
 to entries and list lengths.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanDiagPair
+module
+
+public import SchubertCounting.Paper.CountingSpanDiagPair
 
 /-! # Compatibility of adjacent swap lifts with diagonal factors -/
+
+@[expose] public section
 
 namespace Counting
 

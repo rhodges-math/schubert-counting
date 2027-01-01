@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ActionPointCharts
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ActionPointCharts
 
 /-! # Compatibility of local flag actions
 
 The local action formulas agree on every intersection of pulled-back flag charts.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -13,20 +17,25 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
+/-- The scheme of an action chart is reduced. -/
 private theorem actionChartReduced (g : G.points) :
     IsReduced (flagActionChartVariety G g).toOver.left := (flagActionChartVariety G g).reduced
 
+/-- The scheme of an action chart is Noetherian. -/
 private theorem actionChartNoetherian (g : G.points) :
     IsNoetherian (flagActionChartVariety G g).toOver.left :=
   GroupActions.Variety.noetherian (flagActionChartVariety G g)
 
+/-- The structure morphism of an action chart is separated. -/
 private theorem actionChartSeparated (g : G.points) :
     IsSeparated (flagActionChartVariety G g).toSpec := (flagActionChartVariety G g).separated
 
+/-- The structure morphism of an action chart is locally of finite type. -/
 private theorem actionChartFiniteType (g : G.points) :
     LocallyOfFiniteType (flagActionChartVariety G g).toSpec :=
   (flagActionChartVariety G g).locallyOfFiniteType
 
+/-- The structure morphism of an action chart is quasi-compact. -/
 private theorem actionChartQuasiCompact (g : G.points) :
     QuasiCompact (flagActionChartVariety G g).toSpec := (flagActionChartVariety G g).quasiCompact
 

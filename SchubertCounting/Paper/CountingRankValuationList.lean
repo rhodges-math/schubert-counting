@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuationFast
+module
+
+public import SchubertCounting.Paper.CountingRankValuationFast
 
 /-! # Streaming valuation rows indexed by lists of coordinates -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ValuationDigits
 

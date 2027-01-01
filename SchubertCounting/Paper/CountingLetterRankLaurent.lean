@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.LetterRankOuter
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.SkewFields.LetterRankOuter
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-! # Laurent pencils in the last group of letters
 
@@ -7,6 +9,8 @@ A change of bases over the coefficient Laurent division ring changes every
 coefficient matrix of the pencil. Integral coefficient matrices give an integral
 pencil whose reduction is the pencil of the reductions.
 -/
+
+@[expose] public section
 
 namespace Counting
 

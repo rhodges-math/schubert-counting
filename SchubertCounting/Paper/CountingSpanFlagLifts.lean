@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanLiftTransitionOps
-import SchubertCounting.Paper.CountingSpanChartForms
+module
+
+public import SchubertCounting.Paper.CountingSpanLiftTransitionOps
+public import SchubertCounting.Paper.CountingSpanChartForms
 
 /-! # The two lifted descriptions of each flag in the three-flag comparison -/
+
+@[expose] public section
 
 namespace Counting
 

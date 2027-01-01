@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeyl
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
-import SchubertCounting.ReductiveGroups.GLn.PermutationPoints
-import SchubertCounting.ReductiveGroups.ForMathlib.MatrixRootConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeyl
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
+public import SchubertCounting.ReductiveGroups.GLn.PermutationPoints
+public import SchubertCounting.ReductiveGroups.ForMathlib.MatrixRootConjugation
 
 /-!
 # Matrices of general-linear Weyl representatives
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.ForMathlib.MatrixRootConjugation
 Weyl representatives transport root weight spaces. The matrix-unit conjugation
 formula therefore determines their column supports, with no choice of pinning scalars.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups.GLn
 

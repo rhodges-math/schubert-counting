@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinCompression
-import SchubertCounting.Paper.CountingFixedJoinSplitPolynomial
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinCompression
+public import SchubertCounting.Paper.CountingFixedJoinSplitPolynomial
 
 /-! # The split ordinary affine polynomial for a scalar border -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -71,7 +75,7 @@ theorem detOrder_splitLaurentPencil_index (ρ : D →+* Matrix J J k)
   let ef := Equiv.prodCongr (Equiv.prodCongr e (Equiv.refl J)) (Equiv.refl (Fin h))
   have hd' : IsOrdDet (letterPencilLaur (fun i => (C i).submatrix e e)) d := hd.submatrix e
   have ht : IsOrdDet ((splitLaurentPencil ρ Y C).submatrix ef ef) (h * (Fintype.card J * d)) :=
-    detOrder_splitLaurentPencil ρ Y hFull hm _ hd'
+    detOrder_splitLaurentPencil ρ Y hFull hm (fun i => (C i).submatrix e e) hd'
   rw [← detOrder_submatrix_equiv _ ef, detOrder_eq_finite ht]
 
 /-- Singularity under splitting is independent of the choice of state enumeration. -/
@@ -87,7 +91,7 @@ theorem splitLaurentPencil_singular_index (ρ : D →+* Matrix J J k)
     rw [detOrder_submatrix_equiv, detOrder_eq_top_iff]
     exact hC
   have hOut : ¬ IsUnit ((splitLaurentPencil ρ Y C).submatrix ef ef) :=
-    splitLaurentPencil_singular ρ Y hh _ hc'
+    splitLaurentPencil_singular ρ Y hh (fun i => (C i).submatrix e e) hc'
   intro hu
   apply hOut
   exact hu.map (Matrix.reindexRingEquiv _ ef.symm)

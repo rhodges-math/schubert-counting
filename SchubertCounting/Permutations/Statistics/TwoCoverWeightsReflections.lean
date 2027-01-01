@@ -1,11 +1,15 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReverse
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsForward
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsReverse
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsForward
 
 /-! # Weighted sums in the reverse cyclic orientation
 
 Path reversal exchanges the two edges and preserves their symmetric cut weight.
 It also preserves the column condition, so the forward identity gives the reverse one.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

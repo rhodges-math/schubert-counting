@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Vectors.Blocks
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
+public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # Loops with states of fixed length
@@ -31,6 +33,8 @@ Sums of words over a range are loops (`LinearProgramming.sumWords_mem_FP`,
 * `LinearProgramming.WordFn.prod`: products over a polynomial-time range.
 * `LinearProgramming.WordFn.pow`: powers with a polynomial-time unary exponent.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

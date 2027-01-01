@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewElimSpec
+module
+
+public import SchubertCounting.Paper.CountingFPSkewElimSpec
 
 /-!
 # One elimination step on codes
@@ -9,6 +11,8 @@ on codes represents the step of `Counting.SkewFP.serStep`
 (`Counting.SkewFP.CanonOps.stepS_rel`), and a phase on codes represents a phase on series
 (`Counting.SkewFP.CanonOps.runS_rel`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingResidueTorusCount
-import SchubertCounting.Paper.CountingResidueTorusPoints
-import SchubertCounting.Paper.CountingResidueGenericReduced
-import SchubertCounting.Paper.CountingResidueSpecialK
-import SchubertCounting.Paper.CountingFormulaSetup
+module
+
+public import SchubertCounting.Paper.CountingResidueTorusCount
+public import SchubertCounting.Paper.CountingResidueTorusPoints
+public import SchubertCounting.Paper.CountingResidueGenericReduced
+public import SchubertCounting.Paper.CountingResidueSpecialK
+public import SchubertCounting.Paper.CountingFormulaSetup
 
 /-! # The count of chart points in a normalized valuation fiber -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -21,7 +25,8 @@ local notation "σ" => Fin (numParams a a' z)
 abbrev LabelValueFiber (T : Matrix (Fin n) (Fin n) K) (r : σ → K) :=
   {q : σ → K // ChartSolution a a' z T q ∧ ∀ i, v (q i) = v (r i)}
 
-private noncomputable def unitsTupleEquiv {R ι : Type*} [CommRing R] :
+/-- Tuples of units are tuples of ring elements that are all units. -/
+noncomputable def unitsTupleEquiv {R ι : Type*} [CommRing R] :
     (ι → Rˣ) ≃ {x : ι → R // ∀ i, IsUnit (x i)} where
   toFun x := ⟨fun i => x i, fun i => (x i).isUnit⟩
   invFun x i := (x.property i).unit
@@ -29,7 +34,10 @@ private noncomputable def unitsTupleEquiv {R ι : Type*} [CommRing R] :
   right_inv x := Subtype.ext (funext fun i => (x.property i).unit_spec)
 
 omit [IsAlgClosed K] in
-private noncomputable def chartFiberEquiv (T : Matrix (Fin n) (Fin n) K) (r : σ → K)
+/-- If the chart condition on `r * x` for unit tuples `x` is the vanishing of the polynomials `E`,
+then the chart solutions with the valuations of `r` correspond to the unit tuples over `O`
+that are common zeros of `E`. -/
+noncomputable def chartFiberEquiv (T : Matrix (Fin n) (Fin n) K) (r : σ → K)
     (hr : ∀ i, r i ≠ 0) (E : σ → MvPolynomial σ O)
     (hChart : ∀ x : σ → Oˣ,
       ChartSolution a a' z T (fun j => r j * (↑(x j) : O)) ↔

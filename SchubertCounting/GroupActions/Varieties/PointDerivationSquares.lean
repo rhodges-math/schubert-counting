@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.PointDerivations
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDerivations
 
 /-!
 # Equivariant differential comparison
@@ -10,6 +12,8 @@ Bijectivity therefore passes from a point to its translated point.
 
 * `GroupActions.bijective_pointPrecomp_equiv`: invariance under a commuting coordinate square.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

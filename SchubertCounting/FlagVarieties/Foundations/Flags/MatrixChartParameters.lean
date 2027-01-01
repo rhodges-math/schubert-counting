@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # Polynomial parameters for the normalized matrix chart
@@ -11,6 +13,8 @@ natural transformation, injective at every algebra. This is the affine
 parameter family of the chart; the regular overlap maps between such charts
 are `Schemes/MatrixOverlapMap.lean`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

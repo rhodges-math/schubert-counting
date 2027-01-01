@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentCoordinate
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Algebra.Polynomial.Basis
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentCoordinate
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Algebra.Polynomial.Basis
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Ga Coefficient Convolution
 
 Convolution of the additive group's coefficient functionals. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

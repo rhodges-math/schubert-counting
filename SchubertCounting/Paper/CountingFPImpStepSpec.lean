@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFPImpScan
+module
+
+public import SchubertCounting.Paper.CountingFPImpScan
 
 /-!
 # Correctness of a coded improving-product step
 
 The numerical scans return the same pairs as the scans of the retained chain lists.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Schubert.Flat
-import SchubertCounting.FlagVarieties.Schubert.Preimage
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+module
+
+public import SchubertCounting.FlagVarieties.Schubert.Flat
+public import SchubertCounting.FlagVarieties.Schubert.Preimage
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
 
 /-!
 # The preimage of a Schubert variety in `GLₙ`
@@ -16,6 +18,8 @@ The scheme `Q` is affine, and on points: if `g · E• = b · ẇE•` then `b' 
 triangular and `g = b ẇ b'` (`FlagVarieties.exists_eq_comp_schubertOrbitComorphism`). So every
 function in the orbit ideal vanishes on `Q`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

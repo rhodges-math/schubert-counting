@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffCompressShift
-import SchubertCounting.Paper.CountingCoeffPathTensor
+module
+
+public import SchubertCounting.Paper.CountingCoeffCompressShift
+public import SchubertCounting.Paper.CountingCoeffPathTensor
 
 /-!
 # Coefficients of Laurent paths
@@ -8,6 +10,8 @@ A common affine point gives a common full upper bidiagonal tuple for each path. 
 the corner of the output specializes the Laurent coefficient to the scalar path in its
 coefficient system. Full reduction suffices for the integral inverse of the normalized square.
 -/
+
+@[expose] public section
 
 namespace Counting
 

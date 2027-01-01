@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCompletionStrictImage
-import SchubertCounting.Paper.CountingRankOrdTrunc
-import Mathlib.Algebra.Ring.GeomSum
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictImage
+public import SchubertCounting.Paper.CountingRankOrdTrunc
+public import Mathlib.Algebra.Ring.GeomSum
 
 /-!
 # The column conditions
@@ -13,6 +15,8 @@ this gives the column conditions: for `i > j`, `ord(M_{ij} - f_{ij}) ≥ d_i - d
 `f_{ij} = -∑_{j ≤ k < i} W_{ik} M_{kj}` (`rowTarget`, `mul_apply_rowTarget`, `isIntL_conj_iff`);
 the condition at row `i` involves only the entries above row `i`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -28,7 +32,7 @@ theorem strict_pow_apply {T : Matrix (Fin s) (Fin s) R} (hT : ∀ i j, i ≤ j �
   induction k generalizing i j with
   | zero => exact one_apply_ne fun hij => by subst hij; omega
   | succ k ih =>
-    rw [pow_succ, mul_apply]
+    rw [pow_succ, Matrix.mul_apply]
     refine Finset.sum_eq_zero fun l _ => ?_
     by_cases hl : i.val < l.val + k
     · rw [ih i l hl, zero_mul]
@@ -53,7 +57,7 @@ theorem isIntMat_pow {M : Matrix (Fin s) (Fin s) (Laur D)} (hM : IsIntMat M) (k 
   induction k with
   | zero =>
     intro i j
-    rw [pow_zero, one_apply]
+    rw [pow_zero, Matrix.one_apply]
     split_ifs
     exacts [isIntL_one, isIntL_zero]
   | succ k ih => rw [pow_succ]; exact isIntMat_mul ih hM
@@ -68,7 +72,7 @@ theorem isIntUnit_of_unitri {N : Matrix (Fin s) (Fin s) (Laur D)} (hN : IsIntMat
     · rw [hTdef, Matrix.sub_apply, one_apply_ne h.ne, hu.1 i j h, sub_zero]
     · rw [hTdef, Matrix.sub_apply, one_apply_eq, hu.2 i, sub_self]
   have hTi : IsIntMat T := fun i j => by
-    rw [hTdef, Matrix.sub_apply, sub_eq_add_neg, one_apply]
+    rw [hTdef, Matrix.sub_apply, sub_eq_add_neg, Matrix.one_apply]
     split_ifs
     exacts [isIntL_add isIntL_one (isIntL_neg (hN i j)),
       isIntL_add isIntL_zero (isIntL_neg (hN i j))]
@@ -87,7 +91,7 @@ noncomputable def rowTarget (W M : Matrix (Fin s) (Fin s) (Laur D)) (i j : Fin s
 theorem mul_apply_rowTarget {W M : Matrix (Fin s) (Fin s) (Laur D)} (hW : IsUnitri W)
     (hM : ∀ i j, i < j → M i j = 0) (i j : Fin s) :
     (W * M) i j = M i j - rowTarget W M i j := by
-  rw [rowTarget, sub_neg_eq_add, mul_apply, Finset.sum_filter]
+  rw [rowTarget, sub_neg_eq_add, Matrix.mul_apply, Finset.sum_filter]
   have key : ∀ k, W i k * M k j =
       (if k = i then M i j else 0) + if j ≤ k ∧ k < i then W i k * M k j else 0 := by
     intro k
@@ -117,7 +121,7 @@ theorem isIntL_conj_iff (x : Laur D) (a b : ℤ) :
     exact h _ (by omega)
 
 /-- `diag(π^{d_i})`. -/
-private noncomputable def dg (dd : Fin s → ℤ) : Matrix (Fin s) (Fin s) (Laur D) :=
+noncomputable def dg (dd : Fin s → ℤ) : Matrix (Fin s) (Fin s) (Laur D) :=
   diagonal fun i => piPow (dd i)
 
 private theorem dg_mul_dg (dd : Fin s → ℤ) : dg (D := D) (-dd) * dg dd = 1 := by

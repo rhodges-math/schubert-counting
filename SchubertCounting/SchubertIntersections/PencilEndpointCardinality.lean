@@ -1,10 +1,16 @@
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-import SchubertCounting.SchubertIntersections.FiberCardinality
-import SchubertCounting.SchubertIntersections.ForMathlib.TargetRestriction
-import SchubertCounting.SchubertIntersections.PluckerPencilProper
+module
+
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import SchubertCounting.SchubertIntersections.FiberCardinality
+public import SchubertCounting.SchubertIntersections.ForMathlib.TargetRestriction
+public import SchubertCounting.SchubertIntersections.PluckerPencilProper
+public import Mathlib.Algebra.Module.Card
+public import Mathlib.SetTheory.Cardinal.CountableCover
 
 /-! # Conservation of the finite count in reciprocal pencil charts -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

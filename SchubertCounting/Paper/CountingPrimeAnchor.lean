@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPrimeAnchorGen
-import SchubertCounting.Paper.CountingPrimeFlat
-import SchubertCounting.Paper.CountingPrimeGenObs
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.Paper.CountingPrimeAnchorGen
+public import SchubertCounting.Paper.CountingPrimeFlat
+public import SchubertCounting.Paper.CountingPrimeGenObs
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # `E_0` is integral on the anchor generators
@@ -19,6 +21,8 @@ an entry of `E_0 (H⁻¹A_{f_r}) ⋯ (H⁻¹A_{f_1}) H⁻¹ Σ e_j` with an entr
 `E_{0,ℓ} 𝒰_{w,ℓ} a_{j,ℓ}` at generic matrices, which has no negative terms. Hence `E_0` is
 integral on every such generator starting at an anchor column (`Counting.obs_anchorGen_int`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

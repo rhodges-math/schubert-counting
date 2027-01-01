@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTensorExpressionIdentity
-import SchubertCounting.Paper.CountingTensorPencilRepeat
+module
+
+public import SchubertCounting.Paper.CountingTensorExpressionIdentity
+public import SchubertCounting.Paper.CountingTensorPencilRepeat
 
 /-! # Common divisible sizes for rational evaluations
 
@@ -7,6 +9,8 @@ Keep the defining squares of all inverse nodes full at each componentwise
 multiple. Including the inverse of a nonzero scalar expression guarantees
 that its output is an invertible matrix at the same sizes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

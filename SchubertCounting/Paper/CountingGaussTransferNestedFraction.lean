@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-! Combine a rational coefficient field and its central variables in a
 single rational field, keeping the two variable families independent. -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

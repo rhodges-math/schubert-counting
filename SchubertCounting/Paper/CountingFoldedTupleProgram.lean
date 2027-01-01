@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFoldedTupleShape
-import SchubertCounting.Paper.CountingFoldedRegularCode
-import SchubertCounting.Paper.CountingFoldedOrderCode
-import SchubertCounting.Paper.CountingFoldedHomogeneousCode
-import SchubertCounting.Paper.CountingFoldedDehomCode
+module
+
+public import SchubertCounting.Paper.CountingFoldedTupleShape
+public import SchubertCounting.Paper.CountingFoldedRegularCode
+public import SchubertCounting.Paper.CountingFoldedOrderCode
+public import SchubertCounting.Paper.CountingFoldedHomogeneousCode
+public import SchubertCounting.Paper.CountingFoldedDehomCode
 
 /-! # The fixed tuple as an algorithm on a binary field table -/
+
+@[expose] public section
 
 namespace Counting.FoldedTupleShape
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPerturbMonge
-import SchubertCounting.Paper.CountingValueLatticeField
+module
+
+public import SchubertCounting.Paper.CountingPerturbMonge
+public import SchubertCounting.Paper.CountingValueLatticeField
 
 /-! # Values of the advancing pivots of a strictly Monge target -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,11 +1,30 @@
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import Mathlib.Algebra.Module.Submodule.Union
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.RingTheory.FiniteType
-import Mathlib.RingTheory.Polynomial.Basic
-import Mathlib.Algebra.MvPolynomial.Funext
-import SchubertCounting.ReductiveGroups.Algebra.PointZariski
+module
+
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Module.Submodule.Union
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.FiniteType
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import SchubertCounting.ReductiveGroups.Algebra.PointZariski
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 
 /-!
 # Projective Line Elimination
@@ -23,6 +42,8 @@ is detected by the vanishing of all formal-degree `(D, D)` resultants of
 `gᵢ` against the generic combinations `∑ vⱼ gⱼ`. These resultants are
 polynomials in `v` with coefficients in `A`, and their coefficients cut out
 the set. The Nullstellensatz is not used. -/
+
+@[expose] public section
 
 open Polynomial Topology
 
@@ -69,7 +90,7 @@ theorem projectiveLine_commonZero_iff_resultant {K ι : Type*} [Field K] [IsAlgC
     · apply resultant_eq_zero_of_lt_lt
       · exact NatDegree.lt_of_coeff_formalDegree_eq_zero hD (hg i₀) (h i₀)
       · exact NatDegree.lt_of_coeff_formalDegree_eq_zero hD (hq v)
-          (by simp [finsetSum_coeff, coeff_C_mul, h])
+          (by simp [coeff_C_mul, h])
   · intro H
     by_contra hne
     push Not at hne

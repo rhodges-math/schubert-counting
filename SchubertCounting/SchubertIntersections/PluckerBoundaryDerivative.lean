@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertIntersections.MonkBoundaryDifferential
-import SchubertCounting.PolynomialSystems.SimpleRoots
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.FDeriv.Prod
+module
+
+public import SchubertCounting.SchubertIntersections.MonkBoundaryDifferential
+public import SchubertCounting.PolynomialSystems.SimpleRoots
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 /-! # The differential at a simple boundary member of a pencil
 
 The tangent map of the incidence projection on the boundary, together with its
 nonzero normal Plücker coefficient, gives an invertible augmented differential.
 -/
+
+@[expose] public section
 
 noncomputable section
 

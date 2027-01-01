@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialKForm
+module
+
+public import SchubertCounting.Paper.CountingDifferentialKForm
 
 /-!
 # Invertibility of `D`, `R_g` and `𝒦`
@@ -10,6 +12,8 @@ first identity `D R_g D* = 𝒦` with `𝒦` invertible makes `D` bijective on l
 (`IsDiff.existsUnique_lower`), `R_g` onto (`IsDiff.exists_targetForm_eq`) with kernel the strictly
 lower covectors (`IsDiff.strictLower_of_targetForm`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

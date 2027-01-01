@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanRowSwap
-import SchubertCounting.Paper.CountingSpanTripleTensor
+module
+
+public import SchubertCounting.Paper.CountingSpanRowSwap
+public import SchubertCounting.Paper.CountingSpanTripleTensor
 
 /-! # The adjacent braid relation for the matrix swap corrections -/
+
+@[expose] public section
 
 namespace Counting
 

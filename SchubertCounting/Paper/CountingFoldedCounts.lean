@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedRectMath
+module
+
+public import SchubertCounting.Paper.CountingFoldedRectMath
 
 /-! # The numerical contradiction in rectangular folded interpolation -/
+
+@[expose] public section
 
 namespace Counting
 

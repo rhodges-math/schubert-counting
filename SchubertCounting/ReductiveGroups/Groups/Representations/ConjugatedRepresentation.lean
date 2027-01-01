@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Conjugated Matrix Representation
 
 Change a faithful matrix embedding by GL conjugation, retaining
 the original affine group and its tangents. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -29,27 +34,27 @@ theorem conjugatedMatrixCoordinateMap_surjective (hρ : Function.Surjective ρ) 
 
 ```lean
 TauCeti.GeneralLinear.pointsMulEquiv n
-      (TauCeti.AlgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p) =
+      (BialgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p) =
       TauCeti.GeneralLinear.pointsMulEquiv n g *
-        TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ p) *
+        TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ p) *
         (TauCeti.GeneralLinear.pointsMulEquiv n g)⁻¹
 ```
 -/
 theorem conjugatedMatrixCoordinateMap_point (p : WithConv (B →ₐ[K] K)) :
     TauCeti.GeneralLinear.pointsMulEquiv n
-      (TauCeti.AlgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p) =
+      (BialgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p) =
       TauCeti.GeneralLinear.pointsMulEquiv n g *
-        TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ p) *
+        TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ p) *
         (TauCeti.GeneralLinear.pointsMulEquiv n g)⁻¹ := by
-  have h := affineGroupConjugationAlgHom_point g (TauCeti.AlgHom.mapDomain ρ p)
+  have h := affineGroupConjugationAlgHom_point g (BialgHom.mapDomain ρ p)
   have hs : toConv ((IsScalarTower.toAlgHom K K K).comp g.ofConv) = g := by
     apply WithConv.ofConv_injective
     ext a
     simp
   rw [hs] at h
   have h' := congrArg (TauCeti.GeneralLinear.pointsMulEquiv n) h
-  have hc : TauCeti.AlgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p =
-      toConv (((TauCeti.AlgHom.mapDomain ρ) p).ofConv.comp
+  have hc : BialgHom.mapDomain (ρ.comp (affineGroupConjugationBialgHom g)) p =
+      toConv (((BialgHom.mapDomain ρ) p).ofConv.comp
         (affineGroupConjugationAlgHom g)) := by
     apply WithConv.ofConv_injective
     ext a

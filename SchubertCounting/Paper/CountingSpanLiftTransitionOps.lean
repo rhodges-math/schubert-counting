@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanLiftTransition
+module
+
+public import SchubertCounting.Paper.CountingSpanLiftTransition
 
 /-! # Removing unitriangular right factors from the transition equations -/
+
+@[expose] public section
 
 namespace Counting
 

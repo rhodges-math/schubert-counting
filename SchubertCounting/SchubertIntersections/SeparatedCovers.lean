@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertIntersections.MonkBruhat
+module
+
+public import SchubertCounting.SchubertIntersections.MonkBruhat
 
 /-! # The possible covers at separated simple cuts
 
 Intervening positions with intervening values obstruct a cover. If a permutation
 fixes the suffix starting at the cut, this obstruction leaves only its simple swap.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

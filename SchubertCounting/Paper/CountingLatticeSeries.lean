@@ -1,5 +1,22 @@
-import SchubertCounting.SkewFields.MNSeriesInv
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import SchubertCounting.SkewFields.MNSeriesInv
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Lean.Meta.CompletionName
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Submodule.EqLocus
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Int.CharZero
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.ToFun
 
 /-!
 # Laurent series over a division ring, lattices and determinant orders
@@ -19,6 +36,8 @@ the ordered group `Multiplicative ℤ` (`SkewFields.MNSeries`), so that `π` com
   invertible `G` (a basis); `HasVol V v`: some basis `G_V` of `V` has `orddet G_V = v`.
 * `rSpan S`: the right `𝒪`-span of a set of columns (finite sums `∑ x_t o_t`, `o_t ∈ 𝒪`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

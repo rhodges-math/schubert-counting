@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.MatrixCNFGates
+module
+
+public import SchubertCounting.Permanents.MatrixCNFGates
 
 /-! # Width-three formulas by binary OR trees
 
 Short clauses pass through unchanged. Each longer clause is folded into a chain of binary
 OR gates and the last gate output is required by a positive unit clause.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

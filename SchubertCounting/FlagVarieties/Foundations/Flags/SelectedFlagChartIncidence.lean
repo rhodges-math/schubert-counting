@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartParameters
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartParameters
 
 /-!
 # Adjacent incidence equations in the joint full-flag parameter ring
@@ -7,6 +9,8 @@ The pair-incidence equations are inserted in their original two sets of
 variables. Vanishing is equivalent to nesting those adjacent
 quotient kernels, over any commutative coefficient algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

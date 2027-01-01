@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.TripleBondRootExpressionNonvanishing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.TripleBondRootExpressionNonvanishing
 
 /-!
 # Canonical Root Weight Realization
@@ -7,6 +9,8 @@ The realization interface is constructed for Mathlib's root
 system of a split IsKilling Lie algebra. For a reductive algebraic group the
 corresponding system is the root system of the center quotient of its
 tangent algebra (`Groups/ReductiveCharacterRoots.lean`). -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

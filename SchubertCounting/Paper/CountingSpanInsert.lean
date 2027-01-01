@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpanValue
-import SchubertCounting.Paper.CountingValuedChartPath
+module
+
+public import SchubertCounting.Paper.CountingSpanValue
+public import SchubertCounting.Paper.CountingValuedChartPath
 
 /-! # Removing the final row of a Monge insertion product
 
@@ -7,6 +9,8 @@ Multiplication on the right by the lower bidiagonal inverse of the final inserti
 last row. On the leading square, each nonzero correction has larger value than the entry it
 changes, so all lower triangular values are retained.
 -/
+
+@[expose] public section
 
 namespace Counting
 

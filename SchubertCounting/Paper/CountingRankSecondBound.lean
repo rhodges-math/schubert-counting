@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptAdapt
+module
+
+public import SchubertCounting.Paper.CountingRankOptAdapt
 
 /-!
 # The rank upper bound of the maximum normalized rank
@@ -11,6 +13,8 @@ For a right subspace `L` of `𝔻^r` put `C(L) = ∑_i C_i L`. Since `M(Y)` take
   with `A`);
 * `rank_secondMat_le`: **`rank M(Y) ≤ (n - dim L + dim C(L)) h` for every `L`.**
 -/
+
+@[expose] public section
 
 namespace Counting
 

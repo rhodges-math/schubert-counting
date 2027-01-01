@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriCycleRead
+module
+
+public import SchubertCounting.SchubertHardness.PieriCycleRead
 
 /-! # Values at marked positions in the target permutation
 
 Right multiplication by the marked cycle sends a to b, b to g, and g to the next job's a.
 The last g returns to h, and h returns to the first a.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

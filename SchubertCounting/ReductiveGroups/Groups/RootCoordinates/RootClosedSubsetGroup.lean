@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootClosedSubset
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpAdditivity
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootClosedSubset
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpAdditivity
 
 /-!
 # Borel Root Closed Subset Group
@@ -8,6 +10,8 @@ For a closed set of Borel root characters, `U_S` is a subgroup
 of the K-points of the original Ga-only Borel subgroup. A decomposition of a
 closed set into two disjoint closed sets gives unique factorization
 `U_S = U_{S₁} U_{S₂}`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,12 +23,6 @@ variable {K B ι : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   [CommRing B] [HopfAlgebra K B] [Algebra.FiniteType K B] [Finite ι]
 
 local notation "M" => Multiplicative (ι →₀ ℤ)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K M)
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 omit [Finite ι] in
 /-- The equality is

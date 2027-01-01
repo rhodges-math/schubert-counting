@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeWord
-import SchubertCounting.Paper.CountingRankLeadingTest
+module
+
+public import SchubertCounting.Paper.CountingPrimeWord
+public import SchubertCounting.Paper.CountingRankLeadingTest
 
 /-!
 # `E_0` is integral on the generators with a high initial exponent
@@ -13,6 +15,8 @@ under products (`Counting.IntAt.mul`). If the entries of `E_0` and of the `A_f` 
 least `-M` and those of `H⁻¹` at least `-B`, then `E_0` is integral on the generator of a word `w`
 at a column `j` with `g_j ≥ M + |w| (B + M) + B` (`Counting.obs_anchorGen_int_high`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

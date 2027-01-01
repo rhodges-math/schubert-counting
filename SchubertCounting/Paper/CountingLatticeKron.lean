@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLatticeFlat
-import SchubertCounting.Paper.CountingLatticeSquareChart
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingLatticeFlat
+public import SchubertCounting.Paper.CountingLatticeSquareChart
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # The square system on `ℓ × h` blocks
@@ -14,6 +16,8 @@ the right (`kronR B = I_ℓ ⊗ Bᵀ`, so that `kronR B` applied to a block `s` 
 * `anchorSq_kron`, `obsFull_kron`: on blocks, `M_J` and `M` have entries
   `X_{r,r'}(α, α') P_{c',c}(β', β)`, the map `S ↦ X S P` on `ℓ × h` blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -86,7 +90,7 @@ theorem state_kron (B : Fin G → Matrix (Fin h) (Fin h) T) (w' : C.InitIdx) (t 
     · subst hi hj
       simp [hw, kronR_one]
     · have : ¬ (j0 = j) := fun e => hj e.symm
-      split_ifs <;> simp_all [one_apply, kronR_zero]
+      split_ifs <;> simp_all [kronR_zero]
     · split_ifs <;> simp_all
     · split_ifs <;> simp_all
   | succ t ih =>

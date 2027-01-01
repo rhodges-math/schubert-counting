@@ -1,10 +1,13 @@
-import SchubertCounting.GroupActions.Varieties.PointDerivations
-import SchubertCounting.GroupActions.Varieties.AffineTangent
-import SchubertCounting.GroupActions.Varieties.AffineGroup
-import SchubertCounting.GroupActions.Varieties.AffineMonoid
-import SchubertCounting.GroupActions.Varieties.ClosedSubgroup
-import SchubertCounting.GroupActions.Varieties.VarietyTangent
-import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Product
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDerivations
+public import SchubertCounting.GroupActions.Varieties.AffineTangent
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+public import SchubertCounting.GroupActions.Varieties.AffineMonoid
+public import SchubertCounting.GroupActions.Varieties.ClosedSubgroup
+public import SchubertCounting.GroupActions.Varieties.VarietyTangent
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.Lie.Product
+public import TauCeti.Algebra.DualNumber.Convolution
 
 /-! # Point derivations at the counit
 
@@ -16,6 +19,8 @@ for affine-group tangent Lie algebras. Their derivation spaces consequently iden
 * `GroupActions.counitPointCoefficientEquiv`: the comparison of coefficient modules.
 * `GroupActions.counitPointDerivEquiv`: the comparison of derivation spaces.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -67,7 +72,7 @@ variable {K H : Type u} [Field K] [CommRing H] [Bialgebra K H]
 derivations. -/
 def affineTangentEquivCounitDerivation :
     @tangentSpaceOver K inferInstance (AlgebraicGeometry.Spec (.of H))
-        (affineSpecOver K H) (TauCeti.AlgHom.kernelPoint (Bialgebra.counitAlgHom K H)) ≃ₗ[K]
+        (affineSpecOver K H) (AlgHom.kernelPoint (Bialgebra.counitAlgHom K H)) ≃ₗ[K]
       Derivation K H (TauCeti.Bialgebra.CounitAlgebra K H K) :=
   (affineTangentEquivDerivation (Bialgebra.counitAlgHom K H)).trans
     (counitPointDerivEquiv K H)
@@ -82,12 +87,11 @@ variable {K H : Type u} [Field K] [CommRing H] [Bialgebra K H]
 /-- The unit point of an affine monoid maps to the prime kernel of its counit. -/
 theorem affineVariety_pointMap_one :
     (affineVariety K H).pointMap (1 : (affineVariety K H).points) =
-      TauCeti.AlgHom.kernelPoint (Bialgebra.counitAlgHom K H) := by
-  calc
-    _ = (affineVariety K H).pointMap
-        ((affineVarietyPointsEquiv K H).symm (Bialgebra.counitAlgHom K H)) :=
-      congrArg (affineVariety K H).pointMap (affineMonoidPoints_one K H).symm
-    _ = _ := rfl
+      AlgHom.kernelPoint (Bialgebra.counitAlgHom K H) := by
+  rw [congrArg (affineVariety K H).pointMap (affineMonoidPoints_one K H).symm]
+  apply PrimeSpectrum.ext
+  rw [AlgHom.kernelPoint_asIdeal]
+  exact congrArg PrimeSpectrum.asIdeal (affinePointsEquiv_prime (Bialgebra.counitAlgHom K H))
 
 /-- The tangent space of an affine group variety at its unit is its counit
 derivation space. -/

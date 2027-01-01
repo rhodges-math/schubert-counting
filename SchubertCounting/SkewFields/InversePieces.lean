@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.InverseSpec
-import SchubertCounting.SkewFields.FullFree
+module
+
+public import SchubertCounting.SkewFields.InverseSpec
+public import SchubertCounting.SkewFields.FullFree
 
 /-! # Positive pieces of a full canonical representation
 
@@ -13,6 +15,8 @@ if that support lies strictly above the identity, the piece has group product `[
   canonical representation for `≺` of a function supported on words of product `> 1`.
 * `SkewFields.LinRep.coeff_gSeries_mul`: the coefficients of `g f`, `g = c⁻¹ [w₀]⁻¹`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

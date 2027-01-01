@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriForwardLength
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLength
 
 /-! # Saturated chains refining two-box endpoint sequences
 
@@ -7,20 +9,25 @@ in consecutive pairs. Its even vertices are the given endpoint sequence.
 The final pairs cross the appended cuts of the construction.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace Sandwich
 
 open Permanents SchubertIntersections Schubert.FinPermutation
 
-private abbrev PieriSequence {m : ℕ} (a : AllocationIntervals m) :=
+/-- The column endpoint sequences of the construction from its initial to its target
+permutation. -/
+abbrev PieriSequence {m : ℕ} (a : AllocationIntervals m) :=
   ColumnPieriSequence (pieriCuts a) (pieriInitial a) (pieriTarget a)
 
 private theorem cuts_length {m : ℕ} (a : AllocationIntervals m) :
     (pieriCuts a).length = m + 2 * m := by
   simp only [pieriCuts, List.length_ofFn]
 
-private def chosenStep {m : ℕ} (a : AllocationIntervals m) (sequence : PieriSequence a)
+/-- The two Monk covers chosen to witness column step `j` of an endpoint sequence. -/
+def chosenStep {m : ℕ} (a : AllocationIntervals m) (sequence : PieriSequence a)
     (j : Fin (pieriCuts a).length) :
     (Fin (pieriRank m) × Fin (pieriRank m)) × (Fin (pieriRank m) × Fin (pieriRank m)) :=
   let h := sequence.property.2.2 j

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOptimizerSpan
+module
+
+public import SchubertCounting.Paper.CountingOptimizerSpan
 
 /-!
 # The pair iteration at size one and the generators
@@ -15,6 +17,8 @@ If `H = ∑_f A_f` attains the minimum at size one, the only inverse slice in th
   (`OptData.SizeOne`) follows from the conclusions on the least maximizing pair
   (`OptData.LeastPairAt`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -142,10 +146,10 @@ theorem image_colSet_sigma (Hi : Matrix (Fin s) (Fin s) (Laur (SkewD k r))) :
   constructor
   · rintro ⟨_, ⟨j, rfl⟩, rfl⟩
     refine ⟨[], j, rfl, ?_⟩
-    ext i; simp [anchorGen, mulVec, dotProduct, mul_apply]
+    ext i; simp [anchorGen, mulVec, dotProduct, Matrix.mul_apply]
   · rintro ⟨w, j, rfl, rfl⟩
     refine ⟨_, ⟨j, rfl⟩, ?_⟩
-    ext i; simp [anchorGen, mulVec, dotProduct, mul_apply]
+    ext i; simp [anchorGen, mulVec, dotProduct, Matrix.mul_apply]
 
 omit [Fintype F] in
 /-- Words of length at most `l + 1` are the empty word and words `w f` with `|w| ≤ l`. -/

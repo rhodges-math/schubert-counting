@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverDecode
-import SchubertCounting.Paper.CountingMembershipFP
+module
+
+public import SchubertCounting.Paper.CountingRecoverDecode
+public import SchubertCounting.Paper.CountingMembershipFP
 
 /-!
 # The index arithmetic of positions is polynomial-time
@@ -8,6 +10,8 @@ The numbers of positions (`Counting.VecVer.PV`), their indices (`Counting.VecVer
 indices of the coordinates of (6.18) (`Counting.VecVer.crk`), the radix `R` of (6.18) and the
 integer cost `Ω` by index (`Counting.VecVer.omegaI`) are polynomial-time in unary arguments.
 -/
+
+@[expose] public section
 
 namespace Counting.VecVer
 

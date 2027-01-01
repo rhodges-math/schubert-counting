@@ -1,8 +1,13 @@
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.RingTheory.MvPolynomial.Tower
-import SchubertCounting.Paper.CountingResidueLabelSystem
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import SchubertCounting.Paper.CountingResidueLabelSystem
+public import Mathlib.Algebra.MvPolynomial.Polynomial
 
 /-! # Normalized Cramer equations under extension of scalars -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedSquareData
+module
+
+public import SchubertCounting.Paper.CountingFoldedSquareData
 
 /-! # Dehomogenizing the fixed tuple -/
+
+@[expose] public section
 
 namespace Counting
 

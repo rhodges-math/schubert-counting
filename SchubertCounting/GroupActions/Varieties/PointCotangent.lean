@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.PointDifferentials
-import Mathlib.RingTheory.Ideal.Cotangent
-import Mathlib.RingTheory.LocalRing.RingHom.Basic
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDifferentials
+public import Mathlib.RingTheory.Ideal.Cotangent
+public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 
 /-! # Cotangent duality at an algebra point
 
@@ -8,6 +10,8 @@ For a ground-ring valued algebra point, its kernel modulo its square is dual to 
 module of derivations at that point. The construction uses the displacement from the
 point value and therefore applies to arbitrary points of an affine scheme.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -21,13 +25,13 @@ variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 abbrev pointIdeal (g : A →ₐ[R] R) := RingHom.ker g.toRingHom
 
 /-- The displacement from the scalar selected by an algebra point. -/
-private def pointDisplacement (g : A →ₐ[R] R) : A →ₗ[R] A where
+def pointDisplacement (g : A →ₐ[R] R) : A →ₗ[R] A where
   toFun a := a - algebraMap R A (g a)
   map_add' a b := by simp only [map_add]; abel
   map_smul' r a := by simp [Algebra.smul_def]; ring
 
 /-- The point displacement, regarded as an element of the point ideal. -/
-private def pointIdealProjection (g : A →ₐ[R] R) : A →ₗ[R] pointIdeal g where
+def pointIdealProjection (g : A →ₐ[R] R) : A →ₗ[R] pointIdeal g where
   toFun a := ⟨pointDisplacement g a, by simp [pointDisplacement, pointIdeal]⟩
   map_add' a b := Subtype.ext ((pointDisplacement g).map_add a b)
   map_smul' r a := Subtype.ext ((pointDisplacement g).map_smul r a)
@@ -127,12 +131,12 @@ def pointCotangentEquivDerivation (g : A →ₐ[R] R) :
   map_add' φ ψ := by
     ext a
     apply (PointAlgebra.algEquivSelf g).injective
-    simp only [pointCotangentDerivation_apply, Derivation.add_apply, map_add,
+    simp only [pointCotangentDerivation_apply, add_apply, map_add,
       LinearMap.add_apply]
   map_smul' r φ := by
     ext a
     apply (PointAlgebra.algEquivSelf g).injective
-    simp only [pointCotangentDerivation_apply, Derivation.smul_apply, map_smul,
+    simp only [pointCotangentDerivation_apply, smul_apply, map_smul,
       LinearMap.smul_apply, RingHom.id_apply]
 
 /-- Cotangent duality evaluates a derivation on first-order displacement. -/

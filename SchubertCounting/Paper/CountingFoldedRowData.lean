@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFoldedPositions
-import SchubertCounting.Paper.CountingFoldedRectMath
+module
+
+public import SchubertCounting.Paper.CountingFoldedPositions
+public import SchubertCounting.Paper.CountingFoldedRectMath
 
 /-! # The coefficient rows used by the rectangular polynomial test -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -15,7 +19,9 @@ noncomputable def foldedRectFamily (γ : k) : Fin l → Matrix (Fin h) (Fin b) k
   fun i => foldedRect (foldedNodes γ 0 b) (foldedNodes γ (b + i.succ.val * h) h)
     (foldedNodes γ b h)
 
-private noncomputable def foldedCoeffsMap (x : Fin b → k) (y : Fin h → k) :
+/-- The interpolation coefficients `foldedCoeffs x y` as an `E`-linear map of the
+prescribed values at the nodes `x`. -/
+noncomputable def foldedCoeffsMap (x : Fin b → k) (y : Fin h → k) :
     (Fin b → E) →ₗ[E] (Fin (b + h) → E) where
   toFun := foldedCoeffs x y
   map_add' u v := by
@@ -36,7 +42,9 @@ private noncomputable def foldedCoeffsMap (x : Fin b → k) (y : Fin h → k) :
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← mul_assoc, Algebra.commutes _ c, mul_assoc]
 
-private noncomputable def foldedRowsMap (γ : k) (i : Fin l) :
+/-- The interpolation coefficient map with the input stretch as prescribed nodes and
+private stretch `i` as zero nodes. -/
+noncomputable def foldedRowsMap (γ : k) (i : Fin l) :
     (Fin b → E) →ₗ[E] (Fin (b + h) → E) :=
   foldedCoeffsMap (foldedNodes γ 0 b) (foldedNodes γ (b + i.succ.val * h) h)
 

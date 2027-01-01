@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValuedRootScaleTensor
-import SchubertCounting.Paper.CountingSpanDiagConjLift
-import SchubertCounting.Paper.CountingValuedRootLiftOne
+module
+
+public import SchubertCounting.Paper.CountingValuedRootScaleTensor
+public import SchubertCounting.Paper.CountingSpanDiagConjLift
+public import SchubertCounting.Paper.CountingValuedRootLiftOne
 
 /-! # The lifted rank-one identity for any nonzero parameter -/
+
+@[expose] public section
 
 namespace Counting
 

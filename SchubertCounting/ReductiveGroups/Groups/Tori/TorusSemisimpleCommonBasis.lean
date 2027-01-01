@@ -1,11 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
-import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
+public import SchubertCounting.ReductiveGroups.Lie.Roots.MatrixBasisConjugation
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Torus Semisimple Common Basis
 
 A common eigenbasis for a split-torus matrix representation and
 one commuting semisimple tangent matrix. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -47,16 +53,16 @@ private theorem torusPointMatrices_commute
     (g h : WithConv (MonoidAlgebra K G →ₐ[K] K)) :
     Commute
       (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
+        (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
       (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain q h) : Matrix (Fin n) (Fin n) K) := by
+        (BialgHom.mapDomain q h) : Matrix (Fin n) (Fin n) K) := by
   have hgh := torusPoints_mul_comm g h
-  have hmap := congrArg (TauCeti.AlgHom.mapDomain q) hgh
+  have hmap := congrArg (BialgHom.mapDomain q) hgh
   have hmat := congrArg (TauCeti.GeneralLinear.pointsMulEquiv n) hmap
   change
-    (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain q g) :
+    (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain q g) :
       Matrix (Fin n) (Fin n) K) *
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain q h) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain q h) :
         Matrix (Fin n) (Fin n) K) = _
   have hv := congrArg
     (fun z : Matrix.GeneralLinearGroup (Fin n) K => (z : Matrix (Fin n) (Fin n) K)) hmat
@@ -71,12 +77,12 @@ private theorem torusPointMatrix_isSemisimple
     Module.End.IsSemisimple
       (Matrix.toLin'
         (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)) := by
+          (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)) := by
   have hs := torusMatrixPoint_isSemisimple K G n q g.ofConv
   have hpt : (TauCeti.GeneralLinear.genericMatrix K n).map
       (g.ofConv.comp (q : _ →ₐ[K] _)) =
         (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K) := by
+          (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K) := by
     rw [TauCeti.GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear]
     rfl
   rwa [hpt] at hs
@@ -93,14 +99,14 @@ theorem exists_torusSemisimple_commonBasis
     (hcomm : ∀ g : WithConv (MonoidAlgebra K G →ₐ[K] K),
       Commute
         (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
+          (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
         Xs) :
     ∃ b : Basis (Fin n) K (Fin n → K),
       (∀ g : WithConv (MonoidAlgebra K G →ₐ[K] K),
         ∃ v : Fin n → K,
           LinearMap.toMatrix b b (Matrix.toLin'
             (TauCeti.GeneralLinear.pointsMulEquiv n
-              (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)) =
+              (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)) =
             Matrix.diagonal v) ∧
       (∃ v : Fin n → K,
         LinearMap.toMatrix b b (Matrix.toLin' Xs) = Matrix.diagonal v) := by
@@ -108,7 +114,7 @@ theorem exists_torusSemisimple_commonBasis
       Module.End K (Fin n → K)
     | .inl g => Matrix.toLin'
         (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
+          (BialgHom.mapDomain q g) : Matrix (Fin n) (Fin n) K)
     | .inr _ => Matrix.toLin' Xs
   have hFsemi (i : Sum (WithConv (MonoidAlgebra K G →ₐ[K] K)) Unit) :
       Module.End.IsSemisimple (F i) := by

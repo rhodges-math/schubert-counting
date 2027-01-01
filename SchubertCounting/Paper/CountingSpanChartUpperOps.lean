@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanChartConj
-import SchubertCounting.Paper.CountingSpanDiagConjLift
-import SchubertCounting.Paper.CountingChartsInverseBlock
+module
+
+public import SchubertCounting.Paper.CountingSpanChartConj
+public import SchubertCounting.Paper.CountingSpanDiagConjLift
+public import SchubertCounting.Paper.CountingChartsInverseBlock
 
 /-! # Upper factor operations for appending a chart letter -/
+
+@[expose] public section
 
 namespace Counting
 

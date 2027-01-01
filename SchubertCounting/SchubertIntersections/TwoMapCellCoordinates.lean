@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.TwoMapIncidence
+module
+
+public import SchubertCounting.SchubertIntersections.TwoMapIncidence
 
 /-! # Coordinates of the diagonal/product cell fiber
 
@@ -6,6 +8,8 @@ Three cell coordinates and two upper triangular frame factors parametrize the
 fiber product of the diagonal first cell and the independently translated
 second and third cells. The two matrix parameters are the incidence projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalMorphismUniqueness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalMorphismUniqueness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinatePullbackComparison
 
 /-!
 # The universal flag determines its classifying morphism
@@ -10,6 +12,8 @@ Source-preserving isomorphisms of all quotient steps determine the
 scheme morphism. The proof uses the already established Grassmannian
 universal property and joint faithfulness of the flag projections.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

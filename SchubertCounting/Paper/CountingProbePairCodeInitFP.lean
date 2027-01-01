@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeInit
-import SchubertCounting.Paper.CountingProbePairCodeSolveFP
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeInit
+public import SchubertCounting.Paper.CountingProbePairCodeSolveFP
 
 /-!
 # The start of the run on codes is computed in polynomial time
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingProbePairCodeSolveFP
   the invertibility test.
 * `initWindowS_FP`, `blockZeroS_pred`: the initial windows and the zero test of the blocks.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

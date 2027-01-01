@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ActionCompatibility
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ActionCompatibility
 
 /-! # The morphism acting on the flag variety
 
 Compatible local multiplication morphisms glue over the group times flag variety.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 
@@ -13,7 +17,9 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private def actionSchemeHom : (flagActionProduct G).scheme ⟶ (flagVariety G).scheme :=
+/-- The action morphism from the group-flag product to the flag variety, glued from its chart
+morphisms. -/
+def actionSchemeHom : (flagActionProduct G).scheme ⟶ (flagVariety G).scheme :=
   (flagActionCover G).glueMorphisms (fun g => (flagActionChartMorphism G g).left)
     (fun g h => flagActionChart_compatible G g h)
 
@@ -22,7 +28,8 @@ private theorem actionSchemeHom_chart (g : G.points) :
       (flagActionChartMorphism G g).left :=
   (flagActionCover G).ι_glueMorphisms _ _ g
 
-private theorem actionSchemeHom_toSpec :
+/-- The glued action morphism is compatible with the structure morphisms to the base field. -/
+theorem actionSchemeHom_toSpec :
     actionSchemeHom G ≫ (flagVariety G).toSpec = (flagActionProduct G).toSpec := by
   apply (flagActionCover G).hom_ext
   intro g

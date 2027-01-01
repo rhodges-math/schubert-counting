@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.CanonicalTest
+module
+
+public import SchubertCounting.SkewFields.CanonicalTest
 
 /-! # Comparing reached rows by restriction to the suffix span
 
@@ -12,6 +14,8 @@ with equal kernels select the same first independent members of any list
 (`SkewFields.firstIndep_map_eq`) and transfer span membership
 (`SkewFields.mem_span_image_of_ker_eq`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

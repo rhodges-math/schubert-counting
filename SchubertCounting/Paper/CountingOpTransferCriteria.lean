@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOpTransferStat
-import SchubertCounting.Paper.CountingSpecAnchor
-import SchubertCounting.Paper.CountingSpecGauss
+module
+
+public import SchubertCounting.Paper.CountingOpTransferStat
+public import SchubertCounting.Paper.CountingSpecAnchor
+public import SchubertCounting.Paper.CountingSpecGauss
 
 /-! # The two criteria in the proof of Proposition 5.36
 
@@ -13,6 +15,8 @@ Lemma 5.15 with `P = 𝓜`, `r = h²`, `𝕀 = K[H]`, `K_gen = K(H)`, `K_sp = K`
 * `gauss_matrix_spec`: Corollary 5.8 for the minima of the entry valuations of matrices.
 * `operator_generic`: **(5.39)**, the equalities (5.37) are `𝐝(0) = ω^δ`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

@@ -1,11 +1,13 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SplitModules
-import Mathlib.LinearAlgebra.Isomorphisms
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.RingTheory.Coprime.Basic
-import Mathlib.RingTheory.Finiteness.Prod
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SplitModules
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Mathlib.LinearAlgebra.Prod
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.RingTheory.Coprime.Basic
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Change of frame for a free module of rank one
@@ -13,6 +15,8 @@ import Mathlib.Tactic.LinearCombination
 For two linear isomorphisms `frame, frame' : Q ≃ₗ[R] R`, the coordinates `frame x` and
 `frame' x` differ by the common unit `frame' (frame.symm 1)`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations
 

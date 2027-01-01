@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanTensorRank
+module
+
+public import SchubertCounting.Paper.CountingSpanTensorRank
 
 /-! # The triangular tensor accumulated by the omissions of a chart word -/
+
+@[expose] public section
 
 namespace Counting
 

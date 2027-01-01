@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLatticeValue
-import Mathlib.FieldTheory.RatFunc.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingLatticeValue
+public import Mathlib.FieldTheory.RatFunc.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Reading the line of substitutions at θ = 0
@@ -18,6 +20,8 @@ test describes them over `K(θ)` (`toRatL`); the scalar square is their value at
   `E H⁻¹ Σ` is integral over `K(θ)` with reduction `C_num/C_den` regular at zero
   (`[π^D] N(0) = χ(0) C(0)`), as in the proof of soundness of the test at one prime.
 -/
+
+@[expose] public section
 
 namespace Counting
 

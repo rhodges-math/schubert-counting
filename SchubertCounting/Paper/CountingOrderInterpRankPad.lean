@@ -1,6 +1,10 @@
-import SchubertCounting.SkewFields.RightRank
+module
+
+public import SchubertCounting.SkewFields.RightRank
 
 /-! # Padding a rectangular rank query with zeros -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

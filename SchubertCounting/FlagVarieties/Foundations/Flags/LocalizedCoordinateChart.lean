@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateChartCover
-import Mathlib.RingTheory.Localization.BaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateChartCover
+public import Mathlib.RingTheory.Localization.BaseChange
 
 /-!
 # Normalized matrix charts on a finite principal-open cover
@@ -13,6 +15,8 @@ classification of coordinate quotients are in
 `Schemes/SelectedChartGlueData.lean` and
 `Schemes/SelectedAffineClassification.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessReflection
-import SchubertCounting.Paper.CountingDetOrderRegular
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessReflection
+public import SchubertCounting.Paper.CountingDetOrderRegular
 
 /-! # Split passive evaluation of affine Laurent witnesses -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

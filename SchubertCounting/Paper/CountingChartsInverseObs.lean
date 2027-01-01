@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverseCommute
+module
+
+public import SchubertCounting.Paper.CountingChartsInverseCommute
 
 /-!
 # Observations of the shorter flag (recovery of the chart parameters)
@@ -13,6 +15,8 @@ chart is onto the flags with invertible prefix squares and observations:
 * on a lower representative `X P_y`, an observation at a record of row `ρ` is the entry of `X`
   (`observation_lower`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

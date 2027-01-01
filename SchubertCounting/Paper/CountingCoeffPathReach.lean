@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathProduct
-import SchubertCounting.Paper.CountingRankSecondLeast
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathProduct
+public import SchubertCounting.Paper.CountingRankSecondLeast
 
 /-!
 # The reachable source and target of an affine pencil
@@ -9,6 +11,8 @@ is spanned by the input and the images of that source under all coefficient matr
 The substituted pencil maps the copies of the source into copies of the target, and each
 inverse copy block maps the target back into the source.
 -/
+
+@[expose] public section
 
 namespace Counting
 

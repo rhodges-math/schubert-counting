@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenericCharts
+module
+
+public import SchubertCounting.Paper.CountingGenericCharts
 
 /-!
 # Lower triangular matrices and the orbits of (2.7)
@@ -10,6 +12,8 @@ Matrix facts used to identify the points of (2.9) with the solutions of (2.7), o
 * a lower triangular matrix with nonzero diagonal has a lower triangular two-sided inverse
   (`exists_lower_inv_of_diag`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

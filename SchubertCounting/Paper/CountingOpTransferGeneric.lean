@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOpTransferIncidence
-import SchubertCounting.Paper.CountingSpecDefs
+module
+
+public import SchubertCounting.Paper.CountingOpTransferIncidence
+public import SchubertCounting.Paper.CountingSpecDefs
 
 /-! # The generic operator data of Proposition 5.36
 
@@ -13,6 +15,8 @@ allowed positions through `anchorRows`, as for `𝓜_𝒜`.
   `lexGauss (opCosts ω L)` is the Gauss valuation `ν : K(q, 𝐗, 𝐘, T)^× → ℚ^b` of
   Proposition 5.36; the entries of `𝐗` and `𝐘` have value `0`, so it is trivial on `K(𝐗, 𝐘)`.
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

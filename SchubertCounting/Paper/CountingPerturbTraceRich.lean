@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbTracePair
+module
+
+public import SchubertCounting.Paper.CountingPerturbTracePair
 
 /-! # The third flag along the family lies on the third chart
 
@@ -8,6 +10,8 @@ Along `g(b)` with `g(b) G = F β`, `β ∈ B⁺`, the representative `𝓗 = U�
 repeated center, so `𝓗 = Z(ζ) P_v c` over the blocks of power series: the
 representative of the third flag used in the comparison of representatives.
 -/
+
+@[expose] public section
 
 namespace Counting
 

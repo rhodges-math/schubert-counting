@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOnePairs
-import SchubertCounting.Encodings.FiniteCodeOrder
+module
+
+public import SchubertCounting.Permanents.ExactlyOnePairs
+public import SchubertCounting.Encodings.FiniteCodeOrder
 
 /-! # Increasing addresses for the unused variables
 
 The unused-variable subtype is numbered in its inherited variable order. Its address is the
 number of unused variables preceding it, matching the bounded natural scan.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -15,15 +19,18 @@ open scoped Classical
 
 variable {variableCount clauseCount occurrenceCount : ℕ}
 
-private def unusedSet (system : ClauseSystem variableCount clauseCount occurrenceCount) :
+/-- The finite set of variables with no occurrences. -/
+def unusedSet (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     Finset (Fin variableCount) := Finset.univ.filter (fun var => fibreCount system.var var = 0)
 
-private theorem unusedSet_card (system : ClauseSystem variableCount clauseCount occurrenceCount) :
+/-- The set of variables with no occurrences has as many elements as there are unused variables. -/
+theorem unusedSet_card (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     (unusedSet system).card = Nat.card system.UnusedVariable := by
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
   rfl
 
-private def unusedSetEquiv (system : ClauseSystem variableCount clauseCount occurrenceCount) :
+/-- Unused variables correspond to the elements of the set of variables with no occurrences. -/
+def unusedSetEquiv (system : ClauseSystem variableCount clauseCount occurrenceCount) :
     system.UnusedVariable ≃ ↥(unusedSet system) :=
   Equiv.subtypeEquivRight (fun _ => by simp only [unusedSet, Finset.mem_filter,
     Finset.mem_univ, true_and])

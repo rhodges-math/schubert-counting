@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRationalVarMap
-import SchubertCounting.Paper.CountingCyclicRationalModel
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingRationalVarMap
+public import SchubertCounting.Paper.CountingCyclicRationalModel
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-! # Constant extensions of the split cyclic division algebra -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,13 +1,17 @@
-import SchubertCounting.Paper.CountingFPNormRankLoop
-import SchubertCounting.Paper.CountingFPCanonOps
-import SchubertCounting.FPFields.TowerFrobenius
-import SchubertCounting.FPFields.TrialScalars
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankLoop
+public import SchubertCounting.Paper.CountingFPCanonOps
+public import SchubertCounting.FPFields.TowerFrobenius
+public import SchubertCounting.FPFields.TrialScalars
 
 /-! # Coded working fields for last-group rank
 
 The input field has characteristic two and an explicit multiplication table.
 A tower over this field supplies enough trial scalars and a coordinate inclusion.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

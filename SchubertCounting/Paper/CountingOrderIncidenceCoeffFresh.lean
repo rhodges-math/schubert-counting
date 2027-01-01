@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderIncidenceNumbers
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceNumbers
 
 /-!
 # The fresh columns in the encoded incidence pencil
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingOrderIncidenceNumbers
 There are no fresh terms in the update rows. Each fresh term occurs in the
 single observation entry assigned to its letter.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

@@ -1,10 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagSeparated
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagFiniteType
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineRingClassification
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagSeparated
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagFiniteType
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineRingClassification
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagGlobalFaithfulness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientMorphismNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisBaseChange
 
 /-!
 # The complete flag scheme
@@ -21,6 +23,8 @@ This file is the public interface to the complete flag scheme of the foundations
 * `FlagScheme.standardFlag`: the point of the standard flag `Vⱼ = span(e₁, …, eⱼ)`.
 * `Flₙ ⟶ Spec R` is separated, quasi-compact and locally of finite type.
 -/
+
+@[expose] public section
 
 noncomputable section
 

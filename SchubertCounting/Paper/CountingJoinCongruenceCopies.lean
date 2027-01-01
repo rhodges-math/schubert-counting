@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingJoinMinorIntegral
-import SchubertCounting.Paper.CountingFixedJoinAssembly
-import SchubertCounting.Paper.CountingJoinCongruence
+module
+
+public import SchubertCounting.Paper.CountingJoinMinorIntegral
+public import SchubertCounting.Paper.CountingFixedJoinAssembly
+public import SchubertCounting.Paper.CountingJoinCongruence
 
 /-! # Integral left and right witnesses on repeated copies -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

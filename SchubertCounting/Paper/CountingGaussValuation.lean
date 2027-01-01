@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCentralGaussOre
-import SchubertCounting.Paper.CountingTensorGaussCost
+module
+
+public import SchubertCounting.Paper.CountingCentralGaussOre
+public import SchubertCounting.Paper.CountingTensorGaussCost
 
 /-! # The Gauss valuation over a valued division ring
 
@@ -15,6 +17,8 @@ commuting indeterminates, each commuting with every element of `D`; `γ ∈ Γ^�
   division ring of right fractions `Frac D σ`, every element is `a b⁻¹`, and `ν` extends to it
   uniquely, with `ν(ab⁻¹) = ν(a) - ν(b)`.
 -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 

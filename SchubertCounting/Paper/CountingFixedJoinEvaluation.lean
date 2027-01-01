@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinConstant
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinConstant
 
 /-! # The upper-block scalar output at a joined substitution -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

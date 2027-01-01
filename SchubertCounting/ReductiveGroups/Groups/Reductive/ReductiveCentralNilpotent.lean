@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.CentralNilpotentUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveSubgroupTriviality
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.CentralNilpotentUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveSubgroupTriviality
 
 /-!
 # Reductive Central Nilpotent
 
 A central tangent of a reductive affine group whose matrix in a faithful
 representation is nilpotent must vanish. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

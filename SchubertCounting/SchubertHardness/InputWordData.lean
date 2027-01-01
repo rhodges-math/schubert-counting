@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertHardness.FactorStreamMetadata
-import SchubertCounting.CompactIncidence.SchubertData
+module
+
+public import SchubertCounting.SchubertHardness.FactorStreamMetadata
+public import SchubertCounting.CompactIncidence.SchubertData
 
 /-!
 # Canonical typed data of the validated permutation input
@@ -7,6 +9,8 @@ import SchubertCounting.CompactIncidence.SchubertData
 The total polynomial-time parser determines the three finite permutations, their prescribed
 word lengths and labels, and the degree-compatibility condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

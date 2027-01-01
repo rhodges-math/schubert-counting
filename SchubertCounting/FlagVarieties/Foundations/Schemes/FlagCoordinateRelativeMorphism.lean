@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateRelativeGlue
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateRelativeGlue
 
 /-!
 # Relative global classifying map of an affine ring flag
@@ -7,6 +9,8 @@ For every coefficient algebra `R → A`, the flag over `A` supplies a
 morphism from `Spec A` to the glued flag scheme over `R`. Its quotient
 projections and coefficient-base map are the original ones.
 -/
+
+@[expose] public section
 
 noncomputable section
 

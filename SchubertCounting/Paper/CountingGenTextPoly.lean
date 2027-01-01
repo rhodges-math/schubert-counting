@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.Localization.FractionRing
-import Mathlib.RingTheory.MvPolynomial.Basic
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-! # Lemma 5.28: polynomials in central indeterminates
 
@@ -14,6 +16,8 @@ For a field `F`, an `F`-algebra `D` which is a division ring and a set `T` of in
 * `evalT_injective`: it is injective when `D` is finite-dimensional over `F`.
 * `exists_evalT_div`: every element of `𝒟_T` is `P/f` with `P ∈ D[T]` and `0 ≠ f ∈ F[T]`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 
@@ -191,14 +195,14 @@ theorem repr_evalT (P : Polys D T) (i : Fin (Module.finrank F D)) :
       apply AddMonoidAlgebra.coeff_injective
       ext α
       simp [coordPoly]
-    rw [map_add, map_add, Finsupp.add_apply, hP, hQ, hadd, map_add]
+    rw [map_add, map_add, add_apply, hP, hQ, hadd, map_add]
   | single α A =>
     have hs : coordPoly F D T i (AddMonoidAlgebra.single α A) =
         monomial α ((b).repr A i) := by
       simp only [coordPoly, AddMonoidAlgebra.coeff_single, Finsupp.mapRange_single,
         AddMonoidAlgebra.ofCoeff_single]
       rfl
-    rw [evalT_single_tmul, Algebra.TensorProduct.basis_repr_tmul, hs, Finsupp.smul_apply,
+    rw [evalT_single_tmul, Algebra.TensorProduct.basis_repr_tmul, hs, smul_apply,
       Finsupp.mapRange_apply, smul_eq_mul, IsScalarTower.algebraMap_apply F (MvPolynomial T F) FT,
       ← map_mul, MvPolynomial.algebraMap_eq, mul_comm, MvPolynomial.C_mul_monomial, mul_one]
 
@@ -211,7 +215,7 @@ theorem evalT_injective : Function.Injective (evalT F D T) := by
   apply (b).repr.injective
   ext i
   have h := repr_evalT (T := T) P i
-  rw [hP, map_zero, Finsupp.zero_apply, eq_comm,
+  rw [hP, map_zero, zero_apply, eq_comm,
     map_eq_zero_iff _ (IsFractionRing.injective (MvPolynomial T F) FT)] at h
   have h2 := congrArg (fun f : MvPolynomial T F => f.coeff α) h
   simp only [coordPoly] at h2

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeCost
-import SchubertCounting.Paper.CountingTriangleLatticeColumn
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeCost
+public import SchubertCounting.Paper.CountingTriangleLatticeColumn
 
 /-! # Extending the exchange square from the affected pivots to full vectors -/
+
+@[expose] public section
 
 namespace Counting
 

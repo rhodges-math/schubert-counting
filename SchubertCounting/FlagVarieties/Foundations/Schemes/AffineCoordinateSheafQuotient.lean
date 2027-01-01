@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalFiniteFree
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientCoverDescent
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalFiniteFree
 
 /-!
 # The module quotient determined by an affine sheaf quotient
@@ -8,6 +10,8 @@ The free source retains its coordinate labelling. The sheaf epimorphism and quas
 imply surjectivity of the affine module map. The associated-sheaf source equation is the
 tilde adjunction triangle.
 -/
+
+@[expose] public section
 
 noncomputable section
 

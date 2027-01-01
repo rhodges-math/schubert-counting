@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Hopf.HopfAutomorphismFixedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Hopf.HopfAutomorphismFixedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 
 /-!
 # Torus Conjugation Fixed Subgroup
 
 The fixed subgroup for conjugation by the original torus's field points. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -30,7 +34,7 @@ private theorem torusPoints_mul_comm
 def torusConjugationFixedHopfIdeal
     (π : B →ₐc[K] MonoidAlgebra K M) : HopfIdeal K B :=
   hopfAutomorphismFixedHopfIdeal (fun g : WithConv (MonoidAlgebra K M →ₐ[K] K) =>
-    affineGroupConjugationBialgEquiv (TauCeti.AlgHom.mapDomain π g))
+    affineGroupConjugationBialgEquiv (BialgHom.mapDomain π g))
 
 /-- Over every value algebra, fixedness is exactly commutation with the
 scalar extensions of all original torus `K`-points. -/
@@ -43,29 +47,29 @@ theorem mem_torusConjugationFixed_iff
       (CommAlgCat.of K A) ↔
     ∀ g : WithConv (MonoidAlgebra K M →ₐ[K] K),
       toConv ((IsScalarTower.toAlgHom K K A).comp
-        (TauCeti.AlgHom.mapDomain π g).ofConv) * x =
+        (BialgHom.mapDomain π g).ofConv) * x =
         x * toConv ((IsScalarTower.toAlgHom K K A).comp
-          (TauCeti.AlgHom.mapDomain π g).ofConv) := by
+          (BialgHom.mapDomain π g).ofConv) := by
   rw [torusConjugationFixedHopfIdeal, mem_hopfAutomorphismFixed_iff]
   constructor
   · intro h g
     have hp := congrArg toConv (h g)
     change toConv (x.ofConv.comp (affineGroupConjugationAlgHom
-      (TauCeti.AlgHom.mapDomain π g))) = toConv x.ofConv at hp
+      (BialgHom.mapDomain π g))) = toConv x.ofConv at hp
     rw [affineGroupConjugationAlgHom_point] at hp
     simpa only [ofConv_toConv] using
       (show _ from (mul_inv_eq_iff_eq_mul).mp hp)
   · intro h g
     apply WithConv.toConv_injective
     change toConv (x.ofConv.comp (affineGroupConjugationAlgHom
-      (TauCeti.AlgHom.mapDomain π g))) = toConv x.ofConv
+      (BialgHom.mapDomain π g))) = toConv x.ofConv
     rw [affineGroupConjugationAlgHom_point]
     have hg := h g
     calc
       _ = (x * toConv ((IsScalarTower.toAlgHom K K A).comp
-            (TauCeti.AlgHom.mapDomain π g).ofConv)) *
+            (BialgHom.mapDomain π g).ofConv)) *
             (toConv ((IsScalarTower.toAlgHom K K A).comp
-              (TauCeti.AlgHom.mapDomain π g).ofConv))⁻¹ := by rw [hg]
+              (BialgHom.mapDomain π g).ofConv))⁻¹ := by rw [hg]
       _ = x := by group
 
 end ReductiveGroups

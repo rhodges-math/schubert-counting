@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionExtensions
-import SchubertCounting.Paper.CountingValueLatticeSolutionExtensionInvariants
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionExtensions
+public import SchubertCounting.Paper.CountingValueLatticeSolutionExtensionInvariants
 
 /-! # Label classification of extensions of the independent target valuation -/
+
+@[expose] public section
 
 namespace Counting
 

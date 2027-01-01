@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSpanValue
-import Mathlib.RingTheory.Valuation.Integers
-import Mathlib.RingTheory.TwoSidedIdeal.Kernel
-import Mathlib.RingTheory.Congruence.Basic
+module
+
+public import SchubertCounting.Paper.CountingSpanValue
+public import Mathlib.RingTheory.Valuation.Integers
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.Congruence.Basic
 
 /-! # Integral elements and reduction for a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

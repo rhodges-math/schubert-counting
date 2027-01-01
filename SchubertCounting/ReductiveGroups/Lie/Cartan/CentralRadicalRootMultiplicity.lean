@@ -1,11 +1,19 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientWeightDescent
-import Mathlib.Algebra.Lie.Weights.Killing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientWeightDescent
+public import Mathlib.Algebra.Lie.Weights.Killing
+public import Mathlib.Algebra.Lie.Derivation.Killing
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.RingTheory.Finiteness.Nilpotent
 
 /-!
 # Central Radical Root Multiplicity
 
 Nonzero roots of a reductive Lie algebra have one-dimensional root
 spaces. Killing nondegeneracy is used only on the center quotient. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

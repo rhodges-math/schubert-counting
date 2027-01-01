@@ -1,10 +1,84 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Algebra.Ring.Pi
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.List.Lex
-import Mathlib.Data.List.Shortlex
-import Mathlib.Order.PiLex
-import Mathlib.Data.Prod.Lex
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Algebra.Ring.Pi
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.List.Lex
+public import Mathlib.Data.List.Shortlex
+public import Mathlib.Order.PiLex
+public import Mathlib.Order.Prod.Lex.Basic
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Pairwise
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Simp.Attr
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Logic.Embedding.Set
+public import Mathlib.Logic.Encodable.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.TypeStar
 
 /-! # Power series in noncommuting variables
 
@@ -17,6 +91,8 @@ The words are ordered by degree first and then by dictionary order of the indice
 carry the lexicographic order of `Pi.Lex` (comparison at the first monomial where two series
 differ), which is used for the Magnus order.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -73,7 +149,8 @@ theorem coeff_one (w : List ι) : (1 : NCSeries ι R).coeff w = if w = [] then 1
 /-- Coefficients of the zero series. -/
 @[simp] theorem coeff_zero (w : List ι) : (0 : NCSeries ι R).coeff w = 0 := rfl
 
-private theorem one_mul' (f : NCSeries ι R) : 1 * f = f := by
+/-- The unit series is a left identity for multiplication. -/
+theorem one_mul' (f : NCSeries ι R) : 1 * f = f := by
   ext w
   rw [coeff_mul, sum_eq_single 0]
   · simp [coeff_one]
@@ -86,7 +163,8 @@ private theorem one_mul' (f : NCSeries ι R) : 1 * f = f := by
     rw [coeff_one, ite_eq_right hne, zero_mul]
   · simp
 
-private theorem mul_one' (f : NCSeries ι R) : f * 1 = f := by
+/-- The unit series is a right identity for multiplication. -/
+theorem mul_one' (f : NCSeries ι R) : f * 1 = f := by
   ext w
   rw [coeff_mul, sum_eq_single w.length]
   · simp [coeff_one]
@@ -98,7 +176,8 @@ private theorem mul_one' (f : NCSeries ι R) : f * 1 = f := by
     rw [coeff_one, ite_eq_right hne, mul_zero]
   · simp
 
-private theorem mul_assoc' (f g h : NCSeries ι R) : f * g * h = f * (g * h) := by
+/-- Multiplication of series in noncommuting variables is associative. -/
+theorem mul_assoc' (f g h : NCSeries ι R) : f * g * h = f * (g * h) := by
   ext w
   set n := w.length
   have lhs : (f * g * h).coeff w = ∑ i ∈ range (n + 1), ∑ j ∈ range (i + 1),

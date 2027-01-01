@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingFormulaEquations
-import SchubertCounting.Paper.CountingFormulaEval
-import SchubertCounting.Paper.CountingWeights
-import SchubertCounting.Paper.CountingPerturbMonge
+module
+
+public import SchubertCounting.Paper.CountingFormulaEquations
+public import SchubertCounting.Paper.CountingFormulaEval
+public import SchubertCounting.Paper.CountingWeights
+public import SchubertCounting.Paper.CountingPerturbMonge
 
 /-! # The center of a consistent label
 
@@ -17,6 +19,8 @@ zero-based (`Fin n`), and the anchor `t_j` is indexed by the allowed position ma
   `G_{ej} t_j` is zero or of strictly larger value (Definition 2.38 at the center).
 * `centerTarget_valued`: `ν g_e = ω_e`; `isMongeTarget_center`: `g` is a strictly Monge target.
 -/
+
+@[expose] public section
 
 namespace Counting
 

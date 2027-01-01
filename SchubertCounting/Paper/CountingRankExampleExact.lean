@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingRankPathUnscale
-import SchubertCounting.Paper.CountingRankLabelValues
-import SchubertCounting.Paper.CountingRankPuiseuxConsistency
-import SchubertCounting.Paper.CountingRankValuationFirst
-import SchubertCounting.Paper.CountingRankValuationSecond
-import SchubertCounting.Paper.CountingRankLabelExhaustion
+module
+
+public import SchubertCounting.Paper.CountingRankPathUnscale
+public import SchubertCounting.Paper.CountingRankLabelValues
+public import SchubertCounting.Paper.CountingRankPuiseuxConsistency
+public import SchubertCounting.Paper.CountingRankValuationFirst
+public import SchubertCounting.Paper.CountingRankValuationSecond
+public import SchubertCounting.Paper.CountingRankLabelExhaustion
 
 /-! # Consistency and exhaustion of the two rank-fourteen labels -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

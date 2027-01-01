@@ -1,14 +1,16 @@
-import SchubertCounting.Paper.CountingRankChart
-import SchubertCounting.Paper.CountingRankTraceEnds
-import SchubertCounting.Paper.CountingRankTraceCert00
-import SchubertCounting.Paper.CountingRankTraceCert01
-import SchubertCounting.Paper.CountingRankTraceCert02
-import SchubertCounting.Paper.CountingRankTraceCert03
-import SchubertCounting.Paper.CountingRankTraceCert04
-import SchubertCounting.Paper.CountingRankTraceCert05
-import SchubertCounting.Paper.CountingRankTraceCert06
-import SchubertCounting.Paper.CountingRankTraceCert07
-import SchubertCounting.Paper.CountingRankTraceCert08
+module
+
+public import SchubertCounting.Paper.CountingRankChart
+public import SchubertCounting.Paper.CountingRankTraceEnds
+public import SchubertCounting.Paper.CountingRankTraceCert00
+public import SchubertCounting.Paper.CountingRankTraceCert01
+public import SchubertCounting.Paper.CountingRankTraceCert02
+public import SchubertCounting.Paper.CountingRankTraceCert03
+public import SchubertCounting.Paper.CountingRankTraceCert04
+public import SchubertCounting.Paper.CountingRankTraceCert05
+public import SchubertCounting.Paper.CountingRankTraceCert06
+public import SchubertCounting.Paper.CountingRankTraceCert07
+public import SchubertCounting.Paper.CountingRankTraceCert08
 
 /-!
 # The rank-fourteen Schubert coefficient from Monk's rule
@@ -16,6 +18,8 @@ import SchubertCounting.Paper.CountingRankTraceCert08
 Together the checked spans certify every recurrence row. The last row
 gives the coefficient for the displayed rank-fourteen permutations.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 

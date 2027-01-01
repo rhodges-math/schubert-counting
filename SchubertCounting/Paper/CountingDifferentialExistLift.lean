@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialUnique
-import SchubertCounting.Paper.CountingLocalChartInj
+module
+
+public import SchubertCounting.Paper.CountingDifferentialUnique
+public import SchubertCounting.Paper.CountingLocalChartInj
 
 /-!
 # Solutions of the linearized system are tangent vectors (the differential identity)
@@ -11,6 +13,8 @@ with `δg` lower is the `ε`-part of a point over the dual numbers `R[ε]`: the 
 `IsTangentAt.linTangent`: the equations over `R[ε]` are the equations at the point (value) and
 the linearized equations (`ε`-part).
 -/
+
+@[expose] public section
 
 namespace Counting
 

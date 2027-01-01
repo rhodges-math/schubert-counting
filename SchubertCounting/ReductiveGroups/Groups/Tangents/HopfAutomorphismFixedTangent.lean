@@ -1,12 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Hopf.HopfAutomorphismFixedSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentIdealSpan
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Hopf.HopfAutomorphismFixedSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.TangentIdealSpan
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Hopf Automorphism Fixed Tangent
 
 The tangent image of the common fixed subgroup is exactly the
 common fixed subspace of the differentials of its defining automorphisms. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,17 +25,17 @@ theorem tangent_mem_hopfAutomorphismFixed_iff
     (e : ι → B ≃ₐc[K] B)
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (hopfAutomorphismFixedHopfIdeal e)).hom).range ↔
       ∀ i b, d (e i b) = d b := by
   rw [tangent_mem_range_iff_kills_kernel _
-    (TauCeti.CommHopfAlgCat.mkQuotient_surjective
+    (CommHopfAlgCat.mkQuotient_surjective
       (CommHopfAlgCat.of K B) (hopfAutomorphismFixedHopfIdeal e))]
   have hq (a : B) :
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (hopfAutomorphismFixedHopfIdeal e)).hom a = 0 ↔
           a ∈ (hopfAutomorphismFixedHopfIdeal e).toIdeal :=
-    TauCeti.CommHopfAlgCat.mkQuotient_eq_zero_iff (CommHopfAlgCat.of K B)
+    CommHopfAlgCat.mkQuotient_eq_zero_iff (CommHopfAlgCat.of K B)
       (hopfAutomorphismFixedHopfIdeal e) a
   simp only [hq]
   have hS (b : B) (hb : b ∈ hopfAutomorphismDifferenceSet e) :
@@ -56,7 +62,7 @@ theorem HopfAutomorphismFixedTangent.hopfAutomorphismFixed_iff_differential
     (e : ι → B ≃ₐc[K] B)
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (hopfAutomorphismFixedHopfIdeal e)).hom).range ↔
       ∀ i, TauCeti.derivationComp (B := K) (e i).toBialgHom d = d := by
   rw [tangent_mem_hopfAutomorphismFixed_iff]

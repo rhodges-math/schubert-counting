@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalChart
-import SchubertCounting.FlagVarieties.Foundations.Schemes.LocalQuotientFactorPullback
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitial
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyEndpoints
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalChart
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.LocalQuotientFactorPullback
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyInitial
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyEndpoints
 
 /-!
 # The universal quotient-sheaf flag on the glued incidence scheme
@@ -10,6 +12,8 @@ The adjacent morphisms descend from the matrix factors on the open
 incidence charts. Their compatibility follows from the global quotient epis.
 The universal quotient family has the prescribed ranks and endpoint identifications.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

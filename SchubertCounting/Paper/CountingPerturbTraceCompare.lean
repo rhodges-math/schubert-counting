@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingPerturbCompareInt
-import SchubertCounting.Paper.CountingPerturbUpdatePert
-import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
-import SchubertCounting.Paper.CountingPerturbCriticalScale
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareInt
+public import SchubertCounting.Paper.CountingPerturbUpdatePert
+public import SchubertCounting.Paper.CountingPerturbThirdFlagFrac
+public import SchubertCounting.Paper.CountingPerturbCriticalScale
 
 /-! # Comparison of representatives
 
@@ -19,6 +21,8 @@ determinants of the two representatives differ by a common factor independent of
 * `prefix_unit_of_common`: the common factor, determined on a row set where the prefix
   determinant of `𝓗` is constant.
 -/
+
+@[expose] public section
 
 namespace Counting
 

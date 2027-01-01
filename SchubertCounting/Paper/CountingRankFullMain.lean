@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFiniteMain
-import SchubertCounting.Paper.CountingRankDigitSecond
-import SchubertCounting.Paper.CountingRankFullChange
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteMain
+public import SchubertCounting.Paper.CountingRankDigitSecond
+public import SchubertCounting.Paper.CountingRankFullChange
 
 /-!
 # The weight-change bounds and the change of the optimum (unconditional)
@@ -9,6 +11,8 @@ With evaluation at generic matrices (`finiteValues_holds`, from the maximum norm
 finite fields):
 * `changeWeight_holds`: **the weight-change bounds** (the rational and the second weight bound).
 -/
+
+@[expose] public section
 
 namespace Counting
 

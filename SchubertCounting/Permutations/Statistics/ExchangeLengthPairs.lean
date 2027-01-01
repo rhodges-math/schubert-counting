@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Statistics.Inversions
-import SchubertCounting.Permutations.Statistics.SuffixAscent
+module
+
+public import SchubertCounting.Permutations.Statistics.Inversions
+public import SchubertCounting.Permutations.Statistics.SuffixAscent
 
 /-! # Transport of inversion pairs under an exchange
 
@@ -18,6 +20,8 @@ For a gap-free ascent, these are exactly the inversions other than the endpoint 
 Pairs wholly inside the endpoint interval are fixed. All other pairs use the same
 transposition as the permutation, so their value comparisons remain unchanged.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

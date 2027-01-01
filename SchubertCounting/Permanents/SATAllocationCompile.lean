@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.OrientationBalancedInput
-import SchubertCounting.Permanents.OrientationAllocationCompile
+module
+
+public import SchubertCounting.Permanents.OrientationBalancedInput
+public import SchubertCounting.Permanents.OrientationAllocationCompile
 
 /-! # Inclusive allocation intervals for numbered balanced graphs
 
@@ -7,6 +9,8 @@ The wire fields identify the finite bipartite graph used by the interval
 compiler. Its numbered capacity-two intervals have precisely those endpoint
 reads, and preserve the orientation count modulo the prescribed power of two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

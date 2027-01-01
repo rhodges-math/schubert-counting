@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankNormAlgoRun
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.Paper.CountingRankNormAlgoRun
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-!
 # The algorithmic clause of the maximum normalized rank
@@ -18,6 +20,8 @@ returning the substitution entries to `K`.
   specification exist: all of `K` as trials, the rank, a shortest improving product (length
   `≤ rank`), and the rounding to whole blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

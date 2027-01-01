@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeSolve
-import SchubertCounting.Paper.CountingProbePairCodeProbe
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeSolve
+public import SchubertCounting.Paper.CountingProbePairCodeProbe
 
 /-!
 # The update of one list on codes is computed in polynomial time
@@ -12,6 +14,8 @@ the polynomial-time column solver `FixedJoin.congruenceReadS`.
   entry by entry.
 * `tblUpdateS_FP`: **the update of one list is computed in polynomial time.**
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

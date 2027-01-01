@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPreserve2Basis
+module
+
+public import SchubertCounting.Paper.CountingPreserve2Basis
 
 /-! # Block bases for the proof of Proposition 7.48
 
@@ -14,6 +16,8 @@ domain coordinates and in the last `b` codomain coordinates.
 * `enlarge_of_adapted`: the scaling of (7.46) in bases adapted to a subspace `𝒰` and a
   subspace containing `∑_i N̄_i 𝒰`, which keeps the coefficients integral.
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

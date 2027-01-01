@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildePullbackNaturality
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildePullbackNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateBaseChange
 
 /-!
 # Scalar extension of the original finite-coordinate quotient
@@ -9,6 +11,8 @@ base-changed kernel with the tensor extension of the original quotient.
 Here it is oriented toward the new quotient and its defining equation is
 proved with the original ambient quotient maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 

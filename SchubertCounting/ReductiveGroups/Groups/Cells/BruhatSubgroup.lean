@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatDoubleCosets
 
 /-! # The subgroup formed by Bruhat double cosets
 
 Simple multiplication and inversion modulo the torus make the union a subgroup.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 noncomputable section

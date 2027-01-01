@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairCodeSizes
-import SchubertCounting.Paper.CountingProbePairCodeRunFP
-import SchubertCounting.Paper.CountingScalarBlocks
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeSizes
+public import SchubertCounting.Paper.CountingProbePairCodeRunFP
+public import SchubertCounting.Paper.CountingScalarBlocks
 
 /-!
 # The computation of Theorem 6.12 on codes (proof of Theorem 6.12, TeX 5646–5675)
@@ -19,6 +21,8 @@ the word width `U = probePairWidth`; they are read with `ScalarBlocks.blockAnswe
 * `probePairColumnS`, `probePairBlocksRawS`: the answers for one column and for all blocks.
 * `probePairBlocksRawS_FP`: **they are computed in polynomial time.**
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

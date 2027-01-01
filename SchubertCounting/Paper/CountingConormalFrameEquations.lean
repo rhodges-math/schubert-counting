@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingConormalMotion
+module
+
+public import SchubertCounting.Paper.CountingConormalMotion
 
 /-! # Polynomial equations for the conormal locus of invertible frames -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -97,8 +101,9 @@ theorem lowersFlag_conormalFrame_iff (G ξ : Mat L) (hG : IsUnit G) :
     dsimp only [b, e]
     rw [LinearMap.toMatrix_map_left, LinearMap.toMatrix_map_right,
       Matrix.toLinearEquiv'_apply, Matrix.toLinearEquiv'_symm_apply,
-      Matrix.invOf_eq_nonsing_inv, ← Matrix.toLin'_mul, ← Matrix.toLin'_mul,
-      LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin', Matrix.mul_assoc G,
+      Matrix.invOf_eq_nonsing_inv, Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+      ← Matrix.mulVecLin_mul, LinearMap.toMatrix_eq_toMatrix', Matrix.toMatrix'_mulVecLin,
+      Matrix.mul_assoc G,
       Matrix.nonsing_inv_mul_cancel_left G _ ((Matrix.isUnit_iff_isUnit_det G).mp hG)]
   rw [lowersFlag_basis_iff b hb, hm]
 

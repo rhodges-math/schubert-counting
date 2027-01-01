@@ -1,17 +1,19 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeOver
-import SchubertCounting.FPPolynomials.Codes
-import SchubertCounting.FPPolynomials.CodesFP
-import SchubertCounting.FPPolynomials.Degree
-import SchubertCounting.FPPolynomials.DivMath
-import SchubertCounting.FPPolynomials.Div
-import SchubertCounting.FPPolynomials.Gcd
-import SchubertCounting.FPPolynomials.XgcdMath
-import SchubertCounting.FPPolynomials.Xgcd
-import SchubertCounting.FPPolynomials.PowModMath
-import SchubertCounting.FPPolynomials.PowMod
-import SchubertCounting.FPPolynomials.Series
-import SchubertCounting.FPPolynomials.DetMath
-import SchubertCounting.FPPolynomials.Det
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOver
+public import SchubertCounting.FPPolynomials.Codes
+public import SchubertCounting.FPPolynomials.CodesFP
+public import SchubertCounting.FPPolynomials.Degree
+public import SchubertCounting.FPPolynomials.DivMath
+public import SchubertCounting.FPPolynomials.Div
+public import SchubertCounting.FPPolynomials.Gcd
+public import SchubertCounting.FPPolynomials.XgcdMath
+public import SchubertCounting.FPPolynomials.Xgcd
+public import SchubertCounting.FPPolynomials.PowModMath
+public import SchubertCounting.FPPolynomials.PowMod
+public import SchubertCounting.FPPolynomials.Series
+public import SchubertCounting.FPPolynomials.DetMath
+public import SchubertCounting.FPPolynomials.Det
 
 /-!
 # Polynomial-time polynomial arithmetic over fields with polynomial-time codes
@@ -32,3 +34,5 @@ first `N` coefficients (`FPPolynomials.polyEnc`). On these codes, in polynomial 
 `FPLinearAlgebra.FieldCode.extCodeOver` codes the extension `F.K z [X] / (q)` of any coded field by
 an irreducible monic `q` given by its coefficient codes.
 -/
+
+@[expose] public section

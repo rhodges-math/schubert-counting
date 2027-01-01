@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingFPOptWindowInteriorFP
-import SchubertCounting.Paper.CountingFPOptWindowLiftSum
-import SchubertCounting.Paper.CountingFPOptCoeffSum
-import SchubertCounting.Paper.CountingFPCanonMatrix
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowInteriorFP
+public import SchubertCounting.Paper.CountingFPOptWindowLiftSum
+public import SchubertCounting.Paper.CountingFPOptCoeffSum
+public import SchubertCounting.Paper.CountingFPCanonMatrix
 
 /-!
 # Coding the coefficient sum of a chosen lift
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingFPCanonMatrix
 The first pivot selects one column of the reduced window matrix. Its coordinate entries
 in all degree slots give the summands of the returned rational entry.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -73,7 +77,9 @@ theorem windowReturnEntryS_spec {z : List Bool} {s l k R : ℕ}
   · rw [← Fin.sum_univ_eq_sum_range f] at hCan
     rw [windowLift_coeff_sum, map_sum]
     simpa only [f, dite_eq_left (Fin.isLt _)] using hCan
-  · rw [windowReturnEntryS, hc]
+  · rw [windowReturnEntryS]
+    dsimp only
+    rw [hc]
     exact hOut
 
 end Counting.OptFP

@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.RadicalExponentialUnipotence
-import Mathlib.Algebra.Lie.Engel
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.RadicalExponentialUnipotence
+public import Mathlib.Algebra.Lie.Engel
 
 /-!
 # Nilpotent Image Exponential Unipotence
 
 A finite-dimensional associative representation with all images nilpotent
 has a uniform unipotence bound for every ordered word of exponentials. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

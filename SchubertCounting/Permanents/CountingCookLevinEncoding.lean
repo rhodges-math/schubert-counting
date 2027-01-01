@@ -1,6 +1,8 @@
-import SchubertCounting.Permanents.CountingCookLevinFP
-import SchubertCounting.Permanents.CountingCookLevinEquiv
-import Complexitylib.SAT.Verifier
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinFP
+public import SchubertCounting.Permanents.CountingCookLevinEquiv
+public import Complexitylib.SAT.Verifier
 
 /-!
 # Bounded CNF counts and the parsimonious Cook-Levin map
@@ -8,6 +10,8 @@ import Complexitylib.SAT.Verifier
 The intermediate wire is `pair (replicate width true) formula.encode`. Its value counts precisely
 the declared finite assignments, whose reads past that width are false; malformed wires return zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinProductPassiveOutput
-import SchubertCounting.Paper.CountingFixedJoinWitnessIntegralityIff
-import SchubertCounting.Paper.CountingFixedJoinProductWitnessReindex
-import SchubertCounting.Paper.CountingFixedJoinWitnessEvaluation
-import SchubertCounting.Paper.CountingFixedJoinProductYOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductPassiveOutput
+public import SchubertCounting.Paper.CountingFixedJoinWitnessIntegralityIff
+public import SchubertCounting.Paper.CountingFixedJoinProductWitnessReindex
+public import SchubertCounting.Paper.CountingFixedJoinWitnessEvaluation
+public import SchubertCounting.Paper.CountingFixedJoinProductYOrder
 
 /-! # Comparing the product output with its passive division-ring realization -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

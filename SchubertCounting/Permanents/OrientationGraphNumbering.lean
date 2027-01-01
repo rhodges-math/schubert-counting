@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.OrientationUnusedIndex
-import SchubertCounting.Permanents.OrientationPairIndex
-import SchubertCounting.Permanents.ExactlyOneOrientationSize
+module
+
+public import SchubertCounting.Permanents.OrientationUnusedIndex
+public import SchubertCounting.Permanents.OrientationPairIndex
+public import SchubertCounting.Permanents.ExactlyOneOrientationSize
 
 /-! # Consecutive vertex and edge blocks for the labelled graph
 
 Each finite constructor occupies its specified consecutive address block. Pair and unused-variable
 numberings determine the within-block addresses, without changing the graph's vertices or edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -16,11 +20,13 @@ open scoped Classical BigOperators
 
 variable {variableCount clauseCount occurrenceCount : ℕ}
 
-private def boolBlockNumbering (count : ℕ) : Fin count × Bool ≃ Fin (2 * count) :=
+/-- Number pairs of an index below `count` and a Boolean by `Fin (2 * count)`. -/
+def boolBlockNumbering (count : ℕ) : Fin count × Bool ≃ Fin (2 * count) :=
   ((Equiv.refl (Fin count)).prodCongr finTwoEquiv.symm).trans
     (finProdFinEquiv.trans (finCongr (Nat.mul_comm count 2)))
 
-private def fourBlockNumbering (a b c d : ℕ) :
+/-- Number the four nested summands consecutively by `Fin (a + (b + (c + d)))`. -/
+def fourBlockNumbering (a b c d : ℕ) :
     (Fin a ⊕ (Fin b ⊕ (Fin c ⊕ Fin d))) ≃ Fin (a + (b + (c + d))) :=
   ((Equiv.refl (Fin a)).sumCongr
     (((Equiv.refl (Fin b)).sumCongr
@@ -34,7 +40,9 @@ private theorem pairCount_eq_card
   rw [Nat.card_eq_fintype_card, Fintype.card_sigma]
   simp only [Fintype.card_fin, variablePairCount]
 
-private def vertexBlocks (system : ClauseSystem variableCount clauseCount occurrenceCount)
+/-- The orientation vertices as a sum of numbered constraint, endpoint, interior and unused
+blocks. -/
+def vertexBlocks (system : ClauseSystem variableCount clauseCount occurrenceCount)
     (segments : ℕ) :
     system.OrientationVertex segments ≃
       (Fin (2 * clauseCount) ⊕ (Fin (2 * system.variablePairCount) ⊕
@@ -54,14 +62,16 @@ def orientationVertexNumbering
     rw [card_orientationVertex, ← pairCount_eq_card]
     omega)))
 
-private def pathEdgeBlock (system : ClauseSystem variableCount clauseCount occurrenceCount)
+/-- Number the doubled path edges, indexed by a variable pair, a segment and a Boolean. -/
+def pathEdgeBlock (system : ClauseSystem variableCount clauseCount occurrenceCount)
     (segments : ℕ) :
     ((system.VariablePair × Fin segments) × Bool) ≃ Fin (2 * segments * system.variablePairCount) :=
   ((((system.variablePairNumbering).prodCongr (Equiv.refl (Fin segments))).trans
     finProdFinEquiv).prodCongr (Equiv.refl Bool)).trans
       ((boolBlockNumbering (system.variablePairCount * segments)).trans (finCongr (by ring)))
 
-private def edgeBlocks (system : ClauseSystem variableCount clauseCount occurrenceCount)
+/-- The orientation edges as a sum of numbered doubled, cyclic, occurrence and unused blocks. -/
+def edgeBlocks (system : ClauseSystem variableCount clauseCount occurrenceCount)
     (segments : ℕ) :
     system.OrientationEdge segments ≃
       (Fin (2 * segments * system.variablePairCount) ⊕

@@ -1,5 +1,7 @@
-import SchubertCounting.SeriesFields.TowerIntegers
-import SchubertCounting.SeriesFields.PowerSeriesHensel
+module
+
+public import SchubertCounting.SeriesFields.TowerIntegers
+public import SchubertCounting.SeriesFields.PowerSeriesHensel
 
 /-!
 # Lifting residue solutions to the valuation ring of `𝔽`
@@ -11,6 +13,8 @@ variables: reduce at the outer exponent and lift the residue solution in the inn
 variables; then clear a common denominator of the outer exponents and lift in the resulting
 power series ring; uniqueness in every larger such ring gives uniqueness in the union.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

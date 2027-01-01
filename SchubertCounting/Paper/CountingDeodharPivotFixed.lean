@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharPivotSlice
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+module
+
+public import SchubertCounting.Paper.CountingDeodharPivotSlice
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
 
 /-! # The pivot correction fixes points already in the opposite cell -/
+
+@[expose] public section
 
 namespace Counting
 

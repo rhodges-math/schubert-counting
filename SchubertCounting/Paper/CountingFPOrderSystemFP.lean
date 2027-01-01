@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOrderSystem
+module
+
+public import SchubertCounting.Paper.CountingFPOrderSystem
 
 /-!
 # Writing leveled system codes in polynomial time
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPOrderSystem
 The size of a leveled system is the product of the number of canonical states and the number
 of levels. The code is written entry by entry.
 -/
+
+@[expose] public section
 
 namespace Counting
 

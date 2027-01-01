@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilFinite
-import SchubertCounting.SchubertIntersections.PluckerPencilRegularCoordinates
-import SchubertCounting.SchubertIntersections.PluckerPencilOpenProjection
-import SchubertCounting.SchubertIntersections.PluckerBoundaryRegularCoordinates
-import SchubertCounting.SchubertIntersections.PluckerBoundaryProjection
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilFinite
+public import SchubertCounting.SchubertIntersections.PluckerPencilRegularCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerPencilOpenProjection
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryRegularCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryProjection
 
 /-! # Regular projection away from finitely many pencil values
 
@@ -10,6 +12,8 @@ The algebraic regular region is covered by the ordinary incidence chart and
 the transverse crossing-cover charts. Their polynomial scalar charts identify
 the geometric projection as a local homeomorphism away from the finite bad set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

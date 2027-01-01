@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCenterChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenterChart
 
 /-! # The anchor change
 
@@ -15,6 +17,8 @@ uniqueness.
 * `conjHom B Bi`: conjugation by a unit `B` as a ring endomorphism of the blocks;
   `chartVarYi_conj`: conjugating `η` conjugates the right chart.
 -/
+
+@[expose] public section
 
 namespace Counting
 

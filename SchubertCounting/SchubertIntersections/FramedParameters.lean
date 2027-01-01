@@ -1,5 +1,8 @@
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Polynomial
 
 /-!
 # Polynomial pullback under simultaneous matrix translation
@@ -9,6 +12,8 @@ matrix-pair affine space. Pulling back a nonzero exceptional polynomial along
 this translation therefore gives a nonzero polynomial in the target
 entries, without restricting its evaluation to invertible matrices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

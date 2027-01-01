@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorBlockPencil
-import SchubertCounting.Paper.CountingAnchorPencilColCodeSpec
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockPencil
+public import SchubertCounting.Paper.CountingAnchorPencilColCodeSpec
 
 /-!
 # The codes of the pencil of Lemma 6.10, its rows and its columns
@@ -13,6 +15,8 @@ positions in order, and of its column `σ_a` for each anchor `a`.
 * `blockPencilCode_eq`: the code of the pencil.
 * `blockRowList`: the rows `ρ_p` of the pencil, for the lower positions in order.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRankBord
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankBord
 
 /-!
 # The code of the system of `M(Y)` in polynomial time
@@ -16,6 +18,8 @@ with an entry of `Y_f`, or `0`.
 * `Counting.FPNormRank.tensCode_eq`: `tensCode` is the code `sysCode` of `tensSys`;
 * `Counting.FPNormRank.tensCode_FP`: `tensCode` is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

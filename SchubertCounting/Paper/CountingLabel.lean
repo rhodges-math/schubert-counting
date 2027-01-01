@@ -1,8 +1,38 @@
-import SchubertCounting.Paper.CountingLabelPositions
-import SchubertCounting.Paper.CountingLabelValue
-import Mathlib.Data.Pi.Interval
-import Mathlib.Data.Int.Interval
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.Paper.CountingLabelPositions
+public import SchubertCounting.Paper.CountingLabelValue
+public import Mathlib.Data.Pi.Interval
+public import Mathlib.Data.Int.Interval
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Polynomial.Monomial
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Labels (Definition 2.34) and their parameter values (2.37)
@@ -18,6 +48,8 @@ number is the number of anchors.
 * `rowVal_values`, `values_unique`: `W` solves (2.37), uniquely.
 * `linearIndependent_values`: the values `W` are linearly independent when the `ω` are.
 -/
+
+@[expose] public section
 
 namespace Counting
 

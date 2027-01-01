@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingDigitsTrialHoldsTwo
-import SchubertCounting.Paper.CountingSkewTight
-import SchubertCounting.Paper.CountingSkewSystemsOps
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialHoldsTwo
+public import SchubertCounting.Paper.CountingSkewTight
+public import SchubertCounting.Paper.CountingSkewSystemsOps
 
 /-!
 # The system `α (I - ∑_ℓ M_ℓ [ℓ])⁻¹ β` of an entry in full canonical form, at two cost lists
@@ -16,6 +18,8 @@ the letters `π^{a_i} U_i`, this is a system affine in the signed letters with `
 * `IsSysOutAt.exists_at`: a system invertible at one cost list has an output at every cost
   list.
 -/
+
+@[expose] public section
 
 namespace Counting
 

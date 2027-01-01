@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilChartTransfer
-import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
-import SchubertCounting.SchubertIntersections.PluckerCellIncidenceEquation
-import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilChartTransfer
+public import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerCellIncidenceEquation
+public import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
 
 /-! # Regular projection charts on the open incidence stratum
 
@@ -9,6 +11,8 @@ The ordinary cell-incidence chart and its affine coordinates are open
 embeddings. Their common pencil section is therefore locally parameterized
 by the scalar whenever the augmented polynomial determinant is nonzero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

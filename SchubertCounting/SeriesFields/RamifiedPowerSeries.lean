@@ -1,4 +1,6 @@
-import SchubertCounting.SeriesFields.Puiseux
+module
+
+public import SchubertCounting.SeriesFields.Puiseux
 
 /-!
 # Ramified power series inside the Puiseux field
@@ -8,6 +10,8 @@ the Puiseux field. Its image consists of the series with exponents in `(1/a) ℕ
 Puiseux series without negative exponents lie in one such image. This is the step "clear a common
 denominator of the outer exponents" in the lifting of solutions over Puiseux fields.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

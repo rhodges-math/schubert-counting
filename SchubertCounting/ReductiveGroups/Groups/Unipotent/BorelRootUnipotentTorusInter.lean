@@ -1,13 +1,19 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableGaGeneratedUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulMatrixBasis
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleDiagonalization
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableGaGeneratedUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulMatrixBasis
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.FunctorOfPoints
 
 /-!
 # Borel Root Unipotent Torus Intersection
 
 The fixed torus and the Borel's Ga-only subgroup have
 trivial intersection on ordinary ground-field points. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -32,7 +38,7 @@ theorem BorelRootUnipotentTorusIntersection.one_of_semisimple_and_sub_one_nilpot
   have hnil : IsNilpotent (Matrix.toLin' A - 1) := by
     have hm : e (A - 1) = Matrix.toLin' A - 1 := by
       change Matrix.toLin' (A - 1) = Matrix.toLin' A - 1
-      simpa only [Matrix.toLin'_one, ← hone] using
+      simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_one, ← hone] using
         (map_sub Matrix.toLin' A 1)
     rw [← hm]
     exact hn.map e.toRingHom
@@ -43,7 +49,7 @@ theorem BorelRootUnipotentTorusIntersection.one_of_semisimple_and_sub_one_nilpot
   have hz := Module.End.eq_zero_of_isNilpotent_isSemisimple hnil hsemi
   apply Matrix.toLin'.injective
   have hzero : Matrix.toLin' A = 1 := sub_eq_zero.mp hz
-  simpa only [Matrix.toLin'_one, ← hone] using hzero
+  simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_one, ← hone] using hzero
 
 /-- The split torus and the Ga-only subgroup generated
 from the Borel have trivial intersection on `K`-points. -/
@@ -72,7 +78,7 @@ theorem BorelRootUnipotent.torus_point_intersection_eq_one
     (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
       (borelRootUnipotentHopfIdeal J π hπ)).hom
   obtain ⟨v, hv⟩ := hgU
-  have hgv : AlgHom.mapDomain qU v = g := hv
+  have hgv : BialgHom.mapDomain qU v = g := hv
   have hπker : RingHom.ker π.toAlgHom.toRingHom ≤
       RingHom.ker g.ofConv.toRingHom := by
     intro b hb
@@ -83,7 +89,7 @@ theorem BorelRootUnipotent.torus_point_intersection_eq_one
   let tAlg : MonoidAlgebra K M →ₐ[K] K :=
     AlgHom.liftOfSurjective π.toAlgHom hπ g.ofConv hπker
   let t : WithConv (MonoidAlgebra K M →ₐ[K] K) := toConv tAlg
-  have hgt : AlgHom.mapDomain π t = g := by
+  have hgt : BialgHom.mapDomain π t = g := by
     apply WithConv.ofConv_injective
     exact AlgHom.liftOfSurjective_comp π.toAlgHom hπ g.ofConv hπker
   obtain ⟨V, n, b, hρ⟩ :=
@@ -91,35 +97,35 @@ theorem BorelRootUnipotent.torus_point_intersection_eq_one
   let ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B :=
     Comodule.coordinateBialgHom (H := B) b
   let A : Matrix (Fin n) (Fin n) K :=
-    GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g)
+    GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g)
   have hsemi : Module.End.IsSemisimple (Matrix.toLin' A) := by
     have hs := torusMatrixPoint_isSemisimple K M n (π.comp ρ) tAlg
     have hpt : (GeneralLinear.genericMatrix K n).map
         (tAlg.comp ((π.comp ρ) : _ →ₐ[K] _)) =
           (GeneralLinear.pointsMulEquiv n
-            (AlgHom.mapDomain (π.comp ρ) t) : Matrix (Fin n) (Fin n) K) := by
+            (BialgHom.mapDomain (π.comp ρ) t) : Matrix (Fin n) (Fin n) K) := by
       rw [GeneralLinear.map_genericMatrix_eq_coe_pointToGeneralLinear]
       rfl
     rw [hpt] at hs
-    have hcomp : AlgHom.mapDomain (π.comp ρ) t = AlgHom.mapDomain ρ g := by
-      rw [← hgt, AlgHom.mapDomain_comp]
+    have hcomp : BialgHom.mapDomain (π.comp ρ) t = BialgHom.mapDomain ρ g := by
+      rw [← hgt, BialgHom.mapDomain_comp]
       rfl
     simpa only [A, hcomp] using hs
   have hnil : IsNilpotent (A - 1) := by
     have hvnil := SolvableGaGeneratedQuotient.matrix_uniform_unipotent
       f S hX n ρ v
-    have hcomp : AlgHom.mapDomain (qU.comp ρ) v = AlgHom.mapDomain ρ g := by
-      rw [← hgv, AlgHom.mapDomain_comp]
+    have hcomp : BialgHom.mapDomain (qU.comp ρ) v = BialgHom.mapDomain ρ g := by
+      rw [← hgv, BialgHom.mapDomain_comp]
       rfl
     refine ⟨n, ?_⟩
     change ((GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain (qU.comp ρ) v) : Matrix (Fin n) (Fin n) K) - 1) ^ n = 0
+      (BialgHom.mapDomain (qU.comp ρ) v) : Matrix (Fin n) (Fin n) K) - 1) ^ n = 0
       at hvnil
     rw [hcomp] at hvnil
     exact hvnil
   have hA : A = 1 :=
     BorelRootUnipotentTorusIntersection.one_of_semisimple_and_sub_one_nilpotent n A hsemi hnil
-  have hpt : AlgHom.mapDomain ρ g = 1 := by
+  have hpt : BialgHom.mapDomain ρ g = 1 := by
     apply (GeneralLinear.pointsMulEquiv n).injective
     apply Units.ext
     change A = ((GeneralLinear.pointsMulEquiv n)
@@ -128,7 +134,7 @@ theorem BorelRootUnipotent.torus_point_intersection_eq_one
     rw [map_one]
     exact hA
   have hinj : Function.Injective
-      (AlgHom.mapDomain (A := K) ρ :
+      (BialgHom.mapDomain (A := K) ρ :
         WithConv (B →ₐ[K] K) →* WithConv
           (GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] K)) := by
     intro x y hxy
@@ -139,7 +145,7 @@ theorem BorelRootUnipotent.torus_point_intersection_eq_one
     have hz := congrArg
       (fun x : WithConv (GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] K) =>
         x.ofConv z) hxy
-    simpa only [AlgHom.mapDomain_apply_apply] using hz
+    simpa only [BialgHom.mapDomain_apply_apply] using hz
   apply hinj
   rw [map_one]
   exact hpt

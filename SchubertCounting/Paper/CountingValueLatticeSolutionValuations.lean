@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionFields
-import SchubertCounting.Paper.CountingValueLatticeCompareValuations
-import SchubertCounting.Paper.CountingValueLatticeLabelRamification
-import SchubertCounting.Paper.CountingResidueRecoverUnique
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionFields
+public import SchubertCounting.Paper.CountingValueLatticeCompareValuations
+public import SchubertCounting.Paper.CountingValueLatticeLabelRamification
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
 
 /-! # Valuations of the fixed chart solution field -/
+
+@[expose] public section
 
 namespace Counting
 

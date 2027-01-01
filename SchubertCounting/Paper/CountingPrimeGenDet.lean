@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeGenSq
-import SchubertCounting.Paper.CountingLatticeNatural
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenSq
+public import SchubertCounting.Paper.CountingLatticeNatural
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # The determinant of the generic value of `H(Y)`
@@ -11,6 +13,8 @@ square `H_ℓ(Y) = ∑_f A_{f,ℓ} ⊗ Y_f` with polynomial entries under the sp
 `ℓ h δ` (`Counting.coeff_det_primeGenVal_lt`), and at `Y_f = 1`, `h = 1`, over `𝕜 = 𝔽_{p₀}`, its
 coefficient at `ℓ δ` is nonzero (`Counting.coeff_det_primeGenVal_one`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

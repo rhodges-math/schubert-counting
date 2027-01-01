@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicKernelRank
+module
+
+public import SchubertCounting.Paper.CountingCyclicKernelRank
 
 /-! # Singular specializations give a polynomial kernel vector ((7.30))
 
@@ -15,6 +17,8 @@ suppose `B(ξ_i)` is singular at `N + 1` distinct central points `ξ_0, …, ξ_
 * `cycSingular_iterate`: by (7.29), singularity of `A_sq(β)` propagates to every
   `A_sq(τ^i β)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -62,7 +66,7 @@ theorem cycPoly_eq_zero {N : ℕ} (ξ : Fin (N + 1) → M) (hξ : Function.Injec
       RingHom.id_apply, map_pow]
     refine Finset.sum_congr rfl fun j _ => ?_
     exact ((Algebra.commute_algebraMap_left (ξ i) (f.coeff j)).pow_left _).eq
-  refine Polynomial.ext fun j => ?_
+  ext j : 2
   rw [coeff_zero]
   by_cases hj : j ≤ N
   · exact congrFun hc ⟨j, Nat.lt_succ_of_le hj⟩
@@ -196,17 +200,17 @@ theorem cycFrac_injective : Function.Injective (cycFrac E) := by
       rfl
   refine (injective_iff_map_eq_zero _).mpr fun f hf => ?_
   rw [hc, RingHom.comp_apply, map_eq_zero_iff _ ofPoly_injective] at hf
-  refine Polynomial.ext fun k => ?_
+  ext k : 2
   rw [coeff_zero]
   have hsum := congrArg (cycToPolys E) (as_sum_range_C_mul_X_pow f)
   rw [hf, map_sum] at hsum
   simp only [cycToPolys_monomial] at hsum
   have hk := congrArg (fun q : Polys E Unit => q.coeff (Finsupp.single () k)) hsum
   simp only [AddMonoidAlgebra.coeff_zero, AddMonoidAlgebra.coeff_sum,
-    AddMonoidAlgebra.coeff_single, Finsupp.coe_zero, Pi.zero_apply, Finsupp.finsetSum_apply,
+    AddMonoidAlgebra.coeff_single, FunLike.coe_zero, Pi.zero_apply, _root_.sum_apply,
     Finsupp.single_apply, (Finsupp.single_injective ()).eq_iff] at hk
   by_cases hkd : k < f.natDegree + 1
-  · simp only [Finset.sum_ite_eq', Finset.mem_range, hkd, ite_true] at hk
+  · simp only [Finset.sum_ite_eq, Finset.mem_range, hkd, ite_true] at hk
     exact hk.symm
   · exact coeff_eq_zero_of_natDegree_lt (by omega)
 

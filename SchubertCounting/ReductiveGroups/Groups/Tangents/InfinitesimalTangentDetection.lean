@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.TangentWordParameters
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroTangentPoint
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.TangentWordParameters
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroTangentPoint
 
 /-!
 # Infinitesimal Tangent Detection
 
 The full mixed coefficient detects the original tangent vector. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

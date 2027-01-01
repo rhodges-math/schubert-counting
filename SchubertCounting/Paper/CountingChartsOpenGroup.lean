@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingChartsOpenPoly
-import SchubertCounting.Paper.CountingTangentDiagonal
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeylPoints
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
-import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
+module
+
+public import SchubertCounting.Paper.CountingChartsOpenPoly
+public import SchubertCounting.Paper.CountingTangentDiagonal
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeylPoints
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
+public import SchubertCounting.ReductiveGroups.Groups.Cells.PointFlagSpace
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
 
 /-!
 # Points of `GL_n` as matrices (recovery of the chart parameters, `h = 1`)
@@ -17,6 +19,8 @@ representatives `R_{a,z}` of the recovery of the chart parameters:
 * the Borel points are the upper triangular matrices (`mem_borel_iff`);
 * the longest Weyl element reverses the coordinates (`longest_perm_antitone`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

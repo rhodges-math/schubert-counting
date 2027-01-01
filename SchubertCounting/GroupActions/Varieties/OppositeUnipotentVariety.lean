@@ -1,6 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOpposite
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
 
 /-! # Opposite unipotent subgroups as affine varieties
 
@@ -19,6 +22,8 @@ The quotient map of coordinate algebras gives its closed inclusion into the redu
 * `GroupActions.oppositeUnipotentInclusion_isMonHom`: the inclusion preserves the group operation.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry
 
 namespace GroupActions
@@ -30,12 +35,14 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
+/-- The coordinate algebra of the opposite unipotent subgroup is smooth. -/
 private theorem oppositeUnipotentSmooth : Algebra.Smooth K G.oppositeUnipotentAlgebra :=
   G.oppositeUnipotent_smooth
 
 attribute [local instance] oppositeUnipotentSmooth
 
-private theorem oppositeUnipotentReduced : IsReduced G.oppositeUnipotentAlgebra :=
+/-- The coordinate algebra of the opposite unipotent subgroup is reduced. -/
+theorem oppositeUnipotentReduced : IsReduced G.oppositeUnipotentAlgebra :=
   TauCeti.isReduced_of_smooth K G.oppositeUnipotentAlgebra
 
 attribute [local instance] oppositeUnipotentReduced
@@ -45,8 +52,8 @@ def oppositeUnipotentVariety : Variety K := affineVariety K G.oppositeUnipotentA
 
 /-- The variety of the opposite unipotent subgroup is connected. -/
 instance oppositeUnipotentVarietyConnected : ConnectedSpace (oppositeUnipotentVariety G).scheme :=
-  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace K
-    (CommHopfAlgCat.of K G.oppositeUnipotentAlgebra) G.oppositeUnipotent_geometricallyConnected
+  TauCeti.geometricallyConnectedCommHopfAlgProperty.connectedSpace
+    (H := CommHopfAlgCat.of K G.oppositeUnipotentAlgebra) G.oppositeUnipotent_geometricallyConnected
 
 /-- The variety of the opposite unipotent subgroup is integral. -/
 instance oppositeUnipotentVarietyIntegral : IsIntegral (oppositeUnipotentVariety G).scheme := by
@@ -69,7 +76,7 @@ instance oppositeUnipotentVarietyGroup : GrpObj (oppositeUnipotentVariety G).toO
 def oppositeUnipotentInclusion :
     (oppositeUnipotentVariety G).toOver ⟶ (reductiveVariety G).toOver :=
   ((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeUnipotentIdeal).op).hom.hom
 
 /-- The underlying Unipotent inclusion is the spectrum map of the coordinate quotient. -/
@@ -86,7 +93,7 @@ instance oppositeUnipotentInclusion_isClosed :
 /-- The opposite unipotent inclusion preserves multiplication. -/
 instance oppositeUnipotentInclusion_isMonHom : IsMonHom (oppositeUnipotentInclusion G) := by
   change IsMonHom (((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeUnipotentIdeal).op).hom.hom)
   infer_instance
 

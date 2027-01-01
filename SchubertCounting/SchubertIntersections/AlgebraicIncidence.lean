@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Flag.Proper
-import SchubertCounting.FlagVarieties.Schubert.Basic
-import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+module
+
+public import SchubertCounting.FlagVarieties.Flag.Proper
+public import SchubertCounting.FlagVarieties.Schubert.Basic
+public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 
 /-!
 # Algebraic translated flag incidence
@@ -21,6 +23,8 @@ Its parameter projection is proper by properness of the flag scheme.
 * `isProper_projection` gives properness for every three closed flag subschemes.
 * `isClosed_range_projection` gives a Zariski closed parameter image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

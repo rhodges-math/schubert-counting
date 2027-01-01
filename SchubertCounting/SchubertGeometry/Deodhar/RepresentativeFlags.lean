@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.CellChart
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.CellChart
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
 
 /-! # Flags of simple representative products
 
 The inverse of a simple reflection point has the same Borel flag as the corresponding
 Weyl extension. Left multiplication gives the corresponding root-product flag formula.
 -/
+
+@[expose] public section
 
 open ReductiveGroups
 namespace SchubertGeometry

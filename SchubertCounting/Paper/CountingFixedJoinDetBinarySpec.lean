@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinDetBinaryCode
-import SchubertCounting.Paper.CountingFixedJoinComputedModel
-import SchubertCounting.Paper.CountingFixedJoinDetOrderModelSpec
-import SchubertCounting.Paper.CountingOrderPriceRescale
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetBinaryCode
+public import SchubertCounting.Paper.CountingFixedJoinComputedModel
+public import SchubertCounting.Paper.CountingFixedJoinDetOrderModelSpec
+public import SchubertCounting.Paper.CountingOrderPriceRescale
 
 /-! # Exact signed output on the binary determinant port -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 
@@ -13,7 +17,8 @@ noncomputable section
 
 attribute [local irreducible] cycS
 
-private local instance cyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
+/-- The cyclic coefficient ring with adjoined central rational variables is a division ring. -/
+local instance detBinaryCyclicFractionDivisionRing (k ι : Type*) [Field k] [Fintype ι]
     (m : ℕ) : DivisionRing (Frac (RationalCyclicDivision k m) ι) :=
   foldedFractionDivisionRing (RationalCyclicDivision k m) ι
 
@@ -71,7 +76,9 @@ theorem productDetBinaryRunS_decodedCosts (q : List Bool)
   by_cases hz : s = 0
   · have hEmpty : IsEmpty (Fin s) := by rw [hz]; infer_instance
     have hOrder : detOrder (twoGroupCostedPencil C a) = 0 := detOrder_empty _
-    rw [productDetBinaryRunS, ite_eq_left hz, hOrder]
+    rw [productDetBinaryRunS]
+    dsimp only
+    rw [ite_eq_left hz, hOrder]
     exact orderValue_output (some 0) (by simp [Fits])
   have hs : 0 < s := Nat.pos_of_ne_zero hz
   let F := foldedBinaryTable.code
@@ -133,7 +140,9 @@ theorem productDetBinaryRunS_decodedCosts (q : List Bool)
       productDetCostExtendS_read _ _ _ _ _ hGroupX,
       productDetCostExtendS_read _ _ _ _ _ hGroupY]
     exact he.trans (congrArg (fun d => productScalarRowCode U (some d)) hValue)
-  rw [productDetBinaryRunS, ite_eq_right hz, hPacket]
+  rw [productDetBinaryRunS]
+  dsimp only
+  rw [ite_eq_right hz, hPacket]
   cases hd : detOrder (twoGroupCostedPencil C a) using WithTop.recTopCoe with
   | top =>
       change orderValue (output s W none) = ⊤

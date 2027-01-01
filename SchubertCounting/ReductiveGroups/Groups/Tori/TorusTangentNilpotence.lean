@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusMatrixInvariantSubspace
 
 /-!
 # Torus Tangent Nilpotence
 
 Torus tangents have no nonzero nilpotent represented directions in a
 faithful matrix representation. This follows directly from character weights. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -29,9 +33,9 @@ theorem TorusTangentOperator.eq_zero_of_isNilpotent
     have he : f v = characterDifferential α h • v := torusTangentOperator_weight h α hv
     have hp (m : ℕ) : (f ^ m) v = (characterDifferential α h) ^ m • v := by
       induction m with
-      | zero => simp only [pow_zero, Module.End.one_apply, one_smul]
+      | zero => simp only [pow_zero, one_apply_eq_self, one_smul]
       | succ m hm =>
-          rw [pow_succ, Module.End.mul_apply, he, map_smul, hm, smul_smul, pow_succ]
+          rw [pow_succ, mul_apply_eq_comp, he, map_smul, hm, smul_smul, pow_succ]
           rw [mul_comm]
     have hz : (characterDifferential α h) ^ n • v = 0 := by
       rw [← hp n]

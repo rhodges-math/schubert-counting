@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransverseBigCell
-import SchubertCounting.Paper.CountingSchubertTransversePair
-import SchubertCounting.Paper.CountingSchubertTransverseTransport
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseBigCell
+public import SchubertCounting.Paper.CountingSchubertTransversePair
+public import SchubertCounting.Paper.CountingSchubertTransverseTransport
 
 /-! # Matrix normalization of three reference flags -/
+
+@[expose] public section
 
 namespace Counting
 

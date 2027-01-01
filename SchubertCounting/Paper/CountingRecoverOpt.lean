@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRecoverLP
+module
+
+public import SchubertCounting.Paper.CountingRecoverLP
 
 /-!
 # The program for the enlarged polytope
@@ -13,6 +15,8 @@ vertices of `𝒬` and the box `|a_i| ≤ R^{N+1}`, `|t| ≤ R^{N+2}`; its objec
 `𝒬` can only decrease the inner minimum of the objective, and the face agreement gives equality at
 `W*`; `W*` lies in the box, so the uniqueness of the maximizer `W*` applies.
 -/
+
+@[expose] public section
 
 namespace Counting
 

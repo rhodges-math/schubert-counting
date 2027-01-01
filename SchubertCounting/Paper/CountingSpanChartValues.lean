@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanThreeFlags
-import SchubertCounting.Paper.CountingChartsInverse
+module
+
+public import SchubertCounting.Paper.CountingSpanThreeFlags
+public import SchubertCounting.Paper.CountingChartsInverse
 
 /-! # The original two incidence chart lists lie in the target value space -/
+
+@[expose] public section
 
 namespace Counting
 

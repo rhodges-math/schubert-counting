@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartInverseBlock
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapIso
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartInverseBlock
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapIso
 
 /-! # Reciprocal determinants on the selected-chart intersection
 
@@ -7,6 +9,8 @@ The reverse chart's selected determinant is the reciprocal of the forward
 determinant. In particular the two chart coordinate rings generate the
 localization, a prerequisite for the separatedness proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -33,7 +37,7 @@ theorem selectedChartTransitionHom_det_mul
     show matrixEvaluationEquiv R d (n-d) A (selectedChartTransitionHom R a b f h) =
       LinearMap.toMatrix' (transition (Matrix.toLin' (matrixEvaluationEquiv R d (n-d) A f))
         (selectedCoordinateChange a b) hbij) from ht,
-    Matrix.toLin'_toMatrix', selectedBlock_transition_matrix,
+    Matrix.toLin'_apply', LinearMap.mulVecLin_toMatrix', selectedBlock_transition_matrix,
     selectedPolynomialBlock_det_evaluate, ← Matrix.det_mul,
     Matrix.mul_nonsing_inv _ hdet, Matrix.det_one]
 

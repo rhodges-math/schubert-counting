@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFlagSubspaces
+module
+
+public import SchubertCounting.Paper.CountingFlagSubspaces
 
 /-! # Predecessors of flags along a reduced word (Lemma 4.37)
 
@@ -9,6 +11,8 @@ reduced word `τ = s_{i_1} ⋯ s_{i_ℓ}`, these flags lie in the next upper orb
 counted from `0`: the letter `i` exchanges columns `letterLeft i` and `letterRight i`, and the
 subspace it changes has dimension `(letterRight i).val`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

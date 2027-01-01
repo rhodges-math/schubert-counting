@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.IntEncode
-import Complexitylib.Classes.P.Cobham.Internal.Reverse
+module
+
+public import SchubertCounting.Encodings.IntEncode
+public import Complexitylib.Classes.P.Cobham.Internal.Reverse
 
 /-!
 # Self-delimiting positive integers
@@ -8,6 +10,8 @@ An integer with `b` significant binary digits is written as `b` true bits, a fal
 and its most-significant-first digits. Bounded parsing checks the exact re-encoded token,
 so leading zeros, truncation and values clipped at the computational cap are rejected.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

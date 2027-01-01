@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWordsSuffix
-import SchubertCounting.Paper.CountingWordsRank
-import SchubertCounting.Paper.CountingWordsRoots
+module
+
+public import SchubertCounting.Paper.CountingWordsSuffix
+public import SchubertCounting.Paper.CountingWordsRank
+public import SchubertCounting.Paper.CountingWordsRoots
 
 /-!
 # The suffix at a selected exchange: the combinatorial core
@@ -20,6 +22,8 @@ stabilizer property of the suffix uses:
 These are collected in `stabilizer_combinatorics`. The matrix statement of the stabilizer property
 is derived from them with the chart description of the flag of the remaining factors.
 -/
+
+@[expose] public section
 
 namespace Counting
 

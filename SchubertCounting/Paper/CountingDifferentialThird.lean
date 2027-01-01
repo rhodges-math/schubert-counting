@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialThirdAdj
+module
+
+public import SchubertCounting.Paper.CountingDifferentialThirdAdj
 
 /-!
 # The alternating part on `ζ` (the differential identity, the third flag)
@@ -11,6 +13,8 @@ translation formula `θ π_g θ* = π_{gF} - g_* π_F (g_*)*` for `U H = F c⁻�
 minus the transport of the tensor of `H` (`btr_altForm_third`); the one-chart formula evaluates
 both, the first on vanishing pullbacks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

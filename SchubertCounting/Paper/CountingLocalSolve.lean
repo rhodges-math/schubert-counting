@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLocalDim
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingLocalDim
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # Unique solutions of linearized flag equations modulo `𝔟⁺`
@@ -10,6 +12,8 @@ direction `ν` with `Φ ξ = N(ν) M + M β`, `β` upper. `eq_of_solution_of_fin
 stabilizer `N(ν) M ∈ M 𝔟⁺` by a linear map `θ` to a space `Θ` with
 `dim Ξ + dim Θ ≤ dim Λ`, then `ξ` is unique.
 -/
+
+@[expose] public section
 
 namespace Counting
 

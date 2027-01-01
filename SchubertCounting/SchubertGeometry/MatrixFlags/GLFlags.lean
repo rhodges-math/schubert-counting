@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.Stabilizer
-import SchubertCounting.SchubertGeometry.MatrixFlags.Representation
-import SchubertCounting.SchubertGeometry.FlagVariety.Points
-import SchubertCounting.ReductiveGroups.GLn.GroupData
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeylPoints
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.Stabilizer
+public import SchubertCounting.SchubertGeometry.MatrixFlags.Representation
+public import SchubertCounting.SchubertGeometry.FlagVariety.Points
+public import SchubertCounting.ReductiveGroups.GLn.GroupData
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeylPoints
 
 /-!
 # General-linear flag points and complete matrix flags
@@ -11,6 +13,8 @@ The Borel quotient is identified with complete flags by taking initial column sp
 The upper-triangular stabilizer proves well-definedness and injectivity; adapted bases prove
 surjectivity. The construction applies to dimensions zero and one as well.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags
 

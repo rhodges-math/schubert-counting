@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismQuotient
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismQuotient
 
 /-!
 # Affine-morphism classification by coordinate quotients
@@ -10,6 +12,8 @@ quotient sheaf is constructed in `Schemes/SelectedUniversalQuotient.lean`, and
 families over arbitrary schemes are classified in
 `Schemes/GlobalLocallyFreeQuotient.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

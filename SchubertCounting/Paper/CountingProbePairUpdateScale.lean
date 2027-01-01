@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXCore
-import SchubertCounting.Paper.CountingProbePairBlocksSecond
-import SchubertCounting.Paper.CountingProbePairRunDouble
-import SchubertCounting.Paper.CountingTwoListPairOrder
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXCore
+public import SchubertCounting.Paper.CountingProbePairBlocksSecond
+public import SchubertCounting.Paper.CountingProbePairRunDouble
+public import SchubertCounting.Paper.CountingTwoListPairOrder
 
 /-! # The scaled pencil `π^d A_α` (proof of Proposition 8.35)
 
@@ -18,6 +20,8 @@ is given modulo `π^k` by the table (8.36); and applying (8.3) to it gives `π^{
 * `pqBlock_pairPencil`: the `(r, c)` block of `A_α(S_X, S_Y)⁻¹` is the array of the inverse of
   the pencil of size `pt` evaluated at `S_Y`, in rows `(r, i)` and columns `(c, j)`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

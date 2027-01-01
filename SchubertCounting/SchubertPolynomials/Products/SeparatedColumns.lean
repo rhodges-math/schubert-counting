@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertPolynomials.Products.SpacedCuts
-import SchubertCounting.SchubertPolynomials.Products.PieriSequences
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.SpacedCuts
+public import SchubertCounting.SchubertPolynomials.Products.PieriSequences
 
 /-! # Coefficients of separated column factors
 
 Macdonald's formula identifies the product class. The iterated column
 rule counts each allowed sequence of intermediate permutations once.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.TwoMapCellCoordinates
-import SchubertCounting.SchubertIntersections.BalancedIncidenceFibers
+module
+
+public import SchubertCounting.SchubertIntersections.TwoMapCellCoordinates
+public import SchubertCounting.SchubertIntersections.BalancedIncidenceFibers
 
 /-! # Generic transversality of the diagonal and independently translated cells
 
@@ -8,6 +10,8 @@ the closed critical projection and the finitely many shorter-cell images leaves
 a nonempty principal open of parameters. Over this open every intersection is a
 finite set of simple points in the three open cells.
 -/
+
+@[expose] public section
 
 noncomputable section
 

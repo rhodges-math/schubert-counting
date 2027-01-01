@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankOrdElim
-import SchubertCounting.Paper.CountingRankLeadingTest
-import SchubertCounting.Paper.CountingRankOrdTrunc
+module
+
+public import SchubertCounting.Paper.CountingRankOrdElim
+public import SchubertCounting.Paper.CountingRankLeadingTest
+public import SchubertCounting.Paper.CountingRankOrdTrunc
 
 /-! # Row reduction with pivots of least order
 
@@ -10,6 +12,8 @@ pivot column is cleared in every other row by left multiples of the pivot row. E
 is then integral, and when no unused row has a nonzero entry, every row is integral. This is
 the row reduction in the proof of Lemma 8.19.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

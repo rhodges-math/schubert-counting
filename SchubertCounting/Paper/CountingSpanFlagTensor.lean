@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanFlagComparisons
-import SchubertCounting.Paper.CountingSpanMongeTarget
-import SchubertCounting.Paper.CountingSpanChartTensorMatrix
+module
+
+public import SchubertCounting.Paper.CountingSpanFlagComparisons
+public import SchubertCounting.Paper.CountingSpanMongeTarget
+public import SchubertCounting.Paper.CountingSpanChartTensorMatrix
 
 /-! # The three flag comparisons put the full-rank tensor in the common value space -/
+
+@[expose] public section
 
 namespace Counting
 

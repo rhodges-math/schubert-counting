@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeSquareChart
-import SchubertCounting.Paper.CountingPerturbUpdate
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareChart
+public import SchubertCounting.Paper.CountingPerturbUpdate
 
 /-!
 # The incidence update schedule
@@ -9,6 +11,8 @@ new coordinate is a separate variable and all changes from one shear use its
 single Deodhar parameter. The column schedule and the row schedule both read
 their charts backwards.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

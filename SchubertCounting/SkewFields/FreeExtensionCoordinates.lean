@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.FreeExtensionSpan
+module
+
+public import SchubertCounting.SkewFields.FreeExtensionSpan
 
 /-! # Coordinates for finite extensions of the ground field
 
@@ -7,6 +9,8 @@ a nonzero element amounts to inverting its finite matrix of left multiplication
 over the original division ring. The span contains the constants and both
 groups of letters, so the coefficient expansion applies to the whole extension.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

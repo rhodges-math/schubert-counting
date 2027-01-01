@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanScaledPolynomial
-import SchubertCounting.Paper.CountingSpanRealLabels
-import SchubertCounting.Paper.CountingSpanGenericResidue
+module
+
+public import SchubertCounting.Paper.CountingSpanScaledPolynomial
+public import SchubertCounting.Paper.CountingSpanRealLabels
+public import SchubertCounting.Paper.CountingSpanGenericResidue
 
 /-! # Unique least terms at independent real parameter values -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -40,9 +44,9 @@ theorem exists_value_sum_minimum {s : Finset ι} (f : ι → K)
   exact ⟨j, hj, hjz, value_sum_at_unique_minimum hj hLt, hLt⟩
 
 /-- The least weighted exponent is attained in the support of a nonzero polynomial. -/
-private theorem exists_realLowExp (W : σ → ℝ) {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
+theorem exists_realLowExp (W : σ → ℝ) {P : MvPolynomial σ ℂ} (hP : P ≠ 0) :
     ∃ m ∈ P.support, ∀ i ∈ P.support, genericMonomialWeight W m ≤ genericMonomialWeight W i := by
-  have hp := Finset.nonempty_iff_ne_empty.mpr (fun he => hP (MvPolynomial.support_eq_empty.mp he))
+  have hp := Finset.ne_empty_iff_nonempty.mp (fun he => hP (MvPolynomial.support_eq_empty.mp he))
   obtain ⟨m, hm, he⟩ := Finset.exists_mem_eq_inf' hp (genericMonomialWeight W)
   exact ⟨m, hm, fun _ hi => he.symm.trans_le (Finset.inf'_le _ hi)⟩
 

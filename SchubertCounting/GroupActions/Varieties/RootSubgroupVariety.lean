@@ -1,13 +1,17 @@
-import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
-import SchubertCounting.GroupActions.Varieties.AffineDimension
-import SchubertCounting.GroupActions.Varieties.AffineMorphisms
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
-import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.ReductiveIntegral
+public import SchubertCounting.GroupActions.Varieties.AffineDimension
+public import SchubertCounting.GroupActions.Varieties.AffineMorphisms
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCoordinates
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
 /-! # Varieties of closed root subgroups
 
 Closed positive-root supports define affine group varieties with polynomial coordinates.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -35,7 +39,7 @@ instance rootSubsetVarietyGroup : GrpObj (rootSubsetVariety G R hR).toOver := by
 /-- The closed root subgroup includes into the reductive group by its coordinate quotient. -/
 def rootSubsetInclusion : (rootSubsetVariety G R hR).toOver ⟶ (reductiveVariety G).toOver :=
   ((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K G.coordinateAlgebra)
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K G.coordinateAlgebra)
       (G.rootSubsetIdeal R hR)).op).hom.hom
 
 /-- The root-subgroup inclusion is the spectrum map of its coordinate quotient. -/
@@ -52,7 +56,7 @@ instance rootSubsetInclusion_isClosed :
 /-- The root-subgroup inclusion preserves multiplication. -/
 instance rootSubsetInclusion_isMonHom : IsMonHom (rootSubsetInclusion G R hR) := by
   change IsMonHom (((hopfSpec (CommRingCat.of K)).map
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K G.coordinateAlgebra)
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K G.coordinateAlgebra)
       (G.rootSubsetIdeal R hR)).op).hom.hom)
   infer_instance
 

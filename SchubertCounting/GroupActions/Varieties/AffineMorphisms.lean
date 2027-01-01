@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.AffineVariety
-import SchubertCounting.GroupActions.Varieties.Morphisms
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
+public import SchubertCounting.GroupActions.Varieties.Morphisms
 
 /-! # Morphisms between affine varieties
 
@@ -14,6 +16,8 @@ points it acts by composition of algebra homomorphisms.
 
 * `GroupActions.affineMorphism_points`: the induced map on algebra-valued coordinates.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

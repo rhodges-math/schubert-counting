@@ -1,11 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
+public import Mathlib.Data.Fintype.EquivFin
+import all TauCeti.Algebra.Coalgebra.Comodule.Transport
+import all TauCeti.Algebra.Coalgebra.Comodule.OfInjective
 
 /-!
 # Character Weight Decomposition
 
 The tangent derivations are spanned by diagonalizable-group character weights. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -44,7 +50,8 @@ variable {K B M : Type u} [Field K] [CommRing B] [HopfAlgebra K B]
 abbrev adjointWeightIndex (π : B →ₐc[K] MonoidAlgebra K M) :=
   Σ χ : M, Fin (Module.finrank K (Derivation.adjointWeightSpace π χ))
 
-private def rawWeightBasis (π : B →ₐc[K] MonoidAlgebra K M) :
+/-- The basis of the dual cotangent space collected from bases of its character weight spaces. -/
+def rawWeightBasis (π : B →ₐc[K] MonoidAlgebra K M) :
     Module.Basis (adjointWeightIndex π) K (Module.Dual K (Bialgebra.CotangentSpace K B)) := by
   classical
   exact (Derivation.isInternal_adjointWeightSpace π).collectedBasis
@@ -118,7 +125,7 @@ theorem adjointWeightBasis_coact (π : B →ₐc[K] MonoidAlgebra K M)
           ((Derivation.cotangentLinearEquiv (R := K) (A := B) (B := K)).symm
             (adjointWeightBasis π i)))) = _
   simpa only [TensorProduct.map_map, LinearMap.comp_id, LinearMap.id_comp,
-    TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe,
+    TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply] using he
 
 end ReductiveGroups

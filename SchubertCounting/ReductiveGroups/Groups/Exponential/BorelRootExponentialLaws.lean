@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentExponential
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupCommutation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentExponential
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointDetectsMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupCommutation
 
 /-!
 # Borel Root Exponential Laws
 
 Injectivity and commutation of the exponential points in the
 Borel's Ga-only subgroup. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

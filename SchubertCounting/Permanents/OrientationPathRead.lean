@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationVertexRead
+module
+
+public import SchubertCounting.Permanents.OrientationVertexRead
 
 /-! # Reading doubled path endpoints from consecutive edge addresses
 
 Division by the doubled path length recovers its pair and its segment. The parallel-edge bit
 has no effect on either endpoint, while the endpoint selector advances the recovered level.
 -/
+
+@[expose] public section
 
 noncomputable section
 

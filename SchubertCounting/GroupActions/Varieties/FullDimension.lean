@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.ImmersionDimension
-import SchubertCounting.GroupActions.Varieties.ClosedDimension
+module
+
+public import SchubertCounting.GroupActions.Varieties.ImmersionDimension
+public import SchubertCounting.GroupActions.Varieties.ClosedDimension
 
 /-! # Immersions of full dimension
 
@@ -7,6 +9,8 @@ The closure of an integral immersed variety has the source dimension. In an irre
 variety, a full-dimensional immersion is dominant. Reducedness then makes this dense
 immersion an open immersion.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 namespace GroupActions.Variety

@@ -1,7 +1,11 @@
-import Mathlib.LinearAlgebra.BilinearForm.Properties
-import SchubertCounting.Paper.CountingConormalTrace
+module
+
+public import Mathlib.LinearAlgebra.BilinearForm.Properties
+public import SchubertCounting.Paper.CountingConormalTrace
 
 /-! # Trace covectors and the Schubert normal spaces -/
+
+@[expose] public section
 
 namespace Counting
 

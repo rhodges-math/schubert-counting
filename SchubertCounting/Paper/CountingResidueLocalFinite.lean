@@ -1,7 +1,44 @@
-import Mathlib.RingTheory.ZariskisMainTheorem
-import SchubertCounting.Paper.CountingResidueHenselian
+module
+
+public import Mathlib.RingTheory.ZariskisMainTheorem
+public import SchubertCounting.Paper.CountingResidueHenselian
+public import Mathlib.Algebra.Algebra.Shrink
+public import Mathlib.Algebra.Algebra.Subalgebra.Pointwise
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Group.Subgroup
+public import Mathlib.Algebra.Order.Hom.Units
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Limits.Connected
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.LinearAlgebra.LeftExact
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.ChainOfDivisors
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Finiteness.NilpotentKer
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Ideal
+public import Mathlib.RingTheory.IntegralClosure.GoingDown
+public import Mathlib.RingTheory.LocalProperties.Reduced
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.PrincipalIdealDomainOfPrime
+public import Mathlib.RingTheory.Spectrum.Prime.Jacobson
+public import Mathlib.RingTheory.TensorProduct.Pi
+public import Mathlib.RingTheory.Valuation.IsTrivialOn
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.UniformSpace.CompleteSeparated
 
 /-! # Finite local rings at isolated points of the special fiber -/
+
+@[expose] public section
 
 namespace Counting
 

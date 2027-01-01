@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeSquareDet
-import SchubertCounting.Paper.CountingLatticeFinite
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareDet
+public import SchubertCounting.Paper.CountingLatticeFinite
 
 /-!
 # The square system with matrix blocks, flattened
@@ -13,6 +15,8 @@ commutative ring `T` we flatten the blocks (`flatMat`) and obtain:
   step order with identity diagonal blocks);
 * `det_flat_sq`: **`det H = det M_J`** for blocks (eliminating the update rows is triangular).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -34,7 +38,7 @@ theorem flatMatBlk_one [DecidableEq m] [DecidableEq ι] [Zero T] [One T] :
     flatMat (1 : Matrix m m (Matrix ι ι T)) = 1 := by
   ext p q
   by_cases h1 : p.1 = q.1 <;> by_cases h2 : p.2 = q.2 <;>
-    simp [flatMat, one_apply, Prod.ext_iff, h1, h2]
+    simp [flatMat, Matrix.one_apply, Prod.ext_iff, h1, h2]
 
 end Flat
 
@@ -55,7 +59,7 @@ theorem det_flat_of_mul_fromRows (H : Matrix (α ⊕ β) (α ⊕ β) (Matrix ι 
     ext x q
     rcases x with ⟨a, i⟩ | ⟨b, i⟩
     · by_cases h1 : a = q.1 <;> by_cases h2 : i = q.2 <;>
-        simp [e, flatMat, one_apply, Prod.ext_iff, h1, h2]
+        simp [e, flatMat, Prod.ext_iff, h1, h2]
     · rfl
   have h2 : fromRows (flatMat M) (0 : Matrix (β × ι) (α × ι) T) =
       (flatMat (fromRows M 0)).submatrix e.symm id := by
@@ -90,11 +94,11 @@ theorem det_flat_updBlock (X : Matrix (Fin n) (Fin n) (Matrix ι ι T))
   have h1 : (flatMat (C.updBlock X y jr jc)).toSquareBlock (fun p => OrderDual.toDual p.1.1.1)
       a = 1 := by
     ext ⟨p, hp⟩ ⟨p', hp'⟩
-    simp only [toSquareBlock_def, of_apply, flatMat, one_apply, Subtype.mk.injEq]
+    simp only [Matrix.toBlock_apply, flatMat, Matrix.one_apply, Subtype.mk.injEq]
     rw [C.updBlock_of_le X y jr jc
       (le_of_eq (OrderDual.toDual.injective (hp.trans hp'.symm)))]
     by_cases h : p.1 = p'.1 <;> by_cases h2 : p.2 = p'.2 <;>
-      simp [h, h2, one_apply, Prod.ext_iff]
+      simp [h, h2, Matrix.one_apply, Prod.ext_iff]
   rw [h1, det_one]
 
 /-- **`Δ = det H = det M_J` with matrix blocks** (flattened). -/

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineUniversalClassification
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineUniversalClassification
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesPullback
 
 /-!
 # Local classifying maps on every incoming affine scheme
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateLocalFramesP
 The structural map to the coefficient spectrum determines the algebra structure.
 The quotient and its local frames pull back from the given scheme.
 -/
+
+@[expose] public section
 
 noncomputable section
 

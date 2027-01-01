@@ -1,6 +1,10 @@
-import SchubertCounting.Encodings.PermutationCodeWrite
+module
+
+public import SchubertCounting.Encodings.PermutationCodeWrite
 
 /-! # Binary records of indexed natural values -/
+
+@[expose] public section
 
 namespace Encodings
 

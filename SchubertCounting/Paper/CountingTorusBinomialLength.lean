@@ -1,10 +1,16 @@
-import SchubertCounting.Paper.CountingTorusBinomialQuotient
-import SchubertCounting.TorusEquations.Count
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import Mathlib.RepresentationTheory.Maschke
-import Mathlib.RingTheory.Jacobson.Semiprimary
+module
+
+public import SchubertCounting.Paper.CountingTorusBinomialQuotient
+public import SchubertCounting.TorusEquations.Count
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.RepresentationTheory.Maschke
+public import Mathlib.RingTheory.Jacobson.Semiprimary
+public import Mathlib.Data.Int.Associated
+public import Mathlib.Data.Int.NatAbs
 
 /-! # The length of a torus binomial scheme -/
+
+@[expose] public section
 
 namespace Counting
 

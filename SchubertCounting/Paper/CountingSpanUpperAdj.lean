@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanUpperAction
+module
+
+public import SchubertCounting.Paper.CountingSpanUpperAction
 
 /-! # Compatibility of adjacent swap lifts with upper unipotent lifts -/
+
+@[expose] public section
 
 namespace Counting
 

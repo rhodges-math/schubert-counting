@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDigitsInterior
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.Paper.CountingDigitsInterior
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-!
 # Interior tests on window bases
@@ -8,6 +10,8 @@ The lower inclusion of the interior condition `π^{l-1}𝒪^s ⊆ V ⊆ π^{1-l}
 coordinate vectors in the highest degree
 of the window. The upper inclusion asks that every basis column vanish in its lowest degree.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

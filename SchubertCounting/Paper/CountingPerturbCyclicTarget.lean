@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCyclicInverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicInverse
 
 /-! # The change of target is the relative variation of `R(g̃)`
 
@@ -8,6 +10,8 @@ variation of `R(g̃) = P_{w₀} W̃ P_{w₀} D_{g̃}` at the scalar center `R(g)
 is the formal map `rotChange` (**`rotChange_eq`**). Thus `rotChange_formal_inverse` is the
 assertion that the relative change of target `g ↦ R(g)` has an integral formal inverse.
 -/
+
+@[expose] public section
 
 namespace Counting
 

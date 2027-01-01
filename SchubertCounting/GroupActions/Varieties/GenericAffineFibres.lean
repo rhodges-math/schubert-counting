@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.AffineFibres
-import SchubertCounting.GroupActions.Varieties.NormalizationDimension
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineFibres
+public import SchubertCounting.GroupActions.Varieties.NormalizationDimension
 
 /-! # Generic fibre dimension for integral affine schemes
 
@@ -7,6 +9,8 @@ An injective map of finitely generated domains over a field has a nonempty basic
 where the dimension of the source is the sum of the dimensions of the base and the fibre.
 The proof spreads a polynomial normalization of the generic fibre.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpCode
+module
+
+public import SchubertCounting.Paper.CountingFPImpCode
 
 /-!
 # Assembling chain and reading-map codes
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpCode
 A candidate is appended to the list of retained chains. For the extension test the reading
 maps use the current substitution on retained chains and one direction on the added chain.
 -/
+
+@[expose] public section
 
 namespace Counting
 

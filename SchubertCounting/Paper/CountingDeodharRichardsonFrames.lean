@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDeodharRichardsonCell
-import SchubertCounting.Paper.CountingIncidenceFiberScheme
-import SchubertCounting.SchubertIntersections.CellNormalForm
+module
+
+public import SchubertCounting.Paper.CountingDeodharRichardsonCell
+public import SchubertCounting.Paper.CountingIncidenceFiberScheme
+public import SchubertCounting.SchubertIntersections.CellNormalForm
 
 /-! # Ring-valued frames of the affine type-A Richardson stratum -/
+
+@[expose] public section
 
 namespace Counting
 

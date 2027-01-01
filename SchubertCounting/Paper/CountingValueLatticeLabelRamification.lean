@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValueLatticeRamify
-import SchubertCounting.Paper.CountingResidueAlgebraic
-import SchubertCounting.Paper.CountingResidueAnchorIndependence
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeRamify
+public import SchubertCounting.Paper.CountingResidueAlgebraic
+public import SchubertCounting.Paper.CountingResidueAnchorIndependence
 
 /-! # Ramification and residue fields in a realized label fiber -/
+
+@[expose] public section
 
 namespace Counting
 

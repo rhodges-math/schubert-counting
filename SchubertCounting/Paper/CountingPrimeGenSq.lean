@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeGenEval
-import SchubertCounting.Paper.CountingPrimeDataScalar
-import SchubertCounting.Paper.CountingLatticeProduct
+module
+
+public import SchubertCounting.Paper.CountingPrimeGenEval
+public import SchubertCounting.Paper.CountingPrimeDataScalar
+public import SchubertCounting.Paper.CountingLatticeProduct
 
 /-!
 # The generic value of `H(Y)` is the incidence square of the product bounds
@@ -14,6 +16,8 @@ of `H(Y)` (`primeGenVal`) is, after reordering rows and columns, the incidence s
 polynomial entries under the specialization of its variables
 (`Counting.det_primeGenVal`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

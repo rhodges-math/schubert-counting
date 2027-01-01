@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransition
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartTransition
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCompatibility
 
 /-!
 # Inverse and cocycle laws for regular full-flag transitions
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapCo
 All statements are equalities of algebra maps. Unit conditions for the
 reverse and composite transitions follow from the original determinants.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

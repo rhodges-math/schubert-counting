@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionMinor
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecompositionMinor
 
 /-!
 # Ordered insertion of a deleted pivot index
@@ -8,6 +10,8 @@ reserves the right summand for that index.  Its left summand is strictly
 order preserving; this is the order fact needed when extending upper
 triangular matrices over the deleted column.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.TypeA
 

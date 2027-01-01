@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewCode
+module
+
+public import SchubertCounting.Paper.CountingFPSkewCode
 
 /-!
 # Building representations on codes: differences and affine entries
@@ -12,6 +14,8 @@ in polynomial time:
 * the representation of dimension `2` of an entry `c₀ + ∑_ℓ c_ℓ [ℓ]` of an affine pencil
   (`Counting.SkewFP.affRepS`, `Counting.SkewFP.affRepS_eq`, the representation `Counting.affRep`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

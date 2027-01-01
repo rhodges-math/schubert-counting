@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantConj
-import SchubertCounting.Paper.CountingPerturbGaussFrac
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantConj
+public import SchubertCounting.Paper.CountingPerturbGaussFrac
+public import Mathlib.Analysis.Complex.Basic
 
 /-! # Reduction of integral polynomials to residue polynomials over `ℂ`
 
@@ -16,6 +18,8 @@ positive exactly when its reduction vanishes (`Counting.ComplexResidue.gaussFun_
 Simultaneous conjugation by a constant matrix commutes with every change of coefficients
 (`Counting.map_conjPoly`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

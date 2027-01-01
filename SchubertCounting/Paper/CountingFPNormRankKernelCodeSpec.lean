@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPNormRankKernelSys
-import SchubertCounting.Paper.CountingFPNormRankKernelCode
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankKernelSys
+public import SchubertCounting.Paper.CountingFPNormRankKernelCode
 
 /-!
 # Correctness of the kernel projector code
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankKernelCode
 The numbered square and its bordered matrices agree with the coordinate copies used by
 the bit-string construction.
 -/
+
+@[expose] public section
 
 namespace Counting
 

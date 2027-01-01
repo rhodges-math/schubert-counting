@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.ClosedAffineFibres
-import SchubertCounting.GroupActions.Varieties.RestrictedFibreDimension
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.ClosedAffineFibres
+public import SchubertCounting.GroupActions.Varieties.RestrictedFibreDimension
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
 
 /-! # Lower bounds for fibres at closed points
 
@@ -9,6 +11,8 @@ ambient variety. The affine fibre inequality and monotonicity under restriction 
 give the dimension lower bound in the whole fibre. Rational points are closed because
 they are sections of separated structure morphisms.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

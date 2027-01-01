@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormulaReduce
+module
+
+public import SchubertCounting.Paper.CountingFormulaReduce
 
 /-!
 # The reduced equations of a consistent label (proof of Theorem 1.5)
@@ -9,6 +11,8 @@ exponent of the lowest term of `G_{e j(e)}` is the row `α_e` (`lowExp_sub_eq_ro
 nonanchor positions `e_1, …, e_d` the reduced equations are `A_k r^β = B_k r^{γ_k}` with
 nonzero constants and `γ_k - β = α_{e_k}`, the rows of `𝓔` (`torusExp_eq_exponentMatrix`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

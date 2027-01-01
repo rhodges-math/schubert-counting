@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.Orientations
+module
+
+public import SchubertCounting.Permanents.Orientations
 
 /-! # Subdivision preserves target orientations
 
 Each labelled edge gets its own new vertex of target indegree one. Its two incident directions
 must be opposite in the old-to-new endpoint convention, so they recover one original direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

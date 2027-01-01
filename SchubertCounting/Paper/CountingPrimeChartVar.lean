@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartNum
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartNum
 
 /-!
 # The numbering of the coordinates of `H`, computed
@@ -11,6 +13,8 @@ The keys of the coordinates of `H` (`primeVarKey`) are the numbers `t < m` (anch
 Its row, the key of its version and the key of its row block are read from the key
 (`Counting.PrimeChart.vRow`, `Counting.PrimeChart.vVer`, `Counting.PrimeChart.vBlk`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

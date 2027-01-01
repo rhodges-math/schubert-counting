@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingPerfect
-import Mathlib.Algebra.Lie.Extension
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingPerfect
+public import Mathlib.Algebra.Lie.Extension
 
 /-!
 # Split Central Derived
 
 The derived algebra of a split central extension of a perfect Killing Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

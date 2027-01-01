@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagMatrixTransport
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagMatrixTransport
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagNaturality
 
 /-!
 # The constant matrix action on the complete-flag scheme
@@ -8,6 +10,8 @@ Transport the universal quotient flag by the inverse matrix on its labelled
 source, and classify that family. This constructs a scheme morphism, with
 its structure-sheaf maps and its action on all test schemes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

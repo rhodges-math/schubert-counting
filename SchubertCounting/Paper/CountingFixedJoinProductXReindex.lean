@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
-import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+public import SchubertCounting.Paper.CountingFixedJoinProductFactorAssembly
 
 /-! # Reindexing first-list witnesses between passive tensor and scalar section coordinates -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDivisionRingPivotSum
-import SchubertCounting.SkewFields.Systems
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingPivotSum
+public import SchubertCounting.SkewFields.Systems
 
 /-! # Determinant order over an arbitrary valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUniformOrder
 
 /-! # Zero intrinsic scalar outputs at all fixed product points -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

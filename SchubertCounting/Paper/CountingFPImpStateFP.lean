@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpState
-import SchubertCounting.Paper.CountingFPImpTestFP
+module
+
+public import SchubertCounting.Paper.CountingFPImpState
+public import SchubertCounting.Paper.CountingFPImpTestFP
 
 /-!
 # The improving-product loop in polynomial time
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPImpTestFP
 The two scans use polynomial-time bounded search. Each update writes a state at fixed width,
 so the whole search is a polynomial-time bounded iteration.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairBlocksSetup
-import SchubertCounting.Paper.CountingBitStep3BoundDet
-import SchubertCounting.Paper.CountingPreserve2Uni
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksSetup
+public import SchubertCounting.Paper.CountingBitStep3BoundDet
+public import SchubertCounting.Paper.CountingPreserve2Uni
 
 /-! # Tools for Lemma 8.29: the fit of `𝔅`, inverses under maps, block minima
 
@@ -15,6 +17,8 @@ import SchubertCounting.Paper.CountingPreserve2Uni
 * `blockMinOrder_pairIndex`: the minimum entry order of a block of size `pk` is the least
   minimum entry order of its `p²` sub-blocks of size `k`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

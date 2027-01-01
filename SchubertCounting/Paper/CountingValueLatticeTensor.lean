@@ -1,8 +1,37 @@
-import Mathlib.Algebra.Module.Lattice
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import SchubertCounting.Paper.CountingSpanTensorRank
+module
+
+public import Mathlib.Algebra.Module.Lattice.Full
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import SchubertCounting.Paper.CountingSpanTensorRank
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.Int.Associated
+public import Mathlib.Data.Int.NatAbs
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-! # Lattice indices from a common tensor -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -33,11 +62,14 @@ private theorem exists_sum_lattice_basis (p q : Basis ι ℚ V) :
     apply eq_top_iff.mpr
     rw [← p.span_eq]
     exact Submodule.span_mono fun _ h => Submodule.subset_span (Or.inl h)
-  let _ : Submodule.IsLattice ℚ M :=
-    ⟨Submodule.fg_span ((Set.finite_range p).union (Set.finite_range q)), hspan⟩
+  let _ : Submodule.IsFullLattice ℚ M :=
+    { toIsLattice :=
+        .of_fg ℚ (Submodule.fg_span ((Set.finite_range p).union (Set.finite_range q)))
+      span_eq_top := hspan }
+  have := Submodule.IsLattice.free ℚ M
   let B := Module.Free.chooseBasis ℤ M
-  let D := B.reindex ((B.extendOfIsLattice ℚ).indexEquiv p)
-  let b := D.extendOfIsLattice ℚ
+  let D := B.reindex ((B.extendOfIsFullLattice ℚ).indexEquiv p)
+  let b := D.extendOfIsFullLattice ℚ
   refine ⟨b, ?_⟩
   have h : Set.range b = M.subtype '' Set.range D := by
     rw [← Set.range_comp]

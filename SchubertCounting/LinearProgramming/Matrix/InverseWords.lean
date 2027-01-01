@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Matrix.InverseWidth
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.InverseWidth
 
 /-!
 # Uniform inverse output words with total rejected branches
@@ -6,6 +8,8 @@ import SchubertCounting.LinearProgramming.Matrix.InverseWidth
 Singular matrices and out-of-range column queries receive a zero numerator. The pivot guard
 implements this branch in polynomial time, so every bit string has a certified fitting output.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

@@ -1,9 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.RootSubgroupProduct
+module
+
+public import SchubertCounting.GroupActions.Varieties.RootSubgroupProduct
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational multiplication in root-product charts
 
 The root-product isomorphism multiplies its two subgroup coordinates on rational points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped TensorProduct

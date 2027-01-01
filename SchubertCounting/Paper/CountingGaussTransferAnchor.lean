@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # Gauss values of separate anchors
@@ -8,6 +10,8 @@ After adjoining separate anchor indeterminates, the polynomial summands in a
 row have disjoint supports. The Gauss value of the row is the minimum of the
 summand values, including when coefficient values cause ties.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -31,12 +35,12 @@ private theorem anchorTerm_exponent [DecidableEq ι] (f : MvPolynomial σ K) (i 
   change ((u'.mapDomain Sum.inl + Finsupp.single (Sum.inr i) 1) :
     (σ ⊕ ι) →₀ ℕ) (Sum.inr j) = _
   have hz : Sum.inr j ∉ Set.range (Sum.inl : σ → σ ⊕ ι) := by simp
-  rw [Finsupp.add_apply, Finsupp.mapDomain_of_notMem_range _ _ hz, zero_add,
+  rw [add_apply, Finsupp.mapDomain_of_notMem_range _ _ hz, zero_add,
     Finsupp.single_apply]
   by_cases h : i = j
   · subst j
     simp
-  · simp [h]
+  · simp [h, Ne.symm h]
 
 private theorem anchorTerm_disjoint (f : ι → MvPolynomial σ K) :
     Pairwise fun i j => Disjoint (rename Sum.inl (f i) * X (Sum.inr i)).support

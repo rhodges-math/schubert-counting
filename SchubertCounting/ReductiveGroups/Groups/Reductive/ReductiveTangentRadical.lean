@@ -1,8 +1,11 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedProperties
-import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedNormality
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveSubgroupTriviality
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalDerived
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedProperties
+public import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGeneratedNormality
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveSubgroupTriviality
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalDerived
+import all TauCeti.Algebra.AlgebraicGroup.Unipotent.Basic
 
 /-!
 # Reductive Tangent Radical
@@ -10,6 +13,8 @@ import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalDerived
 Geometric reductivity of the original affine group forces central
 solvable radical of its tangent algebra. The derived algebra then
 has nondegenerate Killing form; the center of the full tangent is retained. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

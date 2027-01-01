@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.GoodParameterDensity
-import SchubertCounting.SchubertIntersections.OppositeFlagPolynomial
+module
+
+public import SchubertCounting.SchubertIntersections.GoodParameterDensity
+public import SchubertCounting.SchubertIntersections.OppositeFlagPolynomial
 
 /-! # The closure of the longest affine Schubert cell -/
+
+@[expose] public section
 
 noncomputable section
 

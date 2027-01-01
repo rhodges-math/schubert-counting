@@ -1,8 +1,125 @@
-import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Data.Rat.Floor
+module
+
+public import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Data.Rat.Floor
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Count
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Int.Associated
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.Int.NatAbs
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.Data.List.Indexes
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.Localization.Integer
+public import Mathlib.RingTheory.SimpleRing.Matrix
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Representatives of the cosets of the row lattice
@@ -17,6 +134,8 @@ For a nonsingular integer matrix `𝓔` of order `d` and an integer row `k_0`:
   with the positive weights `1 − ∑θ/(d + 1) ≥ 1/(d + 1)` and `θ_i/(d + 1)`;
 * `repSet_bound`: if all vertices lie in `[0, M]^d`, every entry of `z` lies in `[0, (d + 1) M]`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -46,7 +165,7 @@ theorem castVec_injective : Function.Injective (castVec (d := d)) := fun y y' h 
     exact_mod_cast this
 
 /-- The integer lattice `ℤ^d ⊆ ℚ^d`. -/
-def intLattice (d : ℕ) : AddSubgroup (Fin d → ℚ) :=
+noncomputable def intLattice (d : ℕ) : AddSubgroup (Fin d → ℚ) :=
   AddSubgroup.closure (Set.range (Pi.basisFun ℚ (Fin d)))
 
 /-- The row lattice `ℤ^d 𝓔 ⊆ ℚ^d`. -/
@@ -159,7 +278,8 @@ theorem repClass_surjective (hE : E.det ≠ 0) : Function.Surjective (repClass E
 /-- **The count of representatives**: `|𝒵| = |det 𝓔|`. -/
 theorem card_repSet (hE : E.det ≠ 0) : Nat.card (repSet E k₀) = E.det.natAbs := by
   have hEQ : (E.map (Int.cast : ℤ → ℚ)).det ≠ 0 := by rw [← Int.cast_det]; exact_mod_cast hE
-  have hli := Matrix.linearIndependent_rows_of_det_ne_zero hEQ
+  have hli : LinearIndependent ℚ fun i => E.map (Int.cast : ℤ → ℚ) i :=
+    Matrix.linearIndependent_rows_of_det_ne_zero hEQ
   let b₁ := basisOfLinearIndependentOfCardEqFinrank' (K := ℚ)
     (fun i => E.map (Int.cast : ℤ → ℚ) i) hli (by simp)
   have hle : rowLattice E ≤ intLattice d := by

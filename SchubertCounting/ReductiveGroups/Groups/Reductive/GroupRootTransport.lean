@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSupport
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootSupport
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
 
 /-!
 # Weyl transport of closed positive-root groups
@@ -9,6 +11,8 @@ Adjoint transport of the generating root spaces gives conjugation containment
 for closed root-support groups. If the Weyl image is positive, the corresponding
 closed root-support groups are conjugate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

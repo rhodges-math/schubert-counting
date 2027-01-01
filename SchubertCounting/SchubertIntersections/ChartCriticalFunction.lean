@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.ChartZeroClosure
-import SchubertCounting.SchubertIntersections.IncidenceJacobian
+module
+
+public import SchubertCounting.SchubertIntersections.ChartZeroClosure
+public import SchubertCounting.SchubertIntersections.IncidenceJacobian
 
 /-!
 # The regular critical equation on the incidence charts
@@ -9,6 +11,8 @@ relative products with the two parameter matrices provide the Borel entries.
 Substitution into the proved polynomial Jacobian gives a global section, whose
 closed zero-locus closure has a proper, Zariski-closed parameter image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

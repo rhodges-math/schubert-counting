@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptAdapt
+module
+
+public import SchubertCounting.Paper.CountingRankOptAdapt
 
 /-!
 # The enlargement argument of the optimum formula
@@ -14,6 +16,8 @@ contradiction.
 * `OptData.defect_nonpos`: **for a maximizing pair no subspace has positive defect** for the
   reductions `Ā_f`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

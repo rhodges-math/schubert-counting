@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunChain
-import SchubertCounting.Paper.CountingProbePairRunPair
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunChain
+public import SchubertCounting.Paper.CountingProbePairRunPair
 
 /-!
 # The answers of the algorithm (proof of Theorem 6.12)
@@ -15,6 +17,8 @@ for a zero block of `A_0(S_X, S_Y)⁻¹`, else the order stored by `tblRun`) is
 * `tupleSize_pos`: the tuples of Construction 7.36 have positive size.
 * `answer_core`: the answers at the probe tuples.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

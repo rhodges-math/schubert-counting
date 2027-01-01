@@ -1,5 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.BorelVariety
-import SchubertCounting.GroupActions.Varieties.AffineGroup
+module
+
+public import SchubertCounting.GroupActions.Varieties.BorelVariety
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+import all TauCeti.Algebra.AlgebraicGroup.Smooth.CommHopfAlgCat
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational points of Borel varieties
 
@@ -10,6 +14,8 @@ group points annihilating its defining Hopf ideal.
 
 * `GroupActions.borelPointsMulEquiv`: the rational-point subgroup identification.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 

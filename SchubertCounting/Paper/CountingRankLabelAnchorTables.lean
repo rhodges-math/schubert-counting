@@ -1,17 +1,23 @@
-import SchubertCounting.Paper.CountingRankLabelCodes
+module
+
+public import SchubertCounting.Paper.CountingRankLabelCodes
 
 /-! # The two numbered Appendix anchor tables -/
 
+@[expose] public section
+
 namespace Counting.RankExample
 
-private def firstRoots : List ℕ :=
+/-- The output root numbers of the first decoded path, in lower position order. -/
+def firstRoots : List ℕ :=
   [0, 0, 2, 0, 2, 5, 0, 2, 8, 9, 0, 2, 8, 13, 13, 0, 2, 8, 18, 19, 19, 21,
    21, 21, 21, 21, 21, 21, 28, 28, 28, 28, 28, 28, 28, 28, 36, 36, 36, 36, 36, 36, 36, 36,
    36, 45, 46, 47, 48, 2, 50, 50, 50, 50, 50, 55, 56, 57, 8, 8, 60, 8, 62, 62, 62, 62,
    66, 67, 68, 69, 70, 71, 72, 73, 2, 75, 48, 77, 78, 79, 80, 81, 9, 83, 84, 85, 8, 8,
    88, 88, 88, 91, 92, 93, 19, 18, 96, 18, 98, 99, 99, 99, 99, 99, 99]
 
-private def secondRoots : List ℕ :=
+/-- The output root numbers of the second decoded path, in lower position order. -/
+def secondRoots : List ℕ :=
   [0, 0, 2, 0, 2, 5, 0, 2, 2, 9, 0, 11, 2, 13, 13, 0, 11, 17, 17, 19, 19, 21,
    21, 21, 21, 21, 21, 21, 28, 28, 28, 28, 28, 28, 28, 28, 36, 36, 36, 36, 36, 36, 36, 36,
    36, 45, 46, 47, 48, 11, 50, 50, 50, 50, 50, 55, 56, 57, 2, 2, 60, 17, 62, 62, 62, 62,

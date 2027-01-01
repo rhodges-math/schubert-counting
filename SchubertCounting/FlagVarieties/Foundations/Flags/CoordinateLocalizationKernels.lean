@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.Algebra.Module.LocalizedModule.Submodule
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateGrassmannianComparison
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
 
 /-!
 # Coordinate localization and clearing denominators in quotient kernels
@@ -10,6 +12,8 @@ given by the canonical finite-coordinate tensor equivalence.
 Membership in a localized kernel is equivalent to membership after clearing
 one denominator in the original kernel.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFullDifferentialPivotEdges
-import SchubertCounting.Paper.CountingFullDifferentialAffineSquare
-import SchubertCounting.Paper.CountingTriangleLatticeLocal
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialPivotEdges
+public import SchubertCounting.Paper.CountingFullDifferentialAffineSquare
+public import SchubertCounting.Paper.CountingTriangleLatticeLocal
 
 /-! # Equality of the row-column logarithmic exchange costs -/
+
+@[expose] public section
 
 namespace Counting
 

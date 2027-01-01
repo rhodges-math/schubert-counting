@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Cells.RootChart
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProducts
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RootChart
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootProducts
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
 
 /-! # Root factors of Borel points
 
 Inversion roots and their positive complements give the unipotent factors of a Borel point.
 -/
+
+@[expose] public section
 
 open ReductiveGroups
 namespace SchubertGeometry

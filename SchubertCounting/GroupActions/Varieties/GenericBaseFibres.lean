@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Varieties.GenericFibres
-import SchubertCounting.GroupActions.Varieties.RestrictedFibres
-import SchubertCounting.GroupActions.Varieties.RestrictedMorphisms
+module
+
+public import SchubertCounting.GroupActions.Varieties.GenericFibres
+public import SchubertCounting.GroupActions.Varieties.RestrictedFibres
+public import SchubertCounting.GroupActions.Varieties.RestrictedMorphisms
 
 /-! # Generic fibre dimension over an arbitrary variety
 
 A nonempty affine open part of the target reduces the dimension formula to the affine
 base case. Restriction preserves dimensions of the two varieties and of the whole fibres.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

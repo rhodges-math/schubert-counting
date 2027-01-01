@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpSearch
+module
+
+public import SchubertCounting.Paper.CountingFPImpSearch
 
 /-!
 # Correctness of the search for an improving product
@@ -10,6 +12,8 @@ import SchubertCounting.Paper.CountingFPImpSearch
   directions before the closing one, or `none` exactly when no product is improving**, given
   enough fuel.
 -/
+
+@[expose] public section
 
 namespace Counting
 

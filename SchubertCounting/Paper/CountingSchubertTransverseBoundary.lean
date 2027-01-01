@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertIntersections.SchubertRankMinors
-import SchubertCounting.SchubertIntersections.CellMinors
-import SchubertCounting.SchubertIntersections.CellDecomposition
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+module
+
+public import SchubertCounting.SchubertIntersections.SchubertRankMinors
+public import SchubertCounting.SchubertIntersections.CellMinors
+public import SchubertCounting.SchubertIntersections.CellDecomposition
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
 
 /-! # Bruhat containment of Schubert flag points in arbitrary characteristic -/
+
+@[expose] public section
 
 namespace Counting
 

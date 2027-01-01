@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagGluing
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagDescent
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagGluing
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientFlagDescent
 
 /-!
 # Universal classification of flags over arbitrary schemes
@@ -9,6 +11,8 @@ classifying morphism. Its universal pullback recovers all original quotient
 maps and adjacent arrows. All local maps, overlap equations and comparisons
 are derived from the given flag; neither affineness nor separation is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

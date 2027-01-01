@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorsCosts
-import SchubertCounting.Paper.CountingLatticeDetBound
+module
+
+public import SchubertCounting.Paper.CountingVectorsCosts
+public import SchubertCounting.Paper.CountingLatticeDetBound
 
 /-!
 # The integer costs `δ W*`, `δ Ω`
@@ -13,6 +15,8 @@ comparison. Here:
 * the cost of a monomial is `δ` times the reading of its value, and the cost of `μ_e` is
   `δ Ω_e`, since `ν μ_e = ω_e`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

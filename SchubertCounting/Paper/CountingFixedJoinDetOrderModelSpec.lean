@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinDetOrderCodeSpec
-import SchubertCounting.Paper.CountingFixedJoinDetSigned
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderModelSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetOrderCodeSpec
+public import SchubertCounting.Paper.CountingFixedJoinDetSigned
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderModelSpec
 
 /-! # Correctness of the executable determinant algorithm at the fixed tuple model -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 
@@ -17,7 +21,8 @@ local notation "X" => FPNormRank.subCode F z g hX M.TX
 local notation "Y" => FPNormRank.subCode F z r hY M.TY
 
 variable (width : ℕ) (costX costY : ℕ → ℤ)
-private abbrev detOrdinalCost {n : ℕ} (cost : ℕ → ℤ) (i : Fin n) : ℤ := cost i.val
+/-- The cost of `i : Fin n`, read from a cost sequence indexed by `ℕ`. -/
+abbrev detOrdinalCost {n : ℕ} (cost : ℕ → ℤ) (i : Fin n) : ℤ := cost i.val
 
 local notation "WX" => detOrdinalCost (n := g) costX
 local notation "WY" => detOrdinalCost (n := r) costY

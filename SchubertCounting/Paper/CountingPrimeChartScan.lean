@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartWord
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartWord
 
 /-!
 # The backwards scan and the recorded shears as lists of numbers
@@ -15,6 +17,8 @@ values at `i` and `i + 1` (`Counting.PrimeChart.pv_mul_adjSwap`). In these terms
   (`Counting.PrimeChart.invSteps_reverse`), one for each omitted letter;
 * the omitted letters in order (`Counting.PrimeChart.flatMap_range_opt`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

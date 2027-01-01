@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.QuotientCharts
-import SchubertCounting.SchubertGeometry.FlagVariety.Separated
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.QuotientCharts
+public import SchubertCounting.SchubertGeometry.FlagVariety.Separated
 
 /-! # The flag quotient morphism
 
 The local unipotent projections glue to the quotient morphism from the reductive group.
 -/
+
+@[expose] public section
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -31,7 +35,8 @@ private theorem flagHom_ext (X : GroupActions.Variety K)
   change f (X.pointMap p) = g (X.pointMap p) at he
   simpa only [hp'] using he
 
-private theorem bigCellFlagChart_compatible (g h : G.points) :
+/-- The local quotient morphisms on two translated big cells agree on their overlap. -/
+theorem bigCellFlagChart_compatible (g h : G.points) :
     (bigCellOverlapFst G g h).left ≫ bigCellFlagChart G g =
       (bigCellOverlapSnd G g h).left ≫ bigCellFlagChart G h := by
   apply flagHom_ext G (bigCellOverlapVariety G g h)

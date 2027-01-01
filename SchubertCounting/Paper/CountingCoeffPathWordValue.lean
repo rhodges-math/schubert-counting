@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathWordProduct
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordProduct
 
 /-!
 # Exact product of the factors of a packed path
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathWordProduct
 A padding slot contributes an identity. The same product loop handles reverse
 order for row paths, moving the padding to the other end.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankRoundMain
+module
+
+public import SchubertCounting.Paper.CountingRankRoundMain
 
 /-!
 # Extending an invertible square of blocks
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingRankRoundMain
 The Schur complement of a chosen invertible square has a nonzero entry whenever the original
 matrix has higher rank. Selecting its row and column extends the square.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

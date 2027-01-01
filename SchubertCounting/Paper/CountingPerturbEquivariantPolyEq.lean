@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantPoly
-import SchubertCounting.Paper.CountingPerturbEquivariantResidue
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantPoly
+public import SchubertCounting.Paper.CountingPerturbEquivariantResidue
 
 /-! # Equivariance identities under changes of coefficients
 
@@ -10,6 +12,8 @@ equivariance of `P / D` (`Counting.isConjEquivariant_div_iff`). They are preserv
 change of coefficients, reflected by injective ones (`Counting.isPolyEquivariant_map_iff`), and
 preserved by scaling `P` and `D` by constants (`Counting.IsPolyEquivariant.smul`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

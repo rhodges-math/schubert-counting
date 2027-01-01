@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLine
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ProjectiveLine
 
 /-! # Homogeneous evaluation under a common scalar change -/
+
+@[expose] public section
 
 noncomputable section
 

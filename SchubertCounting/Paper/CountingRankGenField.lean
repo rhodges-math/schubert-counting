@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankGenDescent
-import SchubertCounting.Paper.CountingDigitsInteriorBound
-import SchubertCounting.Paper.CountingDigitsTrialPair
+module
+
+public import SchubertCounting.Paper.CountingRankGenDescent
+public import SchubertCounting.Paper.CountingDigitsInteriorBound
+public import SchubertCounting.Paper.CountingDigitsTrialPair
 
 /-!
 # Maximizing pairs over the field of a minimizing substitution
@@ -19,6 +21,8 @@ the lattices over `𝔻_K` are compared with the incidences `A_f` over `𝔻_K`:
 * `pair_subset`: every such pair with `Σ𝒪^s ⊆ R` contains the sequences `R_l`, `V_l` of the pair
   iteration.
 -/
+
+@[expose] public section
 
 namespace Counting
 

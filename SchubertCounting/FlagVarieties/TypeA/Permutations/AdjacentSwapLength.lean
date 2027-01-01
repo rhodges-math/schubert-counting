@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
-import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
-import Mathlib.Data.Fin.Rev
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.EssentialBigrassmannian
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # Inversion length under an adjacent swap
@@ -8,6 +10,8 @@ import Mathlib.Data.Fin.Rev
 A right adjacent swap at a descent decreases inversion length by one, and at an ascent it
 increases inversion length by one.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

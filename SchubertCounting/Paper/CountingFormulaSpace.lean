@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormulaSetup
+module
+
+public import SchubertCounting.Paper.CountingFormulaSetup
 
 /-!
 # The linear space (2.10) in chart coordinates
@@ -11,6 +13,8 @@ lower position, where `s` are the entries of `S` at the allowed positions (§2.6
 * `chartSolution_iff`: a chart solution is exactly a point `q` at which the lower entries of `g`
   lie in the image of `M(q)`; the matrix `S` is then invertible because `g` is.
 -/
+
+@[expose] public section
 
 namespace Counting
 

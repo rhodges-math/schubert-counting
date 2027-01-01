@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingIncidenceFiberMorphism
-import SchubertCounting.Paper.CountingChartsRecoverMain
+module
+
+public import SchubertCounting.Paper.CountingIncidenceFiberMorphism
+public import SchubertCounting.Paper.CountingChartsRecoverMain
 
 /-! # Faithfulness of the incidence fibre map on ring-valued flags -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

@@ -1,6 +1,9 @@
-import SchubertCounting.BruhatIntervals.Words.ParabolicRightOrder
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.Longest
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatComparison
+module
+
+public import SchubertCounting.BruhatIntervals.Words.ParabolicRightOrder
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.Longest
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.BruhatComparison
+import all TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 
 /-! # Parabolic Bruhat ideals in Weyl groups
 
@@ -8,6 +11,8 @@ The ordinary root subword order equals the Coxeter Bruhat order. The interval be
 a longest parabolic element is its parabolic Weyl subgroup. Right parabolic projection
 identifies the lower ideal of a maximal coset element with the ideal of its minimum.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

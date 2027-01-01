@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.FieldFlagTopology
-import SchubertCounting.SchubertIntersections.OrthonormalFrames
-import Mathlib.Topology.Algebra.Group.Matrix
+module
+
+public import SchubertCounting.SchubertIntersections.FieldFlagTopology
+public import SchubertCounting.SchubertIntersections.OrthonormalFrames
+public import Mathlib.Topology.Algebra.Group.Matrix
 
 /-!
 # Flags of invertible coordinate matrices
@@ -17,6 +19,8 @@ give an independent Euclidean frame, which can be orthonormalized continuously.
 
 * `continuous_columnFrame` gives continuous dependence of the Euclidean frame.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -39,7 +43,7 @@ theorem columnBasis_apply {R : Type u} [CommRing R] {n : ℕ}
   simp only [columnBasis, Module.Basis.map_apply, Pi.basisFun_apply]
   change ((g : Matrix (Fin n) (Fin n) R).toLinearEquiv' g.isUnit.invertible).toLinearMap
     (Pi.single i 1) = _
-  rw [Matrix.toLinearEquiv'_apply, Matrix.toLin'_apply, Matrix.mulVec_single_one]
+  rw [Matrix.toLinearEquiv'_apply, Matrix.mulVecLin_apply, Matrix.mulVec_single_one]
 
 /-- The flag of the column basis is the image of the coordinate flag. -/
 theorem columnBasis_flag {R : Type u} [CommRing R] {n : ℕ}

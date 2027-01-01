@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCharTwoTransfer
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.Paper.CountingGaussTransferReal
-import SchubertCounting.Paper.CountingSpanChartValues
+module
+
+public import SchubertCounting.Paper.CountingCharTwoTransfer
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.Paper.CountingGaussTransferReal
+public import SchubertCounting.Paper.CountingSpanChartValues
 
 /-!
 # The flag span condition for scalar prime transfer
@@ -10,6 +12,8 @@ A rational anchor solve is an incidence in the original two charts. The
 flag-span theorem recovers the values of both parameter lists. The values
 of the independent anchors are target values at the observed positions.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -20,7 +24,8 @@ local notation "a" => Fin.revPerm * u
 local notation "a′" => Fin.revPerm * v
 local notation "z" => Fin.revPerm * w₀
 
-private abbrev TestVar := ScalarGraphVar a a′ z
+/-- The indeterminates of the scalar graph of the triple `(a, a′, z)`. -/
+abbrev TestVar := ScalarGraphVar a a′ z
 private abbrev TestFrac := FractionRing (MvPolynomial (TestVar u v w₀) ℚ)
 
 /-- The values of the parameters and anchors lie in the span of any

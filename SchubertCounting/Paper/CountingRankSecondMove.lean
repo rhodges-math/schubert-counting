@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSecondSub
+module
+
+public import SchubertCounting.Paper.CountingRankSecondSub
 
 /-!
 # Changing one scalar at a time
@@ -16,6 +18,8 @@ For a division ring `E` with a central field `L`:
 * `move_coords`: **in an affine family `N₀ + ∑_ω λ_ω N_ω`, the coefficients can be moved one at
   a time into any set `T` of more than `s` central scalars, keeping the rank `≥ s`.**
 -/
+
+@[expose] public section
 
 namespace Counting
 

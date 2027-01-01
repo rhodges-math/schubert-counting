@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferWeight
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferWeight
 
 /-!
 # Weighted Gauss values of fractions
@@ -8,6 +10,8 @@ quotient has value the difference of the values of its numerator and
 denominator.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open MvPolynomial
@@ -16,7 +20,9 @@ variable {K Γ σ : Type*} [Field K] [AddCommGroup Γ] [LinearOrder Γ] [IsOrder
   [Fintype σ]
 variable (v : AddValuation K (WithTop Γ)) (ω : (σ →₀ ℕ) →+ Γ)
 
-private theorem weighted_nonZeroDivisors :
+/-- Nonzero divisors of the polynomial ring lie outside the support of the weighted Gauss
+valuation. -/
+theorem weighted_nonZeroDivisors :
     nonZeroDivisors (MvPolynomial σ K) ≤
       (AddValuation.toValuation (weightedGaussVal v ω)).supp.primeCompl := by
   intro f hf hzero

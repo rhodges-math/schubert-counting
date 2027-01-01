@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.Longest
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.Longest
 
 /-!
 # Counting the inversions of the longest Weyl element
@@ -7,6 +9,8 @@ The inverse of the longest element sends every positive root to a negative root.
 Its inversion set therefore consists of all positive roots, so its inversion
 count is the cardinality of the positive root indices.
 -/
+
+@[expose] public section
 
 noncomputable section
 

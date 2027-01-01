@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormsAlternating
+module
+
+public import SchubertCounting.Paper.CountingFormsAlternating
 
 /-!
 # The tensor of an adjacent shear
@@ -11,6 +13,8 @@ With `S(v) = E_{cp}(v q)`, `L(l) = g diag(l)` and `ρ(l) = l_c - Ad_q(l_p)`, who
 `S* η = q η_{pc}`, `L* η = diag(η g)` and `ρ* m = (m at c, -Ad_{q⁻¹}(m) at p)`, the right side is
 `S ρ L* η - L ρ* S* η` (`altForm_shear_eq`), the formula used for the tensor of a chart.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -81,7 +85,7 @@ theorem altForm_shear {c p : Fin n} (hadj : (c : ℕ) = p + 1) (q : α)
   have hcp : c ≠ p := fun e => by rw [e] at hadj; omega
   ext i j
   rw [altForm_shear_apply, sgnDiff_adj_left hadj, sgnDiff_adj_right hadj]
-  simp only [sub_apply, add_apply, single_apply]
+  simp only [Matrix.sub_apply, Matrix.add_apply, single_apply]
   by_cases hi : i = c <;> by_cases hj : j = p
   · rw [hi, hj]
     simp [hcp, Ne.symm hcp, sub_eq_add_neg]
@@ -128,7 +132,7 @@ theorem altForm_shear_eq {c p : Fin n} (hadj : (c : ℕ) = p + 1) {q q' : α} (h
     rw [← _root_.mul_assoc, hq, _root_.one_mul]
   rw [e1, e2, e3]
   ext i j
-  simp only [sub_apply, add_apply, Matrix.add_mul, Matrix.one_mul, single_mul_entry,
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.add_mul, Matrix.one_mul, single_mul_entry,
     diagonal_apply, single_apply, Pi.sub_apply, Pi.single_apply]
   by_cases hi : i = c <;> by_cases hj : j = p
   · rw [hi, hj]

@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.OrderChange
+module
+
+public import SchubertCounting.SkewFields.OrderChange
 
 /-! # Extension of the field of constants
 
@@ -10,6 +12,8 @@ homomorphism of division rings (`SkewFields.rightNullity_map_ringHom`), so the i
 conditions of an expression agree (`SkewFields.exists_eval_extend_iff`), and values correspond
 (`SkewFields.eval_extendConst`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

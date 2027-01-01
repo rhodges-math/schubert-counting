@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Actions.FromPoints
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
+
+public import SchubertCounting.GroupActions.Actions.FromPoints
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Algebraic actions on invariant subvarieties
 
@@ -17,6 +19,8 @@ points, and the reduced product factors through the preimmersion.
 * `GroupActions.Variety.modObjOfInvariant_smul`: its rational-point action formula.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj
 
@@ -28,9 +32,10 @@ universe u
 
 variable {K : Type u} [Field K] [IsAlgClosed K]
 
-private theorem groupSmooth (H : GroupActions.Variety K) [GrpObj H.toOver] :
+/-- A group variety over an algebraically closed field is smooth. -/
+theorem groupSmooth (H : GroupActions.Variety K) [GrpObj H.toOver] :
     Smooth H.toSpec :=
-  TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced H.toSpec
+  AlgebraicGeometry.smooth_of_grpObj H.toSpec
 
 attribute [local instance] groupSmooth
 
@@ -42,7 +47,8 @@ variable (H X Y : GroupActions.Variety K) [GrpObj H.toOver]
 
 include hstable in
 omit [IsPreimmersion i.left] in
-private theorem invariantImage :
+/-- On an invariant subvariety, the image of the restricted action lies in the subvariety. -/
+theorem invariantImage :
     Set.range (((H.toOver ◁ i) ≫ γ[H.toOver, X.toOver]).left :
       (smoothProductVariety H Y).scheme → X.scheme) ⊆ Set.range (i.left : Y.scheme → X.scheme) := by
   apply range_subset_of_mapPoints (A := smoothProductVariety H Y) (B := Y) (C := X)
@@ -65,7 +71,8 @@ private theorem invariantImage :
   rw [hp]
   exact hstable h y
 
-private def invariantActionMorphism :
+/-- The ambient action restricted to an invariant reduced preimmersion. -/
+def invariantActionMorphism :
     H.toOver ⊗ Y.toOver ⟶ Y.toOver := by
   let P : GroupActions.Variety K := smoothProductVariety H Y
   have : IsReduced P.scheme := P.reduced
@@ -80,7 +87,8 @@ private def invariantActionMorphism :
     rw [← (show i₀ ≫ X.toSpec = Y.toSpec from i.w), ← Category.assoc, hg]
     exact f.w)
 
-private theorem invariantAction_fac :
+/-- The restricted action followed by the preimmersion is the ambient action. -/
+theorem invariantAction_fac :
     invariantActionMorphism H X Y i hstable ≫ i =
       (H.toOver ◁ i) ≫ γ[H.toOver, X.toOver] := by
   apply Over.OverMorphism.ext
@@ -92,14 +100,16 @@ private theorem invariantAction_fac :
   change GroupActions.liftPreimmersion i₀ f₀ (invariantImage H X Y i hstable) ≫ i₀ = f₀
   exact GroupActions.liftPreimmersion_fac i₀ f₀ _
 
+/-- The ambient action on rational points restricted to an invariant subvariety. -/
 @[instance_reducible]
-private def invariantPointAction : MulAction H.points Y.points := by
+def invariantPointAction : MulAction H.points Y.points := by
   letI : SMul H.points Y.points := ⟨fun h y => (hstable h y).choose⟩
   exact Function.Injective.mulAction (mapPoints i) (mapPoints_injective_of_mono i)
     (fun h y => (hstable h y).choose_spec)
 
 omit [IsAlgClosed K] in
-private theorem invariantPointAction_map (h : H.points) (y : Y.points) :
+/-- The preimmersion intertwines the restricted and ambient actions on rational points. -/
+theorem invariantPointAction_map (h : H.points) (y : Y.points) :
     letI := invariantPointAction H X Y i hstable
     mapPoints i (h • y) = h • mapPoints i y :=
   (hstable h y).choose_spec

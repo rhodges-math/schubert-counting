@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleFractionMaps
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-! # The rational function division ring inside the Laurent series
 
@@ -11,6 +13,8 @@ variable. Expanding at `z = 0` embeds it into the Laurent series `D((z)) = Laur 
 (`sqSeries_mapCoeffs`). The `z`-adic valuation `ord_z` of `D(z)` is the order of this expansion.
 Ranks, nullities and invertibility of matrices over `D(z)` agree with those of their images.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -28,9 +32,10 @@ variable {D : Type*} [DivisionRing D]
 
 /-- The exponent of a monomial in one variable. -/
 def sqExponent : (Unit →₀ ℕ) →+ ℤ :=
-  (Nat.castAddMonoidHom ℤ).comp (Finsupp.applyAddHom ())
+  (Nat.castAddMonoidHom ℤ).comp (FunLike.evalAddMonoidHom (Unit →₀ ℕ) ())
 
-private theorem sqExponent_injective : Function.Injective sqExponent := by
+/-- A monomial in one variable is determined by its exponent. -/
+theorem sqExponent_injective : Function.Injective sqExponent := by
   intro e f h
   have h' : ((e () : ℕ) : ℤ) = f () := h
   exact Finsupp.ext fun u => by cases u; exact_mod_cast h'
@@ -51,7 +56,7 @@ theorem sqSeries_ofPoly (p : Polys D Unit) :
 /-- The expansion sends `z` to the uniformizer. -/
 theorem sqSeries_var : sqSeries (sqVar : Frac D Unit) = piPow 1 := by
   rw [sqVar, sqSeries_ofPoly, centralMonoidAlgebraSeries_single]
-  simp [sqExponent, piPow]
+  simp [sqExponent, piPow, FunLike.evalAddMonoidHom_apply]
 
 /-- The expansion sends constants to constants. -/
 theorem sqSeries_const (d : D) : sqSeries (foldedFractionConst (ι := Unit) d) = MNSeries.C d := by

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
 
 /-!
 # Coordinate quotient bases over local rings
@@ -9,6 +11,8 @@ the quotient rank, so the selected coordinate set has precisely
 the Grassmannian's prescribed size. This is local-ring coverage data;
 spreading the chosen chart to a principal open is a further step.
 -/
+
+@[expose] public section
 
 noncomputable section
 

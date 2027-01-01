@@ -1,5 +1,69 @@
-import SchubertCounting.RelativizedClasses.VerdictMachine
-import Complexitylib.Classes.P
+module
+
+public import SchubertCounting.RelativizedClasses.VerdictMachine
+public import Complexitylib.Classes.P
+public import Batteries.Data.List.Count
+public import Complexitylib.Classes.P.DataEncode.Internal.Write
+public import Complexitylib.Classes.P.Iterate.Internal
+public import Complexitylib.Classes.P.NatCodes.Internal
+public import Complexitylib.Classes.P.Range.Internal
+public import Complexitylib.Classes.P.StringAccess.Internal
+public import Complexitylib.Classes.P.Unary.Internal.Basic
+public import Complexitylib.Classes.P.Unary.Internal.Bounded
+public import Complexitylib.Classes.P.Unary.Internal.Log
+public import Complexitylib.Models.TuringMachine.Registers.Horner
+public import Complexitylib.Models.TuringMachine.Registers.InputLen
+public import Complexitylib.Models.TuringMachine.Subroutines.CopyOutput
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.CompletionName
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Lean.Meta.Transform
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Algebra.CharZero.Quotient
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Finite
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Monoid.Submonoid
+public import Mathlib.Algebra.Order.Ring.Interval
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Regular
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Analysis.Asymptotics.Prod
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.ModEq
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Order.AtTopBotIxx
+public import Mathlib.Topology.WithTopology
 
 /-!
 # From deterministic decision to a Boolean function
@@ -7,6 +71,8 @@ import Complexitylib.Classes.P
 A deterministic decider followed by output normalization computes its characteristic bit.
 The conversion preserves the work-tape bank and at most doubles the transition bound.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterWeightDifferential
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
-import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterWeightDifferential
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentImage
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegration
 
 /-!
 # Character Root Integration
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Groups.Representations.GroupRootIntegrat
 Integrating nontrivial torus-character weight vectors in the
 original group. Character weights are compared to Lie root spaces by
 differentiating the adjoint action. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

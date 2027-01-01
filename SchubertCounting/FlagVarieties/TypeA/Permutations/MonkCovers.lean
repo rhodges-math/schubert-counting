@@ -1,11 +1,15 @@
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
 
 /-! # Covers crossing a prescribed cut
 
 Positions and cut labels are zero based. A transposition crosses cut k precisely when
 its ordered endpoints satisfy p ≤ k < q; right multiplication exchanges those positions.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

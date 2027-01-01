@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewElimStep
+module
+
+public import SchubertCounting.Paper.CountingFPSkewElimStep
 
 /-!
 # The code width for elimination
@@ -11,6 +13,8 @@ have Hankel rank at most
 `Counting.SkewFP.widthD g N` (`Counting.SkewFP.stepBound_of`), and the invariant
 `Counting.SkewFP.ElimInv` (pivot invariant and canonical forms of all entries) is kept by steps.
 -/
+
+@[expose] public section
 
 namespace Counting
 

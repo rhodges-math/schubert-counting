@@ -1,4 +1,6 @@
-import SchubertCounting.FPPolynomials.Div
+module
+
+public import SchubertCounting.FPPolynomials.Div
 
 /-!
 # Euclid's algorithm on codes of polynomials
@@ -16,6 +18,8 @@ so `monicS (gcdS f g)` is the code of the normalized (monic) gcd
 * `FPPolynomials.gcdS_poly`, `FPPolynomials.gcdS_FP`: the gcd on codes.
 * `FPPolynomials.gcdMonic_poly`: the monic gcd on codes.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathPointLetterValue
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointLetterValue
 
 /-!
 # Numbered factors for the two path orientations
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathPointLetterValue
 A column factor multiplies an inverse copy block by an affine coefficient on
 the right. A row factor does the multiplication in reverse order.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightPrimary
+module
+
+public import SchubertCounting.SkewFields.TightPrimary
 
 /-! # A linear system for `u T v`
 
@@ -15,6 +17,8 @@ coefficients (`SkewFields.tightPencil`): unknowns `y_x` (`x ∈ σ`) and `v_{i,y
 * `SkewFields.isUnit_tightPencil`: the system matrix is invertible.
 * `SkewFields.tightPencil_solution`: its solution has output `u T v`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

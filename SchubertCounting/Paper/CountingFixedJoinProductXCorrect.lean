@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXIntegral
-import SchubertCounting.Paper.CountingFixedJoinProductXUnits
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXIntegral
+public import SchubertCounting.Paper.CountingFixedJoinProductXUnits
 
 /-! # The exact first-list update from fullness in the passive models -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingSquareTestDeform
-import SchubertCounting.Paper.CountingSquareTestKernel
-import SchubertCounting.Paper.CountingFoldedGeneric
-import SchubertCounting.Paper.CountingLetterRankTensor
+module
+
+public import SchubertCounting.Paper.CountingSquareTestDeform
+public import SchubertCounting.Paper.CountingSquareTestKernel
+public import SchubertCounting.Paper.CountingFoldedGeneric
+public import SchubertCounting.Paper.CountingLetterRankTensor
 
 /-! # The tensor pencil of the cyclic deformation
 
@@ -12,6 +14,8 @@ division ring `E₂` over `L`, the cyclic pencil is `B(z) = ∑_i A_i ⊗ T_i(z)
 existing wrapped pencil (`sqCyclicPencil_series`), and the Frobenius symmetry of `T_i(z)` gives
 `σ(B(z)) = J⁻¹ B(z) J` with `J = Id_a ⊗ J_z` (`sqCyclicPencil_frobenius`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

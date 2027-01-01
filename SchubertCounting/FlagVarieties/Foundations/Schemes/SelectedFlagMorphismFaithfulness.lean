@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismCover
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagChartPointFaithfulness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMorphismCover
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagChartPointFaithfulness
 
 /-!
 # The original quotient projections detect affine flag morphisms
@@ -8,6 +10,8 @@ Both maps receive derived principal presentation covers. On every
 intersection, scalar extension gives two joint affine presentations. Their
 quotient projections detect equality by the original Grassmannian theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

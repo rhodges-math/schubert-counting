@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationGraphWire
+module
+
+public import SchubertCounting.Permanents.OrientationGraphWire
 
 /-! # Integer addresses for the subdivided graph
 
 All old vertices precede the fresh edge vertices. The two labelled half-edges are
 ordered by old edge and endpoint, and always join an old vertex to its new vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 

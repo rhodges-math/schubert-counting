@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingRankValuationFirstStart
-import SchubertCounting.Paper.CountingRankValuationFirstNext
-import SchubertCounting.Paper.CountingRankValuationNumericRanges
-import SchubertCounting.Paper.CountingRankValuationScalarCacheFirstCheck
-import SchubertCounting.Paper.CountingRankValuationScalarCacheFirstRange0
+module
+
+public import SchubertCounting.Paper.CountingRankValuationFirstStart
+public import SchubertCounting.Paper.CountingRankValuationFirstNext
+public import SchubertCounting.Paper.CountingRankValuationNumericRanges
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheFirstCheck
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheFirstRange0
 
 /-! # The checked valuation comparisons for the first rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

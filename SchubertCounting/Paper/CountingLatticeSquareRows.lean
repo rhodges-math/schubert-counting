@@ -1,5 +1,10 @@
-import SchubertCounting.Paper.CountingLatticeSquare
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquare
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.Tactic.Abel
 
 /-!
 # The square `H` and the observation matrix `E`
@@ -18,6 +23,8 @@ parameters `y`, and the anchor matched with each initial coordinate `w` (row `jr
   of `X S T` as a matrix in the initial coordinates; `obs_mul_solMat`: `E` times the versions is
   `X S T` at the observed positions (`obsFull`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -135,7 +142,7 @@ theorem sq_mul_solMat (X : Matrix (Fin n) (Fin n) Q) (y : Fin G → Q)
   rcases v with w0 | u
   · rw [sq_mulVec_inl, fromRows_apply_inl, anchorSq]
     simp only [C.val_solVec_hold _ _ le_rfl]
-  · rw [sq_mulVec_solVec_inr, fromRows_apply_inr, zero_apply]
+  · rw [sq_mulVec_solVec_inr, fromRows_apply_inr, Matrix.zero_apply]
 
 /-- **`E` times the versions is `X S T`** at the observed positions. -/
 theorem obs_mul_solMat {ι : Type*} (X : Matrix (Fin n) (Fin n) Q) (y : Fin G → Q)

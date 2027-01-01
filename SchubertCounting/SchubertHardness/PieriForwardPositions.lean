@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriForwardEdges
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardEdges
 
 /-! # Position inequalities for the forward Pieri word
 
 Each opening precedes its closing, every closing precedes every G mark, and
 all G marks precede every appended cut. The final position follows those cuts.
 -/
+
+@[expose] public section
 
 noncomputable section
 

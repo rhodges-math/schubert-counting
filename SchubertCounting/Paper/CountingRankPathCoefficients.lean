@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankWalkComponents
-import SchubertCounting.Paper.CountingRankPathValues
-import SchubertCounting.Paper.CountingRankPathNormalize
+module
+
+public import SchubertCounting.Paper.CountingRankWalkComponents
+public import SchubertCounting.Paper.CountingRankPathValues
+public import SchubertCounting.Paper.CountingRankPathNormalize
 
 /-! # The normalized coefficients of the two appendix walks -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

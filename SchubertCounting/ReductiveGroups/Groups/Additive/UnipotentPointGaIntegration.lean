@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.PolynomialPointGaIntegration
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerCurveLaw
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.PolynomialPointGaIntegration
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerCurveLaw
 
 /-!
 # Unipotent Point Ga Integration
 
 Every point represented by a unipotent matrix in a closed embedding
 lies on a unique Ga morphism of the original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,16 +23,16 @@ construct the Ga morphism through the original point.  -/
 theorem UnipotentPointGaIntegration.existsUnique_of_matrix_point_unipotent
     (n : ℕ) (ρ : GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (hρ : Function.Surjective ρ) (g : WithConv (B →ₐ[K] K))
-    (hg : IsNilpotent ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+    (hg : IsNilpotent ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
       Matrix (Fin n) (Fin n) K) - 1)) :
     ∃! x : B →ₐc[K] SymmetricAlgebra K K,
       gaAffineGroupPoints x (Multiplicative.ofAdd 1) = g := by
   let N : Matrix (Fin n) (Fin n) K :=
-    (GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+    (GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
       Matrix (Fin n) (Fin n) K) - 1
   obtain ⟨r, hr⟩ := hg
   have hN : N ^ (r + 1) = 0 := by
-    change (((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g) :
+    change (((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g) :
       Matrix (Fin n) (Fin n) K) - 1) ^ (r + 1)) = 0
     rw [pow_succ, hr, zero_mul]
   let p := nilpotentPowerPolynomial (K := K) (r + 1) N

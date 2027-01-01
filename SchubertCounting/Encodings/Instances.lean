@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.Polyhedron
-import Complexitylib.Encoding.DataEncode
+module
+
+public import SchubertCounting.Encodings.Polyhedron
+public import Complexitylib.Encoding.DataEncode
 
 /-!
 # Encodings of integers and integer linear systems
@@ -10,6 +12,8 @@ linear inequalities as the pair of its dimension and its list of rows. Through
 `Complexity.DataEncode.bitstringEncode` these give bitstring encodings whose length is linear in
 the usual binary size.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

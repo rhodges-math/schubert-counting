@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
 
 /-! # Fullness of the passive Laurent models -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

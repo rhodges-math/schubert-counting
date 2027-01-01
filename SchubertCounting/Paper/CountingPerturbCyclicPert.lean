@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingPerturbCyclicRot
-import SchubertCounting.Paper.CountingPerturbCyclicRow
-import SchubertCounting.Paper.CountingPerturbCyclic
-import SchubertCounting.Paper.CountingPerturbThirdFlagRow
-import SchubertCounting.Paper.CountingPerturbFactor
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicRot
+public import SchubertCounting.Paper.CountingPerturbCyclicRow
+public import SchubertCounting.Paper.CountingPerturbCyclic
+public import SchubertCounting.Paper.CountingPerturbThirdFlagRow
+public import SchubertCounting.Paper.CountingPerturbFactor
 
 /-! # The relative change of target `R(g)` is integral
 
@@ -24,6 +26,8 @@ The target `g` is perturbed blockwise, `g̃ = pertTarget g B` (`B` integral with
 * **`rotation_integral`**: with the factorization of the perturbed target (`exists_tau_pert`),
   `R(g̃)` and `τ̃` are integral relative to `R(g)` and `τ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

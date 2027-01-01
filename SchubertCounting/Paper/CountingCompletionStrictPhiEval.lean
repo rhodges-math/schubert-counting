@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionStrictPhi
-import SchubertCounting.Paper.CountingRankEvalDomainExpr
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictPhi
+public import SchubertCounting.Paper.CountingRankEvalDomainExpr
 
 /-!
 # Preimages under `φ_a` of Laurent polynomials with homogeneous coefficients
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingRankEvalDomainExpr
 * `exists_eval_letterL`: a Laurent polynomial over `𝔻` whose coefficient of `π^t` has all its
   words of primary value `t` is `φ_a(u)` for some `u ∈ 𝔻`, as the value of one expression.
 -/
+
+@[expose] public section
 
 namespace Counting
 

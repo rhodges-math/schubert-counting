@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForestIntegral
+module
+
+public import SchubertCounting.Paper.CountingRankForestIntegral
 
 /-! # Normalize the elementary equations in traversal order -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ForestReduction
 

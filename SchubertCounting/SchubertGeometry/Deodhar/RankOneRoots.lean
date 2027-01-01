@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertGeometry.Cells.RootChart
-import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RootChart
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.ClosedRootTransport
 
 /-! # Root supports in a rank-one cell extension
 
 Appending an increasing simple reflection adds a disjoint closed singleton root support.
 -/
+
+@[expose] public section
 
 open ReductiveGroups
 namespace SchubertGeometry

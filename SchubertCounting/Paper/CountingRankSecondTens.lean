@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankSecondWong
-import SchubertCounting.Paper.CountingRankSetup
+module
+
+public import SchubertCounting.Paper.CountingRankSecondWong
+public import SchubertCounting.Paper.CountingRankSetup
 
 /-!
 # Directions and slices
@@ -17,6 +19,8 @@ factor indexed by a finite type `ι`:
 * `dirSum_sliceSum_le`: the directions take `L^{⊕ι}` into `C(L)^{⊕ι}`;
   `sliceSum_imgSum_le`: since every matrix unit occurs, `C(L)^{⊕h} ⊆ Z`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

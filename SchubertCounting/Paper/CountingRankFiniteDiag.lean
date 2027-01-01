@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankFiniteElim
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteElim
 
 /-!
 # Gaussian elimination inside a division subring, continued (for evaluation at generic matrices)
@@ -9,6 +11,8 @@ units over `𝒪` whose entries and inverse entries lie in `S`. The steps are th
 `Counting.exists_diag_fin`: permutations, an elementary column and row operation with the pivot,
 normalization of the pivot to a power of `π`, and induction on the Schur complement.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingScalarBlocks
+module
+
+public import SchubertCounting.Paper.CountingScalarBlocks
 
 /-!
 # Lemma 8.29 and the independence of the multiple of `H₀` (Theorem 6.12)
@@ -12,6 +14,8 @@ invertibility of `A(Z)` nor the minima.
 * `exists_costWords`: integer exponents are given by words.
 * `scalarBlocks_initial`: **Lemma 8.29**.
 -/
+
+@[expose] public section
 
 namespace Counting.ScalarBlocks
 

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLineRefinement
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLineRefinement
 
 /-!
 # The original two ordered sections of a quotient sheaf
@@ -8,6 +10,8 @@ canonical projections decompose every section, on every open. For a
 quotient epimorphism, affine exactness therefore proves that the
 two original quotient sections generate on each affine open.
 -/
+
+@[expose] public section
 
 noncomputable section
 

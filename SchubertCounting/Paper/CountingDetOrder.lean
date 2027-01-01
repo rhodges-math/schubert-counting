@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOrdProd
+module
+
+public import SchubertCounting.Paper.CountingRankOrdProd
 
 /-!
 # Determinant order of a Laurent matrix
@@ -7,6 +9,8 @@ An invertible square has the order of its integral diagonal form. A singular
 square has infinite order. This is the order compared with normalized tensor
 substitutions in the determinant-order theorem.
 -/
+
+@[expose] public section
 
 namespace Counting
 

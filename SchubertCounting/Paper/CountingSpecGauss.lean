@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecReal
-import SchubertCounting.Paper.CountingSpecDefs
+module
+
+public import SchubertCounting.Paper.CountingSpecReal
+public import SchubertCounting.Paper.CountingSpecDefs
 
 /-! # Real specialization of a lexicographic Gauss valuation
 
@@ -13,6 +15,8 @@ Corollary 5.8. `ν = lexGauss c` is the Gauss valuation on `K(z)` trivial on `K`
 * `gauss_specialization_family`: its final assertion, a common `ε` for finitely many Gauss
   valuations and sets, over possibly different ground fields.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

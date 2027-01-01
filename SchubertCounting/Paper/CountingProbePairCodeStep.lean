@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeSolve
-import SchubertCounting.Paper.CountingFixedJoinPackedTables
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeSolve
+public import SchubertCounting.Paper.CountingFixedJoinPackedTables
 
 /-!
 # One iteration of the proof of Theorem 6.12 on windows
@@ -19,6 +21,8 @@ stored order `d` and the window of `6b` coefficients and performs:
 `tblIter` is this iteration; `tblSubS`, `tblStepYS`, `tblStepXS`, `tblNormS`, `tblIterS` are the
 same operations on codes.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

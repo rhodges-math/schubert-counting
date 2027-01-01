@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Every complete flag over a field lies in a big cell
@@ -13,6 +15,8 @@ The proof chooses `v(n-1), v(n-2), …` in turn: if `T` is a complement of `V_{j
 coordinate vectors, then `V_j ⊔ T` is a hyperplane, and any coordinate vector outside it extends
 `T` to a complement of `V_j`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

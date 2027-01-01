@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLatticeProduct
-import SchubertCounting.Paper.CountingLatticeTransform
-import SchubertCounting.Paper.CountingLatticeValue
+module
+
+public import SchubertCounting.Paper.CountingLatticeProduct
+public import SchubertCounting.Paper.CountingLatticeTransform
+public import SchubertCounting.Paper.CountingLatticeValue
 
 /-!
 # Coefficient maps and the square at `U_i = I_ℓ`
@@ -12,6 +14,8 @@ import SchubertCounting.Paper.CountingLatticeValue
   flattening scalar blocks gives the determinant `(det H)^ℓ` (`det_flat_scalar`), and
   `det H = Δ(π^κ)` is the anchor determinant `Δ₀` at `q_i ↦ π^{κ_i}` (`det_labelSq_single`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

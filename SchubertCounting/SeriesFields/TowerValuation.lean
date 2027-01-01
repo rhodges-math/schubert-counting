@@ -1,7 +1,9 @@
-import SchubertCounting.SeriesFields.Tower
-import Mathlib.Algebra.Order.Group.PiLex
-import Mathlib.RingTheory.HahnSeries.Valuation
-import Mathlib.Algebra.Group.Fin.Tuple
+module
+
+public import SchubertCounting.SeriesFields.Tower
+public import Mathlib.Algebra.Order.Group.PiLex
+public import Mathlib.RingTheory.HahnSeries.Valuation
+public import Mathlib.Algebra.Group.Fin.Tuple
 
 /-!
 # The valuation of `𝔽`
@@ -11,6 +13,8 @@ followed recursively by the value of its lowest coefficient. Values lie in `ℚ^
 the lexicographic order. We also record the lowest coefficient in `ℂ`, so that the lowest term of
 `f` is `lowest f • s ^ (valVec f)`, and show that lowest coefficients and values are multiplicative.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

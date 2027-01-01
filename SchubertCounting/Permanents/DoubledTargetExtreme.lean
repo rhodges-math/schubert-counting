@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.DoubledTargetGrouping
+module
+
+public import SchubertCounting.Permanents.DoubledTargetGrouping
 
 /-! # Extreme orientations as a restriction of the labelled count groups
 
 The count on the first segment reads back each group's common path count. Restricting the
 grouping bijection to counts zero or two therefore gives exactly the extreme target directions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

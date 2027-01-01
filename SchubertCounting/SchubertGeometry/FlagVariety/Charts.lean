@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Points
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Points
 
 /-! # Subgroup charts on rational flags
 
@@ -9,6 +11,8 @@ The image of a subset under the flag projection has the expected right Borel sat
 
 * `SchubertGeometry.flagProjection_injective`: injectivity for a subgroup disjoint from the Borel.
 -/
+
+@[expose] public section
 
 open scoped Pointwise
 

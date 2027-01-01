@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankLabelAnchorAgreement
-import SchubertCounting.Paper.CountingRankLabels
-import SchubertCounting.Paper.CountingRankWalkRoots
+module
+
+public import SchubertCounting.Paper.CountingRankLabelAnchorAgreement
+public import SchubertCounting.Paper.CountingRankLabels
+public import SchubertCounting.Paper.CountingRankWalkRoots
 
 /-! # The displayed Appendix anchors are those recovered by the walks -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

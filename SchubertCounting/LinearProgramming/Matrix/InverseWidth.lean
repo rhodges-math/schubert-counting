@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Matrix.InverseBounds
-import SchubertCounting.LinearProgramming.Matrix.InverseFP
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.InverseBounds
+public import SchubertCounting.LinearProgramming.Matrix.InverseFP
 
 /-!
 # Explicit polynomial working width for inverse programs
@@ -7,6 +9,8 @@ import SchubertCounting.LinearProgramming.Matrix.InverseFP
 The width covers every fraction-free elimination numerator, scaled inverse numerator,
 denominator and complete absolute row sum. Larger verifier widths inherit all these bounds.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

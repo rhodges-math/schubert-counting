@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingDeodharWordFactors
-import SchubertCounting.Paper.CountingDeodharOpenPoints
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordFactors
+public import SchubertCounting.Paper.CountingDeodharOpenPoints
 
 /-! # The torus morphism for any reduced word -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -72,7 +76,9 @@ local notation "a" => CoxeterSystem.wordProd (permutationCoxeterSystem n) word
 local notation "L" => DeodharTorusRing k a z
 local notation "C" => RichardsonCellRing k a z
 
-private theorem exists_deodharWordUniversalPoint (hred : (cs).IsReduced word)
+/-- The universal torus point of a reduced word gives a point of the Richardson cell whose first
+flag is the flag of the word matrix. -/
+theorem exists_deodharWordUniversalPoint (hred : (cs).IsReduced word)
     (hz : (cs).BruhatLE z a) :
     ∃ q : RichardsonCellIndex a z → L, (richardsonCellRelative a z q).IsUpperTriangular ∧
       matrixFlag (richardsonCellFirst a z q) (richardsonCellFirst_det_isUnit a z q) =

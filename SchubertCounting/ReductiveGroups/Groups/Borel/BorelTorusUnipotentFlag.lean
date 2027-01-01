@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
-import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
-import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTriangularBasis
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentMatrix
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotentCharacters
+public import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.ConnectedGeneratedPointClosure
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPointUnipotence
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTriangularBasis
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Flags preserved by a torus and its Borel root-unipotent subgroup -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.TorusUnipotent
@@ -83,7 +88,7 @@ theorem BorelGeneratedPointSubgroup.le_triangularRelationSubgroup
       matrixUpperGap 0 (matrixBasisConj b (affineGroupMatrixDifferential n ρ d)))
     (χ : Fin n → M)
     (hχ : ∀ (t : WithConv (MonoidAlgebra K M →ₐ[K] K)) (k : Fin n),
-      pointBasisMatrix n ρ b (AlgHom.mapDomain π t) k k =
+      pointBasisMatrix n ρ b (BialgHom.mapDomain π t) k k =
         t.ofConv (MonoidAlgebra.single (χ k) 1)) :
     connectedGeneratedPointSubgroup (CommHopfAlgCat.of K B)
         (borelRootGeneratorCodomain J π) (borelRootGeneratorFamily J π hπ) ≤
@@ -97,7 +102,7 @@ theorem BorelGeneratedPointSubgroup.le_triangularRelationSubgroup
   cases j with
   | none =>
       change WithConv (MonoidAlgebra K M →ₐ[K] K) at p
-      change AlgHom.mapDomain π p ∈ triangularRelationSubgroup n ρ b χ
+      change BialgHom.mapDomain π p ∈ triangularRelationSubgroup n ρ b χ
       refine ⟨torusPoint_pointBasisMatrix_upper I J hJI π hker n ρ b hb p, ?_, ?_⟩
       · rw [← map_inv]
         exact torusPoint_pointBasisMatrix_upper I J hJI π hker n ρ b hb p⁻¹
@@ -163,7 +168,7 @@ theorem borelPoint_upper_and_diagonal_relations
       matrixUpperGap 0 (matrixBasisConj b (affineGroupMatrixDifferential n ρ d)))
     (χ : Fin n → M)
     (hχ : ∀ (t : WithConv (MonoidAlgebra K M →ₐ[K] K)) (k : Fin n),
-      pointBasisMatrix n ρ b (AlgHom.mapDomain π t) k k =
+      pointBasisMatrix n ρ b (BialgHom.mapDomain π t) k k =
         t.ofConv (MonoidAlgebra.single (χ k) 1))
     (g : WithConv (B →ₐ[K] K))
     (hg : g ∈ CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B) J

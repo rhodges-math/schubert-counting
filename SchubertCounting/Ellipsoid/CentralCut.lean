@@ -1,7 +1,19 @@
-import SchubertCounting.Ellipsoid.Basic
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import SchubertCounting.Ellipsoid.Basic
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Algebra.Order.CauSeq.BigOperators
+public import Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.Algebra.Ring.Torsion
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Tactic.Variable
+public import Mathlib.Topology.WithTopology
 
 /-!
 # The central-cut step of the ellipsoid method
@@ -33,6 +45,8 @@ The determinant of `A'` is `(d²/(d² − 1))^d (d − 1)/(d + 1) det A`
 * `Ellipsoid.mem_cut`: the half-ellipsoid lies in the updated ellipsoid.
 * `Ellipsoid.det_cutMatrix`, `Ellipsoid.cutFactor_le_exp`: the determinant decreases.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 
@@ -240,7 +254,7 @@ theorem cutFactor_le_exp (hd : 2 ≤ d) :
     field_simp; ring
   rw [hsplit]
   have hpow : dil (k + 1) ^ k ≤ Real.exp (k * (1 / ((((k + 1 : ℕ) : ℝ)) ^ 2 - 1))) := by
-    rw [Real.exp_nat_mul]
+    rw [Real.exp_natCast_mul]
     exact pow_le_pow_left₀ (dil_pos hd).le h2 k
   have hsq : (((k + 1 : ℕ) : ℝ) / (((k + 1 : ℕ) : ℝ) + 1)) ^ 2 ≤
       Real.exp (-(1 / (((k + 1 : ℕ) : ℝ) + 1))) ^ 2 :=
@@ -250,7 +264,7 @@ theorem cutFactor_le_exp (hd : 2 ≤ d) :
           Real.exp (-(1 / (((k + 1 : ℕ) : ℝ) + 1))) ^ 2 :=
         mul_le_mul hpow hsq (by positivity) (by positivity)
     _ = Real.exp (-(1 / (((k + 1 : ℕ) : ℝ) + 1))) := by
-        rw [← Real.exp_nat_mul, ← Real.exp_add]
+        rw [← Real.exp_natCast_mul, ← Real.exp_add]
         congr 1
         push_cast at hd2 ⊢
         have hk0 : (k : ℝ) + 1 + 1 ≠ 0 := by positivity

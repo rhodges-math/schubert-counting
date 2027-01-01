@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSchubertTransverseDual
-import SchubertCounting.SchubertIntersections.CellDecomposition
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
-import Mathlib.AlgebraicGeometry.Stalk
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseDual
+public import SchubertCounting.SchubertIntersections.CellDecomposition
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+public import Mathlib.AlgebraicGeometry.Stalk
 
 /-! # Flag charts and their specialization over the dual numbers -/
+
+@[expose] public section
 
 namespace Counting
 

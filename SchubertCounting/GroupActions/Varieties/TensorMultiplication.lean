@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
-import SchubertCounting.GroupActions.Varieties.AffineMultiplication
-import SchubertCounting.GroupActions.Varieties.AffineGroup
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
+public import SchubertCounting.GroupActions.Varieties.AffineMultiplication
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
 
 /-! # Tensor coordinates of multiplication
 
 The affine tensor comparison identifies restricted group multiplication with
 comultiplication followed by the two coordinate maps.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFPNormRankKernelFrom
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankKernelFrom
 
 /-! # Kernel projector code with a two-group rank callback -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

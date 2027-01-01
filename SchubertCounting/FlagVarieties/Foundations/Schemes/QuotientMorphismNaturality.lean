@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedQuotientCoverBaseChange
 
 /-!
 # Naturality of the quotient-to-scheme construction
@@ -7,6 +9,8 @@ The complete scheme morphism, including its structure-sheaf map, commutes
 with arbitrary scalar extension. The proof compares the extended
 principal presentations and then uses the proved independence of covers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,13 +1,22 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
-import TauCeti.GroupTheory.Coxeter.Bruhat
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
+public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+public import Mathlib.Tactic
+public import Mathlib.Data.List.GetD
+public import Mathlib.GroupTheory.NoncommCoprod
+public import TauCeti.Algebra.Group.Subgroup.ZPowers
+public import TauCeti.GroupTheory.Coxeter.Length
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-! # The longest element and Bruhat order
 
 The longest element complements inversion length. Its multiplication reverses each
 reflection step and hence reverses the strong Bruhat order on both sides.
 -/
+
+@[expose] public section
 
 open CategoryTheory
 namespace ReductiveGroups

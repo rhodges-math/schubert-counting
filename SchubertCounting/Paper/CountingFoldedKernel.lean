@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
-import SchubertCounting.Paper.CountingRankLatBasic
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
+public import SchubertCounting.Paper.CountingRankLatBasic
 
 /-! # Coordinates of the cyclic action on a right kernel -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,11 +1,19 @@
-import SchubertCounting.Permanents.DoubledPathGrouping
-import Mathlib.Algebra.BigOperators.ModEq
+module
+
+public import SchubertCounting.Permanents.DoubledPathGrouping
+public import Mathlib.Algebra.BigOperators.ModEq
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+public import Mathlib.Logic.Equiv.Sigma
 
 /-! # Multiplicity and low bits of grouped doubled paths
 
 Each path contributes choose(2,j) to every segment when its common forward count is j.
 A mixed path therefore makes its entire group divisible by the required power of two.
 -/
+
+@[expose] public section
 
 noncomputable section
 

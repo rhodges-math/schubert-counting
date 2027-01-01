@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingUniversalTupleSkew
-import SchubertCounting.Paper.CountingLetterRankFullBase
-import SchubertCounting.Paper.CountingRankFields
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleSkew
+public import SchubertCounting.Paper.CountingLetterRankFullBase
+public import SchubertCounting.Paper.CountingRankFields
 
 /-! # Restricting the fixed affine tuple to the base field -/
+
+@[expose] public section
 
 namespace Counting
 

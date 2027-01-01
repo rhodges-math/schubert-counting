@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFoldedLeading
+module
+
+public import SchubertCounting.Paper.CountingFoldedLeading
 
 /-! # Evaluations of folded polynomial products -/
+
+@[expose] public section
 
 namespace Counting
 

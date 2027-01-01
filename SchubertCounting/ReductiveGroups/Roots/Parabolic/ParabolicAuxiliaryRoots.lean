@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
 
 /-!
 # Parabolic Auxiliary Roots
 
 the auxiliary roots a^{-1}(Phi_J^+ \ I_L(a)),
 with subsystem membership expressed in the simple-root basis. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

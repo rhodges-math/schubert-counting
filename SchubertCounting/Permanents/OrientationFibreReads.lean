@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.ValiantOccurrenceRanks
-import SchubertCounting.Permanents.ValiantFormulaFieldsRead
+module
+
+public import SchubertCounting.Permanents.ValiantOccurrenceRanks
+public import SchubertCounting.Permanents.ValiantFormulaFieldsRead
 
 /-! # Effective fibre counts for the labelled multigraph -/
+
+@[expose] public section
 
 namespace Permanents
 

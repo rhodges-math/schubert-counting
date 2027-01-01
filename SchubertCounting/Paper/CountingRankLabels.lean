@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingRankLabelAnchorTables
-import SchubertCounting.Paper.CountingRankLabelFirstBounds
-import SchubertCounting.Paper.CountingRankLabelSecondBounds
-import SchubertCounting.Paper.CountingRankWeights
-import SchubertCounting.Paper.CountingConsistencyTestLabel
+module
+
+public import SchubertCounting.Paper.CountingRankLabelAnchorTables
+public import SchubertCounting.Paper.CountingRankLabelFirstBounds
+public import SchubertCounting.Paper.CountingRankLabelSecondBounds
+public import SchubertCounting.Paper.CountingRankWeights
+public import SchubertCounting.Paper.CountingConsistencyTestLabel
 
 /-! # The two concrete labels of the rank-fourteen example -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

@@ -1,8 +1,9 @@
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixProjections
-import SchubertCounting.BruhatIntervals.Words.Subexpression
-import SchubertCounting.SchubertGeometry.Cells.Stability
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
 
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixProjections
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
+public import SchubertCounting.SchubertGeometry.Cells.Stability
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Intrinsic Deodhar components
 
@@ -14,6 +15,8 @@ The successor criterion separates the preceding component condition from the new
 
 * R. J. Marsh and K. Rietsch, *Parametrizations of flag varieties*, Proposition 5.2.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology BruhatIntervals ReductiveGroups SchubertGeometry
 namespace SchubertGeometry
@@ -46,7 +49,8 @@ def deodharPrefixSupport (n : ℕ) : Set (wordCell G word n).scheme :=
         Set.range (oppositeSchubertCellInclusion G
           (expression.prefixProd (weylCoxeterSystem G.rootBase) k.val)).left
 
-private theorem prefixSupport_locallyClosed (n : ℕ) :
+/-- The intrinsic prefix support is locally closed in the word cell. -/
+theorem prefixSupport_locallyClosed (n : ℕ) :
     IsLocallyClosed (deodharPrefixSupport G expression hred n) := by
   apply locallyClosed_iInter
   intro k

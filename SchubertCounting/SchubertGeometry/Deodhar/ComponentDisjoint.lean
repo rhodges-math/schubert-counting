@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.BruhatIntervals.Words.PrefixInjective
-import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.BruhatIntervals.Words.PrefixInjective
+public import SchubertCounting.SchubertGeometry.Cells.OppositeDecomposition
 
 /-! # Disjoint intrinsic Deodhar components
 
 Every prefix lies in a unique opposite Schubert cell. A flag in two full components
 therefore gives equal prefix products, which determine the entire subexpression.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 namespace SchubertGeometry

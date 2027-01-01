@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelection
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelection
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianTransport
 
 /-!
 # Normalizing a selected-coordinate quotient
@@ -10,6 +12,8 @@ The completion only orders the unselected coordinates. Transport by this
 ordering identifies the selected quotient map with the normalized
 Grassmannian chart condition, and hence gives a unique matrix presentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

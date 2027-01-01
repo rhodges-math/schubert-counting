@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankRoundCycMem
-import Mathlib.FieldTheory.Finite.Extension
+module
+
+public import SchubertCounting.Paper.CountingRankRoundCycMem
+public import Mathlib.FieldTheory.Finite.Extension
 
 /-!
 # The cyclic division algebra used for the split transfer
@@ -9,6 +11,8 @@ and the Laurent wrap parameter. A matrix in this ring is determined by its
 first column. Its other entries are the cyclic conjugates of that column,
 with one wrap factor on the wrapped entries.
 -/
+
+@[expose] public section
 
 namespace Counting
 

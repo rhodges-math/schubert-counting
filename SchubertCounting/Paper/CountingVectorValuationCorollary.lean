@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorValuationClear
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationClear
 
 /-!
 # From integer orders to vector valuations (Corollary 6.13)
@@ -12,6 +14,8 @@ from the order by `unpack`. An order of `+∞` identifies a zero block.
 * `vectorValuation_order`: **Corollary 6.13**, the identity
   `ord_π(u L(π^a Z)⁻¹ v) = λ(ν_min(u L(qZ)⁻¹ v))` with the digit bound.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

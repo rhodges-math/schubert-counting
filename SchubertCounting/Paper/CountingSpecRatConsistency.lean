@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSpecGraphbounds
-import SchubertCounting.Paper.CountingRankPuiseuxConsistency
-import SchubertCounting.Paper.CountingFormula
+module
+
+public import SchubertCounting.Paper.CountingSpecGraphbounds
+public import SchubertCounting.Paper.CountingRankPuiseuxConsistency
+public import SchubertCounting.Paper.CountingFormula
 
 /-! # Consistency over the rationals
 
@@ -14,6 +16,8 @@ definition after Proposition 5.5) is consistency.
   monomial point.
 * `isConsistentOver_rat_iff_isConsistent`: consistency over `ℚ` is consistency.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

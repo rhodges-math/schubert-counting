@@ -1,13 +1,20 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
-import Mathlib.Algebra.Lie.Weights.RootSystem
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusLieCartan
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveTangentRadical
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CartanQuotient
+public import Mathlib.Algebra.Lie.Weights.RootSystem
+public import Mathlib.LinearAlgebra.FiniteSpan
+public import Mathlib.LinearAlgebra.Matrix.BaseChange
+public import Mathlib.LinearAlgebra.Span.TensorProduct
 
 /-!
 # Reductive Torus Root System
 
 The original reductive group supplies the Killing and Cartan hypotheses
 for the root system of its center quotient. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

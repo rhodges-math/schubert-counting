@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueNormalizedFunctor
-import SchubertCounting.Paper.CountingSchubertTransverseIncidence
+module
+
+public import SchubertCounting.Paper.CountingResidueNormalizedFunctor
+public import SchubertCounting.Paper.CountingSchubertTransverseIncidence
 
 /-! # Lifting normalized equations to chart incidence over a ring -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroPointComm
-import SchubertCounting.ReductiveGroups.Groups.Representations.TangentWordParameters
-import SchubertCounting.ReductiveGroups.Lie.Roots.DerivedLieWords
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.SquareZeroPointComm
+public import SchubertCounting.ReductiveGroups.Groups.Representations.TangentWordParameters
+public import SchubertCounting.ReductiveGroups.Lie.Roots.DerivedLieWords
 
 /-!
 # Derived Group Word Infinitesimal
 
 Balanced derived words of infinitesimal affine-group points
 are exactly the tangent points of the corresponding derived Lie words. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -46,7 +50,7 @@ private theorem parameterMap_mul (n : ℕ) :
 `squareZeroTangentPoint (d i)` at independent square-zero leaf parameters, with values in
 `InfinitesimalWordParameters K n`. -/
 def derivedInfinitesimalGroupWord (n : ℕ)
-    (d : DerivedWordIndex n → Derivation K B (C (K := K) (B := B))) :
+    (d : DerivedWordIndex n → Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     WithConv (B →ₐ[K] InfinitesimalWordParameters K n) :=
   derivedGroupWord n (fun i => squareZeroTangentPoint (d i)
     (infinitesimalWordLeaf K n i) (infinitesimalWordLeaf_sq_zero K n i))
@@ -56,12 +60,12 @@ private theorem leftBranch_word (n : ℕ)
     derivedGroupWord n (fun i => squareZeroTangentPoint (d (false, i))
       (infinitesimalWordLeaf K (n + 1) (false, i))
       (infinitesimalWordLeaf_sq_zero K (n + 1) (false, i))) =
-    TauCeti.AlgHom.mapValue (leftParameterMap (K := K) n)
+    AlgHom.mapValue (leftParameterMap (K := K) n)
       (derivedInfinitesimalGroupWord n (fun i => d (false, i))) := by
   change (Bool × DerivedWordIndex n → Derivation K B (C (K := K) (B := B))) at d
   calc
     _ = derivedGroupWord n (fun i =>
-        TauCeti.AlgHom.mapValue (leftParameterMap (K := K) n)
+        AlgHom.mapValue (leftParameterMap (K := K) n)
           (squareZeroTangentPoint (d (false, i))
             (infinitesimalWordLeaf K n i)
             (infinitesimalWordLeaf_sq_zero K n i))) := by
@@ -75,7 +79,7 @@ private theorem leftBranch_word (n : ℕ)
     _ = _ := by
       simpa only [derivedInfinitesimalGroupWord] using
         (derivedGroupWord_map
-          (TauCeti.AlgHom.mapValue (leftParameterMap (K := K) n)) n
+          (AlgHom.mapValue (leftParameterMap (K := K) n)) n
           (fun i => squareZeroTangentPoint (d (false, i))
             (infinitesimalWordLeaf K n i)
             (infinitesimalWordLeaf_sq_zero K n i))).symm
@@ -85,12 +89,12 @@ private theorem rightBranch_word (n : ℕ)
     derivedGroupWord n (fun i => squareZeroTangentPoint (d (true, i))
       (infinitesimalWordLeaf K (n + 1) (true, i))
       (infinitesimalWordLeaf_sq_zero K (n + 1) (true, i))) =
-    TauCeti.AlgHom.mapValue (rightParameterMap (K := K) n)
+    AlgHom.mapValue (rightParameterMap (K := K) n)
       (derivedInfinitesimalGroupWord n (fun i => d (true, i))) := by
   change (Bool × DerivedWordIndex n → Derivation K B (C (K := K) (B := B))) at d
   calc
     _ = derivedGroupWord n (fun i =>
-        TauCeti.AlgHom.mapValue (rightParameterMap (K := K) n)
+        AlgHom.mapValue (rightParameterMap (K := K) n)
           (squareZeroTangentPoint (d (true, i))
             (infinitesimalWordLeaf K n i)
             (infinitesimalWordLeaf_sq_zero K n i))) := by
@@ -104,7 +108,7 @@ private theorem rightBranch_word (n : ℕ)
     _ = _ := by
       simpa only [derivedInfinitesimalGroupWord] using
         (derivedGroupWord_map
-          (TauCeti.AlgHom.mapValue (rightParameterMap (K := K) n)) n
+          (AlgHom.mapValue (rightParameterMap (K := K) n)) n
           (fun i => squareZeroTangentPoint (d (true, i))
             (infinitesimalWordLeaf K n i)
             (infinitesimalWordLeaf_sq_zero K n i))).symm
@@ -112,7 +116,7 @@ private theorem rightBranch_word (n : ℕ)
 /-- The full mixed coefficient in a balanced group word is the
 corresponding balanced tangent Lie word. -/
 theorem derivedInfinitesimalGroupWord_eq_tangent (n : ℕ)
-    (d : DerivedWordIndex n → Derivation K B (C (K := K) (B := B))) :
+    (d : DerivedWordIndex n → Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     derivedInfinitesimalGroupWord n d =
       squareZeroTangentPoint (derivedLieWord n d)
         (infinitesimalWordParameter K n)

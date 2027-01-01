@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.PointTopology
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.PointTopology
 
 /-! # Open affine charts of the flag variety
 
 Translated opposite-unipotent coordinates give open variety morphisms and rational charts.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

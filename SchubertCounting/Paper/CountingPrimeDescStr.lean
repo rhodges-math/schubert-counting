@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingPrimeChartRead
-import SchubertCounting.Paper.CountingPrimeDescShear
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartRead
+public import SchubertCounting.Paper.CountingPrimeDescShear
 
 /-! # String codes for the acyclic descriptions of the data at one prime
 
 A list code concatenates the delimited codes of its entries in index order.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

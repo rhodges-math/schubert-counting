@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriReverseValues
-import SchubertCounting.SchubertHardness.PieriCycleTarget
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseValues
+public import SchubertCounting.SchubertHardness.PieriCycleTarget
 
 /-! # The left endpoints of the forced reverse swaps
 
 An opening position cannot be exchanged with the final position. Its
 closing position would retain an intermediate value inside the swap.
 -/
+
+@[expose] public section
 
 noncomputable section
 

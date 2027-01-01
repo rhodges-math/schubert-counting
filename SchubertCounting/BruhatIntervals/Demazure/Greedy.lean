@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Demazure.Basic
-import SchubertCounting.BruhatIntervals.Words.Positions
+module
+
+public import SchubertCounting.BruhatIntervals.Demazure.Basic
+public import SchubertCounting.BruhatIntervals.Words.Positions
 
 /-!
 # Greedy reduced subexpressions
@@ -24,6 +26,8 @@ The recursive construction carries the current group element. Position zero is t
 * S. V. Tsaranov, *Representation and classification of Coxeter monoids*, European Journal of
   Combinatorics 11 (1990), 189–204, Theorem 1.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

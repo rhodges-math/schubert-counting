@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.ExchangeLengthPairs
+module
+
+public import SchubertCounting.Permutations.Statistics.ExchangeLengthPairs
 
 /-! # Length covers for right transpositions
 
@@ -17,6 +19,8 @@ strictly between its endpoint values increases length by at least three.
 Pair transport gives a cardinality-preserving image. One or three explicit exchanged
 inversions are absent from that image, depending on the intervening values.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

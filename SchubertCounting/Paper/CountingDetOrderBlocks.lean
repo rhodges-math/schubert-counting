@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDetOrder
-import SchubertCounting.Paper.CountingRankDigitBorder
+module
+
+public import SchubertCounting.Paper.CountingDetOrder
+public import SchubertCounting.Paper.CountingRankDigitBorder
 
 /-!
 # Eliminating a block of determinant order zero
@@ -8,6 +10,8 @@ An invertible block of order zero can be eliminated without changing the
 determinant order of its Schur complement. The equality includes singular
 complements.
 -/
+
+@[expose] public section
 
 namespace Counting
 

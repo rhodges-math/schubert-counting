@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFPOptDigitLoopExp
+module
+
+public import SchubertCounting.Paper.CountingFPOptDigitLoopExp
 
 /-! # The signed order remains within a common word width -/
+
+@[expose] public section
 
 namespace Counting
 

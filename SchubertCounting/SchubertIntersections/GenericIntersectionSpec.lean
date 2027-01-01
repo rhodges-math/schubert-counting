@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.TwoMapTransversality
-import SchubertCounting.SchubertIntersections.BalancedIncidenceFibers
+module
+
+public import SchubertCounting.SchubertIntersections.TwoMapTransversality
+public import SchubertCounting.SchubertIntersections.BalancedIncidenceFibers
 
 /-! # Generic intersections as a concrete two-map fiber product
 
@@ -9,6 +11,8 @@ principal polynomial open excludes all boundary images and the critical
 projection, so its finite fibers consist of simple points. Their count is the
 generic intersection coefficient for every fixed first frame.
 -/
+
+@[expose] public section
 
 noncomputable section
 

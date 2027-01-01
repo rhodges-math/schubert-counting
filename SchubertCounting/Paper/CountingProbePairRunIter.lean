@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairRunDouble
-import SchubertCounting.Paper.CountingProbePairUpdateStep
+module
+
+public import SchubertCounting.Paper.CountingProbePairRunDouble
+public import SchubertCounting.Paper.CountingProbePairUpdateStep
 
 /-!
 # One iteration of the proof of Theorem 6.12
@@ -24,6 +26,8 @@ update are consistent, and every solution gives a table of the `(r, c)` block of
   `A_α(S_X, S_Y)⁻¹` becomes a table with `6b` coefficients of the same block of
   `A_{α'}(S_X, S_Y)⁻¹`, `α' = 2α + ε - ε_0`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

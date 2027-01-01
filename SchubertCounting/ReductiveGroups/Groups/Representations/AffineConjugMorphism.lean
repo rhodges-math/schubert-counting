@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
-import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation
-import TauCeti.Algebra.Coalgebra.Convolution
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.RadicalCharacteristic
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointFirstOrder
+public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Basic
+public import TauCeti.Algebra.Coalgebra.Convolution
+import all TauCeti.Algebra.AlgebraicGroup.FunctorOfPoints
 
 /-!
 # Affine Group Conjugation Morphism
 
 Conjugation by one field-valued point as a coordinate map. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -16,7 +21,8 @@ open scoped TensorProduct
 
 variable {K B : Type*} [Field K] [CommRing B] [HopfAlgebra K B]
 
-private def scalarPoint (g : WithConv (B →ₐ[K] K)) : WithConv (B →ₐ[K] B) :=
+/-- A field-valued point of the group, viewed as an algebra-valued point through the scalars. -/
+def scalarPoint (g : WithConv (B →ₐ[K] K)) : WithConv (B →ₐ[K] B) :=
   toConv ((IsScalarTower.toAlgHom K K B).comp g.ofConv)
 
 /-- Evaluation of the universal conjugation coordinate morphism at the
@@ -48,7 +54,8 @@ theorem affineGroupConjugationAlgHom_point
     simp
   simp [scalarPoint, AlgHom.mapValue_apply, hs]
 
-private theorem affineGroupConjugationAlgHom_counit
+/-- Conjugation by a fixed point preserves the counit. -/
+theorem affineGroupConjugationAlgHom_counit
     (g : WithConv (B →ₐ[K] K)) :
     (Bialgebra.counitAlgHom K B).comp (affineGroupConjugationAlgHom g) =
       Bialgebra.counitAlgHom K B := by
@@ -62,7 +69,8 @@ private theorem affineGroupConjugationAlgHom_counit
   rw [hε]
   group
 
-private theorem affineGroupConjugationAlgHom_comul
+/-- Conjugation by a fixed point preserves the comultiplication. -/
+theorem affineGroupConjugationAlgHom_comul
     (g : WithConv (B →ₐ[K] K)) :
     (Algebra.TensorProduct.map (affineGroupConjugationAlgHom g)
       (affineGroupConjugationAlgHom g)).comp (Bialgebra.comulAlgHom K B) =
@@ -82,10 +90,8 @@ private theorem affineGroupConjugationAlgHom_comul
     Bialgebra.TensorProduct.includeRight_toAlgHom] using
       (Bialgebra.comulPoint_eq_include_mul (R := K) (H := B))
   apply WithConv.toConv_injective
-  rw [Bialgebra.toConv_comp_comulAlgHom]
-  simp only [Bialgebra.TensorProduct.includeLeft_toAlgHom,
-    Bialgebra.TensorProduct.includeRight_toAlgHom,
-    Algebra.TensorProduct.map_comp_includeLeft,
+  rw [AlgHom.toConv_comp_comulAlgHom]
+  simp only [Algebra.TensorProduct.map_comp_includeLeft,
     Algebra.TensorProduct.map_comp_includeRight]
   rw [hc i₁, hc i₂]
   rw [affineGroupConjugationAlgHom_point g
@@ -211,7 +217,7 @@ private theorem scalarDualPoint_inv (g : WithConv (B →ₐ[K] K)) :
 conjugation is the original tangent adjoint action. -/
 theorem DerivationComp.conjugation
     (g : WithConv (B →ₐ[K] K))
-    (d : Derivation K B (C (K := K) (B := B))) :
+    (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     TauCeti.derivationComp (B := K) (affineGroupConjugationBialgHom g) d =
       Derivation.adDerivation K
         ((TauCeti.Bialgebra.CounitAlgebra.pointsMulEquiv K B K).symm g) d := by
@@ -248,6 +254,7 @@ theorem DerivationComp.conjugation
   change TrivSqZeroExt.snd (D.ofConv ((affineGroupConjugationAlgHom g) a)) = _ at ha
   rw [tangentDualPoint_snd] at ha
   rw [← Derivation.toConv_coe_adDerivation] at ha
+  rw [TauCeti.derivationComp_apply]
   change d ((affineGroupConjugationAlgHom g) a) =
     Derivation.adDerivation K G d a at ha ⊢
   exact ha

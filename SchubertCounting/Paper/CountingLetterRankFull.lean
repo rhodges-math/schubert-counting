@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.LetterRankSeries
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.SkewFields.LetterRankSeries
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-! # Attaining the rank in the last group
 
@@ -7,6 +9,8 @@ The maximum normalized rank from rounding and rank improvement is the rank of
 the pencil over the free extension, since both ranks have the same maximum
 coefficient defect.
 -/
+
+@[expose] public section
 
 namespace Counting
 

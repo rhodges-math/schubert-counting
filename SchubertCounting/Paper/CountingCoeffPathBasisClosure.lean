@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisRound
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisRound
 
 /-!
 # Bounded closure of the retained path span
@@ -7,6 +9,8 @@ Each pass adds one possible factor. If the span has not stabilized then the
 dimension strictly grows. A nonzero seed in a space of dimension at most n
 therefore needs at most n minus one passes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

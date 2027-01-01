@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicRationalData
-import SchubertCounting.Paper.CountingCyclicReadChart
+module
+
+public import SchubertCounting.Paper.CountingCyclicRationalData
+public import SchubertCounting.Paper.CountingCyclicReadChart
 
 /-! # A rational pair of rotated flags shared by a label fiber -/
+
+@[expose] public section
 
 namespace Counting
 

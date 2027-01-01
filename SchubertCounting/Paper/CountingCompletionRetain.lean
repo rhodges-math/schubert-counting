@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Hankel
+module
+
+public import SchubertCounting.SkewFields.Hankel
 
 /-!
 # The retention rule
@@ -18,6 +20,8 @@ by zero outside `D_p` (`Counting.cutBelow`).
   earlier retained rows (discarded rows are replaced by their defining combinations).
 * `Counting.isRetained_of_append`: the retained set is prefix closed.
 -/
+
+@[expose] public section
 
 namespace Counting
 

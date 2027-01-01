@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.CentralNilpotentGenerated
-import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGenMatrixUnipotence
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentImageExpUnipotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.CentralNilpotentGenerated
+public import SchubertCounting.ReductiveGroups.Groups.Generated.RadicalGenMatrixUnipotence
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentImageExpUnipotence
 
 /-!
 # Central Nilpotent Matrix Unipotence
 
 One unipotence exponent works for the whole central-nilpotent generated
 subgroup in any matrix representation, before and after closure. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -94,10 +98,10 @@ theorem CentralNilpotentGeneratedPoint.matrix_uniform_unipotent :
 closed subgroup, rather than only the generating field points. -/
 theorem CentralNilpotentGeneratedQuotient.matrix_uniform_unipotent :
     ∃ N : ℕ, ∀ {A : Type w} [CommRing A] [Algebra K A]
-      (g : WithConv ((TauCeti.CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
+      (g : WithConv ((CommHopfAlgCat.quotient (CommHopfAlgCat.of K B)
         (centralNilpotentGeneratedHopfIdeal n ρ hρ)) →ₐ[K] A)),
-      ((TauCeti.GeneralLinear.pointsMulEquiv m (TauCeti.AlgHom.mapDomain
-        ((TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      ((TauCeti.GeneralLinear.pointsMulEquiv m (BialgHom.mapDomain
+        ((CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
           (centralNilpotentGeneratedHopfIdeal n ρ hρ)).hom.comp σ) g) :
             Matrix (Fin m) (Fin m) A) - 1) ^ N = 0 := by
   obtain ⟨N, hN⟩ := CentralNilpotentGeneratedPoint.matrix_uniform_unipotent n ρ hρ m σ

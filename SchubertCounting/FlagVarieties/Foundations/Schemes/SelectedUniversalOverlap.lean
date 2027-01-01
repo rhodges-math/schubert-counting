@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalChart
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointMaps
 
 /-!
 # The determinant overlap is the chart intersection
@@ -8,6 +10,8 @@ The scheme-gluing pullback theorem identifies the determinant-localized
 spectrum with the intersection of the two range opens. Both projection
 identities transport quotient sheaf comparisons to the intersection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

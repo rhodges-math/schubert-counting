@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedTripleOverlapMaps
-import Mathlib.AlgebraicGeometry.Gluing
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedTripleOverlapMaps
+public import Mathlib.AlgebraicGeometry.Gluing
 
 /-!
 # Scheme gluing data for the selected quotient charts
@@ -10,6 +12,8 @@ applies. The functor of the glued scheme is identified with the quotient
 Grassmannian in `Schemes/SelectedAffineClassification.lean`, and its universal
 quotient is constructed in `Schemes/SelectedUniversalQuotient.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

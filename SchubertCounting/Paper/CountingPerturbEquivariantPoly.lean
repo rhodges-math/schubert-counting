@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantCore
-import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-import Mathlib.RingTheory.RootsOfUnity.Complex
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantCore
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! # Equivariant rational matrices over `ℂ`, in polynomial form
 
@@ -12,6 +14,8 @@ Writing the matrix as `P / D` with a polynomial matrix `P` and a common denomina
 equivariance becomes the polynomial identities `P_{il}(u b u⁻¹) D(b) = (u P u⁻¹)_{il} D(u b u⁻¹)`
 (`Counting.isConjEquivariant_div_iff`), and then `det P ≠ 0` (`Counting.det_ne_zero_of_poly`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

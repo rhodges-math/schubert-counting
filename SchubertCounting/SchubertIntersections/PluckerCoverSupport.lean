@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.PluckerRestrictions
-import SchubertCounting.SchubertIntersections.MonkBruhat
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCodimensionOne
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerRestrictions
+public import SchubertCounting.SchubertIntersections.MonkBruhat
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BruhatCodimensionOne
 
 /-! # The crossing-cover support of a Plücker divisor
 
@@ -9,6 +11,8 @@ In codimension one every lower Bruhat label is obtained by a transposition.
 The selected minor vanishes exactly when that transposition crosses the cut.
 Its transverse coefficient on each such component is one.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

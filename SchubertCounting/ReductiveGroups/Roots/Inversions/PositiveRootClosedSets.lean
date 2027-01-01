@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
 
 /-!
 # Positive Root Closed Sets
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionCone
 Closed sets of positive roots: a positive root in the nonnegative
 integral cone of the set belongs to the set. Left inversion sets and their
 complements in the positive roots are closed. -/
+
+@[expose] public section
 
 noncomputable section
 

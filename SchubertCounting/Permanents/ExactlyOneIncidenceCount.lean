@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.ExactlyOneClauseFibres
-import SchubertCounting.Permanents.ExactlyOneCNFBase
+module
+
+public import SchubertCounting.Permanents.ExactlyOneClauseFibres
+public import SchubertCounting.Permanents.ExactlyOneCNFBase
 
 /-! # Exactly-one evaluation of flattened clauses -/
+
+@[expose] public section
 
 namespace Permanents
 

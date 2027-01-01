@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptLayerCode
+module
+
+public import SchubertCounting.Paper.CountingFPOptLayerCode
 
 /-!
 # Looking up a Laurent coefficient in a finite window
@@ -7,6 +9,8 @@ The encoded target degree includes any external row or column shift. Zero series
 degrees below the first nonzero coefficient use a canonical zero. For other entries,
 only a unary offset above the least primary value is sent to the leveled system.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -38,7 +42,8 @@ theorem scalarCanonS_spec (z : List Bool) (hD : 2 ≤ D z) (c : F.K z) :
   have hcan : IsCanonOf (0 : Fin (G z) → ℤ) B (affSeries 0 c (fun _ => 0)) := hB
   exact ⟨B, hDim, hAff ▸ hcan, hcode⟩
 
-private def layerOffset (L : ℕ) (w : List Bool) : ℕ := min (binValLE w) (L + 1)
+/-- The value of the binary word `w`, capped at `L + 1`. -/
+def layerOffset (L : ℕ) (w : List Bool) : ℕ := min (binValLE w) (L + 1)
 
 /-- Look up a coefficient at a signed target degree. For nonzero coefficients given by the
 layer system the target lies at most L degrees after the first nonzero term. -/

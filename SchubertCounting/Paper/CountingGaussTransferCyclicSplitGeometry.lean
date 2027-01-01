@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
-import SchubertCounting.Paper.CountingGaussTransferCyclicSolve
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
+public import SchubertCounting.Paper.CountingGaussTransferCyclicSolve
 
 /-!
 # The cyclic target and its split graph entries
@@ -8,6 +10,8 @@ The anchor solve over the cyclic algebra has the same split target as the
 tensor graph. The flag span theorem therefore applies to the split block
 values when the splitting valuation computes the least entry value.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingBitStep3Probe
-import SchubertCounting.Paper.CountingBitStep2Orders
-import SchubertCounting.Paper.CountingBitStepTable
+module
+
+public import SchubertCounting.Paper.CountingBitStep3Probe
+public import SchubertCounting.Paper.CountingBitStep2Orders
+public import SchubertCounting.Paper.CountingBitStepTable
 
 /-! # Lemma 8.16: recovering the products (8.11) from the probe tuple, and (8.17)
 
@@ -20,6 +22,8 @@ column `η_c` (the block `A(S)⁻¹_{r,c}` of (8.2) is the case `η_r = e_r^T`, 
 Proposition 7.48 at `S` (`OutputPreservation`), which applies to `S` since invertibility of
 pencils at `T` gives invertibility at `S` (`probe_preserves`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

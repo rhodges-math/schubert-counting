@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextAlgebra
-import SchubertCounting.Paper.CountingCyclicRationalGauss
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextAlgebra
+public import SchubertCounting.Paper.CountingCyclicRationalGauss
 
 /-! # Proposition 5.29 in the cyclic division algebra `𝒟 ⊂ Mat_h(K)`
 
@@ -10,6 +12,8 @@ matrix representation.
 * `generic_text` (**Proposition 5.29**): for `A ∈ 𝒟(z)`, `ν(A)` is the least valuation of the
   entries of its image in `Mat_h(K(z))`, and `ν(det A) = h ν(A)`.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

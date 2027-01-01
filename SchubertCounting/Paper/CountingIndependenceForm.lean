@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceDiff
-import SchubertCounting.Paper.CountingDifferentialUnit
+module
+
+public import SchubertCounting.Paper.CountingIndependenceDiff
+public import SchubertCounting.Paper.CountingDifferentialUnit
 
 /-!
 # The form `D R_g D*` reduces to zero against a reducing covector
@@ -14,6 +16,8 @@ the relative coefficient `g_{jl} g_{ki} / (g_{ji} g_{kl})`, which is integral by
 `tr(η_φ R_g η_ψ)` has positive value (`val_btr_targetForm_pos`). This is the reduction of the
 identity `D R_g D* = 𝒦`, with `R_g` integral.
 -/
+
+@[expose] public section
 
 namespace Counting
 

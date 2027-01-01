@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderIncidenceSerial
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceSerial
 
 /-!
 # Agreement of coded and typed incidence updates
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingOrderIncidenceSerial
 The coded enumeration deletes the same invalid candidates as the typed
 schedule, and keeps the target, source and parameter of each update that occurs.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 
@@ -51,7 +55,7 @@ private theorem records_eq_retained (y : List Bool) :
     (List.range (candidateCount y)).filterMap (keptRecord y) =
       (List.range (changeCount y)).map (fun i => candidateRecord y (changeKey y i)) := by
   rw [← retained_candidates y, ← List.filterMap_eq_map, List.filterMap_filter]
-  apply List.filterMap_congr
+  apply List.filterMap_congr rfl
   intro t _
   by_cases h : keep y t <;> simp [keptRecord, h]
 
@@ -84,11 +88,11 @@ theorem schedule_records :
   have hr : n * nPar y 0 = nOf y * nPar y 0 := by rw [hN]
   rw [hc, hr, candidateCount, List.range_add, List.filterMap_append, List.filterMap_map]
   apply congrArg₂ List.append
-  · apply List.filterMap_congr
+  · apply List.filterMap_congr rfl
     intro t ht
     have h := columnRecord_eq (List.mem_range.mp ht)
     simpa only [coordinate, reverseParameter, hN] using h.symm
-  · apply List.filterMap_congr
+  · apply List.filterMap_congr rfl
     intro t ht
     have h := rowRecord_eq (List.mem_range.mp ht)
     simpa only [Function.comp_apply, coordinate, reverseParameter, hN] using h.symm

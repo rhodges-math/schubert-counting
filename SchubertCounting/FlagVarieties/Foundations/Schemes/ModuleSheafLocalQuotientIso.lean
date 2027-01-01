@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafLocalQuotientComparison
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SheafLocalQuotientComparison
 
 /-!
 # Global isomorphisms from local comparisons of two quotient sheaves
@@ -7,6 +9,8 @@ Both maps are epimorphisms from one fixed source. The comparison and
 its inverse descend through those epimorphisms; their inverse identities and
 uniqueness follow by cancellation. Local compatibility on overlaps is forced.
 -/
+
+@[expose] public section
 
 noncomputable section
 

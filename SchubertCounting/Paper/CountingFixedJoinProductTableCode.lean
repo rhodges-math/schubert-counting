@@ -1,9 +1,13 @@
 
-import SchubertCounting.Paper.CountingFixedJoinPointCode
-import SchubertCounting.Paper.CountingFixedJoinWindowPacker
-import SchubertCounting.Paper.CountingFixedJoinPackedTables
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinPointCode
+public import SchubertCounting.Paper.CountingFixedJoinWindowPacker
+public import SchubertCounting.Paper.CountingFixedJoinPackedTables
 
 /-! # Reading the selected windows for the two lists -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

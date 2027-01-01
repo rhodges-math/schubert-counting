@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import SchubertCounting.Paper.CountingTriangleLatticePresentation
-import SchubertCounting.Paper.CountingValueLatticeFamilies
+module
+
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import SchubertCounting.Paper.CountingTriangleLatticePresentation
+public import SchubertCounting.Paper.CountingValueLatticeFamilies
 
 /-! # Equality of the two indices in the join of the target and triangle lattices -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneFirstIndegree
+module
+
+public import SchubertCounting.Permanents.ExactlyOneFirstIndegree
 
 /-! # The indegree at the last end of a variable pair
 
 The last doubled segment, the cyclic link from the previous pair, and the exterior incidence
 are precisely the edges that can point into a B endpoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 

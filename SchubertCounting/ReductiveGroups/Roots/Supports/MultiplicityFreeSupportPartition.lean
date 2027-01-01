@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
 
 /-!
 # Coefficients and support of a multiplicity-free positive-root sum
@@ -7,6 +9,8 @@ Coordinates are taken in the integral root-span basis by
 `RootPairing.Base`. List positions retain repeated summands as distinct
 occurrences.
 -/
+
+@[expose] public section
 
 noncomputable section
 

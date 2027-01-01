@@ -1,7 +1,28 @@
-import SchubertCounting.SeriesFields.TowerIntegers
-import SchubertCounting.SeriesFields.HahnTwist
-import Mathlib.Algebra.Order.Group.PiLex
-import TauCeti.RingTheory.Derivation.DualNumber
+module
+
+public import SchubertCounting.SeriesFields.TowerIntegers
+public import SchubertCounting.SeriesFields.HahnTwist
+public import Mathlib.Algebra.Order.Group.PiLex
+public import TauCeti.RingTheory.Derivation.DualNumber
+public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+public import Mathlib.Algebra.Divisibility.Prod
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.RingTheory.Artinian.Instances
+public import Mathlib.RingTheory.Finiteness.Nakayama
+public import Mathlib.RingTheory.Finiteness.Prod
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.Nakayama
+public import TauCeti.Algebra.Lie.AdjointAction.Basic
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.LinearAlgebra.Submodule.Quotient
+public import TauCeti.RingTheory.Ideal.Extended
+public import TauCeti.RingTheory.Ideal.Maps
+public import TauCeti.RingTheory.Ideal.Operations
+public import TauCeti.RingTheory.Ideal.Span.Pair
+public import TauCeti.RingTheory.Regular.Pair
 
 /-!
 # The Euler derivations of `𝔽`
@@ -10,6 +31,8 @@ The Euler derivation `∂ᵢ = sᵢ ∂/∂sᵢ` of `IterPuiseux n`. For the out
 variable it multiplies the coefficient of `s^q` by `q`; for an inner variable it applies the Euler
 derivation of `IterPuiseux n` to each coefficient. Both are `ℂ`-derivations.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 
@@ -210,18 +233,18 @@ theorem residue_euler_div (n : ℕ) (i : Fin n) {f : IterPuiseux n} (hf : f ≠ 
 `f ↦ f + ε ∂ᵢ f` from `IterPuiseux n` into the dual numbers `𝔽[ε]/(ε²)`, fixing `ℂ`. -/
 noncomputable def eulerDual (n : ℕ) (i : Fin n) :
     IterPuiseux n →ₐ[ℂ] DualNumber (IterPuiseux n) :=
-  (TauCeti.derivationToDualNumberEquivLift ℂ (IterPuiseux n) (IterPuiseux n) (euler n i)).1
+  (TauCeti.derivationToTrivSqZeroExtEquivLift ℂ (IterPuiseux n) (IterPuiseux n) (euler n i)).1
 
 /-- The constant part of `f + ε ∂ᵢ f` is `f`. -/
 theorem fst_eulerDual (n : ℕ) (i : Fin n) (f : IterPuiseux n) :
     TrivSqZeroExt.fst (eulerDual n i f) = f := by
-  rw [eulerDual, TauCeti.derivationToDualNumberEquivLift_apply_fst, Algebra.algebraMap_self,
+  rw [eulerDual, TauCeti.derivationToTrivSqZeroExtEquivLift_apply_fst, Algebra.algebraMap_self,
     RingHom.id_apply]
 
 /-- The `ε`-part of `f + ε ∂ᵢ f` is `∂ᵢ f`. -/
 theorem snd_eulerDual (n : ℕ) (i : Fin n) (f : IterPuiseux n) :
     TrivSqZeroExt.snd (eulerDual n i f) = euler n i f := by
-  rw [eulerDual, TauCeti.derivationToDualNumberEquivLift_apply_snd]
+  rw [eulerDual, TauCeti.derivationToTrivSqZeroExtEquivLift_apply_snd]
 
 end IterPuiseux
 

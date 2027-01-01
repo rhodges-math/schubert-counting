@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorPencilColBlocks
-import SchubertCounting.Paper.CountingSpecLinear
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColBlocks
+public import SchubertCounting.Paper.CountingSpecLinear
 
 /-!
 # The valuation of `Ψ^(h)_𝒜` at the generic point of Proposition 5.36
@@ -12,6 +14,8 @@ value `ω_a`, so its valuation is the least value `ν(C_{(p,ij),(a,kl)}) + ω_a`
 * `colMin`: `min_a {ν_min(C_{p,a}) + ω_a}`.
 * `opPsi_value`: the minimum valuation of the entries of `Ψ^(h)_𝒜(q, 𝐗, 𝐘, T)_p` is `colMin`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

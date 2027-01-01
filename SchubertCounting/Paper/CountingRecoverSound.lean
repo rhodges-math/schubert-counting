@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRecoverLabel
+module
+
+public import SchubertCounting.Paper.CountingRecoverLabel
 
 /-!
 # Completeness and soundness of the label recovery
@@ -9,6 +11,8 @@ For an enlarged polytope `H` and a consistent label `L`:
   point of `I`; in particular the selections in position order
   and with `e ∉ J` first are `(k_0, 1_J)` and `(k_0 + α_e, 1_{J − j(e) + e})`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

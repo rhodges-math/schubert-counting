@@ -1,8 +1,10 @@
-import SchubertCounting.ReductiveGroups.GLn.Reductive
-import SchubertCounting.ReductiveGroups.GLn.Borel
-import SchubertCounting.ReductiveGroups.GLn.MaximalTorus
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupData
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.Reductive
+public import SchubertCounting.ReductiveGroups.GLn.Borel
+public import SchubertCounting.ReductiveGroups.GLn.MaximalTorus
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupData
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupPoints
 
 /-!
 # General linear groups with a torus and Borel subgroup
@@ -19,6 +21,8 @@ Borel subgroup form reductive group data over an algebraically closed field.
 * A. Borel, *Linear Algebraic Groups*, 2nd ed., Springer (1991), Chapters III and IV.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace ReductiveGroups.GLn
@@ -31,7 +35,7 @@ variable (K : Type u) [Field K] [IsAlgClosed K] (n : ℕ)
 
 /-- The general linear group with its diagonal torus and upper triangular Borel subgroup. -/
 def groupData : ReductiveGroupData K where
-  coordinateAlgebra := finiteTypeCoordinateHopfAlgebra K n
+  coordinateAlgebra := FiniteTypeCommHopfAlgCat.of K (coordinateHopfAlgebra K n)
   torusIndex := ULift.{u} (Fin n)
   finiteIndex := inferInstance
   torusIdeal := torusIdeal K n

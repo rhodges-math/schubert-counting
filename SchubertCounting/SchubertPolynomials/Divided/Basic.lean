@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Divided.Monomials
-import SchubertCounting.SchubertPolynomials.ForMathlib.RootRegular
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Monomials
+public import SchubertCounting.SchubertPolynomials.ForMathlib.RootRegular
+public import Mathlib.Tactic.Ring
 
 /-! # Divided-difference quotient identities
 
@@ -16,6 +18,8 @@ import Mathlib.Tactic.Ring
 Cancellation uses regular variable differences, not a domain hypothesis.
 The coefficient ring remains an arbitrary commutative ring.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

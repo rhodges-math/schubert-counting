@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-! # Linear systems for affine rectangular matrices
 
 Keep the affine entries in an off-diagonal state block. The identity diagonal makes the square
 invertible for every substitution, and the two constant ports extract the affine block.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 

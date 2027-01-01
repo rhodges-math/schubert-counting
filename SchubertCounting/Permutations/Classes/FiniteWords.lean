@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Classes.ReducedWords
+module
+
+public import SchubertCounting.Permutations.Classes.ReducedWords
 
 /-! # Finite realization of bounded positive words
 
@@ -12,6 +14,8 @@ The finite word's identity-started permutation extends to the positive word prod
 The finite adjacent position ending at positive letter i has left index i-1.
 The empty word is included at every ambient size, including zero.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

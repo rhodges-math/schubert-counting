@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbMonge
-import SchubertCounting.Paper.CountingPerturbMatchingInv
+module
+
+public import SchubertCounting.Paper.CountingPerturbMonge
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
 
 /-!
 # The bordered square of the cyclic change of the three flags
@@ -21,6 +23,8 @@ Hence:
 * `cofUnique_border`: so has every cofactor.
 These are the hypotheses of the block matching rule (`det_blockPert`, `inv_blockPert`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

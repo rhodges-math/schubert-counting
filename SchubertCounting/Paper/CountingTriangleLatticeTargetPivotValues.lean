@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeTargetMinors
-import SchubertCounting.Paper.CountingTriangleLatticeGlobal
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetMinors
+public import SchubertCounting.Paper.CountingTriangleLatticeGlobal
 
 /-! # Every pivot in a row-reordered Monge target has a value in its integral lattice -/
+
+@[expose] public section
 
 namespace Counting
 

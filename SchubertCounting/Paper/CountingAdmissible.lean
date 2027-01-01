@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLabel
-import SchubertCounting.Paper.CountingLabelDegree
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import SchubertCounting.Paper.CountingLabel
+public import SchubertCounting.Paper.CountingLabelDegree
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Consistent labels: (2.39) and Definition 2.38
@@ -22,6 +24,8 @@ Fix permutations `a, a', z` and the formal shear parameters `q = (x, y)`, the `â
 * `IsConsistent`: **Definition 2.38**. `consistentLabels` and `formulaSum`: the right side of
   (1.6).
 -/
+
+@[expose] public section
 
 namespace Counting
 

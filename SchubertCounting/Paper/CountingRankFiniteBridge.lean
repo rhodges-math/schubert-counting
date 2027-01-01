@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankFiniteDom
-import Mathlib.RingTheory.LaurentSeries
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteDom
+public import Mathlib.RingTheory.LaurentSeries
 
 /-!
 # Series with matrix coefficients as matrices of Laurent series (for evaluation at generic matrices)
@@ -13,6 +15,8 @@ coefficient `∑_{u + v = j}` is the same on both sides, `Counting.hahn_coeff_mu
 whose coefficients lie in the domain `domSub k W`: this is the substitution `U_i ↦ W_i` in a
 computation of `𝔻((π))` whose coefficient calculations are all defined at the `W_i`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

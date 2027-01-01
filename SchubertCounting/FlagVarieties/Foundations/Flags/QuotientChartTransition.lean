@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.GrassmannianChart
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Coordinate transitions between normalized quotient charts
@@ -10,6 +12,8 @@ spaces the applicability condition is exactly that the selected determinant
 is a unit. The corresponding open subschemes and regular transition maps
 are in `Schemes/MatrixOverlapMap.lean` and `Schemes/SelectedChartGlueData.lean`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

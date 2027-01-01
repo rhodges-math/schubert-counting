@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSchubertTransverseNormal
-import SchubertCounting.SchubertIntersections.OppositeCellTransport
-import SchubertCounting.FlagVarieties.Charts.BigCellFunction
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseNormal
+public import SchubertCounting.SchubertIntersections.OppositeCellTransport
+public import SchubertCounting.FlagVarieties.Charts.BigCellFunction
 
 /-! # Descending the conormal open set to the reversal big cell of the flag variety -/
+
+@[expose] public section
 
 namespace Counting
 

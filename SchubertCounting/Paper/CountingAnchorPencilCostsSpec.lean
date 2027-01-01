@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencilCosts
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilCosts
 
 /-!
 # The packed costs of a label
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingAnchorPencilCosts
 On the input of a balanced triple and a label `L` with weight `D = δ`, the readings of
 `CountingAnchorPencilCosts` are `λ(W_i)` and `λ(ω_e)`, and they fit the word width `costWidth`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorPencil
 

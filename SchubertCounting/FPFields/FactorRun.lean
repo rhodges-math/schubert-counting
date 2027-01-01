@@ -1,6 +1,8 @@
-import SchubertCounting.FPFields.FactorStr
-import SchubertCounting.FPFields.FactorMath
-import SchubertCounting.FPFields.RobCode
+module
+
+public import SchubertCounting.FPFields.FactorStr
+public import SchubertCounting.FPFields.FactorMath
+public import SchubertCounting.FPFields.RobCode
 
 /-!
 # Correctness of the irreducible factor algorithm
@@ -13,6 +15,8 @@ monic squarefree `f` of degree `1 ≤ n ≤ N` over `K`:
 * `FPFields.facRun_spec`: **after `N` steps the code is that of a monic irreducible factor of
   `f`.**
 -/
+
+@[expose] public section
 
 namespace FPFields
 

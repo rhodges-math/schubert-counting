@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGenericThirdChart
+module
+
+public import SchubertCounting.Paper.CountingGenericThirdChart
 
 /-!
 # The factorization (4.3) at a target with independent entries
@@ -8,6 +10,8 @@ of `g` are nonzero. For a lower triangular `g` whose entries are algebraically i
 such minor is a nonzero polynomial in the entries, as its value at the lower `0/1` matrix with
 ones at the positions `(n - j + i, i)` is `1` (`exists_factor_of_indep`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

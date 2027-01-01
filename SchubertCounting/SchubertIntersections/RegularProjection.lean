@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
-import SchubertCounting.SchubertIntersections.PolynomialLocalInverse
-import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
-import SchubertCounting.SchubertIntersections.IncidenceJacobian
-import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
+module
+
+public import SchubertCounting.SchubertIntersections.AffineIncidenceTopology
+public import SchubertCounting.SchubertIntersections.PolynomialLocalInverse
+public import SchubertCounting.SchubertIntersections.MatrixPairCoordinates
+public import SchubertCounting.SchubertIntersections.IncidenceJacobian
+public import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
 
 /-!
 # Regular points of the incidence projection
@@ -11,6 +13,8 @@ The explicit affine-open source and target charts identify the
 projection with the proved square polynomial map. Its nonsingular Jacobian
 points therefore give local homeomorphisms in the Schubert incidence.
 -/
+
+@[expose] public section
 
 noncomputable section
 

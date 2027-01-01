@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueRecoverAnchors
-import SchubertCounting.Paper.CountingResidueAnchorMinimum
-import SchubertCounting.Paper.CountingVectorsCostsInt
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverAnchors
+public import SchubertCounting.Paper.CountingResidueAnchorMinimum
+public import SchubertCounting.Paper.CountingVectorsCostsInt
 
 /-! # Recovering a bounded exponent row from a chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

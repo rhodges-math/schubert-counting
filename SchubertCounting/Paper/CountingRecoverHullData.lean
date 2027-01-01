@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLatticeSquareLabel
-import SchubertCounting.Paper.CountingLatticeProblem
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareLabel
+public import SchubertCounting.Paper.CountingLatticeProblem
 
 /-!
 # The square containing all the minors, as data of an order problem
@@ -22,6 +24,8 @@ letters, `a_g` (the cost of `y_g`) on the marked incidence of update `g` (the bl
 column, which carries `y_g`), `-β_e` on the observation incidence of position `e`, and `0` on every
 other incidence; `Σ` is the identity.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeTestSound
+module
+
+public import SchubertCounting.Paper.CountingPrimeTestSound
 
 /-!
 # The input map at one prime: canonical orders and its two parts
@@ -16,6 +18,8 @@ incidences. We fix these numberings by explicit keys, so that each part can be c
   prime, in polynomial time;
 * `Counting.primeInputFP_of`: the input map at one prime in polynomial time from the two parts.
 -/
+
+@[expose] public section
 
 namespace Counting
 

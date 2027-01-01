@@ -1,11 +1,15 @@
-import SchubertCounting.Permanents.ExactlyOneCNFBase
-import Mathlib.Tactic.IntervalCases
+module
+
+public import SchubertCounting.Permanents.ExactlyOneCNFBase
+public import Mathlib.Tactic.IntervalCases
 
 /-! # Exactly-one gates for disjunctions
 
 The output literal negates the AND of the negated inputs. The two input
 values determine all four fresh bits.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

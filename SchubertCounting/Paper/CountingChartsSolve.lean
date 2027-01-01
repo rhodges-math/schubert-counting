@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # Prefix solves
@@ -9,6 +11,8 @@ the right by the inverse of the square (`prefixSolve`). The resulting columns de
 span of the prefix (`prefixSolve_eq_of_prefixCols_eq_mul`), in particular only on the flag
 (`prefixSolve_mul_upper`). Any one of their blocks is an *observation* (`observation`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

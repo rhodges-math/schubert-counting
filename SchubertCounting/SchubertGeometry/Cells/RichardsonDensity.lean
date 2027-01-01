@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Actions.DenseRestriction
-import SchubertCounting.SchubertGeometry.Cells.RichardsonIntersectionOpen
-import SchubertCounting.SchubertGeometry.Cells.RichardsonIrreducible
+module
+
+public import SchubertCounting.GroupActions.Actions.DenseRestriction
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonIntersectionOpen
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonIrreducible
 
 /-! # Density of open Richardson strata
 
@@ -8,6 +10,8 @@ The two top-cell loci pull back to dense opens in the reduced Richardson interse
 Their intersection is the open Richardson stratum. Its preirreducibility therefore passes
 to the closed intersection.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace ReductiveGroups GroupActions
 open CartesianMonoidalCategory MonoidalCategory
@@ -156,10 +160,10 @@ private theorem oppositeLocus_stable (w : G.weylGroup)
 instance richardsonCellToVariety_dominant (u v : G.weylGroup) :
     IsDominant (richardsonCellToVariety G u v).left := by
   have : Smooth (borelVariety G).toSpec :=
-    TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced
+    AlgebraicGeometry.smooth_of_grpObj
       (borelVariety G).toSpec
   have : Smooth (oppositeBorelVariety G).toSpec :=
-    TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced
+    AlgebraicGeometry.smooth_of_grpObj
       (oppositeBorelVariety G).toSpec
   let R := richardsonVariety G u v
   let S : Set R.scheme := (richardsonToSchubert G u v).left ⁻¹'

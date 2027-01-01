@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbMatchingInv
+module
+
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
 
 /-!
 # Forests of constant positions and unique least matchings
@@ -23,6 +25,8 @@ largest key is then a leaf.
   with columns fixed off a set `S`, with a matching has a unique least cost matching; hence
   `isUniqueLeast_par` and `cofUnique_par`, the hypotheses of the block matching rule.
 -/
+
+@[expose] public section
 
 namespace Counting
 

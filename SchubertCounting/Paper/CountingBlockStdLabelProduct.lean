@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingBlockCoefficient
-import SchubertCounting.Paper.CountingBlockLabelPair
-import SchubertCounting.Paper.CountingBlockPuiseuxLabels
-import SchubertCounting.Paper.CountingBlockStdTargets
-import SchubertCounting.Paper.CountingBlockWeightTransport
-import SchubertCounting.Paper.CountingMembershipVanish
+module
+
+public import SchubertCounting.Paper.CountingBlockCoefficient
+public import SchubertCounting.Paper.CountingBlockLabelPair
+public import SchubertCounting.Paper.CountingBlockPuiseuxLabels
+public import SchubertCounting.Paper.CountingBlockStdTargets
+public import SchubertCounting.Paper.CountingBlockWeightTransport
+public import SchubertCounting.Paper.CountingMembershipVanish
 
 /-! # Consistent labels of a direct sum of two Schubert triples -/
+
+@[expose] public section
 
 namespace Counting
 

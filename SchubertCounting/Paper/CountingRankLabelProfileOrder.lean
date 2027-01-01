@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankLabels
-import SchubertCounting.Paper.CountingRankLabelRootData
-import SchubertCounting.Paper.CountingRankOutputProfiles
-import Mathlib.Data.List.FinRange
+module
+
+public import SchubertCounting.Paper.CountingRankLabels
+public import SchubertCounting.Paper.CountingRankLabelRootData
+public import SchubertCounting.Paper.CountingRankOutputProfiles
+public import Mathlib.Data.List.FinRange
 
 /-! # The traversal profiles in the order of the nonanchor positions -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

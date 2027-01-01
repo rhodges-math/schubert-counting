@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingSquareTestGeneric
-import SchubertCounting.Paper.CountingFixedJoinTuple
-import SchubertCounting.Paper.CountingFixedJoinReadback
-import SchubertCounting.Paper.CountingCoeffPathTensor
-import SchubertCounting.Paper.CountingCoeffCompressLaurent
-import SchubertCounting.Paper.CountingDetOrderBlocks
+module
+
+public import SchubertCounting.Paper.CountingSquareTestGeneric
+public import SchubertCounting.Paper.CountingFixedJoinTuple
+public import SchubertCounting.Paper.CountingFixedJoinReadback
+public import SchubertCounting.Paper.CountingCoeffPathTensor
+public import SchubertCounting.Paper.CountingCoeffCompressLaurent
+public import SchubertCounting.Paper.CountingDetOrderBlocks
 
 /-! # Evaluations, outputs and constant joins (§7.3)
 
@@ -24,6 +26,8 @@ the Laurent series `Laur R = R((π))`, and a pencil is a family
   `FixedDescends e₀` says that the elements of `𝔅_F` fixed by every ring endomorphism fixing `𝔅`
   lie in `𝔅` (the fixed ring of the Galois action, used in Lemma 7.43).
 -/
+
+@[expose] public section
 
 namespace Counting.Preserve
 

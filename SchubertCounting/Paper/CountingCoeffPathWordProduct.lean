@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathProductSpec
-import SchubertCounting.Paper.CountingFPCanonWord
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathProductSpec
+public import SchubertCounting.Paper.CountingFPCanonWord
 
 /-!
 # Building a path product from its packed factors
@@ -8,6 +10,8 @@ A path stores the indices of its original factors. Empty slots choose an identit
 system, so all paths in a rank request have the same padded state size. Reversing
 the scan order supports the two orientations of path basis search.
 -/
+
+@[expose] public section
 
 namespace Counting
 

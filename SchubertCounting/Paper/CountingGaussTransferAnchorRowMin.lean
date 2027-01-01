@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferIdentityTensor
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferIdentityTensor
 
 /-!
 # Exact Gauss minimum after a constant anchor basis change
@@ -7,6 +9,8 @@ Independent anchor variables record the least coefficient value. An
 invertible basis change with both matrices nonnegative for the valuation
 preserves that least value.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

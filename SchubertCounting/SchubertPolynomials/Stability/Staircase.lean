@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.MonomialStep
-import SchubertCounting.Permutations.Finitary.Finite
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.MonomialStep
+public import SchubertCounting.Permutations.Finitary.Finite
 
 /-! # Staircase monomials on positive variables
 
@@ -19,6 +21,8 @@ Each intermediate adjacent divided difference performs exactly one lowering.
 Variables are positive integers, while ambient sizes and cutoffs are natural numbers.
 The staircase monomial itself is defined over every commutative semiring.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -42,13 +46,13 @@ noncomputable def staircaseMonomial (R : Type*) [CommSemiring R] (n : ℕ) :
 @[simp]
 theorem staircaseExponent_zero : staircaseExponent 0 = 0 := by
   ext i
-  simp only [staircaseExponent_apply, Finsupp.zero_apply, Nat.zero_sub]
+  simp only [staircaseExponent_apply, zero_apply, Nat.zero_sub]
 
 /-- The size-one staircase has zero exponent at every positive variable. -/
 @[simp]
 theorem staircaseExponent_one : staircaseExponent 1 = 0 := by
   ext i
-  simp only [staircaseExponent_apply, Finsupp.zero_apply]
+  simp only [staircaseExponent_apply, zero_apply]
   have := i.pos
   omega
 

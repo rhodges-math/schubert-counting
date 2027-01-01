@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.Transitions
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.Transitions
 
 /-!
 # Triple intersections of flag charts
@@ -17,6 +19,8 @@ coordinate morphism used to cyclically permute the three charts.
 * `SchubertGeometry.flagTripleCoordinate_comp`: its factorization through the next chart.
 -/
 
+@[expose] public section
+
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace SchubertGeometry
@@ -25,11 +29,13 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem overlapReduced (g h : G.points) :
+/-- The scheme of a flag chart overlap is reduced. -/
+theorem overlapReduced (g h : G.points) :
     IsReduced (flagOverlapVariety G g h).toOver.left :=
   inferInstanceAs (IsReduced (flagOverlapVariety G g h).scheme)
 
-private theorem overlapNoetherian (g h : G.points) :
+/-- The scheme of a flag chart overlap is Noetherian. -/
+theorem overlapNoetherian (g h : G.points) :
     IsNoetherian (flagOverlapVariety G g h).toOver.left :=
   inferInstanceAs (IsNoetherian (flagOverlapVariety G g h).scheme)
 
@@ -74,7 +80,9 @@ theorem flagTriple_condition (g h k : G.points) :
   exact pullback.condition (f := (flagOverlapInclusion G g h).left)
     (g := (flagOverlapInclusion G g k).left)
 
-private theorem tripleCoordinate_image (g h k : G.points)
+/-- On a triple overlap, the transition from the `g`-chart to the `h`-chart lands in the overlap
+of the `h`- and `k`-charts. -/
+theorem tripleCoordinate_image (g h k : G.points)
     (x : (flagTripleVariety G g h k).points) :
     GroupActions.Variety.mapPoints
         (flagTripleFst G g h k ≫ flagTransition G g h ≫ flagOverlapInclusion G h g) x ∈

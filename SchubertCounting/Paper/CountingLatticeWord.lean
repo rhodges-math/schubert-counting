@@ -1,7 +1,96 @@
-import Mathlib.Algebra.MvPolynomial.Basic
-import Mathlib.Algebra.Ring.GeomSum
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Notation
+module
+
+public import Mathlib.Algebra.MvPolynomial.Basic
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Aesop.Constants
+public import Aesop.Exception
+public import Aesop.Forward.State.ApplyGoalDiff
+public import Aesop.Forward.State.Initial
+public import Aesop.Script.OptimizeSyntax
+public import Aesop.Script.StructureDynamic
+public import Aesop.Script.StructureStatic
+public import Aesop.Script.UScriptToSScript
+public import Aesop.Script.Util
+public import Aesop.Search.Expansion.Basic
+public import Aesop.Search.Expansion.Simp
+public import Aesop.Search.Queue
+public import Aesop.Tree.Free
+public import Aesop.Tree.Stats
+public import Aesop.Util.EqualUpToIds
+public import Aesop.Util.Tactic
+public import Aesop.Util.Tactic.Unfold
+public import Aesop.Util.UnionFind
+public import Batteries.Control.ForInStep.Lemmas
+public import Batteries.Control.Lemmas
+public import Batteries.Data.List.Pairwise
+public import Batteries.Data.UInt
+public import Batteries.Lean.HashSet
+public import Batteries.Lean.Meta.DiscrTree
+public import Batteries.Lean.Meta.Inaccessible
+public import Batteries.Lean.PersistentHashSet
+public import Batteries.Linter.Misc
+public import Batteries.Linter.Simp
+public import Batteries.Tactic.Alias
+public import ImportGraph.Lean.Syntax
+public import Init.Control.Option
+public import Init.Control.Reader
+public import Init.Control.State
+public import Init.Control.StateRef
+public import Init.Core
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Data.Json.FromToJson.Extra
+public import Lean.Elab.Attributes
+public import Lean.Elab.ConfigEval.Commands
+public import Lean.Elab.ConfigEval.DeriveEvalExpr
+public import Lean.Elab.ConfigEval.DeriveEvalTerm
+public import Lean.Elab.ConfigEval.MetaInstances
+public import Lean.Elab.InfoTree.Types
+public import Lean.Elab.Term
+public import Lean.ExtraModUses
+public import Lean.Meta.CollectMVars
+public import Lean.Meta.CompletionName
+public import Lean.Meta.DiscrTree.Main
+public import Lean.Meta.Hint
+public import Lean.Meta.SynthInstance
+public import Lean.Meta.Tactic.Assert
+public import Lean.Meta.Tactic.Clear
+public import Lean.Meta.Tactic.Split
+public import Lean.Meta.Transform
+public import Lean.Meta.WHNF
+public import Lean.Parser.Module.Syntax
+public import Lean.Parser.Syntax
+public import Lean.Parser.Term.Basic
+public import Lean.PrettyPrinter.Delaborator.Basic
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.GroupWithZero.Action.Regular
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.GroupWithZero.Pointwise.Set.Basic
+public import Mathlib.Algebra.Module.Torsion.Field
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Support
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Control.Applicative
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Data.Int.CharZero
+public import Mathlib.Data.Int.DivMod
+public import Mathlib.Data.List.Enum
+public import Mathlib.Data.List.Flatten
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.Order.Interval.Set.OrderIso
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.Tactic.AdaptationNote
+public import Mathlib.Tactic.Basify.Attr
+public import Mathlib.Tactic.DSimpPercent
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.ToFun
+public import Mathlib.Tactic.TypeStar
 
 /-!
 # Reading a word on a path (the last step of the product bounds)
@@ -16,6 +105,8 @@ repeated letters, with independent scalar markers `z_i` (`MvPolynomial (Fin k) K
 
 Indices are zero-based: vertex `i + 1` of the path is `i : Fin (k + 1)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -58,9 +149,9 @@ theorem pow_pathPert (m : ℕ) (p p' : ι × Fin (w.length + 1)) :
     rcases p with ⟨r, α⟩
     rcases p' with ⟨c, β⟩
     by_cases h : α = β
-    · subst h; simp [one_apply, segProd, segMon]
+    · subst h; simp [Matrix.one_apply, segProd, segMon]
     · have h' : α.val ≠ β.val + 0 := fun e => h (Fin.ext (by simpa using e))
-      rw [ite_eq_right h', one_apply, ite_eq_right]
+      rw [ite_eq_right h', Matrix.one_apply, ite_eq_right]
       intro e; exact h (congrArg Prod.snd e)
   | succ m ih =>
     rw [pow_succ', Matrix.mul_apply, Fintype.sum_prod_type]
@@ -87,7 +178,7 @@ theorem pow_pathPert (m : ℕ) (p p' : ι × Fin (w.length + 1)) :
     · rw [ite_eq_right hα]
       refine Finset.sum_eq_zero fun r' _ => Finset.sum_eq_zero fun γ _ => ?_
       rw [ih (r', γ)]
-      try simp only [pathPert]
+      simp only [pathPert]
       split_ifs with h1 h2
       · exact absurd (by omega) hα
       · rw [mul_zero]
@@ -97,7 +188,7 @@ theorem pow_pathPert (m : ℕ) (p p' : ι × Fin (w.length + 1)) :
 /-- `N^{k+1} = 0`. -/
 theorem pathPert_pow_length : pathPert U w ^ (w.length + 1) = 0 := by
   ext p p'
-  rw [pow_pathPert, ite_eq_right, zero_apply]
+  rw [pow_pathPert, ite_eq_right, Matrix.zero_apply]
   intro h; have := p.2.isLt; omega
 
 /-- `(-A)^m = (-1)^m • A^m`. -/

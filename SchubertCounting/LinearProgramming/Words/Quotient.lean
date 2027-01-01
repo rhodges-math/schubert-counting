@@ -1,4 +1,6 @@
-import SchubertCounting.LinearProgramming.Words.Mul
+module
+
+public import SchubertCounting.LinearProgramming.Words.Mul
 
 /-!
 # Division and quotients of fixed-width words
@@ -6,6 +8,8 @@ import SchubertCounting.LinearProgramming.Words.Mul
 Unsigned long division computes quotient and remainder with fixed-width words. Signed division
 of absolute values yields truncated and exact integer quotients in polynomial time.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 

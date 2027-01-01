@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalUniqueness
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagRecovery
-import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalUniqueness
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineQuotientComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientFlagRecovery
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
 
 /-!
 # Recovering original affine flag quotients from their classifying projections
@@ -10,6 +12,8 @@ These comparison lemmas retain the coordinate quotient kernels and
 the original labelled free-source morphisms. The flag morphism itself is
 constructed in `Schemes/FlagCoordinateRelativeMorphism.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

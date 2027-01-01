@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixLogarithm
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExpBijection
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixLogarithm
 
 /-!
 # Borel Root Exponential Inverse
 
 The inverse of the Borel unipotent exponential has an explicit
 finite polynomial matrix formula, uniformly with cutoff the matrix size. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -30,7 +34,7 @@ theorem BorelRootUnipotentExponential.inverse_matrix
     affineGroupMatrixDifferential n ρ
       ((borelRootUnipotentExponentialEquiv J hJ π hπ).symm g).val =
       ∑ k ∈ Finset.range n, ((-1 : K) ^ k / (k + 1 : K)) •
-        ((GeneralLinear.pointsMulEquiv n (AlgHom.mapDomain ρ g.val) :
+        ((GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ g.val) :
           Matrix (Fin n) (Fin n) K) - 1) ^ (k + 1) := by
   let d := (borelRootUnipotentExponentialEquiv J hJ π hπ).symm g
   have hp : gaAffineGroupPoints
@@ -39,7 +43,7 @@ theorem BorelRootUnipotentExponential.inverse_matrix
     exact congrArg Subtype.val
       ((borelRootUnipotentExponentialEquiv J hJ π hπ).apply_symm_apply g)
   have hpow : ((GeneralLinear.pointsMulEquiv n
-      (AlgHom.mapDomain ρ (gaAffineGroupPoints
+      (BialgHom.mapDomain ρ (gaAffineGroupPoints
         (borelRootUnipotentGa J hJ π hπ d.val d.property)
           (Multiplicative.ofAdd 1))) : Matrix (Fin n) (Fin n) K) - 1) ^ (n + 1) = 0 := by
     rw [hp, pow_succ,

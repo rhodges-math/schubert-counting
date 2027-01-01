@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordLength
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordLength
 
 /-!
 # Generation of the Weyl group by base-simple reflections
@@ -9,6 +11,8 @@ in the base-simple reflections. Consequently `simpleWeylWord` is
 surjective. This discharges generation in the Coxeter-presentation bridge;
 it does not assert that the Coxeter relations give a complete presentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

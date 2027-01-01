@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathColumnWriter
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathColumnWriter
 
 /-!
 # Coded path rows
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingCoeffPathColumnWriter
 Read the reversed factor indices right to left. Each nonterminal factor has
 its coefficient on the left. The product starts with the given output row.
 -/
+
+@[expose] public section
 
 namespace Counting
 

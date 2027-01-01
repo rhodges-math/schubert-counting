@@ -1,5 +1,7 @@
-import SchubertCounting.Ellipsoid.WordEuclid
-import SchubertCounting.Ellipsoid.VecLoop
+module
+
+public import SchubertCounting.Ellipsoid.WordEuclid
+public import SchubertCounting.Ellipsoid.VecLoop
 
 /-!
 # The selection of convergents on strings
@@ -19,6 +21,8 @@ One string round rebuilds the `8` entries of `Ellipsoid.selNextW` from the store
 
 * `Ellipsoid.WordFn.selEntry`, `Ellipsoid.selStr_mem_FP`, `Ellipsoid.selStr_eq`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

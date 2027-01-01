@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.KummerRootStr
-import SchubertCounting.FPFields.AdjoinStr
+module
+
+public import SchubertCounting.FPFields.KummerRootStr
+public import SchubertCounting.FPFields.AdjoinStr
 
 /-!
 # Adjoining a primitive root of unity on codes
@@ -7,6 +9,8 @@ import SchubertCounting.FPFields.AdjoinStr
 Factor the sum of powers `1 + X + … + X^(l-1)`. The quotient table for the monic factor
 describes a field containing a primitive `l`-th root of unity.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialUpperDirs
-import SchubertCounting.Paper.CountingChartsRecoverMain
+module
+
+public import SchubertCounting.Paper.CountingDifferentialUpperDirs
+public import SchubertCounting.Paper.CountingChartsRecoverMain
 
 /-!
 # The chart differential is injective modulo `𝔟⁺`
@@ -10,6 +12,8 @@ dual numbers the moved chart `X((1 + ε ξ) q) P_z` is then `X(q) P_z (1 + ε β
 `1 + ε β ∈ B⁺`, and the recovery of the parameters from the flag (`chartMatrix_recover`) gives
 `(1 + ε ξ_j) q_j = q_j`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

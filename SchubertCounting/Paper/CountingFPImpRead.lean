@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpProg
+module
+
+public import SchubertCounting.Paper.CountingFPImpProg
 
 /-!
 # Reading the endpoints of the chains
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpProg
 The image of the kernel of the chain equations under the reading row is the sum of the
 images of the endpoint spaces. Its dimension is the increase in rank from adding that row.
 -/
+
+@[expose] public section
 
 namespace Counting
 

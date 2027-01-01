@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationTransition
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelectedPointNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationTransition
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelectedPointNaturality
 
 /-!
 # Arbitrary scalar changes of the quotient maps
@@ -8,6 +10,8 @@ The maps and their target transitions retain the original ambient and
 selected coordinates under every algebra homomorphism. No injectivity,
 flatness or reducedness assumption is imposed on the scalar change.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -24,7 +28,7 @@ theorem selectedPresentationMap_apply (v : Fin n → A) (i : Fin d) :
     selectedPresentationMap R a f v i = v (a i) +
       ∑ j : Fin (n - d), f (MvPolynomial.X (i, j)) *
         v (coordinateCompletion a (Sum.inr j)) := by
-  simp [selectedPresentationMap, normalizedMap_apply, Matrix.toLin'_apply,
+  simp [selectedPresentationMap, normalizedMap_apply,
     Matrix.mulVec, dotProduct]
 
 /-- Entrywise scalar change commutes with the entire quotient map. -/

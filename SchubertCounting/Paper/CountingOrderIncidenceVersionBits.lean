@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOrderIncidenceNumbers
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceNumbers
 
 /-!
 # Reading coefficients from typed update variables
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingOrderIncidenceNumbers
 An update reads the old target as a constant and the source with a letter.
 An observation reads the final holder of its position.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

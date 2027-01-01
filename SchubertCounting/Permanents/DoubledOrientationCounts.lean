@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationHeads
+module
+
+public import SchubertCounting.Permanents.OrientationHeads
 
 /-! # Invariance under choices within labelled parallel pairs
 
 For each parallel pair the two forward bits affect indegrees only through their sum.
 Keeping those sums and the remaining edge directions fixed preserves all target equations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

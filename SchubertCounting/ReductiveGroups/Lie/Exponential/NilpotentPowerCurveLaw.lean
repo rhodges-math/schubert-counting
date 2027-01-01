@@ -1,12 +1,36 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerInterpolation
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentPowerInterpolation
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Lean.Compiler.IR.CompilerM
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.ComputeDegree
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Nilpotent Power Curve Law
 
 Polynomial identity over central scalar parameters with coefficients in
 a possibly noncommutative algebra, then the nilpotent power curve law. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -22,8 +46,8 @@ private theorem polynomialLinearImage_coeff (f : A →ₗ[K] K)
     (p : Polynomial A) (n : ℕ) :
     (polynomialLinearImage f p).coeff n = f (p.coeff n) := by
   rw [polynomialLinearImage, Polynomial.finsetSum_coeff]
-  simp_rw [Polynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  simp_rw [Polynomial.coeff_monomial_apply]
+  rw [Finset.sum_ite_eq]
   by_cases hn : n ∈ Finset.range (p.natDegree + 1)
   · simp [hn]
   · have hp : p.coeff n = 0 := Polynomial.coeff_eq_zero_of_natDegree_lt
@@ -49,8 +73,7 @@ private theorem polynomial_eq_of_eval_nat_scalar
     (p q : Polynomial A)
     (h : ∀ n : ℕ, p.eval (algebraMap K A (n : K)) =
       q.eval (algebraMap K A (n : K))) : p = q := by
-  apply Polynomial.ext
-  intro i
+  ext i : 2
   apply Module.eval_apply_injective K
   ext f
   have heq : polynomialLinearImage f p = polynomialLinearImage f q := by

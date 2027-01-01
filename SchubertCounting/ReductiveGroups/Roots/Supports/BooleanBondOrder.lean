@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanRootGrowth
-import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctWordSupport
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanRootGrowth
+public import SchubertCounting.ReductiveGroups.Roots.Supports.DistinctWordSupport
 
 /-!
 # Coefficient growth across a multiple bond
@@ -10,6 +12,8 @@ simple vertex acquires at least the contribution from any one already
 occupied neighboring vertex; other nonnegative coefficients cannot
 cancel it.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

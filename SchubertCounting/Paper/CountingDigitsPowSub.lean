@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOptBound
-import SchubertCounting.Paper.CountingCompletionStrictImage
+module
+
+public import SchubertCounting.Paper.CountingRankOptBound
+public import SchubertCounting.Paper.CountingCompletionStrictImage
 
 /-!
 # The substitution `π ↦ π^m` (the range in trial coordinates, intermediate costs)
@@ -15,6 +17,8 @@ intermediate costs `mc`: the substitution `π ↦ π^m` multiplies every finite 
 * `OptData.mulCost m`: the optimization data at the costs `mc`; its incidences are the images
   under `π ↦ π^m` of those at `c` (`rawMat_mulCost`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -43,7 +47,7 @@ theorem expPow_injective : Function.Injective (expPow m) := fun x y hxy => by
 /-- `t ↦ mt` is monotone. -/
 theorem expPow_monotone : Monotone (expPow m) := fun x y hxy => by
   simp only [expPow, powMonoidHom_apply]
-  exact pow_le_pow_left' hxy m
+  exact pow_le_pow_left hxy m
 
 /-- **The substitution `π ↦ π^m`** on `D((π))`. -/
 noncomputable def piSub : Laur D →+* Laur D :=

@@ -1,8 +1,10 @@
-import SchubertCounting.GroupActions.Actions.OrbitSmooth
-import SchubertCounting.GroupActions.Actions.RightTranslations
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitSmooth
+public import SchubertCounting.GroupActions.Actions.RightTranslations
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
 /-! # Open action families on homogeneous varieties
 
@@ -15,6 +17,8 @@ containment in the interior of the full scheme image.
 
 * `GroupActions.actionFamily_isOpen`: action families with a transitive target are open.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open CartesianMonoidalCategory MonoidalCategory
@@ -140,7 +144,7 @@ theorem actionFamily_isOpen (x : X.points)
     (j : Y.toOver ⟶ X.toOver) :
     IsOpenMap ((H.toOver ◁ j) ≫ γ[H.toOver, X.toOver]).left := by
   have : Smooth H.toSpec :=
-    TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed_of_isReduced H.toSpec
+    AlgebraicGeometry.smooth_of_grpObj H.toSpec
   apply isOpenMap_of_slices H Y X ((H.toOver ◁ j) ≫ γ[H.toOver, X.toOver])
   intro y
   have : Smooth (Variety.orbitMorphism H X (Variety.mapPoints j y)).left :=

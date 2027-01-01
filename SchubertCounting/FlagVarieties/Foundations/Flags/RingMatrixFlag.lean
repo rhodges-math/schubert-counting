@@ -1,7 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisBaseChange
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingBasisBaseChange
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Algebra.Star.Pi
 
 /-! # The column flag of an invertible matrix over a ring -/
+
+@[expose] public section
 
 noncomputable section
 

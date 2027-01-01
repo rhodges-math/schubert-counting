@@ -1,8 +1,34 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupUnipotent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
-import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupUnipotent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
+public import TauCeti.Algebra.AlgebraicGroup.Borel.Conjugation
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Separation
+public import Mathlib.Algebra.GroupWithZero.Torsion
+public import Mathlib.RingTheory.Ideal.NatInt
+public import TauCeti.Algebra.AlgebraicGroup.Borel.Existence
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Smooth.Dimension
+public import TauCeti.Algebra.AlgebraicGroup.Trivial
+public import TauCeti.Algebra.Category.FGModuleCat.Basic
+public import TauCeti.Algebra.Category.ModuleCat.Projective.Basic
+public import TauCeti.Algebra.Exact.Ladder
+public import TauCeti.Algebra.Group.Primary.Basic
+public import TauCeti.Algebra.Module.Torsion.Int
+public import TauCeti.Algebra.Module.Torsion.PrimaryComponent
+public import TauCeti.Algebra.Module.Torsion.Snake
+public import TauCeti.Data.Nat.GCD
+public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
+public import TauCeti.LinearAlgebra.ExtensionBasis
+public import TauCeti.LinearAlgebra.FiniteDimensional.LinearMap
+public import TauCeti.LinearAlgebra.LinearMap.Comp
+public import TauCeti.LinearAlgebra.Quotient.Nilpotent
+public import TauCeti.LinearAlgebra.TensorProduct.Torsion
+public import TauCeti.LinearAlgebra.Trace.Nondegenerate
+public import TauCeti.Logic.Function.Basic
+public import TauCeti.RepresentationTheory.BaseChange
+public import TauCeti.RepresentationTheory.Unipotent.Quotient
+public import TauCeti.RingTheory.Finiteness.Nakayama.Basic
 
 /-!
 # The opposite Borel and its unipotent subgroup
@@ -16,6 +42,8 @@ are quotients by the conjugated Hopf ideals.
 * `ReductiveGroups.ReductiveGroupData.oppositeBorelIdeal`: the opposite Borel ideal.
 * `ReductiveGroups.ReductiveGroupData.oppositeUnipotentIdeal`: its unipotent subgroup ideal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.LetterRankSeries
+module
+
+public import SchubertCounting.SkewFields.LetterRankSeries
 
 /-! # Last-letter rank with an outer Laurent variable
 
@@ -6,6 +8,8 @@ Word coefficients and deletion are taken separately in each outer coefficient.
 Their outer supports lie inside the support of the given outer series, so no
 well-ordering assumption on the union of the inner word supports is needed.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

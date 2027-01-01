@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSevenLabels
+module
+
+public import SchubertCounting.Paper.CountingRankSevenLabels
 
 /-!
 # Integral inverses of the anchor rows for the four rank-seven labels
@@ -9,9 +11,13 @@ anchor `x` and an allowed position `f`. Thus `C = M N` is the matrix `Inc(1) Inc
 support governs the test of Lemma 2.42.
 -/
 
+@[expose] public section
+
 namespace Counting.RankSeven
 
-private def invTab0 : List (List ℤ) :=
+/-- The inverse table for the label `sevenLabel 0`: the entry at the row-order indices of an
+anchor and of an allowed position; the rows of nonanchors are empty. -/
+def invTab0 : List (List ℤ) :=
   [
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -59,7 +65,9 @@ private def invTab0 : List (List ℤ) :=
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1],
     []]
 
-private def invTab1 : List (List ℤ) :=
+/-- The inverse table for the label `sevenLabel 1`: the entry at the row-order indices of an
+anchor and of an allowed position; the rows of nonanchors are empty. -/
+def invTab1 : List (List ℤ) :=
   [
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -107,7 +115,9 @@ private def invTab1 : List (List ℤ) :=
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1],
     []]
 
-private def invTab2 : List (List ℤ) :=
+/-- The inverse table for the label `sevenLabel 2`: the entry at the row-order indices of an
+anchor and of an allowed position; the rows of nonanchors are empty. -/
+def invTab2 : List (List ℤ) :=
   [
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -155,7 +165,9 @@ private def invTab2 : List (List ℤ) :=
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1],
     []]
 
-private def invTab3 : List (List ℤ) :=
+/-- The inverse table for the label `sevenLabel 3`: the entry at the row-order indices of an
+anchor and of an allowed position; the rows of nonanchors are empty. -/
+def invTab3 : List (List ℤ) :=
   [
     [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
@@ -203,7 +215,8 @@ private def invTab3 : List (List ℤ) :=
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1],
     []]
 
-private def invTab : Fin 4 → List (List ℤ) := ![invTab0, invTab1, invTab2, invTab3]
+/-- The four inverse tables, indexed by the label. -/
+def invTab : Fin 4 → List (List ℤ) := ![invTab0, invTab1, invTab2, invTab3]
 
 /-- The inverse of the anchor rows of `Inc(1)` for the label `sevenLabel k`. -/
 def sevenN (k : Fin 4) (x : LowerPos 7) (f : AllowedPos sevenZ) : ℤ :=

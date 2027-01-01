@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.Subvarieties
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+module
+
+public import SchubertCounting.GroupActions.Varieties.Subvarieties
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
 
 /-! # Locally closed subvarieties
 
@@ -18,6 +20,8 @@ scheme structure and restricting to this open subset constructs the induced subv
   subvariety has the dimension of its closure.
 -/
 
+@[expose] public section
+
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 
 namespace GroupActions.Variety
@@ -28,17 +32,21 @@ universe u
 
 variable {K : Type u} [Field K] (X : GroupActions.Variety K)
 
-private def closureSubvariety (S : Set X.scheme) : GroupActions.Variety K :=
+/-- The closure of a subset with its reduced induced closed subvariety structure. -/
+def closureSubvariety (S : Set X.scheme) : GroupActions.Variety K :=
   X.closedSubvariety ⟨closure S, isClosed_closure⟩
 
-private def closureInclusion (S : Set X.scheme) : (closureSubvariety X S).toOver ⟶ X.toOver :=
+/-- The inclusion of the closure of a subset as a closed subvariety. -/
+def closureInclusion (S : Set X.scheme) : (closureSubvariety X S).toOver ⟶ X.toOver :=
   X.closedInclusion ⟨closure S, isClosed_closure⟩
 
-private theorem exists_ambientOpen {S : Set X.scheme} (hS : IsLocallyClosed S) :
+/-- A locally closed subset is the intersection of an open set with its closure. -/
+theorem exists_ambientOpen {S : Set X.scheme} (hS : IsLocallyClosed S) :
     ∃ U : Set X.scheme, IsOpen U ∧ S = U ∩ closure S :=
   ((isLocallyClosed_tfae S).out 1 5).mp hS
 
-private def ambientOpen {S : Set X.scheme} (hS : IsLocallyClosed S) : X.scheme.Opens :=
+/-- A chosen open set whose intersection with the closure is the locally closed subset. -/
+def ambientOpen {S : Set X.scheme} (hS : IsLocallyClosed S) : X.scheme.Opens :=
   ⟨Classical.choose (exists_ambientOpen X hS),
     (Classical.choose_spec (exists_ambientOpen X hS)).1⟩
 

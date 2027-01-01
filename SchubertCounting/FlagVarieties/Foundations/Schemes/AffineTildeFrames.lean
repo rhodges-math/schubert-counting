@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
-import Mathlib.RingTheory.Grassmannian
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
+public import Mathlib.RingTheory.Grassmannian
+public import Mathlib.LinearAlgebra.Dimension.Free
 
 /-!
 # Principal local frames for finite projective associated sheaves
@@ -9,6 +11,8 @@ Rank-one frames are derived from finite projectivity and the stalk rank at
 the chosen prime. They are frames of sections of the associated
 sheaf on a principal neighborhood; no global frame is constructed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFoldedRectMath
+module
+
+public import SchubertCounting.Paper.CountingFoldedRectMath
 
 /-! # Shrunk subspaces and the kernel of a rectangular substitution
 
@@ -15,6 +17,8 @@ The proof groups the columns of `A_rect(H)` by the column index of the `Hᵢ`, i
 The central scalars are a field `k` with an algebra map to `E`; the center itself is the case
 `k = Subring.center E`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

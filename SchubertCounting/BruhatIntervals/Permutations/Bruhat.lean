@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Permutations.PositiveRoots
-import SchubertCounting.BruhatIntervals.Graph.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.PositiveRoots
+public import SchubertCounting.BruhatIntervals.Graph.Basic
 
 /-!
 # Permutation roots and Bruhat edges
@@ -17,6 +19,8 @@ therefore identify right ascents with increasing adjacent values in one-line not
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 1.5 and 2.1.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

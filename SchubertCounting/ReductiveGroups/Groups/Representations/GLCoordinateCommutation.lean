@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
-import Mathlib.RingTheory.Derivation.Lie
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
+public import Mathlib.RingTheory.Derivation.Lie
 
 /-!
 # GL Coordinate Commutation
@@ -7,6 +9,8 @@ import Mathlib.RingTheory.Derivation.Lie
 Commuting tangent matrices give commuting coordinate operators. The row
 action reverses multiplication order; this statement does not use a Lie
 algebra homomorphism. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

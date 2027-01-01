@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingTriangleLatticeIdentity
-import SchubertCounting.Paper.CountingTriangleLatticeRepresentatives
-import SchubertCounting.Paper.CountingTriangleLatticeTargetBridge
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeIdentity
+public import SchubertCounting.Paper.CountingTriangleLatticeRepresentatives
+public import SchubertCounting.Paper.CountingTriangleLatticeTargetBridge
 
 /-! # The integral tensor presentation from the three distinguished charts -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankValuationParamCacheFirst
-import SchubertCounting.Paper.CountingRankValuationParamCacheSecond
+module
+
+public import SchubertCounting.Paper.CountingRankValuationParamCacheFirst
+public import SchubertCounting.Paper.CountingRankValuationParamCacheSecond
 
 /-! # Certified parameter reading lookup for either rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ValuationDigits
 

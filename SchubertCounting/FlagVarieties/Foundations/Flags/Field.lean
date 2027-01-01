@@ -1,6 +1,20 @@
-import SchubertCounting.FlagVarieties.Foundations.Geometry.CompleteFlag
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Order.Preorder.Finite
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Geometry.CompleteFlag
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Order.Preorder.Finite
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-!
 # Dimensions and coordinate transport for complete flags over a field
@@ -9,6 +23,8 @@ All flags in this file are `Geometry.CompleteFlag`.
 Transport to an arbitrary linearly equivalent module acts on its
 subspaces; no additional flag type is introduced.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.FieldFlags
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalFrameEquations
-import SchubertCounting.Paper.CountingConormalFrameBound
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
+module
+
+public import SchubertCounting.Paper.CountingConormalFrameEquations
+public import SchubertCounting.Paper.CountingConormalFrameBound
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentLength
 
 /-! # The conormal dimension bound in flag charts -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -39,7 +43,7 @@ private theorem pivot_covector_mem (B : IntermediateField K L) (G ξ : Mat)
     fun j => h _ j rfl
   intro t
   induction t using Nat.strong_induction_on with
-  | h t ih =>
+  | ind t ih =>
     intro j hj
     by_cases hj' : i < j
     · exact hξ j i hj'

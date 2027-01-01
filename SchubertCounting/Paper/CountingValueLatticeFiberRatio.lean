@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLabelFiber
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelFiber
 
 /-! # Multiplicativity of the residue ratios in a label fiber -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -15,14 +19,17 @@ variable (v : Valuation K Γ₀) {T : Matrix (Fin n) (Fin n) K}
 local notation "O" => v.valuationSubring
 local notation "κ" => ResidueField O
 
-private theorem ratio_value_one {x y : K} (hx : x ≠ 0) (h : v y = v x) :
+/-- A quotient of two elements of equal valuation, with nonzero denominator, has valuation one. -/
+theorem ratio_value_one {x y : K} (hx : x ≠ 0) (h : v y = v x) :
     v (y / x) = 1 := by
   rw [v.map_div, h, div_self (v.ne_zero_iff.mpr hx)]
 
-private def ratioElement {x y : K} (hx : x ≠ 0) (h : v y = v x) : O :=
+/-- The quotient `y / x` of two elements of equal valuation, as an element of the valuation ring. -/
+def ratioElement {x y : K} (hx : x ≠ 0) (h : v y = v x) : O :=
   ⟨y / x, (ratio_value_one v hx h).le⟩
 
-private theorem ratio_isUnit {x y : K} (hx : x ≠ 0) (h : v y = v x) :
+/-- The quotient of two elements of equal valuation is a unit of the valuation ring. -/
+theorem ratio_isUnit {x y : K} (hx : x ≠ 0) (h : v y = v x) :
     IsUnit (ratioElement v hx h) := by
   apply IsLocalRing.notMem_maximalIdeal.mp
   rw [v.mem_maximalIdeal_iff]

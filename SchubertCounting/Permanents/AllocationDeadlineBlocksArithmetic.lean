@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.AllocationDeadlineBlocks
-import Mathlib.Data.Nat.ModEq
+module
+
+public import SchubertCounting.Permanents.AllocationDeadlineBlocks
+public import Mathlib.Data.Nat.ModEq
 
 /-! # Powers of two from the last unequal deadline block
 
@@ -7,6 +9,8 @@ Every site in a block sees the same suffix excess. Zero excess has one
 choice at every site. At the last nonzero excess, one half of the block
 contributes an even binomial choice at each of its segment-count sites.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

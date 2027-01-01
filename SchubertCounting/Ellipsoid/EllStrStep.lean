@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.EllStrSem
+module
+
+public import SchubertCounting.Ellipsoid.EllStrSem
 
 /-!
 # The string round on stored states
@@ -15,6 +17,8 @@ state as soon as the entries fit their words (`Ellipsoid.EllData.step_encV`).
 
 * `Ellipsoid.EllData.entry_encV`, `Ellipsoid.EllData.step_encV`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

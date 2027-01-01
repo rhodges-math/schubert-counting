@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneCNFBase
+module
+
+public import SchubertCounting.Permanents.ExactlyOneCNFBase
 
 /-! # Counting assignments with unique fresh suffixes
 
 Each encoding step adds only fresh variables. Restricting to the old width is the inverse
 of adjoining the uniquely forced suffix.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

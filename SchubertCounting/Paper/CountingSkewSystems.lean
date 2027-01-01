@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSkewSystemsBord
-import SchubertCounting.SkewFields.SystemsRank
+module
+
+public import SchubertCounting.Paper.CountingSkewSystemsBord
+public import SchubertCounting.SkewFields.SystemsRank
 
 /-!
 # Linear systems
@@ -22,6 +24,8 @@ The algorithm makes at most `|Q| + min(|C|, |B|)` pivots, each with one inverse,
 two products and one difference per remaining entry, and at
 most `(|Q| + |C|)(|Q| + |B|)` zero tests per search.
 -/
+
+@[expose] public section
 
 namespace Counting
 

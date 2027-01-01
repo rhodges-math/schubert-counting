@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncMapScalar
-import SchubertCounting.Paper.CountingIncidenceFiberOpen
+module
+
+public import SchubertCounting.Paper.CountingIncMapScalar
+public import SchubertCounting.Paper.CountingIncidenceFiberOpen
 
 /-! # The incidence count (Proposition 2.28)
 
@@ -15,6 +17,8 @@ satisfying (2.7).
   defined over `𝕜`, with `Inc(q)` the scalar incidence matrix of Definition 2.15 for
   `L_F = X(x)` and `L_G = Y(y)`.
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 

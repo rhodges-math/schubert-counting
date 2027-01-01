@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankSevenChart
-import SchubertCounting.Paper.CountingWeights
-import Mathlib.Data.List.Sort
+module
+
+public import SchubertCounting.Paper.CountingRankSevenChart
+public import SchubertCounting.Paper.CountingWeights
+public import Mathlib.Data.List.Sort
 
 /-!
 # The two strictly Monge bases of Remark 5.26
@@ -12,6 +14,8 @@ For `n = 7` there are `N = 28` lower positions.
   other than `(3, 1)`, in row order. It is linearly independent and strictly Monge.
 * `lexScan`: a finite test for the lexicographic order on `ℚ^b`.
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 
@@ -74,7 +78,9 @@ def pidx {n : ℕ} (e : LowerPos n) : ℕ := e.row.val * (e.row.val + 1) / 2 + e
 theorem seven_numLower : numLower 7 = 28 := by
   decide +kernel
 
-private def digitList : List (WeightCoord 7) :=
+/-- The weight coordinates of rank seven in increasing order: the strictly lower positions column
+by column with decreasing rows, then the diagonal positions. -/
+def digitList : List (WeightCoord 7) :=
   let L := List.finRange 7
   (L.flatMap fun j => L.reverse.filterMap fun i =>
     if h : j < i then some (LowerPos.mk i j h.le) else none) ++

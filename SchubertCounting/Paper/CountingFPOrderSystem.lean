@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOrderLevels
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPOrderLevels
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-!
 # The code of a leveled linear system
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankSys
 The states are indexed by their canonical state and level in row-major order. The system's
 outputs are the coefficients at consecutive primary values.
 -/
+
+@[expose] public section
 
 namespace Counting
 

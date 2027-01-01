@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStepPivots
-import SchubertCounting.Paper.CountingJoinMinorOpposite
+module
+
+public import SchubertCounting.Paper.CountingBitStepPivots
+public import SchubertCounting.Paper.CountingJoinMinorOpposite
 
 /-! # Integral row solutions (Lemma 8.19, row assertion)
 
@@ -8,6 +10,8 @@ reduction of the opposite transpose `reverseLaur C` over `D((π))ᵒᵖ`, so the
 the column statements of `Counting.BitStep.integral_columns_iff` and
 `Counting.BitStep.integral_columns_pivots` for `reverseLaur C`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

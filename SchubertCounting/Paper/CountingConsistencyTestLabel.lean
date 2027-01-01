@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistencyTestCheck
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestCheck
 
 /-!
 # The label checks decide Definition 2.38
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingConsistencyTestCheck
   when `ofData j 𝓔` is a label** (Definition 2.38);
 * `matOf_check`: under the magnitude bound the matrix read is `𝓔`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

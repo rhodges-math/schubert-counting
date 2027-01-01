@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDifferentialThird
+module
+
+public import SchubertCounting.Paper.CountingDifferentialThird
 
 /-!
 # The mixed blocks against `x, y` (the differential identity)
@@ -10,6 +12,8 @@ is the diagonal action with list `Γ(diag P_L, 0)`; for `δg''` the `ζ`-part va
 variation of `F` (`ChartTangentCover`, the tangent form of the recovery of the chart parameters).
 Hence the blocks of `D R_g D*` in rows `ζ` against `x, y` are those of `𝒦` (`IsDiff.form_mixed`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

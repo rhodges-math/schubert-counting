@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialConjug
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
-import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Exponential.BorelRootExponentialConjug
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentLieDecomp
+public import SchubertCounting.ReductiveGroups.Groups.Characters.AffineGroupCharacterWeights
 
 /-!
 # Borel Root Torus Coordinates
 
 The split torus acts on the Borel Ga-only exponential
 coordinates through the original character-weight decomposition. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -33,7 +37,7 @@ theorem borelRootUnipotentTangent_torus_ad_mem
     (d : (derivationCompLieHom (B := K)
       (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (borelRootUnipotentHopfIdeal J π hπ)).hom).range) :
-    affineGroupAdjointRepresentation (AlgHom.mapDomain π t) d.val ∈
+    affineGroupAdjointRepresentation (BialgHom.mapDomain π t) d.val ∈
       (derivationCompLieHom (B := K)
         (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
           (borelRootUnipotentHopfIdeal J π hπ)).hom).range := by
@@ -47,7 +51,7 @@ theorem borelRootUnipotentTangent_torus_ad_mem
   have hdecomp : U.toSubmodule = N :=
     BorelRootUnipotentTangent.eq_character_sum I J hJI hI hJ π hπ hker hB
   have hpres : N ≤ U.toSubmodule.comap (affineGroupAdjointRepresentation
-      (AlgHom.mapDomain π t)) := by
+      (BialgHom.mapDomain π t)) := by
     refine iSup_le fun α => iSup_le fun hα => ?_
     intro v hv
     have hvU : v ∈ U := by
@@ -56,7 +60,7 @@ theorem borelRootUnipotentTangent_torus_ad_mem
       change v ∈ U.toSubmodule
       rw [hdecomp]
       exact hvN
-    change affineGroupAdjointRepresentation (AlgHom.mapDomain π t) v ∈ U
+    change affineGroupAdjointRepresentation (BialgHom.mapDomain π t) v ∈ U
     rw [AffineGroupAdjoint.eq_character_of_mem_weight π α t v hv.2]
     exact U.smul_mem _ hvU
   exact hpres (hdecomp ▸ d.property)
@@ -73,17 +77,17 @@ theorem BorelRootUnipotentExponentialEquiv.symm_torus_conjugate
     (t : WithConv (MonoidAlgebra K M →ₐ[K] K))
     (u : CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B)
       (borelRootUnipotentHopfIdeal J π hπ) (CommAlgCat.of K K)) :
-    ∃ hu : AlgHom.mapDomain π t * u.val * (AlgHom.mapDomain π t)⁻¹ ∈
+    ∃ hu : BialgHom.mapDomain π t * u.val * (BialgHom.mapDomain π t)⁻¹ ∈
         CommHopfAlgCat.quotientPointsSubgroup (CommHopfAlgCat.of K B)
           (borelRootUnipotentHopfIdeal J π hπ) (CommAlgCat.of K K),
       (borelRootUnipotentExponentialEquiv J hJ π hπ).symm
-        ⟨AlgHom.mapDomain π t * u.val * (AlgHom.mapDomain π t)⁻¹, hu⟩ =
-        ⟨affineGroupAdjointRepresentation (AlgHom.mapDomain π t)
+        ⟨BialgHom.mapDomain π t * u.val * (BialgHom.mapDomain π t)⁻¹, hu⟩ =
+        ⟨affineGroupAdjointRepresentation (BialgHom.mapDomain π t)
           ((borelRootUnipotentExponentialEquiv J hJ π hπ).symm u).val,
           borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t
             ((borelRootUnipotentExponentialEquiv J hJ π hπ).symm u)⟩ :=
   BorelRootUnipotentExponentialEquiv.symm_conjugate J hJ π hπ
-    (AlgHom.mapDomain π t)
+    (BialgHom.mapDomain π t)
     (borelRootUnipotentTangent_torus_ad_mem I J hJI hI hJ π hπ hker hB t) u
 
 end ReductiveGroups

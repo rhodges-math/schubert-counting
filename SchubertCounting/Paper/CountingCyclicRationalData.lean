@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingPerturbCompareField
-import SchubertCounting.Paper.CountingFormulaEquations
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareField
+public import SchubertCounting.Paper.CountingFormulaEquations
 
 /-! # Rational coordinates and their values in a label fiber -/
+
+@[expose] public section
 
 namespace Counting
 

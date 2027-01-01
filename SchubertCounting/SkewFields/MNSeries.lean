@@ -1,8 +1,17 @@
-import SchubertCounting.SkewFields.BiOrder
-import Mathlib.Algebra.BigOperators.Finprod
-import Mathlib.Algebra.Group.Pi.Basic
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Basic.Finite.Prod
+module
+
+public import SchubertCounting.SkewFields.BiOrder
+public import Mathlib.Algebra.BigOperators.Finprod
+public import Mathlib.Algebra.Group.Pi.Basic
+public import Mathlib.Algebra.Module.Pi
+public import Mathlib.Basic.Finite.Prod
+public import Mathlib.Algebra.FiniteSupport.Basic
+public import Mathlib.Algebra.GroupWithZero.Indicator
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Algebra.Module.End
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Ring.Semiconj
+public import Mathlib.Tactic.DSimpPercent
 
 /-! # Malcev–Neumann series: the additive structure
 
@@ -13,6 +22,8 @@ invariant order, these are the Malcev–Neumann series `R((G))`; the product is 
 This file gives the additive group, the scalar actions, and the monomials `single g r`. It also
 proves an interchange rule for finite double sums used for the product.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

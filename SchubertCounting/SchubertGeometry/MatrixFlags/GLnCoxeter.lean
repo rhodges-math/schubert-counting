@@ -1,10 +1,12 @@
-import SchubertCounting.BruhatIntervals.Permutations.Size
-import SchubertCounting.BruhatIntervals.ForMathlib.CoxeterEquivalence
-import SchubertCounting.BruhatIntervals.Demazure.Product
-import SchubertCounting.BruhatIntervals.Demazure.Parabolic
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnSimpleRoots
-import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeyl
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.Size
+public import SchubertCounting.BruhatIntervals.ForMathlib.CoxeterEquivalence
+public import SchubertCounting.BruhatIntervals.Demazure.Product
+public import SchubertCounting.BruhatIntervals.Demazure.Parabolic
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnSimpleRoots
+public import SchubertCounting.ReductiveGroups.Roots.TypeA.GLnWeyl
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationWordPropertyCoxeter
 
 /-!
 # The permutation and general-linear Coxeter systems
@@ -13,6 +15,8 @@ The proved Weyl equivalence carries the adjacent coordinate transpositions to th
 already constructed simple reflections. Both existing Coxeter systems therefore have
 the same word evaluations, lengths, reduced expressions and Bruhat comparisons.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

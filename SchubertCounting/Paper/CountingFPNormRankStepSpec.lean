@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPNormRankStepCode
-import SchubertCounting.Paper.CountingFPNormRankImprove
-import SchubertCounting.Paper.CountingRankNormAlgoRun
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankStepCode
+public import SchubertCounting.Paper.CountingFPNormRankImprove
+public import SchubertCounting.Paper.CountingRankNormAlgoRun
 
 /-!
 # Correctness of the coded rank step
@@ -9,6 +11,8 @@ An admissible state has positive tensor size at most the attained whole-block ra
 plus one. The cycle and the chain rank queries fit within the explicit polynomial
 size bounds. Every increase uses the same trial and rounding as the mathematical step.
 -/
+
+@[expose] public section
 
 namespace Counting
 

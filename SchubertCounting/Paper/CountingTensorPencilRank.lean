@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTensorPencilGeneric
-import SchubertCounting.Paper.CountingLetterRankRect
+module
+
+public import SchubertCounting.Paper.CountingTensorPencilGeneric
+public import SchubertCounting.Paper.CountingLetterRankRect
 
 /-! # Rank under two-group tensor substitutions
 
@@ -7,6 +9,8 @@ Apply the coefficient-space bound to the last group, then to the first group.
 The bound also applies at a transcendental ground-field extension, yielding
 the upper bound on the rank at generic matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Lie.Basis.Equivalence
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Basis.Equivalence
 
 /-! # Cartan-inverting automorphisms of based Killing algebras -/
+
+@[expose] public section
 
 noncomputable section
 

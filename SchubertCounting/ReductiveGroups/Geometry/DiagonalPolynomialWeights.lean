@@ -1,11 +1,19 @@
-import SchubertCounting.ReductiveGroups.Geometry.PositiveWeightTriangularity
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.ReductiveGroups.Geometry.PositiveWeightTriangularity
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Algebra.MvPolynomial.Polynomial
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Fintype.Order
+public import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Diagonal Polynomial Weights
 
 A diagonal-equivariant polynomial has only monomials carrying its
 specified diagonal character. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

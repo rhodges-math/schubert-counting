@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionRetain
-import SchubertCounting.SkewFields.CanonicalGreedy
+module
+
+public import SchubertCounting.Paper.CountingCompletionRetain
+public import SchubertCounting.SkewFields.CanonicalGreedy
 
 /-!
 # The completion rule
@@ -21,6 +23,8 @@ restriction to `D_q` (`SkewFields.firstIndep`), assigning zero coefficients to a
   agrees with its prescribed row throughout its domain, and the start agrees with `f` on all words
   of primary value below `δ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

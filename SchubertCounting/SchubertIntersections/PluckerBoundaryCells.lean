@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertIntersections.PluckerRootFactor
-import SchubertCounting.SchubertIntersections.CellNormalForm
-import SchubertCounting.SchubertIntersections.SchubertRankContainment
-import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerRootFactor
+public import SchubertCounting.SchubertIntersections.CellNormalForm
+public import SchubertCounting.SchubertIntersections.SchubertRankContainment
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryFlags
 
 /-! # Bruhat positions in the transverse affine family
 
@@ -9,6 +11,8 @@ The zero parameter gives the boundary cell. A unit parameter gives the exchanged
 Bruhat cell, since the cell's upper factor multiplies the elementary root factorization.
 Over the complex numbers the entire family therefore lies in that Schubert closure.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

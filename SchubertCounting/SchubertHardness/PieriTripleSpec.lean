@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertHardness.PieriTripleCodeCorrect
-import SchubertCounting.SchubertHardness.PieriConstructionInput
-import SchubertCounting.SchubertHardness.PieriCodeInput
-import SchubertCounting.SchubertHardness.PieriCoefficient
+module
+
+public import SchubertCounting.SchubertHardness.PieriTripleCodeCorrect
+public import SchubertCounting.SchubertHardness.PieriConstructionInput
+public import SchubertCounting.SchubertHardness.PieriCodeInput
+public import SchubertCounting.SchubertHardness.PieriCoefficient
 
 /-! # The encoded allocation-to-Pieri construction
 
 The finite construction belongs to the single-cycle Pieri family. Its Schubert coefficient counts
 the original interval allocations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartSchemeStructure
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartFiniteType
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartSchemeStructure
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartFiniteType
 
 /-!
 # Finite-type geometry of the complete flag scheme
@@ -9,6 +11,8 @@ variables. Finitely many such affine charts cover the glued scheme.
 These facts prove local finite type, quasi-compactness and, over a Jacobson
 coefficient ring, the Jacobson property used in closed-point arguments.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

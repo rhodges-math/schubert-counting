@@ -1,7 +1,13 @@
-import SchubertCounting.Permanents.OrientationIntervalExpansion
-import Mathlib.Algebra.Ring.Parity
-import Mathlib.Data.Int.ModEq
-import Mathlib.Algebra.BigOperators.ModEq
+module
+
+public import SchubertCounting.Permanents.OrientationIntervalExpansion
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Algebra.BigOperators.ModEq
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Order.Interval.Finset.SuccPred
+public import Mathlib.Logic.Equiv.Sigma
 
 /-! # The graph-to-interval allocation congruence
 
@@ -9,6 +15,8 @@ The signed polynomial groups orientations by their indegree vector.
 Extracting the capacity coefficient kills every unequal vector modulo the chosen power of two.
 The even target sum on the negative part makes the surviving sign positive.
 -/
+
+@[expose] public section
 
 noncomputable section
 

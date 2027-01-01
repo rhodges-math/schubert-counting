@@ -1,9 +1,20 @@
-import SchubertCounting.GroupActions.Actions.OrbitVariety
-import SchubertCounting.GroupActions.Actions.InvariantSubvarieties
-import SchubertCounting.GroupActions.Actions.Translations
-import SchubertCounting.GroupActions.Rosenlicht.FunctionFields
-import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
-import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+module
+
+public import SchubertCounting.GroupActions.Actions.OrbitVariety
+public import SchubertCounting.GroupActions.Actions.InvariantSubvarieties
+public import SchubertCounting.GroupActions.Actions.Translations
+public import SchubertCounting.GroupActions.Rosenlicht.FunctionFields
+public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
+public import Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory
+public import Mathlib.CategoryTheory.Generator.Sheaf
+public import TauCeti.Algebra.Algebra.Subalgebra.Basic
+public import TauCeti.Data.Set.Lattice
+public import TauCeti.RingTheory.Localization.Away.Basic
+public import TauCeti.RingTheory.Spectrum.Prime.Topology
+public import TauCeti.Topology.Closure
+public import TauCeti.Topology.Sober
 
 /-! # Smoothness of algebraic orbits
 
@@ -17,6 +28,8 @@ algebraically closed field by transitivity and density of its smooth locus.
 * `GroupActions.orbitProjection_smooth`: projections from irreducible groups to their orbits
   are smooth in characteristic zero.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

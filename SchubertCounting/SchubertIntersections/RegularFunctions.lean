@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Analytic evaluation of regular functions on the general linear group
@@ -13,6 +15,8 @@ therefore continuous in the usual analytic topology.
 * `glPointOfMatrix_algebraMap` computes evaluation on matrix polynomials.
 * `continuous_glPointOfMatrix_apply` gives continuity for every regular function.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPointInjectivity
-import SchubertCounting.SchubertGeometry.FlagVariety.Points
-import Mathlib.Tactic.Group
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositePoints
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaSubgroupParameters
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPointInjectivity
+public import SchubertCounting.SchubertGeometry.FlagVariety.Points
+public import Mathlib.Tactic.Group
 
 /-! # Simple-root coordinates of rank-one flags
 
@@ -17,6 +19,8 @@ Distinct parameters in the positive-root reflection chart determine distinct fla
 * `flag_reflection_eq_inv`: agreement of the two simple representatives.
 * `simpleRoot_flag_eq_negative`: the inverse-coordinate change between the two charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace SchubertGeometry

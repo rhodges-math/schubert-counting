@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceOperator
+module
+
+public import SchubertCounting.Paper.CountingIncidenceOperator
 
 /-!
 # A supported incidence over a division ring
@@ -7,6 +9,8 @@ The free entries of the source matrix are the allowed lower positions. A
 target with nonzero diagonal obtained by left and right chart products gives
 a related pair of chart flags over a division ring.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

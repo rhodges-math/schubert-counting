@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingTriangleLatticeColumnBlocks
-import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
-import SchubertCounting.Paper.CountingTriangleLatticeCompatibility
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeColumnBlocks
+public import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
+public import SchubertCounting.Paper.CountingTriangleLatticeCompatibility
 
 /-! # Pivots of triangular matrices and the column exchange lemma
 
@@ -11,6 +13,8 @@ Lemma 4.23 with the two ratios `t₋ = B_{j+1,j+1} B_{j,j+1}⁻¹` and
 `t₊ = B_{j,j+1} B_{j+1,j+1}⁻¹`, the explicit factorizations of `A P_{s_j}`, and the Bruhat
 normal form of the result. Indices are zero-based: the letter `j` exchanges `j` and `j + 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

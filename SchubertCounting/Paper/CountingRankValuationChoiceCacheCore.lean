@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankForest
+module
+
+public import SchubertCounting.Paper.CountingRankForest
 
 /-! # Compact encoding of the terms in a rank-fourteen retained pair -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -9,7 +13,9 @@ deriving instance DecidableEq for ExampleChoice
 
 namespace PathValuation
 
-private def exampleTermOfPackedWord (word : ℕ) : ExampleTerm :=
+/-- Decode a term from a packed word: the vertex in the low nine bits, the letter plus one (zero for
+none) in the next six bits, and the sign in bit fifteen. -/
+def exampleTermOfPackedWord (word : ℕ) : ExampleTerm :=
   let letter := (word / 512) % 64
   ⟨word % 512, if letter = 0 then none else some (letter - 1), decide (32768 ≤ word)⟩
 

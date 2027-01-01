@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.RootClosure.Basic
-import Mathlib.Algebra.Group.Submonoid.Operations
+module
+
+public import SchubertCounting.ReductiveGroups.RootClosure.Basic
+public import Mathlib.Algebra.Group.Submonoid.Operations
 
 /-!
 # Transport of auxiliary closure
@@ -7,6 +9,8 @@ import Mathlib.Algebra.Group.Submonoid.Operations
 An additive equivalence carries the closure of a set under natural-number linear
 combinations to the corresponding closure of its image.
 -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 

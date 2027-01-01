@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3BoundScale
-import SchubertCounting.SkewFields.Constants
+module
+
+public import SchubertCounting.Paper.CountingBitStep3BoundScale
+public import SchubertCounting.SkewFields.Constants
 
 /-! # The substitution `𝖦_i ↦ π^{ε_i - ε_0} 𝖦_i` (first paragraph of the proof of Lemma 8.3)
 
@@ -13,6 +15,8 @@ The substitution `fracScale (bitWeight ε)` multiplies every entry of `𝖦_i` b
 `π^{ε_0}` times the second (`fracOut_bit_mul`). Hence the two products vanish together
 (`bit_subst`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

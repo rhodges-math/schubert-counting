@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPivotTensorExchange
-import SchubertCounting.Paper.CountingFullDifferentialReversingRows
+module
+
+public import SchubertCounting.Paper.CountingPivotTensorExchange
+public import SchubertCounting.Paper.CountingFullDifferentialReversingRows
 
 /-! # The second pivot valuation at each exchange of a Monge-generic matrix
 
@@ -11,6 +13,8 @@ Immediately after row `i` passes row `j` in the reversal of Construction 4.16, t
 begins with the rows `i + 1, …, j`, so row `j` has pivot valuation `b₂ = ω_{j,j-i}` (4.22).
 Rows and columns are numbered from zero here, so this reads `ν(g_{j, j-i-1})`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

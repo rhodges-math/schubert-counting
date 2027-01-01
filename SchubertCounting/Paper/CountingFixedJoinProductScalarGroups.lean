@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
-import SchubertCounting.Paper.CountingFixedJoinProductXCorrect
-import SchubertCounting.Paper.CountingFixedJoinProductYBitOrder
-import SchubertCounting.Paper.CountingFixedJoinProductGroupOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarModel
+public import SchubertCounting.Paper.CountingFixedJoinProductXCorrect
+public import SchubertCounting.Paper.CountingFixedJoinProductYBitOrder
+public import SchubertCounting.Paper.CountingFixedJoinProductGroupOrder
 
 /-! # The exact typed group updates of the signed scalar algorithm -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

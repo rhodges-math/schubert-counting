@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFirstRows
-import SchubertCounting.Paper.CountingRankSecondRows
-import SchubertCounting.Paper.CountingRankLaplace
+module
+
+public import SchubertCounting.Paper.CountingRankFirstRows
+public import SchubertCounting.Paper.CountingRankSecondRows
+public import SchubertCounting.Paper.CountingRankLaplace
 
 /-!
 # The two rank-fourteen exponent determinants
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRankLaplace
 The cofactor plans specify successive singleton pivots and then expand from
 the first row of the remaining small matrices.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

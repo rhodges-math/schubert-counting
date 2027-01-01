@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
 
 /-!
 # Extending a positive root along an adjacent simple vertex
@@ -7,6 +9,8 @@ The result uses only the Cartan pairing and root sum. It works for
 multiple bonds as well as simply-laced diagrams; the new vertex may touch
 more than one vertex of the existing set.
 -/
+
+@[expose] public section
 
 noncomputable section
 

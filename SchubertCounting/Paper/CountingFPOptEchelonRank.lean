@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpRank
+module
+
+public import SchubertCounting.Paper.CountingFPImpRank
 
 /-!
 # Rank tests on initial rows
@@ -7,6 +9,8 @@ A prefix keeps the original matrix shape and zeroes the subsequent rows. Its ran
 by at most one when one row is appended. It increases precisely when that row is outside
 the left span of the earlier rows.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

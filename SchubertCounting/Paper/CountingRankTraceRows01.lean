@@ -1,8 +1,12 @@
+module
+
 /-!
 # Packed rows of the rank-fourteen Monk recurrence
 
 Each subarray contains up to sixty-four consecutive values.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FPPolynomials.Xgcd
-import SchubertCounting.FPPolynomials.PowModMath
+module
+
+public import SchubertCounting.FPPolynomials.Xgcd
+public import SchubertCounting.FPPolynomials.PowModMath
 
 /-!
 # Powers modulo a polynomial on codes
@@ -15,6 +17,8 @@ polynomials fit. The time is polynomial in `N`, the width of the codes and the l
 * `FPPolynomials.powModS_poly`: **`powModS` returns the code of `b^(binValLE E) % q`.**
 * `FPPolynomials.powModS_FP`: it is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

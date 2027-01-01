@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMembershipVerifier
+module
+
+public import SchubertCounting.Paper.CountingMembershipVerifier
 
 /-!
 # Reading the canonical witnesses (§6.4)
@@ -10,6 +12,8 @@ check passes (`canonical_encode`), and conversely every string passing the canon
 witness string of the data it reads (`eq_encode_of_canonical`). This is the "unique
 representation of each tuple" of §6.4.
 -/
+
+@[expose] public section
 
 namespace Counting
 

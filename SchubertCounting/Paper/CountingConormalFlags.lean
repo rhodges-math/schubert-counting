@@ -1,7 +1,11 @@
-import Mathlib.Order.Zorn
-import SchubertCounting.FlagVarieties.Foundations.Flags.Field
+module
+
+public import Mathlib.Order.Zorn
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Field
 
 /-! # Refining chains of subspaces to complete flags -/
+
+@[expose] public section
 
 namespace Counting
 

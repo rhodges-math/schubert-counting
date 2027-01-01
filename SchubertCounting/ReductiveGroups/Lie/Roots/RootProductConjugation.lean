@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootAdjointRepresentation
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentOneParameterSubgroup
-import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalBooleanActorsCommute
-import Mathlib.Algebra.BigOperators.Group.List.Lemmas
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootAdjointRepresentation
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentOneParameterSubgroup
+public import SchubertCounting.ReductiveGroups.Lie.Roots.CanonicalBooleanActorsCommute
+public import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 
 /-!
 # Root Product Conjugation
 
 Ordered root-adjoint products as conjugation by units. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -62,7 +66,7 @@ theorem ordered_conjugation_intertwining
   induction l with
   | nil => simp
   | cons i l ih =>
-    simp only [List.map_cons, List.prod_cons, Module.End.mul_apply]
+    simp only [List.map_cons, List.prod_cons, mul_apply_eq_comp]
     rw [h, ih]
     simp only [mul_inv_rev, Units.val_mul]
     simp only [mul_assoc]

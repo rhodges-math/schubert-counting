@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRectDivSubst
-import SchubertCounting.Paper.CountingCyclicKernelDeform
-import SchubertCounting.Paper.CountingSquareTestUniversal
-import SchubertCounting.Paper.CountingFoldedFields
+module
+
+public import SchubertCounting.Paper.CountingRectDivSubst
+public import SchubertCounting.Paper.CountingCyclicKernelDeform
+public import SchubertCounting.Paper.CountingSquareTestUniversal
+public import SchubertCounting.Paper.CountingFoldedFields
 
 /-! # The universal square tuple (Construction 7.36)
 
@@ -20,6 +22,8 @@ quadratic extensions with `|F^×| > b_γ²`), `γ ∈ F^×` of order `> b_γ`, t
 * `homog`: `Q_i(β)`, the cyclic deformation (7.26) of `(H_i 0)` at `β`;
 * `affine`: `T̃_i = Q_i(β) Q_0(β)⁻¹`; `tuple`: `T_i = ρ(T̃_i)` of size `h_* = k d`, `d = [M : K]`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChart
-import SchubertCounting.FlagVarieties.Foundations.Flags.BaseChangeImages
-import Mathlib.LinearAlgebra.TensorProduct.Prod
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.QuotientChart
+public import SchubertCounting.FlagVarieties.Foundations.Flags.BaseChangeImages
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
 
 /-!
 # Base change of normalized quotient charts
@@ -10,6 +12,8 @@ and transporting by the canonical product equivalence gives the kernel
 of `[id (C.baseChange B)]`. No flatness or projectivity assumption is needed.
 These are module identities; chart coverage is `Flags/CoordinateChartCover.lean`.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilProper
-import SchubertCounting.SchubertIntersections.IncidenceProper
-import SchubertCounting.SchubertIntersections.IntersectionFibers
-import Mathlib.Topology.LocalAtTarget
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilProper
+public import SchubertCounting.SchubertIntersections.IncidenceProper
+public import SchubertCounting.SchubertIntersections.IntersectionFibers
+public import Mathlib.Topology.LocalAtTarget
 
 /-! # Incidence coordinates on a fixed Plücker pencil
 
 The pencil on the fixed flag intersection is the same topological space as
 the scalar-augmented Schubert incidence with its matrix pair held fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

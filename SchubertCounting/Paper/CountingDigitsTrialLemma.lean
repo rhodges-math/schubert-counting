@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDigitsTrialConj
-import SchubertCounting.Paper.CountingDigitsStrict
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialConj
+public import SchubertCounting.Paper.CountingDigitsStrict
 
 /-!
 # The range in trial coordinates
@@ -19,6 +21,8 @@ The steps of the proof of the range bound in trial coordinates, over a division 
   (`piLat_subset_of_coords`);
 * **The trial range** (`trialRange`): `π^{B₂}𝒪^s ⊆ Ṽ, R̃ ⊆ π^{-B₂}𝒪^s` with `B₂ = (2s+1)B₁`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagChart
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagChart
 
 /-! # The bound on the prefix fractions for the family `g(b)`
 
@@ -9,6 +11,8 @@ scalars `ζ_j(0)` (`zetaCenter`). **The bound for `ζ`** (`zetaFam_rel_mem`): if
 fractions `f_{ℓ,I}` have integral Taylor coefficients, then so do all relative blocks of the
 third chart, for a center lying on the third chart.
 -/
+
+@[expose] public section
 
 namespace Counting
 

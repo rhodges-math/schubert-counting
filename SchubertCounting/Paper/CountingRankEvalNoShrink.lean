@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankEvalRank
+module
+
+public import SchubertCounting.Paper.CountingRankEvalRank
 
 /-!
 # Families that shrink no subspace (for the common domain)
@@ -16,6 +18,8 @@ proof of the common domain applies the maximum normalized rank with no first let
   (as for `𝔻` with no letters, `constD_zero_surjective`), the constant matrices `φ(B_f)` have
   `dim L - dim C(L) ≤ 0` for every right subspace `L ⊆ Eⁿ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -60,7 +64,7 @@ theorem noShrink_of_conj {F n' : Type*} [Fintype n'] (ψ : (n → k) ≃ₗ[k] (
       simp [← hψ]
     · rintro ⟨_, ⟨_, ⟨y, hy, rfl⟩, rfl⟩, rfl⟩
       refine ⟨y, hy, ?_⟩
-      simp only [Matrix.mulVecLin_apply, LinearEquiv.coe_coe]
+      simp only [Matrix.mulVecLin_apply, LinearEquiv.coe_toLinearMap]
       rw [← hψ, LinearEquiv.apply_symm_apply]
   have h1 : finrank k L = finrank k L' := LinearEquiv.finrank_map_eq ψ.symm L'
   rw [himg, LinearEquiv.finrank_map_eq, ← h1]

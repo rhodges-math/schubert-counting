@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankEvalDomainNodes
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainNodes
 
 /-!
 # Invertibility at generic matrices (for the common domain)
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRankEvalDomainNodes
 the field `F_ℓ` of rational functions in their entries: its determinant at `X` is the image of a
 polynomial in the entries whose value at `Z` is the (nonzero) determinant at `Z`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

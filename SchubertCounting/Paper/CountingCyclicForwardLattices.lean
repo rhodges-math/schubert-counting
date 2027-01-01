@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicForwardSolutionField
-import SchubertCounting.Paper.CountingCyclicLabelSymmetry
-import SchubertCounting.Paper.CountingCyclicWitnessClasses
-import SchubertCounting.Paper.CountingVectorsCostsInt
+module
+
+public import SchubertCounting.Paper.CountingCyclicForwardSolutionField
+public import SchubertCounting.Paper.CountingCyclicLabelSymmetry
+public import SchubertCounting.Paper.CountingCyclicWitnessClasses
+public import SchubertCounting.Paper.CountingVectorsCostsInt
 
 /-! # The ambient value lattices of a forward rotation -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -11,7 +15,8 @@ open Matrix BruhatIntervals.TypeA SeriesFields IterPuiseux
 
 variable {n b : ℕ}
 
-private abbrev lexVector (b : ℕ) : Lex (Fin b → ℚ) →+ (Fin b → ℚ) :=
+/-- Forgetting the lexicographic order on `Fin b → ℚ`, as an additive map. -/
+abbrev lexVector (b : ℕ) : Lex (Fin b → ℚ) →+ (Fin b → ℚ) :=
   (ofLexAddEquiv (Fin b → ℚ)).toAddMonoidHom
 
 private theorem lexVector_value {x : IterPuiseux b} (hx : x ≠ 0) :

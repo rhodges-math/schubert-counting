@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingCentralMultivarGauss
-import SchubertCounting.Paper.CountingRankOrdSeries
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
+public import SchubertCounting.Paper.CountingRankOrdSeries
 
 /-! # Specializing central variables to one Laurent parameter
 
 Each central variable receives its own independent leading coefficient. Terms with
 the same Laurent power retain distinct monomials in those coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 
@@ -36,7 +40,9 @@ noncomputable def constantFraction : D →+* K :=
 noncomputable def independentMonomial (e : E) : K :=
   ofPoly (AddMonoidAlgebra.single e 1)
 
-private noncomputable def weightedMonomial (w : E →+ ℤ) : Multiplicative E →* Laur K where
+/-- The Laurent monomial of order `w e` with the independent monomial of `e` as
+coefficient, as a monoid homomorphism. -/
+noncomputable def weightedMonomial (w : E →+ ℤ) : Multiplicative E →* Laur K where
   toFun e := MNSeries.single (ofAdd (w e.toAdd)) (independentMonomial e.toAdd)
   map_one' := by
     change MNSeries.single (ofAdd (w 0)) (ofPoly (AddMonoidAlgebra.single 0 1)) = _
@@ -51,7 +57,8 @@ private noncomputable def weightedMonomial (w : E →+ ℤ) : Multiplicative E �
       one_mul, map_add]
     rfl
 
-private theorem constant_commutes_monomial (w : E →+ ℤ) (x : D) (e : Multiplicative E) :
+/-- Constant coefficients commute with the weighted monomials. -/
+theorem constant_commutes_monomial (w : E →+ ℤ) (x : D) (e : Multiplicative E) :
     Commute (MNSeries.C (constantFraction (ι := ι) x)) (weightedMonomial w e) := by
   change MNSeries.C (ofPoly (AddMonoidAlgebra.single 0 x)) *
     MNSeries.single (ofAdd (w e.toAdd)) (ofPoly (AddMonoidAlgebra.single e.toAdd 1)) =
@@ -149,7 +156,8 @@ theorem weightedCentralPolynomial_injective (w : E →+ ℤ) :
   rw [hp] at h
   simp [ordL] at h
 
-private theorem weightedCentralPolynomial_isUnit (w : E →+ ℤ) (p : Polys D ι) (hp : p ≠ 0) :
+/-- A nonzero polynomial specializes to a unit of the Laurent series. -/
+theorem weightedCentralPolynomial_isUnit (w : E →+ ℤ) (p : Polys D ι) (hp : p ≠ 0) :
     IsUnit (weightedCentralPolynomial w p) :=
   isUnit_iff_ne_zero.2 ((map_ne_zero_iff (weightedCentralPolynomial w)
     (weightedCentralPolynomial_injective w)).2 hp)

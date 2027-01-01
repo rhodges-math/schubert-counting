@@ -1,6 +1,10 @@
-import SchubertCounting.RelativizedClasses.CountAnswerShift
+module
+
+public import SchubertCounting.RelativizedClasses.CountAnswerShift
 
 /-! # Binary count answers modulo a power of two -/
+
+@[expose] public section
 
 namespace RelativizedClasses
 

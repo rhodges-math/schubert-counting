@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankWalkCompact
+module
+
+public import SchubertCounting.Paper.CountingRankWalkCompact
 
 /-! # Small inputs for the rank-fourteen walk certificates -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

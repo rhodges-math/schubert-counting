@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverIndex
-import SchubertCounting.Ellipsoid.WordSem
+module
+
+public import SchubertCounting.Paper.CountingRecoverIndex
+public import SchubertCounting.Ellipsoid.WordSem
 
 /-!
 # Word arithmetic for reading a perturbed value
@@ -10,6 +12,8 @@ The vertex selected by the perturbed objective is read from a perturbed value `v
 and a nonnegative digit is read back as a natural number. Also the bounds used for the word widths:
 `|rdW W x t| ≤ 2^W`, `N + 1 ≤ 2^N`, and `0 ≤ Ω_e ≤ 2^{N + N(N+1)(2N+4)}`.
 -/
+
+@[expose] public section
 
 namespace Counting.VecVer
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.PolynomialRing
-import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.PolynomialRing
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.AdjacentTranspositions
 
 /-! # Integral monomial divided differences
 
@@ -7,6 +9,8 @@ The adjacent divided difference is defined by finite geometric sums on
 monomials and extended linearly. Exponent replacement records its terms
 and gives the variable and coefficient evaluation formulas.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

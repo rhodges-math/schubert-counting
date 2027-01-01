@@ -1,8 +1,16 @@
-import SchubertCounting.SkewFields.CanonicalComputeSpec
-import Mathlib.Data.Matrix.Block
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SchubertCounting.SkewFields.CanonicalComputeSpec
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /-! # Sums, equality and the first term of represented functions
 
@@ -22,6 +30,8 @@ import Mathlib.Data.Fin.Tuple.Basic
 Cost: the direct sum has dimension `n₁ + n₂`; the zero test costs the suffix span
 `O(|A| n⁴)` plus `n²` operations; the first term costs at most `n` comparisons with zero.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

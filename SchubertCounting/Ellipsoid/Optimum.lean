@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.RunFinal
-import SchubertCounting.Ellipsoid.Lex
-import SchubertCounting.Ellipsoid.Recover
+module
+
+public import SchubertCounting.Ellipsoid.RunFinal
+public import SchubertCounting.Ellipsoid.Lex
+public import SchubertCounting.Ellipsoid.Recover
 
 /-!
 # The exact optimum from a run of the ellipsoid method
@@ -23,6 +25,8 @@ full-dimensional polyhedra in dimension at least two). Let `H ≥ (d m U²)^d` a
 
 * `Ellipsoid.exact_optimum`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

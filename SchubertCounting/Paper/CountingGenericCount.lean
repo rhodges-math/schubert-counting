@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenericCountSolutions
-import SchubertCounting.Paper.CountingFormulaBruhat
+module
+
+public import SchubertCounting.Paper.CountingGenericCountSolutions
+public import SchubertCounting.Paper.CountingFormulaBruhat
 
 /-!
 # The general point count (Proposition 2.6)
@@ -13,6 +15,8 @@ meet in `c^w_{u,v}` points, all in the open cells, and after normalizing the ref
   `exists_countable_generic`; its regular points lie in the open cells and correspond to the
   solutions (`isPairSolution_of_cell`, `mem_intersection_of_solution`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

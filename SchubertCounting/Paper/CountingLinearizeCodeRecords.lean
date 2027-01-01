@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLinearizeCodeSteps
-import SchubertCounting.Paper.CountingLinearizeNumber
+module
+
+public import SchubertCounting.Paper.CountingLinearizeCodeSteps
+public import SchubertCounting.Paper.CountingLinearizeNumber
 
 /-!
 # The updates read from the code of a triple
@@ -13,6 +15,8 @@ order, and `linHolder` reads the number of the symbol `hold U t p`.
 * `upds_records`: **the updates, read in order.**
 * `hold_search`: the symbol `hold U t p` is found by a backward search.
 -/
+
+@[expose] public section
 
 namespace Counting.LinearizeCode
 
@@ -108,7 +112,7 @@ theorem kept_eq_retained (y : List Bool) :
     (filter_eq_blocks (linKeep y) (linRec y) (linCands y)).trans
       (flatMap_range_map (linKeepOne y) (fun j (_ : ℕ) => linRec y j) (linCands y))
   rw [← h, ← List.filterMap_eq_map, List.filterMap_filter]
-  refine List.filterMap_congr fun t _ => ?_
+  refine List.filterMap_congr rfl fun t _ => ?_
   by_cases h : linKeep y t <;> simp [linKept, h]
 
 private theorem flattenRecords {α : Type*} (n m : ℕ) (hn : 0 < n) (f : ℕ → ℕ → Option α) :
@@ -178,14 +182,14 @@ theorem upds_records :
   have hrow : (List.range (n * nPar y 0)).filterMap
       (fun t => rowRecord n (shR y 0 (t / n), shC y 0 (t / n), t / n) (t % n)) =
         (List.range (n * nPar y 0)).filterMap (linKept y) :=
-    List.filterMap_congr fun t ht => by
+    List.filterMap_congr rfl fun t ht => by
       have h := linKept_row (y := y) (t := t) (by rw [hN]; exact List.mem_range.1 ht)
       rw [hN] at h
       exact h.symm
   have hcol : (List.range (n * nPar y 1)).filterMap
       (fun t => columnRecord n (nPar y 0) (shR y 1 (t / n), shC y 1 (t / n), t / n) (t % n)) =
         (List.range (n * nPar y 1)).filterMap (fun t => linKept y (n * nPar y 0 + t)) :=
-    List.filterMap_congr fun t _ => by
+    List.filterMap_congr rfl fun t _ => by
       have h := linKept_col (y := y) (t := t)
       rw [hN] at h
       exact h.symm

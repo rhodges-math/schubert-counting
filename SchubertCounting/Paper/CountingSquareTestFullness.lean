@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSquareTestPencil
-import SchubertCounting.Paper.CountingFoldedSquareData
+module
+
+public import SchubertCounting.Paper.CountingSquareTestPencil
+public import SchubertCounting.Paper.CountingFoldedSquareData
 
 /-! # Invertibility of the cyclic deformation
 
@@ -13,6 +15,8 @@ dimension loss, and a homomorphism `g : E₁ → E₂` into a division ring over
 * `cyclic_kernel_bound` is (7.28): `dim ker B(z) ≤ ah - ab = ae ≤ se < h`;
 * `cyclic_fullness`: `B(z) = ∑_i A_i ⊗ T_i(z)` is invertible over `E₂(z)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

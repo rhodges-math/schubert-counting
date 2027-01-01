@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWord
-import SchubertCounting.Paper.CountingFPOptNormalizeSysFP
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
+public import SchubertCounting.Paper.CountingFPOptNormalizeSysFP
 
 /-!
 # Selecting original paths by rank indices
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptNormalizeSysFP
 The rank panel selects a minor. Its row and column indices select words from the
 original lists, so no intermediate rational expressions enter the returned paths.
 -/
+
+@[expose] public section
 
 namespace Counting
 

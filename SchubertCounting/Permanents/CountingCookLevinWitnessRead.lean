@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinWitness
-import SchubertCounting.Permanents.CountingCookLevinFlat
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinWitness
+public import SchubertCounting.Permanents.CountingCookLevinFlat
 
 /-!
 # Exact recovery of a fixed witness suffix
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinFlat
 An initial zero symbol and the exactly-one constraint exclude the one-symbol bit; an initial one
 sets it true. Reading these bits therefore recovers the fixed suffix with no alternative encoding.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

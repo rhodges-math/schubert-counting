@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLaurentFiber
+module
+
+public import SchubertCounting.Paper.CountingResidueLaurentFiber
 
 /-! # Counting lifts in the fibers of reduction -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -9,7 +13,8 @@ open IsLocalRing RingTheory.Sequence TensorProduct
 variable (R : Type*) [CommRing R] [IsLocalRing R]
 variable {B : Type*} [CommRing B] [Algebra R B]
 
-private theorem specialFiberIdeal_le_residue_ker (f : B →ₐ[R] R) :
+/-- The special-fiber ideal lies in the kernel of an integral point followed by the residue map. -/
+theorem specialFiberIdeal_le_residue_ker (f : B →ₐ[R] R) :
     specialFiberIdeal R B ≤ RingHom.ker ((residue R).comp f.toRingHom) := by
   apply Ideal.map_le_iff_le_comap.mpr
   intro r hr
@@ -25,7 +30,9 @@ noncomputable def integralPointReduction (f : B →ₐ[R] R) :
   ⟨specialFiberPrime R (RingHom.ker g),
     specialFiberPrime_isPrime R _ (specialFiberIdeal_le_residue_ker R f)⟩
 
-private theorem integralPointReduction_comap (f : B →ₐ[R] R) :
+/-- The reduction of an integral point, pulled back to `B`, is the kernel of the point followed by
+the residue map. -/
+theorem integralPointReduction_comap (f : B →ₐ[R] R) :
     (integralPointReduction R f).asIdeal.comap (Ideal.Quotient.mk (specialFiberIdeal R B)) =
       RingHom.ker ((residue R).comp f.toRingHom) := by
   change (Ideal.map _ _).comap (Ideal.Quotient.mk (specialFiberIdeal R B)) = _

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbCornerBlock
-import SchubertCounting.Paper.CountingPerturbMonge
-import SchubertCounting.Paper.CountingPerturbUpdateDet
+module
+
+public import SchubertCounting.Paper.CountingPerturbCornerBlock
+public import SchubertCounting.Paper.CountingPerturbMonge
+public import SchubertCounting.Paper.CountingPerturbUpdateDet
 
 /-! # Corners of the perturbed target
 
@@ -14,6 +16,8 @@ columns.
   integral (`det_corner_pert`), and the blocks of its inverse are zero or integral after division
   by the scalar inverse entry (`inv_corner_pert`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

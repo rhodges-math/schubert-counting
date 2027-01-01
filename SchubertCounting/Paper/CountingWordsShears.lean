@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingWordsStabilizer
+module
+
+public import SchubertCounting.Paper.CountingWordsStabilizer
 
 /-!
 # The shears of §2.4 for the insertion word
@@ -9,6 +11,8 @@ the identity, the selected word is a reduced word for `z`, there are `ℓ(a) - �
 and the forward reading records one shear `I + x_j E_{cp}` per omission, with root `(p, c)`
 satisfying `p < c` (`insertion_shears`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

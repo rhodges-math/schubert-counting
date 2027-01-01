@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
-import SchubertCounting.SchubertIntersections.CellEmbedding
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryCells
+public import SchubertCounting.SchubertIntersections.CellEmbedding
 
 /-! # Coordinates of the transverse family in its open Bruhat cell
 
@@ -7,6 +9,8 @@ At a nonzero transverse parameter, the existing rational pivot normalizer recove
 the coordinates in the exchanged cell. These coordinates are complex smooth because
 all pivot blocks are invertible there.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.LeftTangentOperator
 
 /-!
 # Left Tangent Derivation
 
 The first-factor tangent contraction satisfies the ordinary derivation
 law on the original coordinate algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

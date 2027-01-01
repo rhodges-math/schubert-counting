@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingCyclicTextDivision
-import Mathlib.Algebra.Central.Defs
-import Mathlib.RingTheory.TensorProduct.Free
-import Mathlib.RingTheory.TensorProduct.Maps
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextDivision
+public import Mathlib.Algebra.Central.Defs
+public import Mathlib.RingTheory.TensorProduct.Free
+public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-! # Lemma 5.27: the cyclic division algebra `𝒟` and its splitting
 
@@ -13,6 +15,8 @@ import Mathlib.RingTheory.TensorProduct.Maps
 * `cyclic_division_text` (Lemma 5.27) and `cyclicSplit` (Lemma 5.27, the isomorphism
   `𝒟 ⊗_F K ≅ Mat_h(K)`, `A ⊗ c ↦ cA`).
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -41,7 +45,7 @@ noncomputable def textBasisCoeff : Matrix Idx Idx K :=
 
 /-- Its columns are linearly independent, so it is invertible. -/
 theorem isUnit_textBasisCoeff : IsUnit (textBasisCoeff k m T) := by
-  rw [← linearIndependent_cols_iff_isUnit]
+  rw [← linearIndependent_col_iff_isUnit]
   have h := (linearIndependent_textBasis k m T).map'
     (LinearEquiv.curry K K (Fin (m + 1)) (Fin (m + 1))).symm.toLinearMap
     (LinearEquiv.ker _)
@@ -177,7 +181,7 @@ theorem cyclicSplitHom_bijective : Function.Bijective (cyclicSplitHom k m T) := 
   have h : (cyclicSplitHom k m T).toLinearMap = ((Algebra.TensorProduct.basis K
       (cycTextBasis k m T)).equiv (textMatrixBasis k m T) (Equiv.refl Idx)).toLinearMap := by
     refine (Algebra.TensorProduct.basis K (cycTextBasis k m T)).ext fun r => ?_
-    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_coe, Module.Basis.equiv_apply,
+    rw [AlgHom.toLinearMap_apply, LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply,
       Equiv.refl_apply, textMatrixBasis_apply, Algebra.TensorProduct.basis_apply,
       cyclicSplitHom_tmul, one_smul, cycTextBasis_apply]
     rfl

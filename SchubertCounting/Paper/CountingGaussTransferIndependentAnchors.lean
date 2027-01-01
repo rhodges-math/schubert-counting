@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferTensor
-import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
-import Mathlib.RingTheory.Localization.Integer
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferTensor
+public import SchubertCounting.Paper.CountingGaussTransferMarkedEndpoint
+public import Mathlib.RingTheory.Localization.Integer
 
 /-!
 # Gauss bounds with independent anchor coordinates
@@ -9,6 +11,8 @@ A rational dependence on other variables does not permit cancellation
 between distinct anchor coordinates. This statement works for arbitrary
 disjoint variable families and all choices of costs.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConsistencyTestFPCutoff
+module
+
+public import SchubertCounting.Paper.CountingConsistencyTestFPCutoff
 
 /-!
 # The acceptance rule over several primes is a polynomial-time test
@@ -8,6 +10,8 @@ rule `SelRule g y (N y)` is decided in polynomial time. The consecutive-prime cu
 computed in unary, the orders are compared as binary numbers, and the selected-prime product
 and `2B₀` are compared as words of polynomial width.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,11 +1,15 @@
-import SchubertCounting.GroupActions.Varieties.MixedCoordinates
-import SchubertCounting.SchubertGeometry.Deodhar.Parameters
+module
+
+public import SchubertCounting.GroupActions.Varieties.MixedCoordinates
+public import SchubertCounting.SchubertGeometry.Deodhar.Parameters
 
 /-! # Products of Deodhar parameter coordinates
 
 The omitted coordinates form a split torus and the decreasing coordinates form affine space.
 Their product is isomorphic to the open parameter variety, with the expected coordinate counts.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions CartesianMonoidalCategory MonoidalCategory
 open BruhatIntervals

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedMonomials
+module
+
+public import SchubertCounting.FlagVarieties.TypeA.Polynomials.DividedMonomials
 
 /-! # Alternating quotients and the twisted product rule
 
@@ -6,6 +8,8 @@ The finite monomial sums telescope after multiplication by the adjacent
 root. Cancelling that nonzero root proves the twisted product rule,
 variable-swap invariance, and the square-zero relation.
 -/
+
+@[expose] public section
 
 namespace Schubert
 

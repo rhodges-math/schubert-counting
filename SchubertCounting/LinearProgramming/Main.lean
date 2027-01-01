@@ -1,21 +1,23 @@
-import SchubertCounting.LinearProgramming.Matrix.Bareiss
-import SchubertCounting.LinearProgramming.Matrix.BareissFP
-import SchubertCounting.LinearProgramming.Matrix.Gram
-import SchubertCounting.LinearProgramming.Matrix.HadamardBound
-import SchubertCounting.LinearProgramming.Matrix.Inverse
-import SchubertCounting.LinearProgramming.Matrix.InverseBounds
-import SchubertCounting.LinearProgramming.Matrix.InverseFP
-import SchubertCounting.LinearProgramming.Matrix.InverseWidth
-import SchubertCounting.LinearProgramming.Matrix.InverseWords
-import SchubertCounting.LinearProgramming.Vectors.Blocks
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import SchubertCounting.LinearProgramming.Vectors.Matrix
-import SchubertCounting.LinearProgramming.Vectors.Search
-import SchubertCounting.LinearProgramming.Words.Add
-import SchubertCounting.LinearProgramming.Words.Basic
-import SchubertCounting.LinearProgramming.Words.Div
-import SchubertCounting.LinearProgramming.Words.Mul
-import SchubertCounting.LinearProgramming.Words.Quotient
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.Bareiss
+public import SchubertCounting.LinearProgramming.Matrix.BareissFP
+public import SchubertCounting.LinearProgramming.Matrix.Gram
+public import SchubertCounting.LinearProgramming.Matrix.HadamardBound
+public import SchubertCounting.LinearProgramming.Matrix.Inverse
+public import SchubertCounting.LinearProgramming.Matrix.InverseBounds
+public import SchubertCounting.LinearProgramming.Matrix.InverseFP
+public import SchubertCounting.LinearProgramming.Matrix.InverseWidth
+public import SchubertCounting.LinearProgramming.Matrix.InverseWords
+public import SchubertCounting.LinearProgramming.Vectors.Blocks
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import SchubertCounting.LinearProgramming.Vectors.Matrix
+public import SchubertCounting.LinearProgramming.Vectors.Search
+public import SchubertCounting.LinearProgramming.Words.Add
+public import SchubertCounting.LinearProgramming.Words.Basic
+public import SchubertCounting.LinearProgramming.Words.Div
+public import SchubertCounting.LinearProgramming.Words.Mul
+public import SchubertCounting.LinearProgramming.Words.Quotient
 
 /-!
 # Exact integer linear algebra in polynomial time
@@ -23,3 +25,5 @@ import SchubertCounting.LinearProgramming.Words.Quotient
 Integer words, vectors and matrices in polynomial time: fraction-free elimination, determinants and
 inverse denominators.
 -/
+
+@[expose] public section

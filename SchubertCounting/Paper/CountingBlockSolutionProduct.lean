@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingBlockChartFiber
-import SchubertCounting.Paper.CountingBlockParameters
-import SchubertCounting.Paper.CountingBlockShearProduct
+module
+
+public import SchubertCounting.Paper.CountingBlockChartFiber
+public import SchubertCounting.Paper.CountingBlockParameters
+public import SchubertCounting.Paper.CountingBlockShearProduct
 
 /-! # The chart fiber of a block sum -/
+
+@[expose] public section
 
 namespace Counting
 

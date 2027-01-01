@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDeodharPivotFixed
-import SchubertCounting.Paper.CountingResidueTorusPoints
-import SchubertCounting.Paper.CountingPerturbCompareRead
+module
+
+public import SchubertCounting.Paper.CountingDeodharPivotFixed
+public import SchubertCounting.Paper.CountingResidueTorusPoints
+public import SchubertCounting.Paper.CountingPerturbCompareRead
 
 /-! # The insertion-word torus morphism into the affine Richardson stratum -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -50,7 +54,9 @@ theorem deodharTorusParams_comp {B : Type u} [CommRing B] [Algebra k B]
   · rfl
   · exact (map_one g).symm
 
-private theorem exists_deodharTorusPoint (a z : Equiv.Perm (Fin n))
+/-- A torus point gives a point of the Richardson cell whose first flag is the flag of the chart
+matrix at its torus parameters. -/
+theorem exists_deodharTorusPoint (a z : Equiv.Perm (Fin n))
     (hz : (permutationCoxeterSystem n).BruhatLE z a)
     (f : DeodharTorusRing k a z →ₐ[k] A) :
     ∃ q : RichardsonCellIndex a z → A, (richardsonCellRelative a z q).IsUpperTriangular ∧

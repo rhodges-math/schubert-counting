@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicDecomposition
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionProduct
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicDecomposition
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionProduct
 
 /-!
 # Parabolic projections and inversion
@@ -9,6 +11,8 @@ inverse, exactly . Both minimality predicates mean
 ordinary minimum length in the corresponding coset. Bruhat monotonicity of
 both projections is `Roots/ParabolicBruhat.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

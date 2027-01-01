@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathBidiag
-import SchubertCounting.Paper.CountingRankSecondTens
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBidiag
+public import SchubertCounting.Paper.CountingRankSecondTens
 
 /-!
 # Affine paths at a matrix point
@@ -8,6 +10,8 @@ A path consists of the starting and ending copy and a list of letters with matri
 at the joins. Contracting a direction against two copy blocks inserts the corresponding
 coefficient matrix between those blocks.
 -/
+
+@[expose] public section
 
 namespace Counting
 

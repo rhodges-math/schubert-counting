@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingPerturbConjRich
-import SchubertCounting.Paper.CountingIndependenceMap
-import SchubertCounting.SchubertIntersections.CellCoordinates
-import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
-import Mathlib.RingTheory.FiniteType
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjRich
+public import SchubertCounting.Paper.CountingIndependenceMap
+public import SchubertCounting.SchubertIntersections.CellCoordinates
+public import SchubertCounting.SchubertIntersections.ForMathlib.MatrixMapInverse
+public import Mathlib.RingTheory.FiniteType
 
 /-! # The open type-A Richardson intersection as an affine equalizer -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -114,7 +118,9 @@ def richardsonCellCoordinate (k : Type*) [CommRing k] (a z : Equiv.Perm (Fin n))
 
 variable {k A : Type*} [CommRing k] [CommRing A] [Algebra k A]
 
-private theorem aeval_richardsonCellRelative (a z : Equiv.Perm (Fin n))
+/-- Evaluating the universal relative matrix of the Richardson cell at `q` gives the relative matrix
+at `q`. -/
+theorem aeval_richardsonCellRelative (a z : Equiv.Perm (Fin n))
     (q : RichardsonCellIndex a z → A) :
     (richardsonCellRelative a z (MvPolynomial.X (R := k))).map (aeval q).toRingHom =
       richardsonCellRelative a z q := by

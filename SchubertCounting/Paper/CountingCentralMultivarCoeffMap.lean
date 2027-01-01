@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCentralMultivarGauss
-import Mathlib.Algebra.MonoidAlgebra.MapDomain
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
+public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 
 /-! # Gauss values are preserved by injective coefficient maps -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 

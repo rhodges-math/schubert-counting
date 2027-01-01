@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingUniversalTupleFullness
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleFullness
 
 /-! # Reflection of fixed-substitution fullness along coefficient embeddings -/
+
+@[expose] public section
 
 namespace Counting
 

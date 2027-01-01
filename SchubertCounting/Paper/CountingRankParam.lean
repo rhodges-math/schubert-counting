@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankParamLift
+module
+
+public import SchubertCounting.Paper.CountingRankParamLift
 
 /-!
 # The common domain with parameters in the constants
@@ -19,6 +21,8 @@ field `𝕜(Y)` of rational functions in finitely many commuting parameters over
   specialization is nonzero (`Counting.exists_lift_pencil`).
 * The identity assertion (`RationalIdentity`) is proved for every field of constants.
 -/
+
+@[expose] public section
 
 namespace Counting
 

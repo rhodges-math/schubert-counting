@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.MatrixCNFScan
-import SchubertCounting.Permanents.CountingCookLevinEncoding
+module
+
+public import SchubertCounting.Permanents.MatrixCNFScan
+public import SchubertCounting.Permanents.CountingCookLevinEncoding
 
 /-! # The polynomial-time width-three formula encoder
 
@@ -7,11 +9,15 @@ Each input clause is read through its occurrence interval. Gates are written in 
 natural order and the unary header records the output's full variable domain.
 -/
 
+@[expose] public section
+
 namespace Permanents
 
 open Complexity Complexity.SAT LinearProgramming
 
-private def scannedGate (code : List Bool) (i width gate : ℕ) : CNF :=
+/-- The OR-gate clauses for one gate of the chain splitting the scanned clause at index `i`, with
+output variable `width + gate`. -/
+def scannedGate (code : List Bool) (i width gate : ℕ) : CNF :=
   orGateClauses (width + gate)
     (if gate = 0 then cnfReadLit code i 0 else ⟨true, width + gate - 1⟩)
     (cnfReadLit code i (gate + 1))
@@ -25,7 +31,9 @@ private theorem scannedGate_fp {F : List Bool → List Bool} {I W K : List Bool 
       (LiteralFn.mkIndex true ((hW.add hK).sub (UnaryFn.const 1))))
     (cnfReadLit_FP hF hI (hK.add (UnaryFn.const 1)))
 
-private def scannedClause (code : List Bool) (i width : ℕ) : CNF :=
+/-- The scanned clause at index `i`, kept whole when it needs no gates, and otherwise split into a
+chain of OR gates on fresh variables from `width` with a unit clause on the final output. -/
+def scannedClause (code : List Bool) (i width : ℕ) : CNF :=
   let len := cnfClauseLength code i
   let gates := threeCNFGateCount len false
   if gates = 0 then [(List.range len).map (cnfReadLit code i)]

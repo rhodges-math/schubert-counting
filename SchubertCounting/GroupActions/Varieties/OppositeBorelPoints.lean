@@ -1,5 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.OppositeBorelVariety
-import SchubertCounting.GroupActions.Varieties.AffineGroup
+module
+
+public import SchubertCounting.GroupActions.Varieties.OppositeBorelVariety
+public import SchubertCounting.GroupActions.Varieties.AffineGroup
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-! # Rational points of opposite Borel varieties
 
@@ -10,6 +13,8 @@ group points annihilating its defining Hopf ideal.
 
 * `GroupActions.oppositeBorelPointsMulEquiv`: the rational-point subgroup identification.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -22,11 +27,7 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem oppositeBorelPointsReduced : IsReduced G.oppositeBorelAlgebra := by
-  have : Algebra.Smooth K G.oppositeBorelAlgebra := G.oppositeBorel_smooth
-  exact TauCeti.isReduced_of_smooth K G.oppositeBorelAlgebra
-
-attribute [local instance] oppositeBorelPointsReduced
+attribute [local instance] oppositeBorelReduced
 
 /-- Rational points of the opposite Borel variety identify with its subgroup of group points. -/
 def oppositeBorelPointsMulEquiv : (oppositeBorelVariety G).points ≃* G.oppositeBorelPoints :=

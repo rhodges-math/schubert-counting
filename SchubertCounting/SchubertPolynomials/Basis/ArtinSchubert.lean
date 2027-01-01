@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Basis.ArtinOperators
-import SchubertCounting.SchubertPolynomials.Stability.Ambient
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinOperators
+public import SchubertCounting.SchubertPolynomials.Stability.Ambient
 
 /-!
 # Artin bounds for Schubert polynomials
@@ -19,6 +21,8 @@ whose polynomial is the constant one.
 
 * I. G. Macdonald, *Notes on Schubert polynomials*, Chapter IV.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

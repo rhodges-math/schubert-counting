@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingResidueComplexSum
-import SchubertCounting.Paper.CountingSpanRealRecovered
-import SchubertCounting.Paper.CountingSpanChartValueSpan
-import SchubertCounting.Paper.CountingFormulaBruhat
+module
+
+public import SchubertCounting.Paper.CountingResidueComplexSum
+public import SchubertCounting.Paper.CountingSpanRealRecovered
+public import SchubertCounting.Paper.CountingSpanChartValueSpan
+public import SchubertCounting.Paper.CountingFormulaBruhat
 
 /-! # The Schubert formula via multiplicity-preserving residue lifting -/
+
+@[expose] public section
 
 namespace Counting
 

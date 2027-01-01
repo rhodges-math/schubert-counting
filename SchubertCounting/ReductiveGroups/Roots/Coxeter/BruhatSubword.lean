@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.SubwordBraid
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionProduct
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.SubwordBraid
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSubgroup
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionProduct
 
 /-!
 # Ordinary strong Bruhat order from reduced subwords
@@ -10,6 +12,8 @@ for the smaller element is a sublist of a reduced word for
 the larger element. Braid transport proves independence of the
 chosen larger reduced expression.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Classes.ReducedWords
+module
+
+public import SchubertCounting.Permutations.Classes.ReducedWords
 
 /-! # Cuts of adjacent words
 
@@ -11,6 +13,8 @@ import SchubertCounting.Permutations.Classes.ReducedWords
 The cuts enumerate exactly the displayed letters. Deleting the selected letter
 decreases displayed length by one.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

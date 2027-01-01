@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonForm
+module
+
+public import SchubertCounting.Paper.CountingFPCanonForm
 
 /-!
 # Polynomial time of the full canonical form
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPCanonForm
 Sorting the canonical words uses bounded counts and searches. Each coordinate calculation is
 a field solve, and the final representation is assembled by bounded ranges of field operations.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

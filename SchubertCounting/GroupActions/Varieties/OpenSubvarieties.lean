@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import SchubertCounting.GroupActions.Varieties.Dimension
+module
+
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import SchubertCounting.GroupActions.Varieties.Dimension
 
 /-! # Open subvarieties
 
@@ -15,6 +17,8 @@ because the underlying scheme is Noetherian.
 
 * `GroupActions.Variety.openInclusion_range`: the inclusion has the prescribed open image.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

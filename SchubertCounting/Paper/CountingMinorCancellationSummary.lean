@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMinorCancellationNaive
-import SchubertCounting.Paper.CountingMinorCancellationConsistency
+module
+
+public import SchubertCounting.Paper.CountingMinorCancellationNaive
+public import SchubertCounting.Paper.CountingMinorCancellationConsistency
 
 /-! # Example 5.1
 
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingMinorCancellationConsistency
   coefficient of `g_42` in the equation for `g_43` is `-(y_1+y_3)/(y_2y_3)`; the minimum in (C2)
   for `p = 43` is `ω_43`, while the termwise minimum gives `ω_43 + ν(y_3) - ν(y_1) > ω_43`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

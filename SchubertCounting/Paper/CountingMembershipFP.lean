@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingMembershipVerifier
-import SchubertCounting.SchubertHardness.SchubertInput
-import SchubertCounting.Encodings.PermutationCodeFP
+module
+
+public import SchubertCounting.Paper.CountingMembershipVerifier
+public import SchubertCounting.SchubertHardness.SchubertInput
+public import SchubertCounting.Encodings.PermutationCodeFP
 
 /-!
 # Polynomial-time reading of inputs and witnesses (§6.4)
@@ -10,6 +12,8 @@ inversion counts of the input ("inversion counting ... polynomial-time tests"), 
 counts of the rank criterion, and the fields of a witness. Every statement is for an input
 `X z` and a witness `Y z` given by polynomial-time functions of a context `z`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

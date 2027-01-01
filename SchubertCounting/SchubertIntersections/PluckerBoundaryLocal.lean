@@ -1,8 +1,10 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryInverse
-import SchubertCounting.SchubertIntersections.SeparatedCovers
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryInverse
+public import SchubertCounting.SchubertIntersections.SeparatedCovers
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-! # The transverse coordinates are local coordinates for a cover
 
@@ -10,6 +12,8 @@ The smooth inverse on the pivot-chart overlap gives an injective differential.
 A Bruhat cover makes source and target dimensions equal. The inverse function theorem
 then identifies neighborhoods in the punctured family and the open Bruhat cell.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -77,7 +81,7 @@ theorem pluckerBoundaryCellCoordinates_map_nhds {n : ℕ} (cut : Fin (n - 1))
     rw [he]
     have hc : ContDiffAt ℂ 1 f z :=
       contDiffAt_pluckerBoundaryCoords y p q h.1 h.values_lt 1 z ht
-    exact hc.hasStrictFDerivAt (by simp)
+    exact hc.hasStrictFDerivAt (hc.differentiableAt one_ne_zero).hasFDerivAt one_ne_zero
   exact hs.map_nhds_eq_of_equiv
 
 end SchubertIntersections

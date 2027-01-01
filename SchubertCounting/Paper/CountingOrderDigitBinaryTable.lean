@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingOrderInterpRankCallback
-import SchubertCounting.FPFields.WorkingField
+module
+
+public import SchubertCounting.Paper.CountingOrderInterpRankCallback
+public import SchubertCounting.FPFields.WorkingField
 
 /-! # The binary input field in the tabular rank routine -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 
@@ -10,9 +14,11 @@ open Complexity FPFields FPLinearAlgebra LinearProgramming Matrix SkewFields Ske
 /-- The initial multiplication table represents the binary prime field. -/
 def sampleBinaryTable (_ : List Bool) : List Bool := primeTable 2
 
-private theorem sampleBinaryTable_FP : sampleBinaryTable ∈ FP := constFn_mem_FP _
+/-- The constant binary multiplication table is polynomial-time. -/
+theorem sampleBinaryTable_FP : sampleBinaryTable ∈ FP := constFn_mem_FP _
 
-private theorem sampleBinaryDim_pos (_ : List Bool) : 0 < 1 := Nat.zero_lt_one
+/-- The binary field has positive dimension one over itself. -/
+theorem sampleBinaryDim_pos (_ : List Bool) : 0 < 1 := Nat.zero_lt_one
 
 /-- The input binary field uses the same two-bit words as the tabular rank backend. -/
 noncomputable abbrev sampleBinaryTableField : FieldCode :=

@@ -1,4 +1,6 @@
-import SchubertCounting.GroupActions.Varieties.AffineVariety
+module
+
+public import SchubertCounting.GroupActions.Varieties.AffineVariety
 
 /-! # Coordinate basic opens in affine space
 
@@ -9,6 +11,8 @@ all selected coordinates are nonzero.
 
 * `GroupActions.affineBasicOpen_points`: membership in a coordinate basic open.
 -/
+
+@[expose] public section
 
 open AlgebraicGeometry
 open scoped BigOperators
@@ -27,7 +31,7 @@ theorem affineBasicOpen_points {K ι : Type u} [Field K] [Finite ι]
   let f : MvPolynomial ι K →ₐ[K] K := affinePointsEquiv.symm x
   have hx : affinePointsEquiv f = x := Equiv.apply_symm_apply _ x
   have hp : (affineSpaceVariety K ι).pointMap x =
-      (⟨RingHom.ker f, RingHom.ker_isPrime f⟩ : PrimeSpectrum _) := by
+      (⟨RingHom.ker (RingHomClass.toRingHom f), RingHom.ker_isPrime _⟩ : PrimeSpectrum _) := by
     exact (congrArg (fun q => q.val (IsLocalRing.closedPoint K)) hx).symm.trans
       (affinePointsEquiv_prime f)
   rw [hp]

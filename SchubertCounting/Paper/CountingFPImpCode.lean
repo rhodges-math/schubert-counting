@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpApply
-import SchubertCounting.Paper.CountingFPCanonWord
+module
+
+public import SchubertCounting.Paper.CountingFPImpApply
+public import SchubertCounting.Paper.CountingFPCanonWord
 
 /-!
 # Codes for the chain matrices
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPCanonWord
 Directions are letters indexed by the position of their matrix unit. Each chain is a word
 code in the order of application, and the reading maps use one slot per chain.
 -/
+
+@[expose] public section
 
 namespace Counting
 

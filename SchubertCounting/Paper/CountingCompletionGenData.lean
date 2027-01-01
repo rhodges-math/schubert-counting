@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionInverseAux
-import SchubertCounting.Paper.CountingCompletionNormalRegrade
+module
+
+public import SchubertCounting.Paper.CountingCompletionInverseAux
+public import SchubertCounting.Paper.CountingCompletionNormalRegrade
 
 /-!
 # Entries of the generator systems
@@ -16,6 +18,8 @@ elements `c z^e` and `c U_i` are affine in the letters over `K₀ = K((z))` (`is
 `isAffLetter_lt`, `isAffLetter_sum`). `AffData.Bdd M d` says that every power `π^e` occurring
 in `d` has `|e| ≤ M`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import TauCeti.GroupTheory.Coxeter.Bruhat
-import SchubertCounting.BruhatIntervals.ForMathlib.CoxeterEquivalence
+module
+
+public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+public import SchubertCounting.BruhatIntervals.ForMathlib.CoxeterEquivalence
 
 /-!
 # Demazure steps and products of words
@@ -26,6 +28,8 @@ Words have type `List S`. Classical decidability is local to the step and its AP
 * S. V. Tsaranov, *Representation and classification of Coxeter monoids*, European Journal of
   Combinatorics 11 (1990), 189–204, Theorem 1.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

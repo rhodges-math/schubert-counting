@@ -1,14 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
+module
 
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSimpleRoots
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupOppositeTangent
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaConjugateTangent
 
 /-! # Opposite-root membership under Weyl transport
 
 Conjugation carries a simple additive root subgroup into the opposite unipotent whenever
 its transported tangent root is negative.
 -/
+
+@[expose] public section
 
 open ReductiveGroups TauCeti
 namespace SchubertGeometry

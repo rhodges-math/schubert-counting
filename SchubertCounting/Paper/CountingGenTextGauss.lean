@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicRationalGauss
+module
+
+public import SchubertCounting.Paper.CountingCyclicRationalGauss
 
 /-! # Split Gauss values in an arbitrary ordered value group
 
@@ -12,6 +14,8 @@ ordered abelian group `Γ`, not only in `ℝ`.
 * `splitFraction_series`: splitting commutes with the series realizations.
 * `splitFraction_gauss`: the entry minimum and determinant formulas at costs in `Γ`.
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 
@@ -71,7 +75,8 @@ local notation "E" => (ι →₀ ℕ)
 local notation "S" => MNSeries (Multiplicative G) K
 
 omit [Fintype ι] in
-private theorem commPolynomial_units (w : E →+ Γ) (q : (MvPolynomial ι K)⁰) :
+/-- Nonzero divisors of the polynomial ring become units in the refined ordered series. -/
+theorem commPolynomial_units (w : E →+ Γ) (q : (MvPolynomial ι K)⁰) :
     IsUnit (centralMonoidAlgebraSeries (gaussRefinement w) (q : MvPolynomial ι K)) :=
   isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _
     (centralPolynomial_injective _ (gaussRefinement_injective w))).mpr

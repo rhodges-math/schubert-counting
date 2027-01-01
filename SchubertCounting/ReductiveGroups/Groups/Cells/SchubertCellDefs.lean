@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepresentative
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
-import SchubertCounting.ReductiveGroups.Roots.Inversions.Inversions
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepresentative
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSystemBridge
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneCellClosure
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.Inversions
 
 /-!
 # Schubert Cell Defs
@@ -19,6 +21,8 @@ reductive group, on `K`-points.
   `X_w`.
 * `U_w` is `U_S` for the Borel root characters `S` whose roots are left
   inversions of `w`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinSchurOrder
-import SchubertCounting.Paper.CountingDetOrderRegular
-import SchubertCounting.Paper.CountingFixedJoinLaurentModel
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinSchurOrder
+public import SchubertCounting.Paper.CountingDetOrderRegular
+public import SchubertCounting.Paper.CountingFixedJoinLaurentModel
 
 /-! # Laurent determinant order at an ordinary split tensor point -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

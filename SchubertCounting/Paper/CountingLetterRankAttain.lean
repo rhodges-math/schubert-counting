@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingLetterRankFullBase
-import SchubertCounting.Paper.CountingLetterRankRationalOrder
+module
+
+public import SchubertCounting.Paper.CountingLetterRankFullBase
+public import SchubertCounting.Paper.CountingLetterRankRationalOrder
 
 /-! # Attaining the determinant order of a Laurent pencil
 
 Only the full reduced pencil is used to choose the substitution. Undoing the
 normalization returns the original order multiplied by the tensor size.
 -/
+
+@[expose] public section
 
 namespace Counting
 

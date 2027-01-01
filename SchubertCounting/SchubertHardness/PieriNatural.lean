@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriEventOrder
-import SchubertCounting.Encodings.BoundedSortingQuery
+module
+
+public import SchubertCounting.SchubertHardness.PieriEventOrder
+public import SchubertCounting.Encodings.BoundedSortingQuery
 
 /-! # Natural-index algorithms for the Pieri permutations
 
 Initial values enumerate every event without a separate event encoding. Bounded prefix counts
 sort their position keys, and local formulas recover the initial, target and column permutations.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
-import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
-import Mathlib.LinearAlgebra.Eigenspace.Semisimple
-import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateAction
+public import SchubertCounting.ReductiveGroups.Groups.Representations.GLCoordinateGenerators
+public import Mathlib.LinearAlgebra.Eigenspace.Semisimple
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Minpoly
 
 /-!
 # GL Coordinate Semisimple
 
 Eigenvector calculus for the left tangent derivation of GL coordinates.
 These identities are used after diagonalizing the finite row representation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -29,7 +33,7 @@ private theorem matrix_semisimple_transpose
     Module.End.IsSemisimple (Matrix.toLin' A.transpose) := by
   let p : Polynomial K := minpoly K A
   have hp : Squarefree p := by
-    simpa only [p, Matrix.minpoly_toLin'] using hA.minpoly_squarefree
+    simpa only [p, Matrix.toLin'_apply', Matrix.minpoly_mulVecLin] using hA.minpoly_squarefree
   have hmatrix : Polynomial.aeval A.transpose p = 0 := by
     rw [matrix_aeval_transpose]
     simp only [p, minpoly.aeval, Matrix.transpose_zero]
@@ -227,7 +231,7 @@ theorem glLeftEigenSpan_genericMatrix
             intro i _
             exact mul_comm _ _
       _ = ξ * v k := by
-        simpa only [Matrix.toLin'_apply, Matrix.mulVec, dotProduct,
+        simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct,
           Matrix.transpose_apply, Pi.smul_apply, smul_eq_mul] using hk
   have hP : P = ⊤ := by
     apply top_unique

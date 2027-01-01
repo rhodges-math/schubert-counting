@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuations
+module
+
+public import SchubertCounting.Paper.CountingRankValuations
 
 /-! # Composing bounded checks of the rank-fourteen valuation replay -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

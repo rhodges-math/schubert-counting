@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Words.Subword
-import Mathlib.Data.Fintype.Card
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subword
+public import Mathlib.Data.Fintype.Card
 
 /-!
 # Lexicographic order of retained positions
@@ -22,6 +24,8 @@ order.
 
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), Section 2.2.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.Subexpression
 

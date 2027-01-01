@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypePointTangentRigidity
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTorusInter
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCoordinateMap
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypePointTangentRigidity
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTorusInter
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCoordinateMap
 
 /-!
 # Borel Root Unipotent Product Injectivity
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tori.TorusCoordinateMap
 The torus and the Ga-only Borel subgroup have trivial
 scheme-theoretic intersection, hence their point-product is injective
 over every commutative value algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -107,7 +111,6 @@ theorem BorelRootUnipotent.torus_sup_eq_augmentation
   apply HopfIdeal.ext
   intro b
   change b ∈ T ↔ b ∈ HopfIdeal.augmentation K B
-  change b ∈ T.toIdeal ↔ b ∈ HopfIdeal.augmentation K B
   rw [← CommHopfAlgCat.mkQuotient_eq_zero_iff H T b]
   have hcb : Coalgebra.counit (R := K) (q b) =
       Coalgebra.counit (R := K) b := by

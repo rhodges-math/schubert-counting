@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingPrimeHigh
-import SchubertCounting.Paper.CountingPrimeData
-import SchubertCounting.Paper.CountingLatticeNatural
-import SchubertCounting.Paper.CountingPrimeGenObs
-import SchubertCounting.Paper.CountingRankOptBound
-import SchubertCounting.Paper.CountingRecoverRankHom
+module
+
+public import SchubertCounting.Paper.CountingPrimeHigh
+public import SchubertCounting.Paper.CountingPrimeData
+public import SchubertCounting.Paper.CountingLatticeNatural
+public import SchubertCounting.Paper.CountingPrimeGenObs
+public import SchubertCounting.Paper.CountingRankOptBound
+public import SchubertCounting.Paper.CountingRecoverRankHom
 
 /-!
 # Entry orders of the data over a prime field
@@ -18,6 +20,8 @@ Hence for `primeData` every `A_f` and `E_0` have entry orders at least `-(L c₀
 bounds the incidence and observation exponents (`Counting.intAt_rawMat_primeData`,
 `Counting.intAt_obsMat_primeData`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -41,7 +45,7 @@ theorem isIntL_ite {p : Prop} [Decidable p] {x y : Laur D} (hx : IsIntL x) (hy :
 
 /-- The identity. -/
 theorem intAt_one {c : ℤ} (hc : 0 ≤ c) : IntAt c (1 : Matrix (Fin n) (Fin n) (Laur D)) :=
-  fun i j => isIntL_piPow_mul hc (by rw [one_apply]; exact isIntL_ite isIntL_one isIntL_zero)
+  fun i j => isIntL_piPow_mul hc (by rw [Matrix.one_apply]; exact isIntL_ite isIntL_one isIntL_zero)
 
 /-- A shear `I + E_{ij}(x)`. -/
 theorem intAt_shear {c : ℤ} (hc : 0 ≤ c) (i j : Fin n) {x : Laur D}

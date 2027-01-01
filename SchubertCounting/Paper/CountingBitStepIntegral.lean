@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingBitStepRowReduce
-import SchubertCounting.Paper.CountingJoinMinorSpace
-import SchubertCounting.Paper.CountingFPNormRank
-import SchubertCounting.Paper.CountingRankRoundMain
-import SchubertCounting.Paper.CountingRankSecondBound
+module
+
+public import SchubertCounting.Paper.CountingBitStepRowReduce
+public import SchubertCounting.Paper.CountingJoinMinorSpace
+public import SchubertCounting.Paper.CountingFPNormRank
+public import SchubertCounting.Paper.CountingRankRoundMain
+public import SchubertCounting.Paper.CountingRankSecondBound
 
 /-! # Integral solutions of linear systems over `D((π))`
 
@@ -11,6 +13,8 @@ the order test (8.20) holds, and then the solution can be read from an invertibl
 `R_{I,J}` of size the rank of `R` as `x_J = R_{I,J}⁻¹ z_I`, zero off `J`. The proof is the row
 reduction of `Counting.BitStep.PivotState`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

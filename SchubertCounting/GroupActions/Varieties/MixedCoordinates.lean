@@ -1,10 +1,12 @@
-import SchubertCounting.GroupActions.Varieties.CoordinateLocalization
-import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
-import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
-import SchubertCounting.GroupActions.Varieties.ReductiveVariety
-import SchubertCounting.ReductiveGroups.Groups.Reductive.TorusData
-import SchubertCounting.GroupActions.Varieties.TorusPoints
-import Mathlib.RingTheory.LocalProperties.Reduced
+module
+
+public import SchubertCounting.GroupActions.Varieties.CoordinateLocalization
+public import SchubertCounting.GroupActions.Varieties.AffineTensorProduct
+public import SchubertCounting.GroupActions.Varieties.OpenSubvarieties
+public import SchubertCounting.GroupActions.Varieties.ReductiveVariety
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.TorusData
+public import SchubertCounting.GroupActions.Varieties.TorusPoints
+public import Mathlib.RingTheory.LocalProperties.Reduced
 
 /-! # Mixed torus and affine coordinates
 
@@ -12,6 +14,8 @@ Requiring selected affine coordinates to be nonzero gives a product of a split
 torus and affine space in the remaining coordinates. The isomorphism preserves
 the ambient coordinate functions.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory MonoidalCategory
 open scoped TensorProduct
@@ -24,26 +28,35 @@ universe u
 
 variable (K : Type u) [Field K] {ι : Type u} [Finite ι] (S : Finset ι)
 
-private abbrev torusRing := MonoidAlgebra K (Multiplicative (S →₀ ℤ))
-private abbrev affineRing := MvPolynomial {j // j ∉ S} K
-private abbrev productRing := torusRing K S ⊗[K] affineRing K S
-private abbrev polynomial := ∏ j ∈ S, (MvPolynomial.X j : MvPolynomial ι K)
+/-- The coordinate ring of the split torus on `S`: Laurent polynomials in the variables of `S`. -/
+abbrev torusRing := MonoidAlgebra K (Multiplicative (S →₀ ℤ))
+/-- The polynomial ring in the variables outside `S`. -/
+abbrev affineRing := MvPolynomial {j // j ∉ S} K
+/-- The coordinate ring of the product of the split torus on `S` with affine space in the remaining
+variables. -/
+abbrev productRing := torusRing K S ⊗[K] affineRing K S
+/-- The product of the coordinate variables in `S`. -/
+abbrev polynomial := ∏ j ∈ S, (MvPolynomial.X j : MvPolynomial ι K)
 
 private instance torusReduced : IsReduced (torusRing K S) := by
   have : Algebra.Smooth K (torusRing K S) :=
     (ReductiveGroups.SplitTorus.groupData K S).reductive.smooth
   exact TauCeti.isReduced_of_smooth K (torusRing K S)
 
-private instance productReduced : IsReduced (productRing K S) :=
+/-- The coordinate ring of the split torus times affine space is reduced. -/
+instance productReduced : IsReduced (productRing K S) :=
   isReduced_of_injective (coordinateLocalizationEquiv K S).symm.toRingHom
     (coordinateLocalizationEquiv K S).symm.injective
 
-private instance productFiniteType : Algebra.FiniteType K (productRing K S) :=
+/-- The coordinate ring of the split torus times affine space is of finite type. -/
+instance productFiniteType : Algebra.FiniteType K (productRing K S) :=
   Algebra.FiniteType.trans
     (inferInstance : Algebra.FiniteType K (torusRing K S))
     (inferInstance : Algebra.FiniteType (torusRing K S) (productRing K S))
 
-private def basicOpenOverIso :
+/-- The open subvariety of affine space where the variables in `S` are nonzero is the spectrum of
+the localization at their product, over `Spec K`. -/
+def basicOpenOverIso :
     ((affineSpaceVariety.{u, u} K ι).openSubvariety
       (PrimeSpectrum.basicOpen (polynomial K S))).toOver ≅
         (Spec (.of (Localization.Away (polynomial K S)))).asOver (Spec (.of K)) := by
@@ -64,7 +77,9 @@ private def basicOpenOverIso :
     congr 2
   rw [ht, ← Category.assoc, basicOpenIsoSpecAway_hom_SpecMap]
 
-private def localizationProductIso :
+/-- The spectrum of the localization at the product of the variables in `S` is the affine variety of
+the coordinate ring of the split torus times affine space. -/
+def localizationProductIso :
     (Spec (.of (Localization.Away (polynomial K S)))).asOver (Spec (.of K)) ≅
       (affineVariety K (productRing K S)).toOver :=
   (algSpec (CommRingCat.of K)).mapIso

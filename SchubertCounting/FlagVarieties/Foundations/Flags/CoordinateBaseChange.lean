@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedCoordinateChart
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedCoordinateChart
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartBaseChange
 
 /-!
 # Scalar extension of coordinate Grassmannian quotients
@@ -8,6 +10,8 @@ The quotient map is tensored and its kernel taken, with finite coordinates
 identified by the canonical tensor equivalence. The original selected map
 commutes with this construction. No flatness is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -55,7 +59,7 @@ theorem coordinateInclusion_baseChange (a : Fin d ↪ Fin n) :
   apply (Pi.basisFun B (Fin d)).ext
   intro i
   simp only [LinearMap.comp_apply, Pi.basisFun_apply, coordinateInclusion_basis,
-    LinearEquiv.coe_coe, TensorProduct.piScalarRight_symm_single, LinearMap.baseChange_tmul]
+    LinearEquiv.coe_toLinearMap, TensorProduct.piScalarRight_symm_single, LinearMap.baseChange_tmul]
 
 /-- The quotient/selection square is an equality of linear maps. -/
 theorem coordinateQuotientMap_selected (P : Module.Grassmannian R (Fin n → R) d)

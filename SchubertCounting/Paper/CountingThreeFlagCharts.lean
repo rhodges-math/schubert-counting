@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOmissionTensor
-import SchubertCounting.Paper.CountingMarshRietschBijection
+module
+
+public import SchubertCounting.Paper.CountingOmissionTensor
+public import SchubertCounting.Paper.CountingMarshRietschBijection
 
 /-! # The three decompositions from the Marsh–Rietsch charts
 
@@ -9,6 +11,8 @@ words fixed in Section 4.4. By Lemma 4.38 each of these flags is a Marsh–Riets
 the word times an invertible upper triangular matrix, with the parameters of the chart at the
 omitted positions. This gives (4.45) for the flags of the given open Richardson varieties.
 -/
+
+@[expose] public section
 
 namespace Counting
 

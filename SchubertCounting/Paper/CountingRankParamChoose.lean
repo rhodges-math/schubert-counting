@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankParamSpec
+module
+
+public import SchubertCounting.Paper.CountingRankParamSpec
 
 /-!
 # Choosing the point of specialization (the common domain with parameters)
@@ -12,6 +14,8 @@ As in the remark, the point avoids the poles of the input coefficients and the z
 finitely many leading coefficients inverted in the series computation of the inverses
 (`Counting.exists_serSub_eval`); `Counting.exists_point_mem` supplies it.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPNormRankCycleCode
-import SchubertCounting.Paper.CountingFPImpScan
-import SchubertCounting.Paper.CountingFPNormRank
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankCycleCode
+public import SchubertCounting.Paper.CountingFPImpScan
+public import SchubertCounting.Paper.CountingFPNormRank
 
 /-!
 # Choosing the cycle scalar
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPNormRank
 Scan the same list of trial scalars as the mathematical algorithm. Each trial constructs the
 cycle substitution and queries its rank.
 -/
+
+@[expose] public section
 
 namespace Counting
 

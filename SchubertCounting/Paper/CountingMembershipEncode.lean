@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipDecode
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+module
+
+public import SchubertCounting.Paper.CountingMembershipDecode
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 
 /-!
 # Encoding a consistent label (§6.4)
@@ -10,6 +12,8 @@ For an input passing the triple checks, every consistent label `L` and every int
 `hRead_witnessOf`). The bound `|det 𝓔| ≤ ℓ(w)! m^{ℓ(w)} ≤ 2^H` (`weight_le_pow`) is the bound
 `|det 𝓔| ≤ ℓ(w)! m^{ℓ(w)}` of §6.4.
 -/
+
+@[expose] public section
 
 namespace Counting
 

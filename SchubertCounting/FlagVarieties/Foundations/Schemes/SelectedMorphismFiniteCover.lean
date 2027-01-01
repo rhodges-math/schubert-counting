@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismCover
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMorphismCover
 
 /-!
 # Finite principal presentations of an incoming Grassmannian morphism
@@ -7,6 +9,8 @@ The unit-ideal property of the derived principal cover gives a finite subcover.
 Each member inherits its evaluation and factorization equations from the
 principal cover.
 -/
+
+@[expose] public section
 
 noncomputable section
 

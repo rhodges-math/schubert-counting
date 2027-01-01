@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingProbePairSolves
+module
+
+public import SchubertCounting.Paper.CountingProbePairSolves
 
 /-! # Lemma 8.31 at the tuples of Construction 7.36
 
@@ -10,6 +12,8 @@ generic size `h > 0` divisible by `h_Y`.
 
 * `two_solves_column_uni`, `two_solves_row_uni`: **Lemma 8.31** (i), (ii) at `S_Y`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

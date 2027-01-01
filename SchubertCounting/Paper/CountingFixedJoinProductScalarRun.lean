@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductScalarBit
-import SchubertCounting.Paper.CountingFixedJoinProductScalarInit
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarBit
+public import SchubertCounting.Paper.CountingFixedJoinProductScalarInit
 
 /-! # Correctness of the signed scalar fold -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin.ProductScalarModel
 

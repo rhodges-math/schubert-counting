@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeScalar
+module
+
+public import SchubertCounting.Paper.CountingPrimeScalar
 
 /-!
 # Consistency as a property of `Δ` and `Ĝ` at the costs
@@ -12,6 +14,8 @@ prescribed support of its reduction. For a label at the weights (6.18) and the i
   `ord 𝒩_{ef} = ord Δ` (`>`), since the difference compared has small digits in the cost radix;
 * `isConsistent_iff_costConsistent`: **the equivalence**.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -166,7 +170,7 @@ theorem isConsistent_iff_costConsistent :
     by_cases hD : cramerNum a a' z L e f = 0
     · rw [hnum0 e f hD]
       refine ⟨fun _ _ => rfl, ?_⟩
-      simp only [Finsupp.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false, false_iff]
+      simp only [FunLike.coe_zero, Pi.zero_apply, ne_eq, not_true_eq_false, false_iff]
       intro heq
       have h0 := (hA.2 e f).1 heq
       simp only [hatVal, hD, ↓reduceIte] at h0

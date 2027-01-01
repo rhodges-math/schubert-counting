@@ -1,6 +1,10 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
 
 /-! # Recovering exact algebra maps from affine scheme points -/
+
+@[expose] public section
 
 noncomputable section
 

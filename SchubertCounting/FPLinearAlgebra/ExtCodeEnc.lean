@@ -1,6 +1,16 @@
-import SchubertCounting.FPLinearAlgebra.ExtField
-import SchubertCounting.FPLinearAlgebra.ExtCodeStr
-import Mathlib.RingTheory.AdjoinRoot
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtField
+public import SchubertCounting.FPLinearAlgebra.ExtCodeStr
+public import Mathlib.RingTheory.AdjoinRoot
+public import Init.Data.Repr
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # The fields `𝔽_p[X]/(q)` on coordinates
@@ -12,6 +22,8 @@ proves that the string operations of `FPLinearAlgebra.ExtCodeStr` compute on the
 powers of `θ` (`FPLinearAlgebra.powT_extEnc`), differences, products, the zero test, and the
 matrix of multiplication by an element.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

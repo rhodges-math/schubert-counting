@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondExpression
-import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondRootString
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicAuxiliaryRoots
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondExpression
+public import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondRootString
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicAuxiliaryRoots
 
 /-!
 # Parabolic Triple Bond Expression
 
 The parabolic auxiliary-root specialization of the G2 expression. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

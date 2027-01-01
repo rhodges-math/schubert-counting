@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesJoin
-import Mathlib.Dynamics.PeriodicPts.Defs
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesJoin
+public import Mathlib.Dynamics.PeriodicPts.Defs
 
 /-! # Splitting one cycle
 
@@ -7,6 +9,8 @@ The first forward segment from one endpoint to the other closes after the swap. 
 the first endpoint, so the two new endpoint cycles are different. Undoing the swap then
 joins them and gives the increase by one.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.ArtinSchreier
-import SchubertCounting.FPFields.FactorRun
+module
+
+public import SchubertCounting.FPFields.ArtinSchreier
+public import SchubertCounting.FPFields.FactorRun
 
 /-!
 # Artin–Schreier polynomials on codes
@@ -8,6 +10,8 @@ Test the trace of each prime-field basis vector and take the first with nonzero 
 The coefficient list of the associated Artin–Schreier polynomial computes an irreducible
 monic polynomial of degree equal to the characteristic.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -93,14 +97,14 @@ theorem asPolyS_enc :
   rw [unitS_eq b ht, hz, ho, asPoly, coeff_sub, coeff_X_pow, coeff_add, coeff_X, coeff_C]
   by_cases hip : i = p
   · subst i
-    simp [hp.out.one_lt.ne, hp.out.ne_zero]
+    simp [hp.out.one_lt.ne', hp.out.ne_zero]
   by_cases hi1 : i = 1
   · subst i
     simp [hip, subS_eltEnc]
   by_cases hi0 : i = 0
   · subst i
     simp [hip, subS_eltEnc]
-  simp [hip, hi1, Ne.symm hi1, hi0]
+  simp [hip, hi1, hi0]
 
 include h1 henc in
 /-- The selected polynomial is monic and irreducible of degree equal to the characteristic. -/

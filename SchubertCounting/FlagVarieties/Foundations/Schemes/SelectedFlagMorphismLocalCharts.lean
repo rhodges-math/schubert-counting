@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
-import Mathlib.AlgebraicGeometry.Cover.Open
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartPointFaithfulness
+public import Mathlib.AlgebraicGeometry.Cover.Open
 
 /-!
 # Principal incidence-chart presentations of incoming flag morphisms
@@ -9,6 +11,8 @@ The open chart cover supplies local factorizations of every incoming
 affine scheme map. Fullness of Spec recovers joint parameters, and the
 incidence equations follow from the chart's quotient ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

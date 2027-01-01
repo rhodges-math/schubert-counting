@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepSetup
+module
+
+public import SchubertCounting.Paper.CountingBitStepSetup
 
 /-! # Scaling the central indeterminates by powers of `π`
 
@@ -16,6 +18,8 @@ over `𝔅(π) = Laur D`.
   coefficient of some power of `π`, which is a nonzero polynomial over `D`
   (`polyEmbed_ne_zero`).
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 
@@ -37,7 +41,7 @@ theorem expWeight_zero (w : ι → ℤ) : expWeight w 0 = 0 := by
 /-- The weight is additive. -/
 theorem expWeight_add (w : ι → ℤ) (α β : ι →₀ ℕ) :
     expWeight w (α + β) = expWeight w α + expWeight w β := by
-  simp only [expWeight, Finsupp.coe_add, Pi.add_apply, Nat.cast_add, mul_add,
+  simp only [expWeight, FunLike.coe_add, Pi.add_apply, Nat.cast_add, mul_add,
     Finset.sum_add_distrib]
 
 /-- The exponent of `X_i` has weight `w_i`. -/
@@ -54,7 +58,8 @@ def scaleMon (w : ι → ℤ) : Multiplicative (ι →₀ ℕ) →* Polys (Laur 
   map_mul' x y := by
     simp only [toAdd_mul, expWeight_add, AddMonoidAlgebra.single_mul_single, piPow_mul]
 
-private theorem scaleMon_comm (w : ι → ℤ) (c : Laur D) (x : Multiplicative (ι →₀ ℕ)) :
+/-- The constants of `Laur D` commute with the scaled monomials `scaleMon w x`. -/
+theorem scaleMon_comm (w : ι → ℤ) (c : Laur D) (x : Multiplicative (ι →₀ ℕ)) :
     Commute (AddMonoidAlgebra.singleZeroRingHom c) (scaleMon (D := D) w x) := by
   change AddMonoidAlgebra.single 0 c * AddMonoidAlgebra.single x.toAdd _ =
     AddMonoidAlgebra.single x.toAdd _ * AddMonoidAlgebra.single 0 c
@@ -149,7 +154,8 @@ def embedMon : Multiplicative (ι →₀ ℕ) →* Laur (Frac D ι) :=
 theorem embedMon_apply (x : Multiplicative (ι →₀ ℕ)) :
     embedMon (D := D) x = MNSeries.C (ofPoly (AddMonoidAlgebra.single x.toAdd (1 : D))) := rfl
 
-private theorem embedMon_comm (c : Laur D) (x : Multiplicative (ι →₀ ℕ)) :
+/-- The constant series `mapL foldedFractionConst c` commute with the monomials `embedMon x`. -/
+theorem embedMon_comm (c : Laur D) (x : Multiplicative (ι →₀ ℕ)) :
     Commute (mapL foldedFractionConst c) (embedMon (D := D) (ι := ι) x) := by
   rw [embedMon_apply]
   refine laur_ext fun k => ?_

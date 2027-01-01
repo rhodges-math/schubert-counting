@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbConjLemma
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjLemma
 
 /-! # The common flags of consecutive rows of the rotated flags
 
@@ -14,6 +16,8 @@ The algebra of the rows: `rev_mul_diag` (`P_{w₀} diag(d) = diag(d ∘ w₀) P_
 unique for `B ∈ B⁺`), `isUpperUni_diag_conj` (`τ V τ⁻¹` is upper unitriangular), and
 `joinPar` (the list `q = (x, y)` of two parameter lists).
 -/
+
+@[expose] public section
 
 namespace Counting
 

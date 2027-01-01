@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.Systems
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SchubertCounting.SkewFields.Systems
+public import Mathlib.Tactic.NoncommRing
 
 /-! # Pivots in Gaussian elimination over a division ring
 
@@ -21,6 +23,8 @@ Schur complement formula `X i j = A i j - A_{i,J} (A_{I,J})⁻¹ A_{I,j}`, elimi
 * `SkewFields.PivInv.row_comb`, `SkewFields.PivInv.col_comb`: when the remaining row (column)
   vanishes, the row (column) of `A` is a combination of the pivot rows (columns).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

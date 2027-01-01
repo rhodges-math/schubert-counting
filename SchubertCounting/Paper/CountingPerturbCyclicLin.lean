@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbMatchingInv
+module
+
+public import SchubertCounting.Paper.CountingPerturbMatchingInv
 
 /-! # Linear coefficients of perturbed inverses
 
@@ -15,6 +17,8 @@ The coefficient of a single variable `s` is a derivation at the constant terms
 (`linCoeff_inv_blockPert`); the constant term of `M̃⁻¹` is `M⁻¹ ⊗ I_h`
 (`constantCoeff_inv_blockPert`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

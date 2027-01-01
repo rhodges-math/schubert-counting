@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicFixedField
-import SchubertCounting.Paper.CountingCyclicSplitBasis
+module
+
+public import SchubertCounting.Paper.CountingCyclicFixedField
+public import SchubertCounting.Paper.CountingCyclicSplitBasis
 
 /-! # The cyclic division model over an arbitrary coefficient field -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -18,10 +22,13 @@ local notation "σ" => rationalFixedRotation k m
 /-- The wrapped cyclic division ring over the fixed field with a Laurent parameter. -/
 noncomputable abbrev RationalCyclicDivision := cycS (scalarCyclicRho σ) (m := m)
 
-private noncomputable def constantBasis : Basis c K L :=
+/-- A basis, indexed by `Fin (m + 1)`, of the rational function field over the fixed field of the
+rotation. -/
+noncomputable def constantBasis : Basis c K L :=
   Module.finBasisOfFinrankEq K L (rationalRotationFixed_degree k m)
 
-private theorem rotation_pow : σ ^ (m + 1) = 1 := by
+/-- The rotation over the fixed field satisfies `σ ^ (m + 1) = 1`. -/
+theorem rotation_pow : σ ^ (m + 1) = 1 := by
   exact (congrArg (fun j : ℕ => σ ^ j)
     (orderOf_rationalFixedRotation k m).symm).trans (pow_orderOf_eq_one σ)
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathSearchSpec
-import SchubertCounting.Paper.CountingCoeffPathWordLegal
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathSearchSpec
+public import SchubertCounting.Paper.CountingCoeffPathWordLegal
 
 /-!
 # A stable seeded span contains every legal path
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathWordLegal
 Every legal path has a terminal seed and then a sequence of legal prepends.
 Closure under the factor operations therefore suffices for paths of any length.
 -/
+
+@[expose] public section
 
 namespace Counting
 

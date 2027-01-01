@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
-import SchubertCounting.Paper.CountingFixedJoinScalarExactProfile
-import SchubertCounting.Paper.CountingFixedJoinScalarComputed
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarTensorTransfer
+public import SchubertCounting.Paper.CountingFixedJoinScalarExactProfile
+public import SchubertCounting.Paper.CountingFixedJoinScalarComputed
 
 /-! # Matching the scalar initial block to the ordinary tensor inverse -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

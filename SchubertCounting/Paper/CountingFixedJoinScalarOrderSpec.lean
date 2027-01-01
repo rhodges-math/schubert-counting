@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinProductInitialSpec
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductInitialSpec
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopSpec
 
 /-! # The packed outer scalar oracle and its typed result encoding -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

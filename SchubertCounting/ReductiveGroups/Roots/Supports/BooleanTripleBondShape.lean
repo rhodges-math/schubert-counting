@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondIsolation
-import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanBondEquality
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Supports.TripleBondIsolation
+public import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanBondEquality
 
 /-!
 # Boolean Triple Bond Shape
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.Supports.BooleanBondEquality
 The triple-bond case of the Boolean inversion shape:
 a non-multiplicity-free inversion on an occupied triple bond is the long
 simple root plus three copies of the short simple root.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -112,7 +116,7 @@ theorem leftRootInversion_triple_bond_shape
     apply b.toWeightBasisInt.repr.injective
     apply Finsupp.ext
     intro k
-    simp only [map_add, map_smul, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
+    simp only [map_add, map_smul, add_apply, smul_apply, smul_eq_mul]
     change simpleRootCoeffInt b β k =
       simpleRootCoeffInt b (p : ι) k + 3 * simpleRootCoeffInt b (q : ι) k
     rw [hcoeff, simpleRootCoeffInt_simple, simpleRootCoeffInt_simple]

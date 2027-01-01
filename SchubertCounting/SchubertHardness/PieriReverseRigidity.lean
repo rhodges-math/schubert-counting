@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriReverseJobs
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseJobs
 
 /-! # Rigidity of chains crossing the final cuts
 
@@ -6,6 +8,8 @@ The tail is forced. Each earlier factor is a job transposition, and minimal
 cycle refinement forbids repeating a factor. There are d factors and d jobs,
 so their order is a permutation and the whole word is the prescribed one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicCoordinateSplit
-import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicCoordinateSplit
+public import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
 
 /-!
 # The cyclic interpolation variables
@@ -8,6 +10,8 @@ Each parameter has a fixed central monomial and an independent generic
 increment of common cost. Each fixed anchor monomial is multiplied by an
 independent generic cyclic matrix with all coordinate costs zero.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

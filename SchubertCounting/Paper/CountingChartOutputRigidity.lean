@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGaussTransferReal
-import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferReal
+public import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
 
 /-! # Rigidity of the chart output on real affine pieces -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -9,7 +13,8 @@ open Set
 
 variable {ι : Type*} [Fintype ι]
 
-private noncomputable def realAffine (m b : ι → ℝ) (h : ℝ) : ι → ℝ :=
+/-- The family of real affine functions `i ↦ m i * h + b i` at the parameter `h`. -/
+noncomputable def realAffine (m b : ι → ℝ) (h : ℝ) : ι → ℝ :=
   fun i => m i * h + b i
 
 private theorem sum_smul_realAffine (m b : ι → ℝ) (c : ι → ℚ) (h : ℝ) :
@@ -109,7 +114,7 @@ theorem eqOn_of_hit {L : Submodule ℚ ℝ} [FiniteDimensional ℚ L]
         intro k l he
         change p.slope i * k + p.intercept i = p.slope i * l + p.intercept i at he
         exact mul_left_cancel₀ hz (add_right_cancel he)
-      have hCountL : Countable L := Finsupp.Countable.of_moduleFinite (R := ℚ)
+      have hCountL : Countable L := Countable.of_moduleFinite (R := ℚ)
       have hBadCoord : ((fun h => p.eval h i) ⁻¹' (L : Set ℝ)).Countable :=
         (countable_coe_iff.mp hCountL).preimage hInjective
       have hBadDep : {h | ¬ LinearIndependent ℚ (p.eval h)}.Countable :=

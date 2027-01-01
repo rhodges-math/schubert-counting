@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.LogarithmCoordinates
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Algebra.MvPolynomial.CommRing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.LogarithmCoordinates
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Algebra.MvPolynomial.CommRing
 
 /-!
 # Logarithm Coordinate Map
@@ -8,6 +10,8 @@ import Mathlib.Algebra.MvPolynomial.CommRing
 Every linear coordinate of the inverse tangent is a regular
 function on the original subgroup. These functions give a
 coordinate-ring map for any family of tangent linear forms. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -25,12 +29,6 @@ variable (J : HopfIdeal K B)
   (hJ : HopfIdeal.IsBorel K (CommHopfAlgCat.of K B) J)
   (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
   (hπ : Function.Surjective π)
-
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- A faithful matrix differential and a linear retraction express every
 linear form on the subgroup tangent as an original coordinate

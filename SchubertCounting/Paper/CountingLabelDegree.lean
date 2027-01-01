@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingLabelSpace
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+module
+
+public import SchubertCounting.Paper.CountingLabelSpace
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 
 /-!
 # `M(q)` is multiaffine (§2.6)
@@ -15,6 +17,8 @@ a shear just changes its sign." For the formal parameters `q_1, …, q_d` (the v
 * `degreeOf_det_rows_le`: a determinant of order `m` of rows of `M(q)` has degree at most `m` in
   each variable (used for the bound `α_e ∈ [-m, m]^ℓ(w)` in the proof of Theorem 1.5).
 -/
+
+@[expose] public section
 
 namespace Counting
 

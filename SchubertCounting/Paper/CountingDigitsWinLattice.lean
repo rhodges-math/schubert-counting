@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsWinModel
+module
+
+public import SchubertCounting.Paper.CountingDigitsWinModel
 
 /-!
 # Lattices in the window and shift-stable subspaces
@@ -11,6 +13,8 @@ right `𝒪`-closed and lies in the range (`isRClosed_winPre`, `isWin_winPre`), 
 (`winImg_winPre`). Only the first `2l` coefficients of each integral right multiplier act
 (`winVec_rMul`). Incidences act through `truncMat` (`winImg_map_le`, `mulVec_mem_winPre`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencil
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencil
 
 /-!
 # The square of Lemma 6.10 with one common column
@@ -17,6 +19,8 @@ All statements hold over an arbitrary ring of blocks.
   equation prescribing `D`.
 * `colSquare_inv_sandwich`: `ρ_p A⁻¹ σ = Σ_a C_{p,a} c_a` with `C = 𝐌 (𝐌_𝒜)⁻¹`.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

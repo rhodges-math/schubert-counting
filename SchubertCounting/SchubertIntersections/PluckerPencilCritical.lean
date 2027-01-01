@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryPolynomial
-import SchubertCounting.SchubertIntersections.PluckerPencilScheme
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryPolynomial
+public import SchubertCounting.SchubertIntersections.PluckerPencilScheme
 
 /-! # Algebraic regular regions of the common pencil
 
@@ -8,6 +10,8 @@ Boundary charts use the polynomial transverse coordinate reader in the second
 factor. Their nonzero loci form one ambient open; its complement on the proper
 pencil family has a Zariski-closed parameter image.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -68,7 +72,9 @@ def pencilBoundaryRegularRegion {n : ℕ} (u y w v : Equiv.Perm (Fin n))
     (chartAmbient (Polynomial ℂ) u y w).basicOpen
       (boundaryJacobianSection u y w v w cut p q hb)
 
-private theorem pencilBoundary_dimension {n : ℕ}
+/-- If `u`, `v`, `w` have total length one more than twice the longest length and `v` comes from
+`y` by a Monk step, then `u`, `y`, `w` have total length twice the longest length. -/
+theorem pencilBoundary_dimension {n : ℕ}
     (u v w y : Equiv.Perm (Fin n)) (cut : Fin (n - 1)) (p q : Fin n)
     (hdim : length u + length v + length w =
       2 * length (Fin.revPerm : Equiv.Perm (Fin n)) + 1)

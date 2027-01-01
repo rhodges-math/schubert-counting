@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicKernel
-import SchubertCounting.Paper.CountingSquareTestDeform
+module
+
+public import SchubertCounting.Paper.CountingCyclicKernel
+public import SchubertCounting.Paper.CountingSquareTestDeform
 
 /-! # The cyclic kernel lemma over finite fields (Lemma 7.27)
 
@@ -18,6 +20,8 @@ The equations (7.28), (7.32)–(7.34) of the proof are `cycKernel_bound`, `cycNu
 `A_i ⊗ Q_i(z)` and `J(z) = Id_a ⊗ J_z` are those of `tensMat` and `foldedRepeatHom` (rows and
 columns `(p, r)` with `p` the coefficient index).
 -/
+
+@[expose] public section
 
 namespace Counting
 

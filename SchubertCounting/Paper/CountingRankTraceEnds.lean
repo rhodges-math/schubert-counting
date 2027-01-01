@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingRankTraceData
+module
+
+public import SchubertCounting.Paper.CountingRankTraceData
 
 /-!
 # Endpoint spans of the rank-fourteen Monk recurrence
 
 These two spans certify the start and the end of the packed recurrence table.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.Trace
 

@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriReverseBase
-import SchubertCounting.SchubertIntersections.TranspositionCyclesStar
+module
+
+public import SchubertCounting.SchubertHardness.PieriReverseBase
+public import SchubertCounting.SchubertIntersections.TranspositionCyclesStar
 
 /-! # Ordered star splits in the reverse tail
 
 Read the last 2d factors backward. Each splits the current cycle at h; the
 chosen positions therefore form a sublist of the marked cyclic order.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingPrimeCostInv
+module
+
+public import SchubertCounting.Paper.CountingPrimeCostInv
 
 /-! # Reading the exponent matrix and its scaled inverse
 
 On a valid label the coefficient array is the exponent matrix. Its determinant magnitude and
 scaled inverse give the integer digits of the parameter weights.
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

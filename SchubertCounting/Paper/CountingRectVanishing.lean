@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRectSubstitution
-import SchubertCounting.Paper.CountingFoldedBasis
-import SchubertCounting.Paper.CountingFoldedOutput
+module
+
+public import SchubertCounting.Paper.CountingRectSubstitution
+public import SchubertCounting.Paper.CountingFoldedBasis
+public import SchubertCounting.Paper.CountingFoldedOutput
 
 /-! # The polynomial vanishing bound
 
@@ -16,6 +18,8 @@ elimination, `exists_folded_degree_basis`). Multiplication by the `t × t` matri
 codimension `t (D - 1)`. Each window of length `t` in a stretch gives `dim V_S`
 independent linear conditions on the image (`foldedStretch_bound`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCentralMultivarOre
-import SchubertCounting.SkewFields.FreeExtensionBasis
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarOre
+public import SchubertCounting.SkewFields.FreeExtensionBasis
 
 /-! # Ground-field realization of the two-group central fractions
 
@@ -8,6 +10,8 @@ the central fraction ring of the original two-group field. Independence of
 the ground-field monomials over the original field survives the extension
 of free letters, so this realization is injective.
 -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 
@@ -42,7 +46,9 @@ def groundConst : k →+* K :=
 def groundMonomial (e : E) : K :=
   ofPoly (AddMonoidAlgebra.single e 1)
 
-private def groundMonomials : Multiplicative E →* K :=
+/-- The monomials with coefficient one, as a multiplicative map into the central rational function
+field. -/
+def groundMonomials : Multiplicative E →* K :=
   ofPoly.toMonoidHom.comp (AddMonoidAlgebra.of k E)
 
 private theorem groundMonomial_smul (c : k) (e : E) :

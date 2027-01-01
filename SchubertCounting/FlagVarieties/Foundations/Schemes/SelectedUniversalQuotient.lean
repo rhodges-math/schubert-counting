@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalTransition
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalTransition
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
 
 /-!
 # The universal quotient on the selected-chart scheme
@@ -9,6 +11,8 @@ local quotients. Their compatibility has been proved on the full intersections.
 It is a locally free finite-type quotient of the original labelled free source,
 with explicit rank-d frames and the original quotient formula on every chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 

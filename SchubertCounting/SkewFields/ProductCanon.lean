@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.ProductMain
-import SchubertCounting.SkewFields.CanonicalComputeSpec
+module
+
+public import SchubertCounting.SkewFields.ProductMain
+public import SchubertCounting.SkewFields.CanonicalComputeSpec
 
 /-! # The full canonical form of a product
 
@@ -10,6 +12,8 @@ by `SkewFields.LinRep.reindex` and put in full canonical form by the algorithm `
 product (`SkewFields.LinRep.isFullCanon_prodCanon`), and the Hankel rank of the product is at most
 `(1 + |𝒜|)(r₁ + r₂)` (`SkewFields.LinRep.hankelRank_mul_le`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

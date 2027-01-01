@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartSteps
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartSteps
 
 /-!
 # Polynomial-time enumeration of incidence changes
@@ -7,6 +9,8 @@ A candidate update specifies a shear and a coordinate. The candidates
 run through the second chart in reverse, then the first chart in reverse.
 Scanning the lower triangular support gives the update indices.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

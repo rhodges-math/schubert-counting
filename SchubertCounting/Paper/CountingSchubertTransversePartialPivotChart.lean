@@ -1,13 +1,17 @@
-import SchubertCounting.Paper.CountingSchubertTransversePartialOrbit
-import SchubertCounting.Paper.CountingSchubertTransversePartialCells
-import SchubertCounting.Paper.CountingSchubertTransversePartialTranslate
-import SchubertCounting.Paper.CountingSchubertTransversePartialReadback
-import SchubertCounting.Paper.CountingSchubertTransversePartialPoints
-import SchubertCounting.Paper.CountingSchubertTransversePartialAffineRetract
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidencePolynomial
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransversePartialOrbit
+public import SchubertCounting.Paper.CountingSchubertTransversePartialCells
+public import SchubertCounting.Paper.CountingSchubertTransversePartialTranslate
+public import SchubertCounting.Paper.CountingSchubertTransversePartialReadback
+public import SchubertCounting.Paper.CountingSchubertTransversePartialPoints
+public import SchubertCounting.Paper.CountingSchubertTransversePartialAffineRetract
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffinePointAlgebraHom
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidencePolynomial
 
 /-! # Local scheme identification of a minimal partial Schubert cell -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -26,7 +30,9 @@ private theorem inBigCell_pivotCellFlag (w : Equiv.Perm (Fin n)) :
     InBigCell w (pivotCellFlag (K := K) w) :=
   inBigCell_matrixFlag_perm_mul w (cellLower_isLowerUnitriangular w _)
 
-private noncomputable def inverseTranslatedPartialStep (d : Fin s → Fin (n + 1)) (G : Mat K)
+/-- The `i`-th quotient step of the partial flag scheme, followed by the action of `G⁻¹` on the
+selected chart scheme. -/
+noncomputable def inverseTranslatedPartialStep (d : Fin s → Fin (n + 1)) (G : Mat K)
     (hG : IsUnit G.det) (i : Fin s) :
     partialFlagScheme K d ⟶ selectedChartScheme K n (n - (d i).val) :=
   partialFlagStep K d i ≫ selectedMatrixAction K _ G⁻¹
@@ -60,7 +66,8 @@ private theorem translatedPartialCellMap_step (d : Fin s → Fin (n + 1)) (G : M
       (↑((Gi.map (algebraMap K P)).toLinearEquiv'
         (RingFlag.matrixBaseChange_isUnit Gi hGi).invertible) : Module.End P (Fin n → P)) =
       ((matrixFlag M hM).step (d i)).toSubmodule
-    rw [Matrix.toLinearEquiv'_apply, ← Submodule.map_comp, ← Matrix.toLin'_mul, matrixFlag_step]
+    rw [Matrix.toLinearEquiv'_apply, ← Submodule.map_comp, Matrix.toLin'_apply' B,
+      ← Matrix.mulVecLin_mul, ← Matrix.toLin'_apply', matrixFlag_step]
     have hcancel : Gi.map (algebraMap K P) * B = M := by
       change G⁻¹.map (algebraMap K P) * (G.map (algebraMap K P) * M) = M
       rw [← Matrix.mul_assoc, ← Matrix.map_mul, Matrix.nonsing_inv_mul _ hG]
@@ -84,7 +91,8 @@ noncomputable def translatedPartialPivotOpen (d : Fin s → Fin (n + 1)) (G : Ma
   ⨅ i, inverseTranslatedPartialStep d G hG i ⁻¹ᵁ
     (selectedChartSchemeChart K n (n - (d i).val) (bigCellSelection w (d i))).opensRange
 
-private theorem translatedPartialCellMap_range (d : Fin s → Fin (n + 1)) (G : Mat K)
+/-- The translated cell map lands in the translated simultaneous pivot open. -/
+theorem translatedPartialCellMap_range (d : Fin s → Fin (n + 1)) (G : Mat K)
     (hG : IsUnit G.det) (w : Equiv.Perm (Fin n)) :
     Set.range (translatedPartialCellMap d G hG w) ⊆
       Set.range (translatedPartialPivotOpen d G hG w).ι := by

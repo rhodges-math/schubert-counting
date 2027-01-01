@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingIncidenceFiberMono
-import SchubertCounting.Paper.CountingIncidenceFiniteTarget
-import SchubertCounting.Paper.CountingGenericCountOpenGeometry
-import SchubertCounting.Paper.CountingCyclicChartPairs
+module
+
+public import SchubertCounting.Paper.CountingIncidenceFiberMono
+public import SchubertCounting.Paper.CountingIncidenceFiniteTarget
+public import SchubertCounting.Paper.CountingGenericCountOpenGeometry
+public import SchubertCounting.Paper.CountingCyclicChartPairs
 
 /-! # The isomorphism when the two Deodhar charts cover the pair locus -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

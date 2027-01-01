@@ -1,6 +1,10 @@
-import SchubertCounting.SchubertIntersections.OppositeCellRanks
+module
+
+public import SchubertCounting.SchubertIntersections.OppositeCellRanks
 
 /-! # The meeting of opposite affine cells of complementary equal degree -/
+
+@[expose] public section
 
 noncomputable section
 

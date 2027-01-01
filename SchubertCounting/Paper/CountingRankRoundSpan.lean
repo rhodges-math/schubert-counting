@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankRoundCycMem
-import SchubertCounting.Paper.CountingRankSecondMove
+module
+
+public import SchubertCounting.Paper.CountingRankRoundCycMem
+public import SchubertCounting.Paper.CountingRankSecondMove
 
 /-!
 # Coordinates in the cyclic basis (rounding the rank)
@@ -16,6 +18,8 @@ scalar coefficients one at a time from `L` to `K` while preserving rank greater 
 * `rightRank_map_ringHom`, `tensMat_extC`: ranks are unchanged by extending constants.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open SkewFields Matrix Module
@@ -31,7 +35,7 @@ noncomputable def galMat (b : Basis (Fin (m + 1)) K L) : Matrix (Fin (m + 1)) (F
 /-- **Dedekind**: `(σ^q(b_l))` is invertible when `σ` has order `h`. -/
 theorem isUnit_galMat (hσ : orderOf σ = m + 1) (b : Basis (Fin (m + 1)) K L) :
     IsUnit (galMat σ b) := by
-  rw [← Matrix.linearIndependent_rows_iff_isUnit]
+  rw [← linearIndependent_row_iff_isUnit]
   have hinj : Function.Injective fun q : Fin (m + 1) => σ ^ (q : ℕ) := fun a a' h =>
     Fin.ext (pow_injOn_Iio_orderOf (by rw [Set.mem_Iio, hσ]; exact a.isLt)
       (by rw [Set.mem_Iio, hσ]; exact a'.isLt) h)

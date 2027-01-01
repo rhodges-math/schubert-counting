@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.LocalCoordinateBasis
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.LocalCoordinateBasis
 
 /-!
 # Selected-coordinate maps into a quotient
@@ -8,6 +10,8 @@ ambient standard basis vector. Over a local ring, some such inclusion
 followed by a Grassmannian quotient map is an isomorphism. This is the
 chart applicability assertion over local rings.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 
@@ -32,7 +36,7 @@ theorem selectedMap_eq_basis_inverse (f : (Fin n → R) →ₗ[R] Q)
   apply (Pi.basisFun R (Fin d)).ext
   intro i
   simp only [LinearMap.comp_apply, Pi.basisFun_apply, coordinateInclusion_basis,
-    LinearEquiv.coe_coe, Module.Basis.equivFun_symm_apply]
+    LinearEquiv.coe_toLinearMap, Module.Basis.equivFun_symm_apply]
   simpa using (hb i).symm
 
 /-- A basis formed by selected quotient coordinates makes the selected map bijective. -/

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankFinite
-import SchubertCounting.Paper.CountingRankSecondMain
+module
+
+public import SchubertCounting.Paper.CountingRankFinite
+public import SchubertCounting.Paper.CountingRankSecondMain
 
 /-!
 # Evaluation at generic matrices (unconditional)
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingRankSecondMain
 `Counting.finiteValues_holds`: evaluation at generic matrices, from the maximum normalized rank over
 finite fields (`secondRank_holds`) through the common domain and its extension to parameter fields.
 -/
+
+@[expose] public section
 
 namespace Counting
 

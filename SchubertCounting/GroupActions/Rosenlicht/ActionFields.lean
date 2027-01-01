@@ -1,7 +1,9 @@
-import SchubertCounting.GroupActions.Actions.ActionMap
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import SchubertCounting.GroupActions.Rosenlicht.IntegralProducts
-import SchubertCounting.GroupActions.Rosenlicht.BaseFields
+module
+
+public import SchubertCounting.GroupActions.Actions.ActionMap
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import SchubertCounting.GroupActions.Rosenlicht.IntegralProducts
+public import SchubertCounting.GroupActions.Rosenlicht.BaseFields
 
 /-!
 # Rational pullback of an algebraic action
@@ -17,6 +19,8 @@ from the variety's function field to the function field of the product.
 ## Main definitions
 
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory
 

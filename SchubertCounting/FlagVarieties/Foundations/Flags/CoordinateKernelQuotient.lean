@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateLocalizationKernels
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateLocalizationKernels
 
 /-!
 # Tensor quotients of arbitrary coordinate kernels
@@ -7,6 +9,8 @@ Right exactness identifies the tensor of the quotient by any submodule
 with the quotient by the scalar-extended kernel in the original coordinates.
 No finite projectivity of the quotient is required for this comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 

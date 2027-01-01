@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.MatrixNilpotentAdjoint
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalCartanNilpotent
-import Mathlib.Algebra.Lie.Engel
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.MatrixNilpotentAdjoint
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalCartanNilpotent
+public import Mathlib.Algebra.Lie.Engel
 
 /-!
 # Jordan Cartan Criterion
@@ -9,6 +11,8 @@ A conditional internal Cartan criterion from Jordan parts.
 It is applied to the torus of a reductive group in
 `Groups/TorusCentralizerJordan.lean`; the geometric input is verified in
 `Groups/MaximalTorusLieCartan.lean`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathProduct
-import SchubertCounting.Paper.CountingLatticeFlat
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathProduct
+public import SchubertCounting.Paper.CountingLatticeFlat
 
 /-!
 # Realizing paths by matrix substitution
@@ -8,6 +10,8 @@ Repeat the point on the diagonal and place the selected negative matrix unit on 
 upper edge. The evaluation is upper bidiagonal. Its corner inverse block gives the path
 of the original full pencil.
 -/
+
+@[expose] public section
 
 namespace Counting
 

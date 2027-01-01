@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.OppositeActions
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.OppositeActions
 
 /-! # Torus actions on Richardson strata
 
 The torus preserves both Schubert factors and hence acts on their reduced intersections.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
@@ -14,7 +18,8 @@ universe u
 variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K)
 
-private theorem richardsonStable (v w : G.weylGroup)
+/-- The torus preserves the image of each Richardson variety in the flag variety. -/
+theorem richardsonStable (v w : G.weylGroup)
     (t : (GroupActions.torusVariety G).points) (y : (richardsonVariety G v w).points) :
     t • GroupActions.Variety.mapPoints (richardsonInclusion G v w) y ∈
       Set.range (GroupActions.Variety.mapPoints (richardsonInclusion G v w)) :=
@@ -31,7 +36,8 @@ instance richardsonTorusEquivariant (v w : G.weylGroup) :
     IsModHom (GroupActions.torusVariety G).toOver (richardsonInclusion G v w) :=
   GroupActions.Variety.modObjOfInvariant_isModHom _ _ _ _ (richardsonStable G v w)
 
-private theorem richardsonCellStable (v w : G.weylGroup)
+/-- The torus preserves the image of each open Richardson stratum in the flag variety. -/
+theorem richardsonCellStable (v w : G.weylGroup)
     (t : (GroupActions.torusVariety G).points) (y : (richardsonCell G v w).points) :
     t • GroupActions.Variety.mapPoints (richardsonCellInclusion G v w) y ∈
       Set.range (GroupActions.Variety.mapPoints (richardsonCellInclusion G v w)) :=

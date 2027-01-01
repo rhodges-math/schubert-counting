@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterPrefixes
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterProduct
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterPrefixes
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterProduct
 
 /-!
 # Parameter indices at one subexpression step
@@ -8,6 +10,8 @@ An increasing step retains the prefix parameter indices. An omitted or decreasin
 adds one final index, which is an omitted coordinate exactly when the step is equal.
 The identifications preserve the underlying word positions and the omitted-coordinate sets.
 -/
+
+@[expose] public section
 
 open BruhatIntervals
 
@@ -21,7 +25,9 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K) {word : List G.rootBase.support}
   (expression : Subexpression word)
 
-private def prefixIndex (m : ℕ) (j : deodharIndex G expression)
+/-- A coordinate position of the subexpression lying below `m`, as a position of its prefix of
+length `m`. -/
+def prefixIndex (m : ℕ) (j : deodharIndex G expression)
     (hm : j.down.val.val < m) : deodharIndex G (expression.take m) := by
   let p : Fin (word.take m).length := ⟨j.down.val.val, by
     simp only [List.length_take]
@@ -48,7 +54,9 @@ private theorem positive_not_selected (n : Fin word.length)
   · exact hn.2 he
   · exact hn.2 (hn.1.antisymm hd.1)
 
-private theorem positive_index_lt (n : Fin word.length)
+/-- At a positive step `n`, every coordinate position of the prefix of length `n + 1` lies
+before `n`. -/
+theorem positive_index_lt (n : Fin word.length)
     (hn : n ∈ positiveSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression)
     (j : deodharIndex G (expression.take (n.val + 1))) : j.down.val.val < n.val := by
   have hj := index_lt G expression (n.val + 1) j
@@ -66,7 +74,9 @@ private theorem index_ext {m : ℕ}
   apply ULift.ext
   exact Subtype.ext (Fin.ext h)
 
-private def stepLeft (n : Fin word.length) (j : deodharIndex G (expression.take n.val)) :
+/-- A coordinate position of the prefix of length `n` as a position of the prefix of length
+`n + 1`. -/
+def stepLeft (n : Fin word.length) (j : deodharIndex G (expression.take n.val)) :
     deodharIndex G (expression.take (n.val + 1)) :=
   prefixIndex G expression (n.val + 1) (deodharTakeIndex G expression n.val j) (by
     have := index_lt G expression n.val j
@@ -77,7 +87,9 @@ private theorem stepLeft_val (n : Fin word.length)
     (j : deodharIndex G (expression.take n.val)) :
     (stepLeft G expression n j).down.val.val = j.down.val.val := rfl
 
-private def stepLower (n : Fin word.length)
+/-- A coordinate position of the prefix of length `n + 1` lying before `n`, as a position of the
+prefix of length `n`. -/
+def stepLower (n : Fin word.length)
     (j : deodharIndex G (expression.take (n.val + 1))) (hj : j.down.val.val < n.val) :
     deodharIndex G (expression.take n.val) :=
   prefixIndex G expression n.val (deodharTakeIndex G expression (n.val + 1) j) hj
@@ -86,7 +98,8 @@ private theorem stepLower_val (n : Fin word.length)
     (j : deodharIndex G (expression.take (n.val + 1))) (hj : j.down.val.val < n.val) :
     (stepLower G expression n j hj).down.val.val = j.down.val.val := rfl
 
-private def stepRight (n : Fin word.length)
+/-- The omitted or decreasing step `n` as a coordinate position of the prefix of length `n + 1`. -/
+def stepRight (n : Fin word.length)
     (hn : n ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
       negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression) :
     deodharIndex G (expression.take (n.val + 1)) :=
@@ -97,20 +110,25 @@ private theorem stepRight_val (n : Fin word.length)
       negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression) :
     (stepRight G expression n hn).down.val.val = n.val := rfl
 
-private def stepForward (n : Fin word.length)
+/-- A coordinate position of the prefix of length `n + 1` is either an earlier position or the
+new position `n`. -/
+def stepForward (n : Fin word.length)
     (j : deodharIndex G (expression.take (n.val + 1))) :
     deodharIndex G (expression.take n.val) ⊕ PUnit.{u+1} :=
   if hj : j.down.val.val < n.val then Sum.inl (stepLower G expression n j hj)
   else Sum.inr PUnit.unit
 
-private def stepBackward (n : Fin word.length)
+/-- An earlier coordinate position or the new position `n` as a position of the prefix of length
+`n + 1`. -/
+def stepBackward (n : Fin word.length)
     (hn : n ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
       negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression) :
     deodharIndex G (expression.take n.val) ⊕ PUnit.{u+1} →
       deodharIndex G (expression.take (n.val + 1)) :=
   Sum.elim (stepLeft G expression n) (fun _ => stepRight G expression n hn)
 
-private theorem backward_forward (n : Fin word.length)
+/-- At an omitted or decreasing step, `stepBackward` undoes `stepForward`. -/
+theorem backward_forward (n : Fin word.length)
     (hn : n ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
       negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression)
     (j : deodharIndex G (expression.take (n.val + 1))) :
@@ -126,7 +144,8 @@ private theorem backward_forward (n : Fin word.length)
     have := index_lt G expression (n.val + 1) j
     omega
 
-private theorem forward_backward (n : Fin word.length)
+/-- At an omitted or decreasing step, `stepForward` undoes `stepBackward`. -/
+theorem forward_backward (n : Fin word.length)
     (hn : n ∈ equalSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression ∪
       negativeSteps (ReductiveGroups.weylCoxeterSystem G.rootBase) expression)
     (j : deodharIndex G (expression.take n.val) ⊕ PUnit.{u+1}) :

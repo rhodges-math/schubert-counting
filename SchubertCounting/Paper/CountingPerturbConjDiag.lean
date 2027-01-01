@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbCompareLin
-import SchubertCounting.Paper.CountingTangentDiagonal
-import SchubertCounting.Paper.CountingPerturbCyclicLin
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareLin
+public import SchubertCounting.Paper.CountingTangentDiagonal
+public import SchubertCounting.Paper.CountingPerturbCyclicLin
 
 /-! # The diagonal subspace of a chart
 
@@ -14,6 +16,8 @@ The relative multipliers are `Λ_r = I_h + λ_r` (`multBlk`) and the relative ch
 `diagRel`). **`diagonal_mul_chartMatrix`**: `diag(L) X(q) P_z = X(L_c q L_p⁻¹) P_z diag(L ∘ z)`
 (`conjChart`); for the relative multipliers this is the relative action (`conjChart_chartBlk`).
 -/
+
+@[expose] public section
 
 universe u
 

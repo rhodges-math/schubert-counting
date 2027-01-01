@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessSelectedTensor
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSelectedTensor
 
 /-! # Exact identities of the specialized selected-minor blocks -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

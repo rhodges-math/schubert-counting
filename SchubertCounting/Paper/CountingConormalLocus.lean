@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalChartDimension
-import SchubertCounting.Paper.CountingConormalCriterion
-import SchubertCounting.FlagVarieties.Charts.Cover
+module
+
+public import SchubertCounting.Paper.CountingConormalChartDimension
+public import SchubertCounting.Paper.CountingConormalCriterion
+public import SchubertCounting.FlagVarieties.Charts.Cover
 
 /-! # Conormal tuples and their pivot charts -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -71,7 +75,7 @@ theorem exists_conormal_chart_coordinates (E : ι → CompleteFlag k n) (C : ι 
     change Matrix.toLin' (G a * (((G a)⁻¹ * LinearMap.toMatrix' (C a))ᵀ)ᵀ) = C a
     rw [Matrix.transpose_transpose,
         Matrix.mul_nonsing_inv_cancel_left _ _ (isUnit_det_perm_mul _ (hU a))]
-    exact Matrix.toLin'_toMatrix' _
+    exact (Matrix.toLin'_apply' _).trans (LinearMap.mulVecLin_toMatrix' _)
 
 /-- Failure of transversality of Schubert cells at some common point is equivalent
 to a nonzero tuple in the conormal locus over the fixed reference flags. -/

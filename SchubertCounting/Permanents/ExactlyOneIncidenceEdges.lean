@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneDirections
+module
+
+public import SchubertCounting.Permanents.ExactlyOneDirections
 
 /-! # Reading the unique exterior incidence at a variable pair
 
 The occurrence-or-unused bijection identifies one exterior edge at each end of every pair.
 These are the existing labelled constraint or unused-variable edges of the orientation graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 

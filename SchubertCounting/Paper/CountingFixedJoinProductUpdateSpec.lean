@@ -1,7 +1,11 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductReadSpecCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductReadSpecCode
 
 /-! # Repacking the exact typed readback of each digit -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

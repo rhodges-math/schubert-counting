@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankTraceConclusion
-import SchubertCounting.Paper.CountingResidueComplexFormula
-import SchubertCounting.SchubertIntersections.PolynomialCoefficients
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+module
+
+public import SchubertCounting.Paper.CountingRankTraceConclusion
+public import SchubertCounting.Paper.CountingResidueComplexFormula
+public import SchubertCounting.SchubertIntersections.PolynomialCoefficients
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 
 /-!
 # Exhaustion by two labels in the rank-fourteen example
@@ -9,6 +11,8 @@ import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 The numerical recurrence bounds the sum of weights. Two consistent labels
 of weights two and one exhaust this sum because every label has positive weight.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

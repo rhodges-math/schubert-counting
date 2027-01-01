@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGenericCharts
-import SchubertCounting.Paper.CountingGenericCountIncidenceAlgebra
-import Mathlib.Data.List.OfFn
+module
+
+public import SchubertCounting.Paper.CountingGenericCharts
+public import SchubertCounting.Paper.CountingGenericCountIncidenceAlgebra
+public import Mathlib.Data.List.OfFn
 
 /-! # The principal open avoiding the smaller Deodhar components -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

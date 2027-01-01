@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptCoeffAt
+module
+
+public import SchubertCounting.Paper.CountingFPOptCoeffAt
 
 /-!
 # Summing the coefficients of a trial entry
@@ -7,6 +9,8 @@ Each entry of the rational return factor is a sum over the finite coefficient wi
 Add on canonical codes using two differences, with a fixed state width. The width bound
 grows linearly with the number of summands and their individual canonical dimensions.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 
@@ -20,7 +24,8 @@ theorem canonW_unary {Z : List Bool → List Bool} {T R : List Bool → ℕ}
     UnaryFn fun z => canonW F (Z z) (T z) (R z) :=
   (termOff_unary (F := F) hZ hT hR).add (hR.mul (F.w_unary.comp hZ))
 
-private def coeffSumStep (z C : List Bool) (i : ℕ) (acc : List Bool) : List Bool :=
+/-- One step of the coded coefficient sum: add the `i`-th coefficient of `C` to the accumulator. -/
+def coeffSumStep (z C : List Bool) (i : ℕ) (acc : List Bool) : List Bool :=
   let w := canonW F z (G z) (D z)
   let c := blockOf w C i
   fitTo w (O.subS z acc (O.subS z (scalarCanonS O z (F.zero z)) c))
@@ -113,7 +118,9 @@ theorem coeffSumS_spec {z C : List Bool} {n R : ℕ} (hD : 2 + (R + 2) * n ≤ D
             ∑ i ∈ Finset.range (k + 1), x i := by
           rw [Finset.sum_range_succ, zero_sub, sub_neg_eq_add]
         exact (congrArg (fun u => IsCanonOf (0 : Fin (G z) → ℤ) B' u) he).mp hCan'
-      · rw [loopN_succ, coeffSumStep, hCode, hxCode, h0Code, hNegCode, hCode',
+      · rw [loopN_succ, coeffSumStep]
+        dsimp only
+        rw [hCode, hxCode, h0Code, hNegCode, hCode',
           fitTo_of_length (length_canonCode B' (hB'.trans hDim))]
   exact hInd n le_rfl
 

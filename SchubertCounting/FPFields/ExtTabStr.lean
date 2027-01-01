@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.ExtTab
-import SchubertCounting.FPFields.TabCode
+module
+
+public import SchubertCounting.FPFields.ExtTab
+public import SchubertCounting.FPFields.TabCode
 
 /-!
 # The structure constants of `K[X]/(f)` on codes
@@ -12,6 +14,8 @@ tower basis `bᵢ θ^j` of `K[X]/(f)` (`FPFields.towB`) from `tK` and the codes 
 `GaloisField p (n D)` (`FPFields.validTab_towB`). The code of an element of `K[X]/(f)` in the
 tower basis is the list of the codes of its coefficients (`FPFields.eltEnc_towB`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

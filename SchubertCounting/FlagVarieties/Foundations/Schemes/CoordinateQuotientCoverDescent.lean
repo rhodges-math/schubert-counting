@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineCoverSource
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafOpenCoverQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalAffineCoverSource
 
 /-!
 # Global comparison from normalized coordinate quotient maps on a cover
@@ -8,6 +10,8 @@ The canonical free-source isomorphism is cancelled before applying descent.
 Thus the hypotheses use the exact labelled source convention of the universal
 quotient, while the proof descends morphisms of sheaves.
 -/
+
+@[expose] public section
 
 noncomputable section
 

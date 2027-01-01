@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFPCanonMatrix
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
+module
+
+public import SchubertCounting.Paper.CountingFPCanonMatrix
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverStr
 
 /-! # Coded matrix inversion for the two fixed-tuple normalizations -/
+
+@[expose] public section
 
 namespace Counting
 

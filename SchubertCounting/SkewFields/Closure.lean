@@ -1,6 +1,11 @@
-import SchubertCounting.SkewFields.MNSeriesInv
-import SchubertCounting.SkewFields.CostOrder
-import Mathlib.Algebra.Field.Subfield.Basic
+module
+
+public import SchubertCounting.SkewFields.MNSeriesInv
+public import SchubertCounting.SkewFields.CostOrder
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Algebra.Group.Action.FunLike
+public import Mathlib.Algebra.Ring.Hom.InjSurj
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 /-! # The free skew field as a rational closure
 
@@ -15,6 +20,8 @@ letters over `k` (`SkewFields.mem_rationalClosure_iff`); the expressions are
 `SkewFields.RatExpr k ι`, evaluated in any ring by the relation `SkewFields.RatExpr.Eval` (an
 inverse requires a two-sided inverse).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

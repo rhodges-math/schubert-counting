@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaGeneratorFamily
-import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulMatrixBasis
-import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusGaGeneratorFamily
+public import SchubertCounting.ReductiveGroups.Groups.Representations.FaithfulMatrixBasis
+public import SchubertCounting.ReductiveGroups.Groups.Representations.MatrixInvariantFlags
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Torus Ga Solvable Candidate
 
 A common upper triangular basis for the torus and Ga tangents
 gives a smooth connected solvable closed subgroup of the original group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -49,7 +54,7 @@ theorem TorusGaGenerated.borelCandidate_of_triangular_tangents
   | none =>
       change WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K) at p
       have hp := torusMatrixPoint_upper_of_tangents_upper (π.comp ρ) b hT p
-      rw [TauCeti.AlgHom.mapDomain_comp] at hp
+      rw [BialgHom.mapDomain_comp] at hp
       exact hp
   | some i =>
       obtain ⟨t, rfl⟩ :=

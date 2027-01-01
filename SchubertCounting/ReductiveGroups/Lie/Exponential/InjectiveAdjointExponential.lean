@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
-import Mathlib.Algebra.Lie.AdjointAction.Derivation
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+public import Mathlib.Algebra.Lie.AdjointAction.Derivation
 
 /-!
 # Injective Adjoint Exponential
 
 Transfer a finite adjoint exponential through an injective Lie representation. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

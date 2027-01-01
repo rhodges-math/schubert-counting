@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDifferentialForm
-import SchubertCounting.Paper.CountingDifferentialAssembly
+module
+
+public import SchubertCounting.Paper.CountingDifferentialForm
+public import SchubertCounting.Paper.CountingDifferentialAssembly
 
 /-!
 # The diagonal factor (the differential identity)
@@ -10,6 +12,8 @@ strictly triangular matrices (`IsDiff.rep_tau`). Then `R_g η = g diag P_R` (`ta
 is a right diagonal variation, with list `Γ(0, r)`, and this is `𝒦 ψ` (`IsDiff.form_tau`): the
 blocks against `τ` of `D R_g D*` and `𝒦` agree.
 -/
+
+@[expose] public section
 
 namespace Counting
 

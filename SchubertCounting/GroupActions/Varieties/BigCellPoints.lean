@@ -1,6 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.BigCell
-import SchubertCounting.GroupActions.Varieties.OppositeUnipotentPoints
-import SchubertCounting.GroupActions.Varieties.BorelPoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.BigCell
+public import SchubertCounting.GroupActions.Varieties.OppositeUnipotentPoints
+public import SchubertCounting.GroupActions.Varieties.BorelPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Rational points and projections of the big cell
@@ -18,6 +21,8 @@ the big-cell open immersion multiplies the corresponding opposite-unipotent and 
 
 * `SchubertGeometry.bigCellMorphism_points`: compatibility with subgroup multiplication.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 open scoped TensorProduct
@@ -78,10 +83,10 @@ theorem bigCellMorphism_points (x : (bigCellVariety G).points) :
   let eB : (G.borelAlgebra →ₐ[K] K) ≃
       (GroupActions.borelVariety G).points := GroupActions.affinePointsEquiv
   let qI : G.coordinateAlgebra →ₐ[K] G.oppositeUnipotentAlgebra :=
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.oppositeUnipotentIdeal).hom.toAlgHom
   let qJ : G.coordinateAlgebra →ₐ[K] G.borelAlgebra :=
-    (TauCeti.CommHopfAlgCat.mkQuotient
+    (CommHopfAlgCat.mkQuotient
       (CommHopfAlgCat.of K G.coordinateAlgebra) G.borelIdeal).hom.toAlgHom
   have hpair : bigCellPointsEquiv G (e q) =
       (eA p.1, eB p.2) := by

@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingCompletionStrictOre
-import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-import Mathlib.Algebra.MonoidAlgebra.Support
-import Mathlib.LinearAlgebra.Finsupp.Pi
-import Mathlib.Tactic.Ring
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictOre
+public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
+public import Mathlib.Algebra.MonoidAlgebra.Support
+public import Mathlib.LinearAlgebra.Finsupp.Pi
+public import Mathlib.Tactic.Ring
 
 /-! # Central multivariate fractions over a division ring
 
@@ -11,6 +13,8 @@ box of side length N form a left vector space of dimension N to the number of
 variables. Two injective right-multiplication maps into a slightly larger box
 have intersecting images for large N. This is the multivariable Ore condition.
 -/
+
+@[expose] public section
 
 namespace Counting.CentralMultivar
 
@@ -180,7 +184,9 @@ theorem exists_clear_left (x : Frac D ι) :
 
 variable {T : Type*} [Semiring T]
 
-private def denominatorUnits (f : Polys D ι →+* T)
+/-- The nonzero polynomials as units of `T`, for a ring map sending every nonzero polynomial to a
+unit. -/
+def denominatorUnits (f : Polys D ι →+* T)
     (hf : ∀ p, p ≠ 0 → IsUnit (f p)) : (Polys D ι)⁰ →* Tˣ where
   toFun s := (hf s (nonZeroDivisors.coe_ne_zero s)).unit
   map_one' := by

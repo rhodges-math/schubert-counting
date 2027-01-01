@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.InverseAssembly
+module
+
+public import SchubertCounting.SkewFields.InverseAssembly
 
 /-! # Correctness of the inverse algorithm
 
@@ -6,6 +8,8 @@ import SchubertCounting.SkewFields.InverseAssembly
 representation of `f⁻¹`. `SkewFields.LinRep.wordCoeff_inv_eq_invRep`: the coefficient function
 of `f⁻¹` is represented by `invRep` (before the canonical form).
 -/
+
+@[expose] public section
 
 noncomputable section
 

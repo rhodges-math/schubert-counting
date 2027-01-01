@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessFullness
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
 
 /-! # Determinant-order transfer through the passive coefficient model -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

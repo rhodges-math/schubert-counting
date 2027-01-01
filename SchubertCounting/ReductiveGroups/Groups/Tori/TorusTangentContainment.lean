@@ -1,7 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
-import TauCeti.Algebra.Bialgebra.GroupLike.Map
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterDifferentialInjective
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupInterTangent
+public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+public import Mathlib.LinearAlgebra.Basis.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Torus Tangent Containment
@@ -10,6 +13,8 @@ In characteristic zero, containment of the tangent of a split
 torus implies containment of that torus in a closed subgroup. The proof
 uses character separation and linear independence of group-like elements;
 the intersection subgroup need not be assumed connected. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

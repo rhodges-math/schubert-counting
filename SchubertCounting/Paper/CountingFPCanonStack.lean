@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonMatrix
-import SchubertCounting.Paper.CountingFPCanonFilter
+module
+
+public import SchubertCounting.Paper.CountingFPCanonMatrix
+public import SchubertCounting.Paper.CountingFPCanonFilter
 
 /-!
 # The return matrices on codes
@@ -8,6 +10,8 @@ Store one square matrix for each possible top of the reduction stack, including 
 The simultaneous return recursion starts from the zero matrices and runs for the square of the
 number of states.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

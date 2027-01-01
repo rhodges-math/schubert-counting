@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRankValuations
-import SchubertCounting.Paper.CountingRankLabelCodes
-import Mathlib.Data.List.Sort
+module
+
+public import SchubertCounting.Paper.CountingRankValuations
+public import SchubertCounting.Paper.CountingRankLabelCodes
+public import Mathlib.Data.List.Sort
 
 /-! # The exact coordinate order of the appendix's valuation rows -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

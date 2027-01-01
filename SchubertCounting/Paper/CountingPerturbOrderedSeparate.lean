@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbOrderedAnchor
-import SchubertCounting.Paper.CountingPerturbOrderedNeg
+module
+
+public import SchubertCounting.Paper.CountingPerturbOrderedAnchor
+public import SchubertCounting.Paper.CountingPerturbOrderedNeg
 
 /-! # Separating the anchors
 
@@ -13,6 +15,8 @@ since each matrix is a difference of two invertible matrices.
 * `val_sum_le_of_distinct`: a sum of terms whose nonzero values are pairwise distinct has value
   at most the value of each term.
 -/
+
+@[expose] public section
 
 namespace Counting
 

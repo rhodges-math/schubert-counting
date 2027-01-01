@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanInsert
+module
+
+public import SchubertCounting.Paper.CountingSpanInsert
 
 /-! # Diagonal normalization of a lower triangular Monge target -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Components
-import SchubertCounting.SchubertGeometry.Deodhar.InitialCell
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterInitial
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Components
+public import SchubertCounting.SchubertGeometry.Deodhar.InitialCell
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterInitial
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterMaps
 
 /-! # The initial intrinsic Deodhar component
 
@@ -9,6 +11,8 @@ The empty ordinary cell is the base spectrum, and its flag satisfies the initial
 opposite-cell condition. The reduced intrinsic component is therefore the same spectrum.
 Composing with the empty-parameter isomorphism gives the initial parametrization.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology BruhatIntervals ReductiveGroups SchubertGeometry
 namespace SchubertGeometry
@@ -33,16 +37,18 @@ private theorem family_transport {I C : Type*} [Category C] (F : I → C) {Z A :
   subst i
   simp only [eqToIso_refl, Iso.trans_refl]
 
-private theorem initial_word : simpleWeylWord G.rootBase (word.take 0) = 1 := by
+/-- The empty prefix of a word is the identity of the Weyl group. -/
+theorem initial_word : simpleWeylWord G.rootBase (word.take 0) = 1 := by
   simp only [List.take_zero, simpleWeylWord]
 
-private def initial_word_iso :
+/-- The point is isomorphic to the Schubert cell of the empty prefix. -/
+def initialWordIso :
     (GroupActions.affineVariety K K).toOver ≅ (wordCell G word 0).toOver :=
   initialCellIso G ≪≫ eqToIso (congrArg
     (fun w : G.weylGroup => (schubertCell G w).toOver) (initial_word G (word := word)).symm)
 
 private theorem initial_word_points (p : (GroupActions.affineVariety K K).points) :
-    GroupActions.Variety.mapPoints ((initial_word_iso G (word := word)).hom ≫
+    GroupActions.Variety.mapPoints ((initialWordIso G (word := word)).hom ≫
       schubertCellInclusion G (simpleWeylWord G.rootBase (word.take 0))) p =
         flagVarietyPointsEquiv G (flagProjection G 1) := by
   have hf := family_transport (fun w : G.weylGroup => (schubertCell G w).toOver)
@@ -52,7 +58,7 @@ private theorem initial_word_points (p : (GroupActions.affineVariety K K).points
       (initialCellIso_points G p)
 
 private theorem initial_image :
-    Set.range (GroupActions.Variety.mapPoints (initial_word_iso G (word := word)).hom) =
+    Set.range (GroupActions.Variety.mapPoints (initialWordIso G (word := word)).hom) =
       Set.range (GroupActions.Variety.mapPoints (deodharPrefixInclusion G expression hred 0)) := by
   ext x
   constructor
@@ -67,19 +73,19 @@ private theorem initial_image :
         g ≫ j) (wordCellProjection_self G word hred 0)).trans (Category.id_comp j)
     change GroupActions.Variety.mapPoints
       (wordCellProjection G word hred (Nat.le_refl 0) ≫ j)
-      (GroupActions.Variety.mapPoints (initial_word_iso G (word := word)).hom p) ∈
+      (GroupActions.Variety.mapPoints (initialWordIso G (word := word)).hom p) ∈
         Set.range (GroupActions.Variety.mapPoints (oppositeSchubertCellInclusion G 1))
     have hp : GroupActions.Variety.mapPoints j
-        (GroupActions.Variety.mapPoints (initial_word_iso G (word := word)).hom p) =
+        (GroupActions.Variety.mapPoints (initialWordIso G (word := word)).hom p) =
           flagVarietyPointsEquiv G (flagProjection G 1) :=
       (GroupActions.Variety.mapPoints_comp _ _ p).symm.trans (initial_word_points G p)
     exact (congrArg (fun f : (wordCell G word 0).toOver ⟶ (flagVariety G).toOver =>
       GroupActions.Variety.mapPoints f
-        (GroupActions.Variety.mapPoints (initial_word_iso G (word := word)).hom p)) hf).symm ▸
+        (GroupActions.Variety.mapPoints (initialWordIso G (word := word)).hom p)) hf).symm ▸
       (hp.symm ▸ initial_opposite G)
   · intro _
     exact (GroupActions.Variety.pointsHomeomorph
-      (initial_word_iso G (word := word))).surjective x
+      (initialWordIso G (word := word))).surjective x
 
 omit [IsAlgClosed K] [CharZero K] in
 private theorem iso_pre {A B : Over (Spec (CommRingCat.of K))} (e : A ≅ B) :
@@ -87,7 +93,8 @@ private theorem iso_pre {A B : Over (Spec (CommRingCat.of K))} (e : A ≅ B) :
   have : IsIso e.hom.left := inferInstanceAs (IsIso ((Over.forget _).map e.hom))
   infer_instance
 
-private instance initial_prefix_pre :
+/-- The empty-prefix Deodhar component includes by a preimmersion. -/
+instance initial_prefix_pre :
     IsPreimmersion (deodharPrefixInclusion G expression hred 0).left := by
   dsimp only [deodharPrefixInclusion]
   infer_instance
@@ -101,32 +108,33 @@ private def imageData {X Y Z : GroupActions.Variety K}
   ⟨GroupActions.Variety.pointImageIso f g hp,
     GroupActions.Variety.pointImageIso_hom_comp f g hp⟩
 
-private def initial_data :
+/-- The point is isomorphic to the empty-prefix Deodhar component, over its Schubert cell. -/
+@[no_expose] def initialData :
     {e : (GroupActions.affineVariety K K).toOver ≅
       (deodharPrefixComponent G expression hred 0).toOver //
       e.hom ≫ deodharPrefixInclusion G expression hred 0 =
-        (initial_word_iso G (word := word)).hom} := by
-  letI : IsPreimmersion (initial_word_iso G (word := word)).hom.left :=
-    iso_pre (initial_word_iso G (word := word))
+        (initialWordIso G (word := word)).hom} := by
+  letI : IsPreimmersion (initialWordIso G (word := word)).hom.left :=
+    iso_pre (initialWordIso G (word := word))
   letI : IsPreimmersion (deodharPrefixInclusion G expression hred 0).left :=
     initial_prefix_pre G expression hred
   exact imageData
     (X := GroupActions.affineVariety K K)
     (Y := deodharPrefixComponent G expression hred 0) (Z := wordCell G word 0)
-    (initial_word_iso G (word := word)).hom
+    (initialWordIso G (word := word)).hom
     (deodharPrefixInclusion G expression hred 0) (initial_image G expression hred)
 
 /-- The empty-prefix intrinsic component is the spectrum of the base field. -/
 @[irreducible] def initialComponentIso : (GroupActions.affineVariety K K).toOver ≅
     (deodharPrefixComponent G expression hred 0).toOver :=
-  (initial_data G expression hred).val
+  (initialData G expression hred).val
 
 private theorem initialComponentIso_projection :
     (initialComponentIso G expression hred).hom ≫
       deodharPrefixInclusion G expression hred 0 =
-        (initial_word_iso G (word := word)).hom :=
+        (initialWordIso G (word := word)).hom :=
 by
-  simpa only [initialComponentIso] using (initial_data G expression hred).property
+  simpa only [initialComponentIso] using (initialData G expression hred).property
 
 /-- The initial component isomorphism preserves its map to the flag variety. -/
 theorem initialComponentIso_flag :

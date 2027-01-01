@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCyclicFlagRotation
-import SchubertCounting.Paper.CountingPerturbCompareRead
-import SchubertCounting.Paper.CountingGenericTransfer
+module
+
+public import SchubertCounting.Paper.CountingCyclicFlagRotation
+public import SchubertCounting.Paper.CountingPerturbCompareRead
+public import SchubertCounting.Paper.CountingGenericTransfer
 
 /-! # Reading the rotated flag coordinates over an embedded field -/
+
+@[expose] public section
 
 namespace Counting
 

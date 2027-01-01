@@ -1,11 +1,15 @@
-import SchubertCounting.BruhatIntervals.Words.Prefix
-import SchubertCounting.SchubertGeometry.Deodhar.PrefixLifts
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Prefix
+public import SchubertCounting.SchubertGeometry.Deodhar.PrefixLifts
 
 /-! # Taking all parameters
 
 The full-length prefix agrees with its subexpression. Transport through this equality
 identifies their parameter varieties and preserves the regular flag morphism.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry BruhatIntervals ReductiveGroups
 open GroupActions GroupActions.Variety SchubertGeometry
@@ -32,7 +36,8 @@ private theorem sigma_eq_cast {I : Type*} {F : I → Type*} {a b : I}
   subst e'
   rfl
 
-private theorem takeAllPair {S : Type*} {word : List S} (e : Subexpression word) :
+/-- Taking the full length of a word and of a subexpression of it returns the same pair. -/
+theorem takeAllPair {S : Type*} {word : List S} (e : Subexpression word) :
     (⟨word.take word.length, e.take word.length⟩ : Σ w : List S, Subexpression w) =
       ⟨word, e⟩ := by
   have hw : word.take word.length = word := List.take_length

@@ -1,8 +1,20 @@
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.FieldTheory.IsAlgClosed.Basic
-import SchubertCounting.Paper.CountingResidueRational
+module
+
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import SchubertCounting.Paper.CountingResidueRational
+public import Mathlib.Algebra.Group.Submonoid.Units
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Order.Hom.TypeTags
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-! # Residue fields of the algebraic extensions of the target field -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -60,7 +72,7 @@ theorem algebraic_residue_constant (v : Valuation K Γ₀) (F : IntermediateFiel
   choose c hc using hCoeff
   let S : k[X] := ∑ i ∈ Q.support, monomial i (c i)
   have hScoeff (i : ℕ) : S.coeff i = if i ∈ Q.support then c i else 0 := by
-    simp [S, coeff_monomial]
+    simp [S, Finsupp.single_apply]
   have hj' : j ∈ Q.support := mem_support_iff.mpr (by rw [hQj]; exact one_ne_zero)
   have hSn : S ≠ 0 := by
     intro h

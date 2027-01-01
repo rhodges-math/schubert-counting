@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.Rounding
-import Mathlib.Analysis.Convex.Extreme
-import Mathlib.LinearAlgebra.Matrix.Adjugate
+module
+
+public import SchubertCounting.Ellipsoid.Rounding
+public import Mathlib.Analysis.Convex.Extreme
+public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # Vertices of rational polyhedra are small
@@ -26,6 +28,8 @@ Hadamard's bound gives `|det| ≤ (d m U²)^d` for all of them.
 
 * `Ellipsoid.isSmall_of_extreme`: extreme points are small.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

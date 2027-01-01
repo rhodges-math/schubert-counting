@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingIncidenceFiberScheme
-import SchubertCounting.Paper.CountingIndependenceMap
+module
+
+public import SchubertCounting.Paper.CountingIncidenceFiberScheme
+public import SchubertCounting.Paper.CountingIndependenceMap
 
 /-! # The universal incidence tuple gives two frames and their Borel transition -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

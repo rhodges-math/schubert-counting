@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundarySurjection
-import SchubertCounting.SchubertIntersections.PluckerPivotOrder
-import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundarySurjection
+public import SchubertCounting.SchubertIntersections.PluckerPivotOrder
+public import SchubertCounting.SchubertIntersections.PluckerMinorCoefficient
 
 /-! # A codimension-one Schubert neighborhood and its simple Plücker divisor
 
@@ -8,6 +10,8 @@ Only the two permutations of a Bruhat cover occur in the boundary pivot chart.
 The transverse polynomial family therefore parametrizes the entire Schubert
 neighborhood, and its crossing Plücker coordinate is the single coordinate t.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

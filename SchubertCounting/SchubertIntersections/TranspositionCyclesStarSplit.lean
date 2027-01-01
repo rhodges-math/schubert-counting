@@ -1,5 +1,9 @@
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
-import Mathlib.GroupTheory.Perm.Cycle.Concrete
+module
+
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesSplit
+public import Mathlib.GroupTheory.Perm.Cycle.Concrete
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
 
 /-! # Splitting an explicitly ordered cycle at a fixed position
 
@@ -7,6 +11,8 @@ Right multiplication by the transposition interchanging the first position and a
 interior position removes the initial segment ending at the latter position. The first
 position remains in the cycle on the remaining suffix.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

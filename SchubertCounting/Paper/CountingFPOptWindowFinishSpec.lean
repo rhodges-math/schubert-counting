@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptWindowFinishRead
-import SchubertCounting.Paper.CountingFPOptWindowFirstLift
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowFinishRead
+public import SchubertCounting.Paper.CountingFPOptWindowFirstLift
 
 /-!
 # Exact interior tests and return values
@@ -8,6 +10,8 @@ The reader for a normalized basis gives the interior test and, on success, the s
 lift of its first pivot in each coordinate. Its return code is the coefficient sum
 of that lift, and the degree of the first pivot gives the diagonal order.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

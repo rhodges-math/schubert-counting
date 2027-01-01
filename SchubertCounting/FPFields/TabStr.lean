@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.TabBasis
-import SchubertCounting.FPLinearAlgebra.ExtCodeEnc
+module
+
+public import SchubertCounting.FPFields.TabBasis
+public import SchubertCounting.FPLinearAlgebra.ExtCodeEnc
 
 /-!
 # Arithmetic on coordinates through structure constants
@@ -13,6 +15,8 @@ proves what they compute:
 * `FPFields.tpow`: powers with an exponent given in unary (`FPFields.tpow_enc`);
 * `FPFields.tfrob`: the `k`-fold iterate of the `p`-th power map (`FPFields.tfrob_enc`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

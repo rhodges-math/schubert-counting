@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.SchubertInput
-import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
+module
+
+public import SchubertCounting.SchubertHardness.SchubertInput
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.CanonicalWords
 
 /-! # The restriction to nonadjacent simple reflections
 
 The second factor is a product of simple reflections with increasing cuts and a gap
 of at least two. The standard input encoding and the value of the coefficient stay fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

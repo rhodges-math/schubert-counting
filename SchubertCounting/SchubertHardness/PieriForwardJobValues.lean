@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriForwardJobs
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardJobs
 
 /-! # The numerical values after all job swaps
 
 The A and B values have exchanged places, whereas G and the final H retain
 their initial values. These formulas hold for every order of the first phase.
 -/
+
+@[expose] public section
 
 noncomputable section
 

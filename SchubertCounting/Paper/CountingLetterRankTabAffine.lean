@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankTabRun
-import SchubertCounting.Paper.CountingLetterRankFull
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabRun
+public import SchubertCounting.Paper.CountingLetterRankFull
 
 /-! # Affine rank from the tabular rank run
 
@@ -7,6 +9,8 @@ The rank loop reads its coefficients in numerical order. Relabeling these
 coefficients as the affine constant and free letters preserves the coefficient
 image of every right subspace and hence the generic pencil rank.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank.TabRankShape
 

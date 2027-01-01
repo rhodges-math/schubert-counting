@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquarePi
-import SchubertCounting.Paper.CountingUniSquare2Generic
+module
+
+public import SchubertCounting.Paper.CountingUniSquarePi
+public import SchubertCounting.Paper.CountingUniSquare2Generic
 
 /-! # The square test at generic matrices (Proposition 7.40, (7.41), (7.42))
 
@@ -19,6 +21,8 @@ The steps of (iii) ⇒ (ii):
 
 combined with Lemma 7.27 and Lemma 7.35 in `UniSquareData.tuple_of_rect`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

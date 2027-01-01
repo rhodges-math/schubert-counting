@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Actions.Stabilizers
+module
+
+public import SchubertCounting.GroupActions.Actions.Stabilizers
 
 /-! # Rational points of stabilizer inclusions
 
 The reduced stabilizer variety embeds in the acting group with rational-point image equal
 to the stabilizer subgroup of the chosen point.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

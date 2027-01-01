@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorBasisDigits
+module
+
+public import SchubertCounting.Paper.CountingAnchorBasisDigits
 
 /-!
 # The scaled values of a label for a given basis
@@ -12,6 +14,8 @@ On the input of a balanced triple, a label `L` and the code of a family `ω` of 
   `D ω_e`;
 * `abs_valueDigit_le`, `abs_coordDigit_le`: they lie in `[-2^B, 2^B]` for `B = digitWidth`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBasis
 

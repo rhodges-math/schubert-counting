@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingOptimizerFP
+module
+
+public import SchubertCounting.Paper.CountingOptimizerFP
 
 /-!
 # Layered acyclic descriptions of matrix products
@@ -9,6 +11,8 @@ of the labels: the acyclic description `Counting.AcycDesc.layDesc` has a source,
 `(t, x)` numbered `1 + tn + x`, and a sink; its value is the entry
 (`Counting.AcycDesc.val_layDesc`). Its size is `O(Tn)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -192,7 +196,7 @@ theorem walk_layDesc (i j : Fin n) :
         (fun t' y _ h2 hy h => by have := layNode_inj x.2 hy h; omega)]
     dsimp only
     rw [ite_eq_right (by unfold layNode; omega), ite_eq_right (by unfold layNode; omega)]
-    rw [List.drop_length, List.map_nil, List.prod_nil, one_apply]
+    rw [List.drop_length, List.map_nil, List.prod_nil, Matrix.one_apply]
     by_cases hxj : x = j
     · subst hxj
       rw [ite_eq_left ⟨rfl, by unfold layNode; omega, by omega⟩, labVal_one, one_mul,

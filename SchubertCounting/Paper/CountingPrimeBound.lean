@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPrimeScalar
-import SchubertCounting.Paper.CountingPrimeNorm
+module
+
+public import SchubertCounting.Paper.CountingPrimeScalar
+public import SchubertCounting.Paper.CountingPrimeNorm
 
 /-!
 # The coefficient bound `B₀ = s! M₀^s`
@@ -16,6 +18,8 @@ entry. The determinant expansion gives the common coefficient bound `B₀ = s! M
 * `abs_scalarDelta_le`, `abs_scaledNum_le`: the coefficients of `Δ(π)` and of `𝒩(π)` are bounded
   by the same number; the external monomials only translate exponents.
 -/
+
+@[expose] public section
 
 namespace Counting
 

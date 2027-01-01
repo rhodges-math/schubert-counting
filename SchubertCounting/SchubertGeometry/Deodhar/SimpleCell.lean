@@ -1,13 +1,17 @@
-import SchubertCounting.GroupActions.Varieties.SimpleRootLine
-import SchubertCounting.SchubertGeometry.Deodhar.RootParameter
-import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
-import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
+module
+
+public import SchubertCounting.GroupActions.Varieties.SimpleRootLine
+public import SchubertCounting.SchubertGeometry.Deodhar.RootParameter
+public import SchubertCounting.SchubertGeometry.Deodhar.RepresentativeFlags
+public import SchubertCounting.SchubertGeometry.Deodhar.RankOnePoints
 
 /-! # The specified additive coordinate on a simple cell
 
 The fixed positive simple-root parameter identifies the additive line with the simple
 Schubert cell. Its flag representative is the inverse of the chosen simple reflection point.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups TauCeti
 namespace SchubertGeometry

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFPImpRank
+module
+
+public import SchubertCounting.Paper.CountingFPImpRank
 
 /-! # The rank of a represented affine matrix from its bordered pencil -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

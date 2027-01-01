@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCyclicSplitFraction
-import SchubertCounting.Paper.CountingCyclicRationalCenter
+module
+
+public import SchubertCounting.Paper.CountingCyclicSplitFraction
+public import SchubertCounting.Paper.CountingCyclicRationalCenter
 
 /-! # The Gauss entry minimum and determinant order after cyclic splitting -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

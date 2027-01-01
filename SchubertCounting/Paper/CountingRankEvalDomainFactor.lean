@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankEvalDomainGeneric
-import Mathlib.Algebra.Module.Projective
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainGeneric
+public import Mathlib.Algebra.Module.Projective
 
 /-!
 # Rank certificates over a division ring (for the common domain)
@@ -10,6 +12,8 @@ independent columns and `B` onto, and there are `P`, `Q` with `P A = I_ρ` and `
 and at least `ρ` times the size; this realizes the choice of a full square of that order by
 elimination, with its inversion, for the lower bound, and the rank bound for the upper.
 -/
+
+@[expose] public section
 
 namespace Counting
 

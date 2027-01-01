@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootProductConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.FiniteTypeAffineGroupDiff
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootProductConjugation
 
 /-!
 # Ga Affine Group Commutation
 
 Commutation of additive-subgroup points from their tangent bracket. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -20,7 +24,7 @@ private theorem GaAffineGroupCommutation.point_matrixMap_injective_of_surjective
     (ρ : TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐc[K] B)
     (hρ : Function.Surjective ρ) :
     Function.Injective
-      (TauCeti.AlgHom.mapDomain ρ :
+      (BialgHom.mapDomain ρ :
         WithConv (B →ₐ[K] K) →*
           WithConv (TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] K)) := by
   intro p q hpq
@@ -30,7 +34,7 @@ private theorem GaAffineGroupCommutation.point_matrixMap_injective_of_surjective
   obtain ⟨a, rfl⟩ := hρ b
   have h := congrArg (fun z : WithConv
       (TauCeti.GeneralLinear.coordinateHopfAlgebra K n →ₐ[K] K) => z.ofConv a) hpq
-  simpa only [TauCeti.AlgHom.mapDomain_apply_apply] using h
+  simpa only [BialgHom.mapDomain_apply_apply] using h
 
 /-- Two additive-subgroup point families commute when their
 tangent vectors have zero Lie bracket. The matrix representation and its
@@ -60,17 +64,17 @@ theorem GaAffineGroupPoints.commute_of_tangent_bracket_zero
   let gx := gaAffineGroupPoints x (Multiplicative.ofAdd s)
   let gy := gaAffineGroupPoints y (Multiplicative.ofAdd t)
   have hgl : Commute
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gx))
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gy)) := by
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gx))
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gy)) := by
     apply Units.ext
     change
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gx) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gx) :
         Matrix (Fin n) (Fin n) K) *
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gy) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gy) :
         Matrix (Fin n) (Fin n) K) =
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gy) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gy) :
         Matrix (Fin n) (Fin n) K) *
-      (TauCeti.GeneralLinear.pointsMulEquiv n (TauCeti.AlgHom.mapDomain ρ gx) :
+      (TauCeti.GeneralLinear.pointsMulEquiv n (BialgHom.mapDomain ρ gx) :
         Matrix (Fin n) (Fin n) K)
     change associativeExponential (K := K) (s • X) *
       associativeExponential (K := K) (t • Y) =

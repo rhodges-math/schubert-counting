@@ -1,7 +1,13 @@
-import SchubertCounting.LinearProgramming.Vectors.Loop
-import Mathlib.Algebra.Polynomial.FieldDivision
-import Mathlib.Algebra.Ring.GeomSum
-import Complexitylib.Classes.Containments.Internal.BinArith
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Loop
+public import Mathlib.Algebra.Polynomial.FieldDivision
+public import Mathlib.Algebra.Ring.GeomSum
+public import Complexitylib.Classes.Containments.Internal.BinArith
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Data.Finsupp.Antidiagonal
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Tactic.ComputeDegree
 
 /-!
 # Powers modulo a polynomial by repeated squaring
@@ -18,6 +24,8 @@ first, `Complexity.binValLE`), repeated squaring reads the digits from the most 
   products and powers.
 * `FPPolynomials.pmRun_eq`: **repeated squaring computes `b^e % q`.**
 -/
+
+@[expose] public section
 
 namespace FPPolynomials
 

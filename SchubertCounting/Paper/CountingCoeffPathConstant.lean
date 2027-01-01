@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCoeffPathTensorBorder
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathTensorBorder
 
 /-!
 # Removing the constant-letter block in a bordered evaluation
@@ -7,6 +9,8 @@ A path tuple can put matrix units on the constant-letter edges. The constant-let
 matrix is then invertible, so its copied factors at the two ends cancel in a
 vanishing bordered output.
 -/
+
+@[expose] public section
 
 namespace Counting
 

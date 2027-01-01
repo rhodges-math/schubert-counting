@@ -1,12 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaCoefficientConvolution
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
-import Mathlib.Algebra.Polynomial.Taylor
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaCoefficientConvolution
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+public import Mathlib.Algebra.Polynomial.Taylor
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Basic
 
 /-!
 # Ga Closed Immersion
 
 A nontrivial homomorphism from the additive group in characteristic zero
 is a closed immersion at the level of coordinate algebras. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

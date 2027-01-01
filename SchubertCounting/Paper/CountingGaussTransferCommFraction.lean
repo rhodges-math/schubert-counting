@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingGaussTransferSeriesBasis
-import SchubertCounting.Paper.CountingGaussTransferFraction
-import SchubertCounting.Paper.CountingTensorGaussCost
-import Mathlib.Basic.Real.Basic
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSeriesBasis
+public import SchubertCounting.Paper.CountingGaussTransferFraction
+public import SchubertCounting.Paper.CountingTensorGaussCost
+public import Mathlib.Basic.Real.Basic
 
 /-!
 # Weighted commutative fractions in the refined series field
@@ -10,6 +12,8 @@ This identifies the ordinary Gauss values used for generic split matrices
 with the values of those matrices in the same series field used to split
 the cyclic division algebra.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -59,7 +63,8 @@ local notation "E" => (ι →₀ ℕ)
 local notation "S" => MNSeries (Multiplicative G) K
 
 omit [Fintype ι] in
-private theorem commPolynomialSeries_units (w : E →+ ℝ)
+/-- Nonzero divisors of the polynomial ring become units in the refined ordered series. -/
+theorem commPolynomialSeries_units (w : E →+ ℝ)
     (q : (MvPolynomial ι K)⁰) :
     IsUnit (centralMonoidAlgebraSeries (gaussRefinement w) (q : MvPolynomial ι K)) :=
   isUnit_iff_ne_zero.mpr ((map_ne_zero_iff _

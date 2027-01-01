@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinWitnessCyclicRight
-import SchubertCounting.Paper.CountingFixedJoinWitnessCyclicLeft
-import SchubertCounting.Paper.CountingFixedJoinProductWitnessReindex
-import SchubertCounting.Paper.CountingFixedJoinProductXFull
-import SchubertCounting.Paper.CountingFixedJoinProductXOrder
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCyclicRight
+public import SchubertCounting.Paper.CountingFixedJoinWitnessCyclicLeft
+public import SchubertCounting.Paper.CountingFixedJoinProductWitnessReindex
+public import SchubertCounting.Paper.CountingFixedJoinProductXFull
+public import SchubertCounting.Paper.CountingFixedJoinProductXOrder
 
 /-! # Exact integral factors for the first-list product congruence -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

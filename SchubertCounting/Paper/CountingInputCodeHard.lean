@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingInputCode
-import SchubertCounting.Paper.CountingHardness
+module
+
+public import SchubertCounting.Paper.CountingInputCode
+public import SchubertCounting.Paper.CountingHardness
 
 /-!
 # `#P`-hardness of `Schubert` on the encoding of §6.4
@@ -12,6 +14,8 @@ string goes to the empty string, where both functions vanish (`schubertCat_catCo
 `Schubert` is `#P`-hard under polynomial-time metric reductions on the encoding of §6.4
 (`schubertCat_metricHard`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

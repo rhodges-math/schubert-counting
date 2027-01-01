@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
-import SchubertCounting.SchubertIntersections.PluckerBoundaryDerivative
-import SchubertCounting.SchubertIntersections.MonkBruhat
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilCoordinates
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryDerivative
+public import SchubertCounting.SchubertIntersections.MonkBruhat
 
 /-! # Nonsingularity of the endpoint polynomial chart
 
@@ -8,6 +10,8 @@ The polynomial endpoint map has a strict derivative in product coordinates.
 Its restriction to the boundary is the balanced incidence projection, and its
 normal equation is the Plücker parameter with a nonzero upper-frame factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

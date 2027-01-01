@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIndependenceRepeat
-import SchubertCounting.Paper.CountingIndependenceSpan
+module
+
+public import SchubertCounting.Paper.CountingIndependenceRepeat
+public import SchubertCounting.Paper.CountingIndependenceSpan
 
 /-!
 # The differential at a repeated scalar solution
@@ -10,6 +12,8 @@ the linearized system of the three charts holds exactly when it holds entrywise 
 `(k, l)` entries. The differential `D` at `p` applied entrywise is `D` tensored with the
 identity on `Mat_h` (`repeatDiff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

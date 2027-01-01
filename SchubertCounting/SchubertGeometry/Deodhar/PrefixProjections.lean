@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertGeometry.Deodhar.PartialProjection
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.PartialProjection
 
 /-! # Regular prefix projections on a reduced word
 
@@ -6,10 +8,13 @@ Each increasing simple extension has a regular cell projection. Composing these 
 the projections from a Schubert cell to all preceding cells of the chosen reduced word.
 -/
 
+@[expose] public section
+
 open CategoryTheory ReductiveGroups CartesianMonoidalCategory MonoidalCategory
 namespace SchubertGeometry
 noncomputable section
-private def composeDown {C : Type*} [Category C] (X : ℕ → C)
+/-- The composite of the successive maps `p` from `X j` down to `X i`, for `i ≤ j`. -/
+def composeDown {C : Type*} [Category C] (X : ℕ → C)
     (p : ∀ n, X (n + 1) ⟶ X n) {i j : ℕ} (h : i ≤ j) : X j ⟶ X i :=
   Nat.leRecOn h (@fun n f => p n ≫ f) (𝟙 (X i))
 
@@ -38,14 +43,17 @@ variable {ι R M N : Type*} [Field R] [CharZero R]
   (b : P.Base) (word : List b.support)
 
 omit [CharZero R] [Fintype ι] [P.IsCrystallographic] [P.IsReduced] in
-private theorem prefix_next (n : ℕ) (hn : n < word.length) :
+/-- The product of the first `n + 1` letters of a word is the product of the first `n` letters
+times the simple reflection of the next letter. -/
+theorem prefix_next (n : ℕ) (hn : n < word.length) :
     simpleWeylWord b (word.take (n + 1)) =
       simpleWeylWord b (word.take n) *
         RootPairing.weylGroup.ofIdx P word[n] := by
   rw [List.take_succ_eq_append_getElem hn, simpleWeylWord_append]
   simp only [simpleWeylWord, mul_one]
 
-private theorem prefix_ascent (hred : (weylCoxeterSystem b).IsReduced word)
+/-- Each letter of a reduced word is an ascent of the preceding prefix. -/
+theorem prefix_ascent (hred : (weylCoxeterSystem b).IsReduced word)
     (n : ℕ) (hn : n < word.length) :
     b.IsPos (P.weylGroupToPerm (simpleWeylWord b (word.take n)) word[n]) := by
   apply isPos_of_length_mul_simple b _ word[n]
@@ -67,7 +75,8 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
 abbrev wordCell (n : ℕ) : GroupActions.Variety K :=
   schubertCell G (simpleWeylWord G.rootBase (word.take n))
 
-private theorem prefix_stable (n : ℕ) (hn : ¬n < word.length) :
+/-- Prefixes of a word stop growing past its length. -/
+theorem prefix_stable (n : ℕ) (hn : ¬n < word.length) :
     simpleWeylWord G.rootBase (word.take (n + 1)) =
       simpleWeylWord G.rootBase (word.take n) := by
   rw [List.take_of_length_le (by omega), List.take_of_length_le (by omega)]

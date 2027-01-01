@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRectVanishing
+module
+
+public import SchubertCounting.Paper.CountingRectVanishing
 
 /-! # The polynomial vanishing bound in `E[x]`
 
@@ -7,6 +9,8 @@ coefficients identify the polynomials of degree below `D` with `E^D`, and evalua
 central point `x` becomes `c ↦ ∑ⱼ xʲ cⱼ`; the statement then follows from the form on
 coefficient vectors.
 -/
+
+@[expose] public section
 
 namespace Counting
 

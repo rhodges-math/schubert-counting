@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.Exchange
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.Exchange
 
 /-!
 # Inversion count is minimum simple-word length
@@ -9,6 +11,8 @@ negative image we delete a letter using the exchange theorem.
 Thus the inversion count is the minimum over all simple expressions,
 without a Coxeter-system assumption or a definition imposing this equality.
 -/
+
+@[expose] public section
 
 noncomputable section
 

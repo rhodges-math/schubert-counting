@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStep2Split
+module
+
+public import SchubertCounting.Paper.CountingBitStep2Split
 
 /-! # Lemma 8.3: the change of the generic output order under one bit, for `a ≤ s`
 
@@ -14,6 +16,8 @@ same monomial supports show that `A'(𝖦)` is invertible and that `f(𝖦)`, `f
 The only input from §7.3 is the invertibility of the initial matrices at `𝖦`
 (`GenericInitial`), which Proposition 7.48 gives for all pencils of size `1 ≤ a ≤ s`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

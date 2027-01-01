@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWordsCoxeter
-import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
+module
+
+public import SchubertCounting.Paper.CountingWordsCoxeter
+public import SchubertCounting.BruhatIntervals.Permutations.RankCriterion
 
 /-!
 # The rank criterion at a single threshold
@@ -15,6 +17,8 @@ contains `i` and misses `i + 1`, with exactly as many letters greater than `i` a
 corresponding prefix of `w` (`exists_prefix_countAbove_eq`). This is the rank-criterion step for
 the suffix at a selected exchange.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingResidueIsolatedRegular
+module
+
+public import SchubertCounting.Paper.CountingResidueIsolatedRegular
 
 /-! # Local rings of a base-changed coordinate ring at its field points
 
@@ -8,6 +10,8 @@ let `K` be a field that is an `R`-algebra. A `K`-point `χ` of `K ⊗[R] B_p` ha
 ring of `K ⊗[R] B_p` at the kernel of `χ` is isomorphic to the local ring of `K[X]/(f)` at `y`,
 so the two have the same dimension over `K`.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -30,7 +34,9 @@ private theorem mem_ofList_ofFn {A : Type*} [CommRing A] (f : σ → A) (i : σ)
   change f i ∈ List.ofFn f
   exact List.mem_ofFn.mpr ⟨i, rfl⟩
 
-private theorem aeval_baseChange_coords {S : Type*} [CommRing S] [Algebra R S] [Algebra K S]
+/-- The images of the variables under an `R`-algebra map from `R[X]/(f)` to a `K`-algebra are a
+common zero of the equations over `K`. -/
+theorem aeval_baseChange_coords {S : Type*} [CommRing S] [Algebra R S] [Algebra K S]
     [IsScalarTower R K S] (f : σ → MvPolynomial σ R)
     (g : (MvPolynomial σ R ⧸ Ideal.ofList (List.ofFn f)) →ₐ[R] S) (i : σ) :
     aeval (fun j => g (Ideal.Quotient.mk _ (X j))) (polynomialSystemBaseChange K f i) = 0 := by
@@ -59,7 +65,8 @@ theorem genericPointCoords_zero (p : Ideal B) [p.IsPrime]
   aeval_baseChange_coords f ((χ.restrictScalars R).comp (Algebra.TensorProduct.includeRight.comp
     (IsScalarTower.toAlgHom R B (Localization.AtPrime p)))) i
 
-private theorem quotient_coords_zero (i : σ) :
+/-- The classes of the variables in `K[X]/(f)` are a common zero of the equations over `R`. -/
+theorem quotient_coords_zero (i : σ) :
     aeval (fun j => Ideal.Quotient.mk IK (X j)) (f i) = 0 := by
   have h : aeval (fun j => Ideal.Quotient.mk IK (X j)) =
       Ideal.Quotient.mkₐ K (Ideal.ofList (List.ofFn (polynomialSystemBaseChange K f))) :=
@@ -71,7 +78,7 @@ private theorem quotient_coords_zero (i : σ) :
   rwa [polynomialSystemBaseChange, aeval_map_algebraMap] at h2
 
 /-- The map `B → K[X]/(f)` sending each variable to itself. -/
-private noncomputable def fromQuotient : B →ₐ[R] KX :=
+noncomputable def fromQuotient : B →ₐ[R] KX :=
   polynomialSystemPoint f (fun i => Ideal.Quotient.mk IK (X i)) (quotient_coords_zero f)
 
 private theorem fromQuotient_mk (i : σ) :
@@ -83,7 +90,7 @@ local notation "Bp" => Localization.AtPrime p
 local notation "G" => K ⊗[R] Localization.AtPrime p
 
 /-- The map `K[X]/(f) → K ⊗[R] B_p` sending each variable to `1 ⊗ X_i`. -/
-private noncomputable def toGeneric : KX →ₐ[K] G :=
+noncomputable def toGeneric : KX →ₐ[K] G :=
   polynomialSystemPoint (polynomialSystemBaseChange K f)
     (fun j => (Algebra.TensorProduct.includeRight.comp (IsScalarTower.toAlgHom R B Bp))
       (Ideal.Quotient.mk IR (X j)))
@@ -101,7 +108,7 @@ local notation "ev" => polynomialSystemPoint (polynomialSystemBaseChange K f)
 local notation "mPt" => PrimeSpectrum.asIdeal (polynomialSystemPointPrime
   (polynomialSystemBaseChange K f) (genericPointCoords f p χ) (genericPointCoords_zero f p χ))
 local notation "Cm" => Localization.AtPrime mPt
-local notation "GQ" => Localization.AtPrime (RingHom.ker χ)
+local notation "GQ" => Localization.AtPrime (RingHom.ker χ.toRingHom)
 
 private theorem point_comp_toGeneric : χ.comp (toGeneric f p) = ev := by
   apply Ideal.Quotient.algHom_ext
@@ -124,7 +131,8 @@ private theorem point_comp_fromQuotient (b : B) :
     rfl
   exact AlgHom.congr_fun h b
 
-private theorem fromQuotient_isUnit (b : p.primeCompl) :
+/-- An element of `B` outside `p` maps to a unit of the local ring of `K[X]/(f)` at `y`. -/
+theorem fromQuotient_isUnit (b : p.primeCompl) :
     IsUnit (((IsScalarTower.toAlgHom R KX Cm).comp (fromQuotient f)) b) := by
   have hb : fromQuotient f b ∈ (mPt).primeCompl := by
     intro hm
@@ -136,7 +144,7 @@ private theorem fromQuotient_isUnit (b : p.primeCompl) :
   exact IsLocalization.map_units Cm ⟨_, hb⟩
 
 /-- The map `B_p → K[X]/(f)` localized at `y`. -/
-private noncomputable def fromLocal : Bp →ₐ[R] Cm :=
+noncomputable def fromLocal : Bp →ₐ[R] Cm :=
   IsLocalization.liftAlgHom (M := p.primeCompl) (fromQuotient_isUnit f p χ)
 
 private theorem fromLocal_algebraMap (b : B) :
@@ -145,7 +153,7 @@ private theorem fromLocal_algebraMap (b : B) :
   rfl
 
 /-- The map `K ⊗[R] B_p → K[X]/(f)` localized at `y`. -/
-private noncomputable def genericToLocal : G →ₐ[K] Cm :=
+noncomputable def genericToLocal : G →ₐ[K] Cm :=
   AlgHom.liftEquiv R K Bp Cm (fromLocal f p χ)
 
 private theorem genericToLocal_tmul (a : Bp) :
@@ -172,37 +180,49 @@ private theorem residueAt_comp_genericToLocal :
     χ (1 ⊗ₜ algebraMap B Bp b)
   rw [genericToLocal_tmul, fromLocal_algebraMap, residueAt_algebraMap, point_comp_fromQuotient]
 
-private theorem genericToLocal_isUnit (u : (RingHom.ker χ).primeCompl) :
+/-- An element of `K ⊗[R] B_p` outside `ker χ` maps to a unit of the local ring of `K[X]/(f)`
+at `y`. -/
+theorem genericToLocal_isUnit (u : (RingHom.ker χ.toRingHom).primeCompl) :
     IsUnit (genericToLocal f p χ u) := by
   have hSurj : Function.Surjective (residueAt f p χ) :=
     fun c => ⟨algebraMap K Cm c, (residueAt f p χ).commutes c⟩
-  have hMax : RingHom.ker (residueAt f p χ) = maximalIdeal Cm :=
-    IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ hSurj)
+  have hMax : RingHom.ker (residueAt f p χ).toRingHom = maximalIdeal Cm := by
+    have hSurj' : Function.Surjective (residueAt f p χ).toRingHom := hSurj
+    have hm := RingHom.ker_isMaximal_of_surjective (R := Cm) (K := K)
+      (residueAt f p χ).toRingHom hSurj'
+    exact IsLocalRing.eq_maximalIdeal hm
   apply IsLocalRing.notMem_maximalIdeal.mp
-  rw [← hMax, RingHom.mem_ker, ← AlgHom.comp_apply, residueAt_comp_genericToLocal]
+  rw [← hMax, RingHom.mem_ker]
+  change ¬ residueAt f p χ (genericToLocal f p χ u) = 0
+  rw [← AlgHom.comp_apply, residueAt_comp_genericToLocal]
   exact fun h => u.property (RingHom.mem_ker.mpr h)
 
 /-- The map from the local ring of `K ⊗[R] B_p` at `ker χ` to that of `K[X]/(f)` at `y`. -/
-private noncomputable def fromGenericLocal : GQ →ₐ[K] Cm :=
-  IsLocalization.liftAlgHom (M := (RingHom.ker χ).primeCompl) (genericToLocal_isUnit f p χ)
+noncomputable def fromGenericLocal : GQ →ₐ[K] Cm :=
+  IsLocalization.liftAlgHom (M := (RingHom.ker χ.toRingHom).primeCompl)
+    (genericToLocal_isUnit f p χ)
 
 private theorem fromGenericLocal_algebraMap (u : G) :
     fromGenericLocal f p χ (algebraMap G GQ u) = genericToLocal f p χ u := by
   rw [fromGenericLocal, IsLocalization.liftAlgHom_apply, IsLocalization.lift_eq]
   rfl
 
-private theorem toGeneric_isUnit (s : (mPt).primeCompl) :
+/-- An element of `K[X]/(f)` not vanishing at `y` maps to a unit of the local ring of
+`K ⊗[R] B_p` at `ker χ`. -/
+theorem toGeneric_isUnit (s : (mPt).primeCompl) :
     IsUnit (((IsScalarTower.toAlgHom K G GQ).comp (toGeneric f p)) s) := by
-  have hs : toGeneric f p s ∈ (RingHom.ker χ).primeCompl := by
+  have hs : toGeneric f p s ∈ (RingHom.ker χ.toRingHom).primeCompl := by
     intro hm
     apply s.property
     apply RingHom.mem_ker.mpr
-    rw [← point_comp_toGeneric f p χ, AlgHom.comp_apply]
+    rw [← point_comp_toGeneric f p χ]
+    change (χ.comp (toGeneric f p)) s = 0
+    rw [AlgHom.comp_apply]
     exact RingHom.mem_ker.mp hm
   exact IsLocalization.map_units GQ ⟨_, hs⟩
 
 /-- The map from the local ring of `K[X]/(f)` at `y` to that of `K ⊗[R] B_p` at `ker χ`. -/
-private noncomputable def toGenericLocal : Cm →ₐ[K] GQ :=
+noncomputable def toGenericLocal : Cm →ₐ[K] GQ :=
   IsLocalization.liftAlgHom (M := (mPt).primeCompl) (toGeneric_isUnit f p χ)
 
 private theorem toGenericLocal_algebraMap (s : KX) :
@@ -210,7 +230,9 @@ private theorem toGenericLocal_algebraMap (s : KX) :
   rw [toGenericLocal, IsLocalization.liftAlgHom_apply, IsLocalization.lift_eq]
   rfl
 
-private theorem fromGenericLocal_comp_toGenericLocal :
+/-- `toGenericLocal` followed by `fromGenericLocal` is the identity of the local ring of `K[X]/(f)`
+at `y`. -/
+theorem fromGenericLocal_comp_toGenericLocal :
     (fromGenericLocal f p χ).comp (toGenericLocal f p χ) = AlgHom.id K Cm := by
   apply IsLocalization.algHom_ext (mPt).primeCompl
   apply Ideal.Quotient.algHom_ext
@@ -221,9 +243,11 @@ private theorem fromGenericLocal_comp_toGenericLocal :
   rw [toGenericLocal_algebraMap, fromGenericLocal_algebraMap, toGeneric_mk, genericToLocal_tmul,
     fromLocal_algebraMap, fromQuotient_mk]
 
-private theorem toGenericLocal_comp_fromGenericLocal :
+/-- `fromGenericLocal` followed by `toGenericLocal` is the identity of the local ring of
+`K ⊗[R] B_p` at `ker χ`. -/
+theorem toGenericLocal_comp_fromGenericLocal :
     (toGenericLocal f p χ).comp (fromGenericLocal f p χ) = AlgHom.id K GQ := by
-  apply IsLocalization.algHom_ext (RingHom.ker χ).primeCompl
+  apply IsLocalization.algHom_ext (RingHom.ker χ.toRingHom).primeCompl
   apply Algebra.TensorProduct.ext (Subsingleton.elim _ _)
   apply IsLocalization.algHom_ext p.primeCompl
   apply Ideal.Quotient.algHom_ext

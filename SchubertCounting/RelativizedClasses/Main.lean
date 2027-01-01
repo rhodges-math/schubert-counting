@@ -1,17 +1,19 @@
-import SchubertCounting.RelativizedClasses.CountAnswerResidue
-import SchubertCounting.RelativizedClasses.CountAnswerShift
-import SchubertCounting.RelativizedClasses.CountEncoding
-import SchubertCounting.RelativizedClasses.DecisionBridge
-import SchubertCounting.RelativizedClasses.DecisionMachine
-import SchubertCounting.RelativizedClasses.Lengths
-import SchubertCounting.RelativizedClasses.Metric
-import SchubertCounting.RelativizedClasses.MetricComposition
-import SchubertCounting.RelativizedClasses.Padding
-import SchubertCounting.RelativizedClasses.Randomized
-import SchubertCounting.RelativizedClasses.SeedPadding
-import SchubertCounting.RelativizedClasses.VerdictMachine
-import SchubertCounting.RelativizedClasses.WitnessCardinality
-import SchubertCounting.RelativizedClasses.WitnessCounts
+module
+
+public import SchubertCounting.RelativizedClasses.CountAnswerResidue
+public import SchubertCounting.RelativizedClasses.CountAnswerShift
+public import SchubertCounting.RelativizedClasses.CountEncoding
+public import SchubertCounting.RelativizedClasses.DecisionBridge
+public import SchubertCounting.RelativizedClasses.DecisionMachine
+public import SchubertCounting.RelativizedClasses.Lengths
+public import SchubertCounting.RelativizedClasses.Metric
+public import SchubertCounting.RelativizedClasses.MetricComposition
+public import SchubertCounting.RelativizedClasses.Padding
+public import SchubertCounting.RelativizedClasses.Randomized
+public import SchubertCounting.RelativizedClasses.SeedPadding
+public import SchubertCounting.RelativizedClasses.VerdictMachine
+public import SchubertCounting.RelativizedClasses.WitnessCardinality
+public import SchubertCounting.RelativizedClasses.WitnessCounts
 
 /-!
 # Counting classes
@@ -19,3 +21,5 @@ import SchubertCounting.RelativizedClasses.WitnessCounts
 The class `#P` of witness counts of polynomial-time verifiers, padding of witnesses, and polynomial-
 time metric reductions.
 -/
+
+@[expose] public section

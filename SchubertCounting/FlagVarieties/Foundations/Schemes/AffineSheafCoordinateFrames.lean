@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalFiniteFree
-import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.CategoryTheory.Preadditive.Biproducts
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalFiniteFree
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.ModuleSheafLocalFrames
+public import Mathlib.Algebra.Category.ModuleCat.Products
+public import Mathlib.CategoryTheory.Preadditive.Biproducts
 
 /-!
 # Sections of finite coordinate frames
@@ -10,6 +12,8 @@ Evaluation preserves finite biproducts. Consequently a finite free sheaf
 has the expected finite free module of sections on every open, including
 the zero-rank case. No surjectivity on sections is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

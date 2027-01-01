@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPRoundCode
-import SchubertCounting.Paper.CountingFPRoundEntry
-import SchubertCounting.Paper.CountingFPMapLin
+module
+
+public import SchubertCounting.Paper.CountingFPRoundCode
+public import SchubertCounting.Paper.CountingFPRoundEntry
+public import SchubertCounting.Paper.CountingFPMapLin
 
 /-!
 # Rounding as a base-field code function
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPMapLin
 Lift the input systems and substitution to the coded cyclic extension. Round there, then
 recover the base-field coordinates of the output.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

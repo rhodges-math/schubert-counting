@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueLabelCount
-import SchubertCounting.Paper.CountingResidueRecoverUnique
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelCount
+public import SchubertCounting.Paper.CountingResidueRecoverUnique
 
 /-! # The residue coordinates of a normalized label -/
+
+@[expose] public section
 
 namespace Counting
 

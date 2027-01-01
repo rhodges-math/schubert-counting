@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockScanPrefix
-import SchubertCounting.Paper.CountingChartsStabilizer
+module
+
+public import SchubertCounting.Paper.CountingBlockScanPrefix
+public import SchubertCounting.Paper.CountingChartsStabilizer
 
 /-! # Factoring chart products on consecutive blocks -/
+
+@[expose] public section
 
 namespace Counting
 

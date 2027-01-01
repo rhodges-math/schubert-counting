@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.GoodConnectedness
+module
+
+public import SchubertCounting.SchubertIntersections.GoodConnectedness
 
 /-!
 # The genuine generic Schubert intersection count
@@ -9,6 +11,8 @@ flags. This defines the generic count, including zero when the generic fiber
 is empty. The count is independent of the parameter and of any smaller good
 polynomial open used to compute it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

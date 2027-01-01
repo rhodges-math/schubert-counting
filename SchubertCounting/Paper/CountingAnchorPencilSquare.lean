@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceOrder
+module
+
+public import SchubertCounting.Paper.CountingIncidenceOrder
 
 /-!
 # Eliminating the update unknowns (Lemma 6.10)
@@ -16,6 +18,8 @@ All statements hold over an arbitrary ring `Q`, for blocks as well as for scalar
 * `holderRead_inv`: reading the final unknown at a row gives that row of the full state times
   the inverse pivot minor.
 -/
+
+@[expose] public section
 
 namespace Counting.UpdSystem
 

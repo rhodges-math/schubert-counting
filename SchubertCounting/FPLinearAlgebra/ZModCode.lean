@@ -1,6 +1,8 @@
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # The prime fields with unary codes
@@ -17,6 +19,8 @@ with unary arithmetic; the inverse is found by searching the representatives
 * `FPLinearAlgebra.ucode`, `FPLinearAlgebra.uval`: unary codes and their values.
 * `FPLinearAlgebra.zmodCode P hP hprime`: the code of the fields `ZMod (P z)`.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

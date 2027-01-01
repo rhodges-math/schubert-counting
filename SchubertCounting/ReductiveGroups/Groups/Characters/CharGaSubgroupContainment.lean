@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
-import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.ReductiveCharacterRoots
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInclusion
 
 /-!
 # Character Ga Subgroup Containment
@@ -8,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Tangents.ClosedSubgroupTangentInc
 A Ga map with a nonzero character-root tangent lies in an
 original closed subgroup exactly when its whole character space lies in
 that subgroup's tangent image. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -24,7 +28,7 @@ local notation "𝔤" => Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)
 (∀ a ∈ J, x a = 0) ↔
       ∀ d : 𝔤, d ∈ affineGroupCharacterWeightSpace π α →
         d ∈ (TauCeti.derivationCompLieHom (B := K)
-          (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range
+          (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range
 ```
 -/
 theorem CharacterGa.kills_iff_weightSpace_contained
@@ -42,7 +46,7 @@ theorem CharacterGa.kills_iff_weightSpace_contained
     (∀ a ∈ J, x a = 0) ↔
       ∀ d : 𝔤, d ∈ affineGroupCharacterWeightSpace π α →
         d ∈ (TauCeti.derivationCompLieHom (B := K)
-          (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
+          (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range := by
   have hocc : affineGroupCharacterWeightSpace π α ≠ ⊥ := by
     intro hbot
     exact hx0 (by simpa [hbot] using hx)
@@ -54,7 +58,7 @@ theorem CharacterGa.kills_iff_weightSpace_contained
     rw [hspan] at hd
     obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hd
     exact ((TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).smul_mem c hxJ
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B) J).hom).range).smul_mem c hxJ
   · intro h
     exact h _ hx
 

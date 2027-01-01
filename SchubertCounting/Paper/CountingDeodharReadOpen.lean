@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingChartsUniform
-import SchubertCounting.Paper.CountingChartsOpenPoly
+module
+
+public import SchubertCounting.Paper.CountingChartsUniform
+public import SchubertCounting.Paper.CountingChartsOpenPoly
 
 /-! # Ring-valued principal opens for Deodhar readback -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -13,7 +17,9 @@ variable {n d : ℕ} {A B : Type*} [CommRing A] [CommRing B]
 
 local notation "Mat" => Matrix (Fin n) (Fin n)
 
-private def observationNumerator (O : ObsData n) (H : Mat A) : A :=
+/-- The numerator of an observation: the entry of the prefix columns times the adjugate of the
+prefix square. -/
+def observationNumerator (O : ObsData n) (H : Mat A) : A :=
   (prefixCols H O.l O.hl * (prefixSquare H O.l O.hl O.R).adjugate) O.row O.col
 
 private theorem observation_eq_detInverse_mul_num (O : ObsData n) (H : Mat A) :
@@ -26,7 +32,8 @@ private theorem isUnit_ringInverse {x : A} (hx : IsUnit x) : IsUnit (Ring.invers
   rw [Ring.inverse_of_isUnit hx]
   exact (hx.unit⁻¹).isUnit
 
-private def deodharObsValue (O : ObsData n) (H : Mat A) : A :=
+/-- The determinant of the prefix square times the numerator of the observation. -/
+def deodharObsValue (O : ObsData n) (H : Mat A) : A :=
   (prefixSquare H O.l O.hl O.R).det * observationNumerator O H
 
 private theorem isUnit_deodharObsValue_iff (O : ObsData n) (H : Mat A) :

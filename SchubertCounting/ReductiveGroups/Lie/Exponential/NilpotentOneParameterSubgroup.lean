@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
 
 /-!
 # Nilpotent One Parameter Subgroup
 
 A nilpotent element gives a one-parameter subgroup of the ambient unit group. -/
+
+@[expose] public section
 
 noncomputable section
 

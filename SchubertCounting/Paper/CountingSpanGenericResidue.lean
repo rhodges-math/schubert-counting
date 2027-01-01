@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanGenericValuation
-import SchubertCounting.Paper.CountingPerturbEquivariantResidue
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericValuation
+public import SchubertCounting.Paper.CountingPerturbEquivariantResidue
 
 /-! # The residue of the rational generic target field -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -91,7 +95,7 @@ theorem genericTarget_exists_constant (ω : LowerPos n → ℝ) (hω : LinearInd
   have hR : R.coeff α = 0 := by
     have hQα : (Q : MvPolynomial (LowerPos n) ℂ).coeff α ≠ 0 := mem_support_iff.mp hβ
     rw [show R.coeff α = (P - C c * (Q : MvPolynomial (LowerPos n) ℂ)).coeff α from rfl,
-      coeff_sub, coeff_C_mul]
+      AddMonoidAlgebra.coeff_sub, sub_apply, coeff_C_mul]
     rw [div_mul_cancel₀ _ hQα, sub_self]
   have hsub : IsLocalization.mk' (GenericTargetField n) P Q - genericTargetConstantMap n c =
       IsLocalization.mk' (GenericTargetField n) R Q := by

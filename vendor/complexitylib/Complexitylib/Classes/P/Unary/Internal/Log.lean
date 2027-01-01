@@ -1,3 +1,6 @@
+-- Modified for the schubert-counting release (2027): proof-only edits for Lean 4.37.0 and
+-- Mathlib v4.37.0. Upstream: SamuelSchlesinger/complexitylib at 1d31cd7. The
+-- upstream hash and the exact diff are recorded in vendor/complexitylib/UPSTREAM_SOURCES.json.
 /-
 Copyright (c) 2026 Samuel Schlesinger. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -120,7 +123,7 @@ theorem pow_clog_le_mul_add_one (b n : ℕ) : b ^ Nat.clog b n ≤ b * n + 1 := 
       calc
         b ^ Nat.clog b n = b ^ (Nat.clog b n).pred * b := by
           rw [← pow_succ, exponent]
-        _ ≤ n * b := Nat.mul_le_mul_right b (Nat.pow_pred_clog_lt_self hb hn).le
+        _ ≤ n * b := Nat.mul_le_mul_right b (Nat.pow_pred_clog_lt_self b hn).le
         _ ≤ b * n + 1 := by simpa only [Nat.mul_comm] using Nat.le_succ (n * b)
     · rw [Nat.clog_of_right_le_one (Nat.le_of_not_gt hn), pow_zero]
       exact Nat.le_add_left 1 (b * n)

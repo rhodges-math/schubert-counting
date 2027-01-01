@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonOut
+module
+
+public import SchubertCounting.Paper.CountingFPCanonOut
 
 /-!
 # Computing the full canonical form on codes
@@ -7,6 +9,8 @@ Enumerate the canonical words by the span tests, put them in increasing order, a
 coordinates of the empty-word derivative and the one-letter extensions of the canonical words.
 The result gives a full canonical representation at the prescribed dimension bound.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

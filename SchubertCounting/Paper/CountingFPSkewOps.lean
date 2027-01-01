@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPSkewRep
+module
+
+public import SchubertCounting.Paper.CountingFPSkewRep
 
 /-!
 # Canonical arithmetic on codes
@@ -16,6 +18,8 @@ From these, the difference (the canonical form of the direct sum,
 (`Counting.SkewFP.CanonOps.affS`) are polynomial-time on codes, with the representations of
 `Counting.SkewFP.diffRepS` and `Counting.SkewFP.affRepS`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

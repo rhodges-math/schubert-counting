@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Representations.ProjectiveVectors
-import SchubertCounting.GroupActions.Varieties.OpenCoverPoints
-import Mathlib.LinearAlgebra.Projectivization.Basic
+module
+
+public import SchubertCounting.GroupActions.Representations.ProjectiveVectors
+public import SchubertCounting.GroupActions.Varieties.OpenCoverPoints
+public import Mathlib.LinearAlgebra.Projectivization.Basic
 
 /-! # Projective lines and rational projective points
 
 The scalar classes of nonzero vectors are in bijection with rational points of projective
 space. Standard affine charts prove surjectivity over every field.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GroupActions
@@ -57,7 +61,9 @@ private theorem projectiveVectorPoint_eq_iff (v w : ι → K) (hv : v ≠ 0) (hw
     cases ht
     exact projectiveVectorPoint_scale w hw t
 
-private def projectivePointMap :
+/-- The map from lines in `ι → K` to rational points of projective space, sending the line of `v` to
+the point with homogeneous coordinates `v`. -/
+def projectivePointMap :
     Projectivization K (ι → K) → (GroupActions.projectiveVariety K ι).points :=
   Projectivization.lift (fun v => projectiveVectorPoint v.val v.property) (by
     intro a b t ht
@@ -69,7 +75,8 @@ private def projectivePointMap :
     apply (projectiveVectorPoint_eq_iff a.val b.val a.property b.property).mpr
     exact ⟨Units.mk0 t htn, ht.symm⟩)
 
-private theorem projectivePointMap_injective :
+/-- Distinct lines give distinct rational points of projective space. -/
+theorem projectivePointMap_injective :
     Function.Injective (projectivePointMap (K := K) (ι := ι)) := by
   intro p q he
   induction p using Projectivization.ind with
@@ -79,7 +86,8 @@ private theorem projectivePointMap_injective :
       apply (Projectivization.mk_eq_mk_iff K v w hv hw).mpr
       change projectiveVectorPoint v hv = projectiveVectorPoint w hw at he
       exact (projectiveVectorPoint_eq_iff v w hv hw).mp he
-private theorem projectivePointMap_surjective :
+/-- Every rational point of projective space is the point of a line. -/
+theorem projectivePointMap_surjective :
     Function.Surjective (projectivePointMap (K := K) (ι := ι)) := by
   classical
   intro q

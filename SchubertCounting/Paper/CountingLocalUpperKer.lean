@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLocalCover
+module
+
+public import SchubertCounting.Paper.CountingLocalCover
 
 /-!
 # The kernel of the upper tangent map is zero
@@ -13,6 +15,8 @@ pair `(ξ_x, ξ_y)` lies in the kernel of the tangent map of the pair; hence `ξ
 (`PairTangentIso`), and then `ξ_ζ = 0` by injectivity of the chart differential of `H`
 (`chartDiff_eq_zero_of_upper`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

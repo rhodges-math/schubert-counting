@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.OrientationDegrees
-import SchubertCounting.Permanents.ExactlyOneAssignmentTargets
+module
+
+public import SchubertCounting.Permanents.OrientationDegrees
+public import SchubertCounting.Permanents.ExactlyOneAssignmentTargets
 
 /-! # Degree and target bounds for the exactly-one graph
 
@@ -7,6 +9,8 @@ Pair ends and internal path vertices have degree four, constraints have their cl
 and unused-variable vertices have degree two. Their targets and complementary degrees are at
 most two when constraint arities lie between one and three.
 -/
+
+@[expose] public section
 
 noncomputable section
 

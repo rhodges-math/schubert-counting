@@ -1,6 +1,8 @@
-import Mathlib.RingTheory.Artinian.Module
-import SchubertCounting.Paper.CountingRankOrdSeries
-import SchubertCounting.SkewFields.Main
+module
+
+public import Mathlib.RingTheory.Artinian.Module
+public import SchubertCounting.Paper.CountingRankOrdSeries
+public import SchubertCounting.SkewFields.Main
 
 /-!
 # Specialization at a central scalar
@@ -21,6 +23,8 @@ the Laurent series `E((z)) = Laur E` (`z = piPow 1`, central), into which `E(z)`
   is invertible over `E((z))`** (the first sentence; with `E((z))` in place of `E(z)` the proof
   is a Fitting-decomposition argument on the coefficients of a kernel vector).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -347,11 +351,11 @@ theorem ker_affZ_of_ker [DecidableEq n] (P₀ P₁ : Matrix m n E) (α : K)
         exact Submodule.sub_mem _ (ih d) (Submodule.smul_mem _ _ (ih (d + 1)))
       obtain ⟨w, hw⟩ := hw
       refine ⟨w, ?_⟩
-      rw [pow_succ', Module.End.mul_apply, hw]
+      rw [pow_succ', mul_apply_eq_comp, hw]
       exact (hrec d).symm
   obtain ⟨N₀, hN₀⟩ := Filter.eventually_atTop.mp (LinearMap.eventually_isCompl_ker_pow_range_pow f)
   have hk : y m ∈ LinearMap.ker (f ^ (N₀ + 1)) := by
-    rw [LinearMap.mem_ker, pow_succ, Module.End.mul_apply]
+    rw [LinearMap.mem_ker, pow_succ, mul_apply_eq_comp]
     have : f (y m) = 0 := hker
     rw [this, map_zero]
   exact Submodule.disjoint_def.mp (hN₀ (N₀ + 1) (by omega)).disjoint _ hk (hrange _ m)

@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralExtensionCocycle
-import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingVectorCocycle
-import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralExtensionCocycle
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingVectorCocycle
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 /-!
 # Central Extension Splitting
@@ -8,6 +10,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 A finite-dimensional central extension of a Killing Lie algebra has a
 Lie-algebra section. The sign of the correction follows the defect
 `[s x,s y] - s [x,y]`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

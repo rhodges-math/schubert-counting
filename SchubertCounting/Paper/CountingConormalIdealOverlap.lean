@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingConormalFrameOverlap
-import SchubertCounting.Paper.CountingDeodharPivotFixed
+module
+
+public import SchubertCounting.Paper.CountingConormalFrameOverlap
+public import SchubertCounting.Paper.CountingDeodharPivotFixed
 
 /-! # The conormal chart ideals agree on every pivot overlap -/
+
+@[expose] public section
 
 namespace Counting
 

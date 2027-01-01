@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinCompression
-import SchubertCounting.Paper.CountingCoeffPathIdentity
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinCompression
+public import SchubertCounting.Paper.CountingCoeffPathIdentity
 
 /-! # Integral affine witnesses and their specialization -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

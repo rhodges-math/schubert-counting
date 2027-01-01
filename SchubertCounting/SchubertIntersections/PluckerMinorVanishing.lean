@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.PluckerTriangular
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerTriangular
 
 /-! # Upper triangular vanishing for exchanged Plücker pivots
 
@@ -6,6 +8,8 @@ A selected minor of an upper triangular matrix vanishes when its total row index
 exceeds its total column index. Exchanging one initial pivot for a strictly larger
 pivot has precisely this property.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

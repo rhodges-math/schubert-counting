@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCostedPencil
-import SchubertCounting.Paper.CountingLetterRankRationalOrder
-import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
+module
+
+public import SchubertCounting.Paper.CountingCostedPencil
+public import SchubertCounting.Paper.CountingLetterRankRationalOrder
+public import SchubertCounting.SkewFields.FreeExtensionScaleEquiv
 
 /-! # Rescaling the costed letters
 
@@ -8,6 +10,8 @@ The one-variable determinant order is invariant under extending the coefficient
 field and rescaling each free letter by a central unit. These are the operations
 used to insert independent units before the Gauss specialization at a tie.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinRename
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinRename
 
 /-!
 # Reading lifted flat tableau atoms
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinRename
 The injective renaming carries each flat state, cell and head index to its original tableau atom.
 Exact assignment transport therefore reads every used flat variable without any existential choice.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

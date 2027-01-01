@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeFrames
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeFrames
 
 /-! # The full two-by-two blocks of adjacent column exchanges -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Permanents.OrientationGraphWire
+module
+
+public import SchubertCounting.Permanents.OrientationGraphWire
 
 /-! # Effective access to the formula and padded variable pairs -/
+
+@[expose] public section
 
 namespace Permanents
 

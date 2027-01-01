@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.InverseRestart
-import SchubertCounting.SkewFields.InverseAlgebra
+module
+
+public import SchubertCounting.SkewFields.InverseRestart
+public import SchubertCounting.SkewFields.InverseAlgebra
 
 /-! # The series `r (1 - r)⁻¹`
 
@@ -13,6 +15,8 @@ series matrix `B` with `B_w = M_w` satisfies `B (I - X) = I` for `X = ∑_ℓ M_
 terminal column `v`, then the reduction filter) represents `r (1 - r)⁻¹`
 (`SkewFields.LinRep.wordCoeff_geom`), with positive cycles.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -70,7 +74,7 @@ omit [DecidableEq ι] [DecidableEq σ] in
 theorem coeff_row_mul_col (u v : σ → K) (Z : Matrix σ σ (SeriesField K ι a))
     (g : CostGroup ι a) :
     (uZv u v Z).coeff g = ∑ j, (∑ i, u i * (Z i j).coeff g) * v j := by
-  simp only [uZv, mul_apply, rowS, colS, of_apply, coeff_finsetSum, Finset.sum_mul]
+  simp only [uZv, Matrix.mul_apply, rowS, colS, of_apply, coeff_finsetSum, Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
   rw [show (MNSeries.C (v j) : SeriesField K ι a) = MNSeries.single 1 (v j) from rfl,
     MNSeries.coeff_mul_single, inv_one, mul_one,
@@ -106,10 +110,10 @@ theorem letterMat_restart :
   refine Matrix.ext fun i j => ?_
   have hW : ∀ m, (1 + colS (a := a) R.term * rowS R.start : Matrix σ σ (SeriesField K ι a)) m j =
       MNSeries.C ((1 + vecMulVec R.term R.start) m j) := fun m => by
-    simp only [add_apply, mul_apply, colS, rowS, of_apply, Finset.univ_unique,
-      Finset.sum_singleton, vecMulVec_apply, _root_.map_add, _root_.map_mul, one_apply]
+    simp only [Matrix.add_apply, Matrix.mul_apply, colS, rowS, of_apply, Finset.univ_unique,
+      Finset.sum_singleton, vecMulVec_apply, _root_.map_add, _root_.map_mul, Matrix.one_apply]
     split_ifs <;> simp
-  simp only [letterMat, restart, mul_apply, hW, Finset.sum_mul, mul_assoc, ← _root_.map_mul,
+  simp only [letterMat, restart, Matrix.mul_apply, hW, Finset.sum_mul, mul_assoc, ← _root_.map_mul,
     map_sum, Finset.mul_sum]
   exact Finset.sum_comm
 
@@ -118,7 +122,7 @@ omit [DecidableEq ι] [DecidableEq σ] in
 theorem row_mul_col (huv : R.start ⬝ᵥ R.term = 0) :
     (rowS (a := a) R.start * colS (a := a) R.term : Matrix Unit Unit (SeriesField K ι a)) = 0 := by
   ext x y
-  simp only [mul_apply, rowS, colS, of_apply, zero_apply, ← _root_.map_mul, ← map_sum]
+  simp only [Matrix.mul_apply, rowS, colS, of_apply, Matrix.zero_apply, ← _root_.map_mul, ← map_sum]
   rw [show (∑ x, R.start x * R.term x) = 0 from huv, _root_.map_zero]
 
 /-- **The series `r (1 - r)⁻¹`**: the collected restart representation represents it. -/

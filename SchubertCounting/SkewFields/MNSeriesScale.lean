@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.Constants
+module
+
+public import SchubertCounting.SkewFields.Constants
 
 /-!
 # Central rescaling of Malcev–Neumann series
@@ -7,6 +9,8 @@ A multiplicative character with central unit values multiplies the coefficient
 of each word by the corresponding value of the character. Its inverse is
 obtained from the inverse character and the support is preserved.
 -/
+
+@[expose] public section
 
 namespace SkewFields.MNSeries
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOrdTrunc
-import SchubertCounting.SkewFields.Systems
+module
+
+public import SchubertCounting.Paper.CountingRankOrdTrunc
+public import SchubertCounting.SkewFields.Systems
 
 /-!
 # Gaussian elimination over `D[[π]]`: existence of `orddet`
@@ -16,6 +18,8 @@ The elimination is done on `Fin (n + 1)`: permutations bring an entry of least o
 `(0, 0)`, unipotent integral matrices clear the first column and row (`blk`: the block matrix
 `[[a, 0], [0, B]]`), and the remaining block is treated by induction.
 -/
+
+@[expose] public section
 
 namespace Counting
 

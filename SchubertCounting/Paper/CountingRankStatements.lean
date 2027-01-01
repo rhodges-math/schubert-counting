@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSetup
+module
+
+public import SchubertCounting.Paper.CountingRankSetup
 
 /-!
 # The maximum normalized rank and the common domain of matrix evaluations (statements)
@@ -21,6 +23,8 @@ The algorithmic assertions (the deterministic polynomial-time computations of th
 subspace, of a maximizing substitution and of the common evaluation, with the field convention
 of the lattice optimizer) are treated separately, in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

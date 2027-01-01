@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingAnchorBasisDigitsSpec
-import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
+module
+
+public import SchubertCounting.Paper.CountingAnchorBasisDigitsSpec
+public import SchubertCounting.Paper.CountingAnchorPencilCostsSpec
 
 /-!
 # The packed values of a label for a given basis (Corollary 6.13)
@@ -16,6 +18,8 @@ bound `m`, we read in polynomial time the packed values `λ(W_i)` of the rows `W
 * `intDigits_values_basis`, `intDigits_coord_basis`: the digits of `D W_i` and `D ω_e` lie in
   `[-R, R]`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBasis
 

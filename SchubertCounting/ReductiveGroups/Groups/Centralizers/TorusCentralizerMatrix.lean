@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerJordan
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerJordan
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
 
 /-!
 # Torus Centralizer Matrix
 
 Membership in the torus-centralizer tangent is equivalent to
 commuting with the represented torus points in a faithful embedding. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -18,7 +22,7 @@ variable {K B : Type u} [Field K] [CommRing B] [HopfAlgebra K B]
 ```lean
 affineGroupAdjointRepresentation g d = d ↔
       Commute (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
+        (BialgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
         (affineGroupMatrixDifferential n ρ d)
 ```
 -/
@@ -28,7 +32,7 @@ theorem AffineGroupAdjoint.fixed_iff_matrix_commute
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K)) :
     affineGroupAdjointRepresentation g d = d ↔
       Commute (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
+        (BialgHom.mapDomain ρ g) : Matrix (Fin n) (Fin n) K)
         (affineGroupMatrixDifferential n ρ d) := by
   rw [← (AffineGroupMatrixDifferential.injective_of_surjective n ρ hρ).eq_iff]
   rw [affineGroupAdjointRepresentation_apply, affineGroupMatrixDifferential_adjoint,
@@ -44,7 +48,7 @@ variable {ι : Type u} [IsAlgClosed K]
 d ∈ torusCentralizerTangent π ↔
       ∀ g : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K),
         Commute (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain ρ (TauCeti.AlgHom.mapDomain π g)) :
+          (BialgHom.mapDomain ρ (BialgHom.mapDomain π g)) :
             Matrix (Fin n) (Fin n) K)
           (affineGroupMatrixDifferential n ρ d)
 ```
@@ -57,11 +61,11 @@ theorem torusCentralizer_mem_iff_matrix_commute
     d ∈ torusCentralizerTangent π ↔
       ∀ g : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K),
         Commute (TauCeti.GeneralLinear.pointsMulEquiv n
-          (TauCeti.AlgHom.mapDomain ρ (TauCeti.AlgHom.mapDomain π g)) :
+          (BialgHom.mapDomain ρ (BialgHom.mapDomain π g)) :
             Matrix (Fin n) (Fin n) K)
           (affineGroupMatrixDifferential n ρ d) := by
   change d ∈ (TauCeti.derivationCompLieHom (B := K)
-    (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+    (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
       (torusConjugationFixedHopfIdeal π)).hom).range ↔ _
   rw [tangent_mem_torusConjugationFixed_iff,
     TorusPointFixedWeights.mem_one_iff_fixed_points]

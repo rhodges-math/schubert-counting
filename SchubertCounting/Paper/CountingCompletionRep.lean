@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionRule
-import SchubertCounting.SkewFields.FullFree
+module
+
+public import SchubertCounting.Paper.CountingCompletionRule
+public import SchubertCounting.SkewFields.FullFree
 
 /-!
 # The representation of the completion
@@ -20,6 +22,8 @@ the new states (`Counting.complRep`).
   order `p_j ≼ p_i ℓ`, so cycles among the new states have positive group product; the same holds
   among the old states, and no cycle meets both.
 -/
+
+@[expose] public section
 
 namespace Counting
 

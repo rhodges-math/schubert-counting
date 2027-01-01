@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertGeometry.MatrixFlags.Action
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SchubertCounting.SchubertGeometry.MatrixFlags.Action
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-!
 # Upper triangular matrices and flag stabilizers
@@ -13,6 +15,8 @@ preserves its column flag.
 * `SchubertGeometry.MatrixFlags.matrixFlag_eq_standardFlag_iff`: upper triangular matrices are
   exactly the representatives of the standard flag.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry.MatrixFlags
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeReadCode
+module
+
+public import SchubertCounting.Paper.CountingPrimeReadCode
 
 /-!
 # The readers of the output of the leading-data test are polynomial-time
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingPrimeReadCode
 the entries of list codes, the coordinates of elements and of coefficients, the vanishing of a
 coefficient and the lowest degree of a polynomial code are computed in polynomial time.
 -/
+
+@[expose] public section
 
 namespace Counting
 

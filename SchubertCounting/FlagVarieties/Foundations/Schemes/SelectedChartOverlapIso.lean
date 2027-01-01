@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapReturn
 
 /-!
 # Isomorphisms between the determinant overlaps
@@ -7,6 +9,8 @@ The regular map on a selected-chart overlap lands in the reverse overlap.
 It lifts to its determinant localization, and the two lifted algebra maps
 are inverse. Taking spectra gives a scheme isomorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

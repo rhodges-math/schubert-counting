@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingBlockSolutionProduct
-import SchubertCounting.Paper.CountingBlockWeightOrder
-import SchubertCounting.Paper.CountingFormula
+module
+
+public import SchubertCounting.Paper.CountingBlockSolutionProduct
+public import SchubertCounting.Paper.CountingBlockWeightOrder
+public import SchubertCounting.Paper.CountingFormula
 
 /-! # The standard Puiseux target on consecutive blocks -/
+
+@[expose] public section
 
 namespace Counting
 

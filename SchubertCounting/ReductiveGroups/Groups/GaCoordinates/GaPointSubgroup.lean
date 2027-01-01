@@ -1,7 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
-import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugateSubgroupTangent
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaUnitPointSubgrpCriterion
+public import SchubertCounting.ReductiveGroups.Groups.Representations.ConjugateSubgroupTangent
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Basic
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # One point of an additive subgroup in a closed subgroup
@@ -15,6 +18,8 @@ polynomial vanishing at all of them is zero.
 
 * `ReductiveGroups.gaTangent_mem_of_point_one_mem`: the tangent belongs to the subgroup tangent.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -49,7 +54,7 @@ theorem gaPoints_eq_one_of_tangent_zero
   have hz : gaAffineGroupTangent z = 0 := by
     ext b
     apply (Bialgebra.CounitAlgebra.algEquivSelf K B K).injective
-    rw [Derivation.zero_apply, map_zero, gaAffineGroupTangent, gaOriginDerivation_comp_apply]
+    rw [zero_apply, map_zero, gaAffineGroupTangent, gaOriginDerivation_comp_apply]
     change ((gaPolynomialEquiv K)
       (algebraMap K (SymmetricAlgebra K K) (Coalgebra.counit b))).coeff 1 = 0
     simp

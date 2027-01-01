@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingVectorBlocksRunCorrect
-import SchubertCounting.Paper.CountingVectorBlocksRunFP
-import SchubertCounting.Paper.CountingVectorBlocksClaims
+module
+
+public import SchubertCounting.Paper.CountingVectorBlocksRunCorrect
+public import SchubertCounting.Paper.CountingVectorBlocksRunFP
+public import SchubertCounting.Paper.CountingVectorBlocksClaims
 
 /-!
 # Corollary 6.13 on its own input
@@ -17,6 +19,8 @@ in time polynomial in the total input length (`vectorBlocksRaw_FP`).
 * `vbH_computable`: the matrix size.
 * `vectorBlocksRaw_correct`: **Corollary 6.13**.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

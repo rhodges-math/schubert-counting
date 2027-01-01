@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Divided.Homogeneous
-import SchubertCounting.SchubertPolynomials.Stability.Extraction
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Homogeneous
+public import SchubertCounting.SchubertPolynomials.Stability.Extraction
 
 /-! # Homogeneous degrees of Schubert polynomials
 
@@ -15,6 +17,8 @@ Successive lowering balances total exponent degrees. The descending-cycle length
 gives the identical recursion for longest-element inversion lengths. Natural
 subtraction then uses the complementary relative length.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

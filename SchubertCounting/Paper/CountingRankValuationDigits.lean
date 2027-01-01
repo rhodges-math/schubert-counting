@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRecoverDigits
-import Mathlib.Order.PiLex
+module
+
+public import SchubertCounting.Paper.CountingRecoverDigits
+public import Mathlib.Order.PiLex
 
 /-!
 # Reading bounded integral valuation rows
@@ -7,6 +9,8 @@ import Mathlib.Order.PiLex
 Place the first coordinate at the largest power of the base. A common shift
 converts the bounded signed coordinates into ordinary nonnegative digits.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample.ValuationDigits
 

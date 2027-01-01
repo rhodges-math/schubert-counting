@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertHardness.PieriTripleCode
-import SchubertCounting.SchubertHardness.PieriNaturalColumn
-import SchubertCounting.SchubertHardness.PieriNaturalTarget
+module
+
+public import SchubertCounting.SchubertHardness.PieriTripleCode
+public import SchubertCounting.SchubertHardness.PieriNaturalColumn
+public import SchubertCounting.SchubertHardness.PieriNaturalTarget
 
 /-! # The finite permutations written by the Pieri triple code
 
 Correct interval endpoint callbacks identify the natural readers with the
 finite initial, column, and target permutations in the external one-based lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 

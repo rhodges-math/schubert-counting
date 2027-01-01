@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafRecovery
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineCoordinateSheafRecovery
 
 /-!
 # Source-preserving sheaf isomorphisms determine the original coordinate kernel
@@ -8,6 +10,8 @@ targets that preserves the labelled quotient map. Thus the sheaf
 comparison identifies the original Grassmannian point, not only a module
 isomorphism class.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.BoundaryImages
-import SchubertCounting.SchubertIntersections.IncidenceJacobian
-import SchubertCounting.AnalyticNullSets.LowerDimensionalImages
+module
+
+public import SchubertCounting.SchubertIntersections.BoundaryImages
+public import SchubertCounting.SchubertIntersections.IncidenceJacobian
+public import SchubertCounting.AnalyticNullSets.LowerDimensionalImages
 
 /-!
 # Null parameter images of Schubert boundaries
@@ -10,6 +12,8 @@ of no larger dimension. Its matrix-entry parameters therefore lie in a finite
 union of polynomial images with smaller source dimension. The proved general
 lower-dimensional image theorem makes this entire boundary image null.
 -/
+
+@[expose] public section
 
 noncomputable section
 

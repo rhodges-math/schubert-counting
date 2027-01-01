@@ -1,10 +1,14 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartNaturality
 
 /-! # The reverse selected block is the inverse forward block
 
 This identity controls the determinant on a chart intersection. It will
 supply the inverse denominator from the coordinates of the second chart.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.QuotientCharts
 

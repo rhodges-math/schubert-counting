@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextAlgebra
-import SchubertCounting.Paper.CountingCyclicTextTranscendental
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextAlgebra
+public import SchubertCounting.Paper.CountingCyclicTextTranscendental
 
 /-! # Lemmas 5.27 and 5.28
 
@@ -12,6 +14,8 @@ automorphism `σ` is `cycAut`, the fixed field `F` is `CycFixed`, `diag_σ(f)` i
 * `cyclicSplitRight`: the isomorphism `𝒟 ⊗_F K(𝐜, s) ≅ Mat_h(K(𝐜, s))` of `K(𝐜, s)`-algebras.
 * `transcendental_extension`: **Lemma 5.28** for `𝒟`, with splitting field `F_spl(T)`.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -73,8 +77,9 @@ with `K(𝐜, s)` acting on the right factor. -/
 noncomputable def cyclicSplitRight :
     letI := Algebra.TensorProduct.rightAlgebra (R := F) (A := 𝒟) (B := K)
     𝒟 ⊗[F] K ≃ₐ[K] Mat :=
+  let e : 𝒟 ⊗[F] K ≃+* Mat := (cyclicSplit k m T).toRingEquiv
   letI := Algebra.TensorProduct.rightAlgebra (R := F) (A := 𝒟) (B := K)
-  AlgEquiv.ofRingEquiv (f := (cyclicSplit k m T).toRingEquiv) fun r => by
+  AlgEquiv.ofCommutes e fun r => by
     change cyclicSplit k m T ((1 : 𝒟) ⊗ₜ r) = algebraMap K Mat r
     rw [cyclicSplit_tmul, Algebra.algebraMap_eq_smul_one]
     rfl

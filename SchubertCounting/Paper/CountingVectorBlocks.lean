@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorValuationCorollary
-import SchubertCounting.Paper.CountingScalarBlocks
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationCorollary
+public import SchubertCounting.Paper.CountingScalarBlocks
 
 /-!
 # Corollary 6.13: vector valuations of all blocks
@@ -14,6 +16,8 @@ for a zero block. The same exponents serve all `t²` blocks.
 * `vectorBlock_order`: the identity `ord = λ(ν_min)` for the block `(r, c)`.
 * `decode_vectorBlock`: decoding the order gives `min_{i,j} ν([A(qZ)⁻¹_{r,c}]_{ij})`.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorBlocks
 

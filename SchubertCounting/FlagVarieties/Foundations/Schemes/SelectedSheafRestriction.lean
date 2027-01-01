@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedSheafBaseChange
 
 /-!
 # Open restriction of selected quotient sheaves
@@ -7,6 +9,8 @@ Restriction is compared with pullback by Mathlib's canonical natural
 isomorphism. Both the quotient maps and the target transition isomorphisms
 therefore retain their original coordinates under affine open restriction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

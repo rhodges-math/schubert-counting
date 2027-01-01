@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationVertexRead
+module
+
+public import SchubertCounting.Permanents.OrientationVertexRead
 
 /-! # Reading cyclic and incidence edge endpoints
 
 The three edge blocks after the doubled paths recover the same cyclic successor, occurrence
 pair and unused-variable pair as the finite graph. Clause signs determine the constraint side.
 -/
+
+@[expose] public section
 
 noncomputable section
 

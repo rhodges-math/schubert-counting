@@ -1,5 +1,7 @@
-import SchubertCounting.FPFields.CyclotomicStr
-import SchubertCounting.FPFields.FieldEmbedding
+module
+
+public import SchubertCounting.FPFields.CyclotomicStr
+public import SchubertCounting.FPFields.FieldEmbedding
 
 /-!
 # The coded extension containing a primitive root of unity
@@ -8,6 +10,8 @@ A table of the quotient by an irreducible factor of the sum of powers gives a co
 The original field occupies the first coordinates, and the residue class of the variable
 is a primitive root of unity.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankFullExt
-import SchubertCounting.Paper.CountingRankDigitSecond
+module
+
+public import SchubertCounting.Paper.CountingRankFullExt
+public import SchubertCounting.Paper.CountingRankDigitSecond
 
 /-!
 # Generic and specialized second matrices
@@ -17,6 +19,8 @@ coefficient of `π^j` of the specialized determinant vanishes whenever the gener
 earlier one. Extension of constants from `𝕜(Y)` to `K(Y)` preserves invertibility and
 determinant orders (`generic_extend`). The result is `generic_le_special`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

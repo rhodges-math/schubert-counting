@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingOrderDigitPort
-import SchubertCounting.Paper.CountingCostedPencil
-import SchubertCounting.FPLinearAlgebra.ZModCode
+module
+
+public import SchubertCounting.Paper.CountingOrderDigitPort
+public import SchubertCounting.Paper.CountingCostedPencil
+public import SchubertCounting.FPLinearAlgebra.ZModCode
 
 /-! # Specification of the binary determinant-order run -/
+
+@[expose] public section
 
 namespace Counting.OrderDigitPort
 

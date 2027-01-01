@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # Comparison of valuations on rational generators -/
+
+@[expose] public section
 
 namespace Counting
 

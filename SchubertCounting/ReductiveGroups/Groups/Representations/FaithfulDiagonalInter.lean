@@ -1,11 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalOvergrp
-import TauCeti.Algebra.Bialgebra.GroupLike.Map
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusDiagonalOvergrp
+public import TauCeti.Algebra.Bialgebra.GroupLike.Map
+import all TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.EssentialImage
 
 /-!
 # Faithful Diagonal Intersection
 
 Intersect a faithfully embedded original group with an ambient
 diagonalizable subgroup, then use maximality of its torus. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -25,17 +30,17 @@ theorem hopfQuotient_map_groupLikeSpanned
     TauCeti.DiagonalizableGroup.groupLikeSpannedProperty K
       (TauCeti.FiniteTypeCommHopfAlgCat.quotient B (J.map ρ)) := by
   let Q := J.map ρ
-  let q := TauCeti.CommHopfAlgCat.mkQuotient B.obj Q
+  let q := CommHopfAlgCat.mkQuotient B.obj Q
   let f := CommHopfAlgCat.ofHom (q.hom.comp ρ)
   have hf : J.toIdeal ≤ RingHom.ker f.hom.toAlgHom.toRingHom := by
     intro a ha
     change q.hom (ρ a) = 0
-    exact (TauCeti.CommHopfAlgCat.mkQuotient_eq_zero_iff B.obj Q (ρ a)).mpr
+    exact (CommHopfAlgCat.mkQuotient_eq_zero_iff B.obj Q (ρ a)).mpr
       (TauCeti.HopfIdeal.mem_map_of_mem ρ ha)
   have hfs : Function.Surjective f.hom :=
-    (TauCeti.CommHopfAlgCat.mkQuotient_surjective B.obj Q).comp hρ
-  exact TauCeti.GroupLike.groupLikeSetSpan_eq_top_of_surjective
-    (TauCeti.CommHopfAlgCat.liftQuotient J f hf).hom
+    (CommHopfAlgCat.mkQuotient_surjective B.obj Q).comp hρ
+  exact CoalgHom.groupLikeSetSpan_eq_top_of_surjective
+    (TauCeti.CommHopfAlgCat.liftQuotient J f hf).hom.toCoalgHom
     (TauCeti.CommHopfAlgCat.liftQuotient_surjective_of_surjective J f hf hfs) hJ
 
 /-- An original tangent which lies in an ambient diagonalizable subgroup
@@ -52,9 +57,9 @@ theorem MaximalTorus.of_faithful_diagonalizableIntersection
     (d : Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K))
     (hd : TauCeti.derivationComp (B := K) ρ d ∈
       (TauCeti.derivationCompLieHom (B := K)
-        (TauCeti.CommHopfAlgCat.mkQuotient A.obj J).hom).range) :
+        (CommHopfAlgCat.mkQuotient A.obj J).hom).range) :
     d ∈ (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
+      (CommHopfAlgCat.mkQuotient B.obj I).hom).range := by
   rw [← MaximalTorus.diagonalizableOvergroup_tangentImage B I (J.map ρ)
     hI hJI (hopfQuotient_map_groupLikeSpanned A B ρ hρ J hJ)]
   rw [tangent_mem_hopfQuotient_iff]

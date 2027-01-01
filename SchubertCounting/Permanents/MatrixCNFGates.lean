@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinPadding
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinPadding
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-! # Parsimonious binary OR gates for Boolean formulas
 
@@ -7,6 +9,8 @@ Three clauses make the fresh output variable equal to the disjunction of its two
 Replacing the two inputs in a clause by this variable gives a unique extension of every
 satisfying assignment.
 -/
+
+@[expose] public section
 
 namespace Permanents
 
@@ -16,7 +20,8 @@ open Complexity.SAT
 def CNFInWidth (width : ℕ) (formula : CNF) : Prop :=
   ∀ clause ∈ formula, ∀ lit ∈ clause, lit.var < width
 
-private def negateLit (lit : Lit) : Lit := ⟨!lit.sign, lit.var⟩
+/-- The literal with the same variable and the opposite sign. -/
+def negateLit (lit : Lit) : Lit := ⟨!lit.sign, lit.var⟩
 
 private theorem negateLit_eval (a : Assignment) (lit : Lit) :
     (negateLit lit).eval a = !lit.eval a := by

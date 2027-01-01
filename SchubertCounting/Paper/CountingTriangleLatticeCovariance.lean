@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGlobal
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGlobal
 
 /-! # Triangular covariance of the intrinsic pivot values -/
+
+@[expose] public section
 
 namespace Counting
 

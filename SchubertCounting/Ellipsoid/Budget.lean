@@ -1,6 +1,8 @@
-import SchubertCounting.Ellipsoid.Params
-import SchubertCounting.Ellipsoid.Lex
-import SchubertCounting.Ellipsoid.Optimum
+module
+
+public import SchubertCounting.Ellipsoid.Params
+public import SchubertCounting.Ellipsoid.Lex
+public import SchubertCounting.Ellipsoid.Optimum
 
 /-!
 # The budget of the dyadic ellipsoid method
@@ -22,6 +24,8 @@ All of them are polynomial in `d`, `h` and `s`.
 
 * `Ellipsoid.lexBits`, `Ellipsoid.runB`, `Ellipsoid.runK`, `Ellipsoid.prec`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

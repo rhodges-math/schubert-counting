@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalProjective
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineSheafLocalProjective
 
 /-!
 # Finite projectivity and rank from principal coordinate frames
@@ -8,6 +10,8 @@ zero. The frames are of sections of the given quasicoherent sheaf;
 the affine module is its global-section module. Localization descent
 proves finite projectivity rather than taking it as an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

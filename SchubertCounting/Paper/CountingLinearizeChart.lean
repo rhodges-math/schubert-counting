@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLinearizeLemma
-import SchubertCounting.Paper.CountingPerturbCompareShear
-import SchubertCounting.Paper.CountingIncidenceSchedule
+module
+
+public import SchubertCounting.Paper.CountingLinearizeLemma
+public import SchubertCounting.Paper.CountingPerturbCompareShear
+public import SchubertCounting.Paper.CountingIncidenceSchedule
 
 /-! # The ordered factorizations of a chart
 
@@ -14,6 +16,8 @@ the positions `chartPairs a z`, with `cᵢ > pᵢ`.
 * `coeffs_map`: the pencil of `Lin(Σ)` has integer entries, so it is compatible with every ring
   homomorphism.
 -/
+
+@[expose] public section
 
 namespace Counting.Linearize
 

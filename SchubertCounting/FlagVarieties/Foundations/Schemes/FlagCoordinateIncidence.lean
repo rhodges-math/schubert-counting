@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagCoordinateBaseChange
 
 /-!
 # Joint incidence coordinates on each common principal open
@@ -7,6 +9,8 @@ The simultaneous selected bases determine one polynomial parameter map.
 Its incidence ideal vanishes because the base-changed original kernels are
 nested. Every selected step is exactly the corresponding original quotient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

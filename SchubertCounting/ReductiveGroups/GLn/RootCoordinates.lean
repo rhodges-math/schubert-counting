@@ -1,15 +1,30 @@
-import SchubertCounting.ReductiveGroups.GLn.GroupData
-import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
-import SchubertCounting.ReductiveGroups.Groups.Reductive.CharacterRelations
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
-import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification
-import Mathlib.Tactic
+module
+
+public import SchubertCounting.ReductiveGroups.GLn.GroupData
+public import SchubertCounting.ReductiveGroups.GLn.UpperTriangularIdeal
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SurjectiveTangentDescent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBorelTangent
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.CharacterRelations
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaMatrixDifferential
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineGroupAdjointMatrix
+public import TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Adjoint.Classification
+public import Mathlib.Tactic
+public import Mathlib.FieldTheory.Galois.Infinite
+public import TauCeti.Algebra.TensorProduct.Galois
+public import TauCeti.Data.Matrix.Basis
+public import TauCeti.Data.ZMod.MonoidHomEquiv
+public import TauCeti.GroupTheory.GroupAction.ConjAct
+public import TauCeti.LinearAlgebra.Matrix.Transvection.Basic
+public import TauCeti.RingTheory.Localization.IntegerMultiple
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Tangent
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.Adjoint
+import all TauCeti.Algebra.AlgebraicGroup.GeneralLinear.Coordinate.HopfAlgebra
+import all TauCeti.Algebra.AlgebraicGroup.Tangent.RootSpace
 
 /-! # Matrix roots and root parameters -/
+
+@[expose] public section
 
 open ReductiveGroups TauCeti TauCeti.GeneralLinear Module Submodule
 open scoped Classical
@@ -87,7 +102,9 @@ private theorem torus_map_eq : GLn.torusRestriction K n =
   exact BialgHom.coe_toAlgHom_injective h
 
 omit [IsAlgClosed K] [CharZero K] in
-private theorem matrix_weight_ne_bot (i j : Fin n) :
+/-- For the diagonal torus of `GLₙ`, the weight space of the character `matrixUnitWeight i j` is
+nonzero. -/
+theorem matrix_weight_ne_bot (i j : Fin n) :
     affineGroupCharacterWeightSpace (GLn.torusRestriction K n) (matrixUnitWeight i j) ≠ ⊥ := by
   rw [torus_map_eq]
   let e := Derivation.cotangentLinearEquiv

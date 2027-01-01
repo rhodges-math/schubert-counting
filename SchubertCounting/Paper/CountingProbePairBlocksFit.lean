@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairBlocksOrders
-import SchubertCounting.Paper.CountingProbePairBlocksRealGen
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksOrders
+public import SchubertCounting.Paper.CountingProbePairBlocksRealGen
 
 /-! # The hypotheses of §7.3 for the algebra `E` of Proposition 5.31
 
@@ -16,6 +18,8 @@ Let `T` be the tuple of Construction 7.36 with fields `K ⊆ F ⊆ L ⊆ M = F^{
 
 For `𝔅 = K` the corresponding statement is `squareFit_field`.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

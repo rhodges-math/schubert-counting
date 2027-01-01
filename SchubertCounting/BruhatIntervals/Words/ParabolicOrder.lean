@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Words.Parabolic
-import SchubertCounting.BruhatIntervals.Words.Support
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Parabolic
+public import SchubertCounting.BruhatIntervals.Words.Support
 
 /-!
 # Bruhat comparison of parabolic representatives
@@ -18,6 +20,8 @@ suffix subword, giving monotonicity of minimal left representatives and their su
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Section 2.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

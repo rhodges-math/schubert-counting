@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientDescent
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalFamily
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotientDescent
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagUniversalFamily
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
 
 /-!
 # Stepwise global recovery of a quotient-flag family
@@ -9,6 +11,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPull
 Local comparisons to the flag universal quotients descend along any open
 cover. Their common epimorphic labelled source forces overlap compatibility.
 -/
+
+@[expose] public section
 
 noncomputable section
 

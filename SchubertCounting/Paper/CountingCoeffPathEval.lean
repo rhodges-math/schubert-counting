@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffPathWordEncode
-import SchubertCounting.Paper.CountingCoeffPathRowStartValue
-import SchubertCounting.Paper.CountingCoeffPathLegalClosure
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathWordEncode
+public import SchubertCounting.Paper.CountingCoeffPathRowStartValue
+public import SchubertCounting.Paper.CountingCoeffPathLegalClosure
 
 /-!
 # Linear transitions on guarded path values
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingCoeffPathLegalClosure
 A legal word has its ordinary path value. An illegal word has value zero.
 Prepending a factor acts on these vectors by a fixed linear map.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingConsistDef
-import SchubertCounting.Paper.CountingResidueLabelExponent
+module
+
+public import SchubertCounting.Paper.CountingConsistDef
+public import SchubertCounting.Paper.CountingResidueLabelExponent
 
 /-! # Consistency at one point of the fiber (Lemma 2.42, (2.43))
 
@@ -14,6 +16,8 @@ The setting of `CountingConsistDef`. For `q ∈ Par_ω(L)` with `Inc_𝒜(q)` in
   `a(p)`, and the lowest term of `Inc^(q)_{p,a(p)}` has exponent `𝓔_p`.
 * `consistent_terms`: **Lemma 2.42**.
 -/
+
+@[expose] public section
 
 namespace Counting
 

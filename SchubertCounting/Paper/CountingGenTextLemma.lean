@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenTextSplit
-import SchubertCounting.Paper.CountingCyclicTextAlgebra
+module
+
+public import SchubertCounting.Paper.CountingGenTextSplit
+public import SchubertCounting.Paper.CountingCyclicTextAlgebra
 
 /-! # Lemma 5.28 for an arbitrary central division algebra
 
@@ -11,6 +13,8 @@ Let `D` be a central division algebra of degree `h` over `F`, split by `F_spl` t
 * `transcendental_extension_cyc`: the case of the cyclic algebra `𝒟` of Lemma 5.27, split by
   `K(𝐜, s)` (`Counting.CyclicText.cyclicSplitLeft`).
 -/
+
+@[expose] public section
 
 namespace Counting.GenText
 

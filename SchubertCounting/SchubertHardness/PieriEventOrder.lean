@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriEvents
-import Mathlib.Data.Finset.Sort
+module
+
+public import SchubertCounting.SchubertHardness.PieriEvents
+public import Mathlib.Data.Finset.Sort
 
 /-! # Ordering the Pieri position events
 
 The scan key puts opening jobs before the marked cut and closing jobs after it. Recovering the
 initial value from the key proves that no two events collide, so the keys order all positions.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

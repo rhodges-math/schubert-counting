@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankEvalDomainDefined
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainDefined
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
 
 /-!
 # The common domain and the ranks at generic matrices
@@ -14,6 +16,8 @@ All these expressions and the given ones are defined at the generic matrices of 
 `ℓ ≥ 1` (`exists_generic_defined`), the three identities persist there (`rationalIdentity`), and
 so the flattened evaluation of `M` has rank exactly `ℓ ρ` (`rank_mul_eq_of_inverses`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

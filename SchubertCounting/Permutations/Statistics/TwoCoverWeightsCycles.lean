@@ -1,6 +1,8 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
-import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
-import Mathlib.Tactic.FinCases
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsBase
+public import SchubertCounting.Permutations.Statistics.TranspositionCyclesPaths
+public import Mathlib.Tactic.FinCases
 
 /-! # Cycle constraints on two-transposition factorizations
 
@@ -8,6 +10,8 @@ Two distinct sorted transpositions reduce the identity's cycle count by two.
 Consequently every alternate factor has both endpoints in a final orbit. This
 follows from the minimal-cycle theorem.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

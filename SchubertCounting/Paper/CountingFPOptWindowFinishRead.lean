@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPOptWindowInteriorCanon
-import SchubertCounting.Paper.CountingFPOptWindowReturnFP
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowInteriorCanon
+public import SchubertCounting.Paper.CountingFPOptWindowReturnFP
 
 /-!
 # Reading a normalized window basis
@@ -8,6 +10,8 @@ The interior test, first pivot search and return coefficient sum all read the sa
 normalized matrix. The reader exposes its column count, its pivot rows and its canonical
 entries.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

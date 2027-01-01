@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Stability.Staircase
-import SchubertCounting.SchubertPolynomials.Divided.Multiplication
-import SchubertCounting.Permutations.Classes.CycleWord
+module
+
+public import SchubertCounting.SchubertPolynomials.Stability.Staircase
+public import SchubertCounting.SchubertPolynomials.Divided.Multiplication
+public import SchubertCounting.Permutations.Classes.CycleWord
 
 /-! # Lowering a staircase by the initial cycle word
 
@@ -14,6 +16,8 @@ The permutation operator of the successive-longest product has the same action.
 The rightmost letter acts first. Thus the letters n, ..., 1 process the staircase
 exponents from left to right. All commutative coefficient rings are allowed.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.SimpleGeneration
-import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.GroupTheory.OrderOfElement
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.SimpleGeneration
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.OrderOfElement
 
 /-!
 # The canonical Coxeter-presentation map to the Weyl group
@@ -15,6 +17,8 @@ Injectivity of this map is not proved here. Mathlib's `CoxeterSystem` on the
 Weyl group requires an isomorphism with this presentation, so this
 file does not define such a system or assume one as an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

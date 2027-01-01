@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingGaussTransferPriority
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferPriority
 
 /-! # Real specializations of lexicographic valuations
 
@@ -11,6 +13,8 @@ with zero-based indices).
   finite `𝓕 ⊆ ℚ^N` there is `ε > 0` such that every `δ ∈ (0, ε)` preserves the strict
   lexicographic comparisons on `𝓕`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

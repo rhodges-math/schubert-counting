@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingBlockChartProduct
+module
+
+public import SchubertCounting.Paper.CountingBlockChartProduct
 
 /-! # Splitting the ordered chart parameters by block -/
+
+@[expose] public section
 
 namespace Counting
 

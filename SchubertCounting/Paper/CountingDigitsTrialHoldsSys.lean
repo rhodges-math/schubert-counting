@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingDigitsTrialLower
-import SchubertCounting.Paper.CountingRankDigitSigned
-import SchubertCounting.Paper.CountingRankFullMain
-import Mathlib.Data.Matrix.ColumnRowPartitioned
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialLower
+public import SchubertCounting.Paper.CountingRankDigitSigned
+public import SchubertCounting.Paper.CountingRankFullMain
+public import Mathlib.Data.Matrix.ColumnRowPartitioned
 
 /-!
 # Systems affine in the signed letters, at any cost list
@@ -18,6 +20,8 @@ built from the same data at every cost list, with the unknowns counted:
   triangular system, `IsSysOutAt.mul`).
 Indexing the unknowns by `Fin q` gives the systems of the change of weight (`IsSysOutAt.toL`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

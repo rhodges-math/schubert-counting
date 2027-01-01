@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
-import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
-import SchubertCounting.Paper.CountingRankValuationChoiceCacheFirst
-import SchubertCounting.Paper.CountingRankWalkCacheData
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheConditions
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheFirst
+public import SchubertCounting.Paper.CountingRankValuationChoiceCacheFirst
+public import SchubertCounting.Paper.CountingRankWalkCacheData
 
 /-! # Local scalar cache equations 0 through 411 for the first rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

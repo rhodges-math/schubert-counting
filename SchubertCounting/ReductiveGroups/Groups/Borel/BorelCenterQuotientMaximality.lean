@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTangentMaximality
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSolvablePullback
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTangentMaximality
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSolvablePullback
 
 /-!
 # Borel Center Quotient Maximality
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Lie.Cartan.CenterQuotientSolvablePullbac
 The image of the original Borel tangent remains maximal solvable in
 the center quotient. Solvability is pulled back through the central
 kernel before applying original geometric Borel maximality. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

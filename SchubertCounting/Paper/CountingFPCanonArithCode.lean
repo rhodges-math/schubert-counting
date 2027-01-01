@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWordOrd
-import SchubertCounting.Paper.CountingFPCanonRow
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWordOrd
+public import SchubertCounting.Paper.CountingFPCanonRow
 
 /-!
 # Reading and writing linear representation codes
@@ -8,6 +10,8 @@ The product and inverse algorithms read individual entries or construct new repr
 from arrays of entries. A canonical representation becomes an ordinary representation code
 by removing its list of state words.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

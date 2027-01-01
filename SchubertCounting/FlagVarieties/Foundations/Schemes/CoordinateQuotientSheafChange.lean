@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientAlgebra
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffinePresented
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.CoordinateQuotientAlgebra
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffinePresented
 
 /-!
 # The associated sheaf of a base-changed coordinate quotient
@@ -7,6 +9,8 @@ import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffin
 The target uses the original Grassmannian quotient's kernel after scalar
 extension, with no choice of a global basis or flatness hypothesis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

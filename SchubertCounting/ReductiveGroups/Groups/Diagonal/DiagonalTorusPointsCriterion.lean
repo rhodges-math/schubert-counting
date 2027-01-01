@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalMatrixTorus
-import TauCeti.RingTheory.FiniteType.PointSeparation
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalMatrixTorus
+public import TauCeti.RingTheory.FiniteType.PointSeparation
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Diagonal Torus Points Criterion
@@ -8,6 +10,8 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 Diagonal field points of GL factor through the diagonal torus.
 For a reduced finite-type target, field points detect the resulting
 coordinate kernel inclusion. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -78,7 +82,7 @@ theorem DiagonalTorusCoordinateMap.ker_le_of_diagonal_points
     (R := K) (N := n) (CommAlgCat.of K K) t
   have heval := congrArg
     (fun q : WithConv (coordinateHopfAlgebra K n →ₐ[K] K) => q.ofConv a) hmap
-  rw [CommHopfAlgCat.mapPointsFunctor_app_apply_apply] at heval
+  rw [CommHopfAlgCat.Hom.mapPointsFunctor_app_apply_apply] at heval
   have hzero : (diagonalTorusPoints t).ofConv a = 0 := by
     rw [← heval, ha, map_zero]
   have hp : p (φ a) = (diagonalTorusPoints t).ofConv a := by

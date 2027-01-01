@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingGenericCountGraphEval
-import SchubertCounting.Paper.CountingCharTwoScalarMinReduced
+module
+
+public import SchubertCounting.Paper.CountingGenericCountGraphEval
+public import SchubertCounting.Paper.CountingCharTwoScalarMinReduced
 
 /-! # Comparing chart values with the scalar rational function test -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSquareTestPencil
-import SchubertCounting.Paper.CountingFoldedOrbit
-import SchubertCounting.Paper.CountingFoldedSquareData
+module
+
+public import SchubertCounting.Paper.CountingSquareTestPencil
+public import SchubertCounting.Paper.CountingFoldedOrbit
+public import SchubertCounting.Paper.CountingFoldedSquareData
 
 /-! # Specialization of the cyclic deformation
 
@@ -9,6 +11,8 @@ import SchubertCounting.Paper.CountingFoldedSquareData
 * `sqSpecialize σ α Y β` are the specializations `T_i(β)` of the cyclic deformations, and
   `sqSpecialize_tensor`: `B(ξ) = ∑_i A_i ⊗ T_i(ξ)` is the wrapped pencil at the wrap value `ξ`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

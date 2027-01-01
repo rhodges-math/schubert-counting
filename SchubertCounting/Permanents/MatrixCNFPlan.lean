@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.MatrixCNFNormalize
+module
+
+public import SchubertCounting.Permanents.MatrixCNFNormalize
 
 /-! # Indexed gate and clause positions
 
@@ -6,6 +8,8 @@ Gate outputs form consecutive blocks within the variable numbering. A long claus
 original literals in order, with each gate's left input read from the preceding gate
 after the first. This indexed description is what the bitstring encoder writes.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

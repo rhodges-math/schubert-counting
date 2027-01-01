@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbCenter
-import SchubertCounting.Paper.CountingPerturbCorner
-import SchubertCounting.Paper.CountingFormulaResidue
+module
+
+public import SchubertCounting.Paper.CountingPerturbCenter
+public import SchubertCounting.Paper.CountingPerturbCorner
+public import SchubertCounting.Paper.CountingFormulaResidue
 
 /-! # The family of anchor variations at the center
 
@@ -18,6 +20,8 @@ the allowed position `f` (`bVar f`), in `MvPowerSeries (AllowedPos z × Fin h ×
   (`g(b) = pertTarget g famRel`, the perturbation of `g` by its relative blocks),
   `famRel_mem_intSeries` (integral) and `famRel_const` (constant term `I_h`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathTransposeCode
-import SchubertCounting.Paper.CountingFPOptColumnCodeEq
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathTransposeCode
+public import SchubertCounting.Paper.CountingFPOptColumnCodeEq
 
 /-!
 # Submatrices of represented outputs
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPOptColumnCodeEq
 Select inputs, transpose the coefficient borders to select outputs, then transpose
 the borders back. This gives arbitrary ordered submatrices without new states.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -57,7 +61,7 @@ private theorem transpose_pickInput_twice {K : Type} [Field K] {g m p q r c : 鈩
   simp only [transposeLin, pickInputSys, coeffOutputSubmatrixSys, Matrix.transpose_transpose,
     Function.comp_apply, Option.elim_some, Matrix.transpose_apply, Matrix.neg_apply]
   congr 1
-  路 ext i j; simp
-  路 ext i j; simp
+  路 ext i j; simp [Function.swap]
+  路 ext i j; simp [Function.swap]
 
 end Counting

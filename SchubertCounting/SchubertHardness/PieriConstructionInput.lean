@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertHardness.PieriForwardLength
-import SchubertCounting.SchubertHardness.PieriInput
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLength
+public import SchubertCounting.SchubertHardness.PieriInput
 
 /-! # The constructed triple satisfies the single-cycle Pieri restriction -/
+
+@[expose] public section
 
 noncomputable section
 

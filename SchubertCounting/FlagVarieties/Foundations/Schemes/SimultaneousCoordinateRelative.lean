@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinateMorphism
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SimultaneousCoordinateMorphism
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagChartPointBaseChange
 
 /-!
 # Relative coefficient-ring coordinates on the same proved cover
@@ -8,6 +10,8 @@ For `R → A`, the same simultaneous principal cover yields joint flag-chart
 parameters over `R`. Their quotient steps are the scalar extensions
 of the original flag over `A`, with no chosen global basis.
 -/
+
+@[expose] public section
 
 noncomputable section
 

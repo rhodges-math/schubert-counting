@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticePivots
-import SchubertCounting.Paper.CountingTriangleLatticeSquare
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticePivots
+public import SchubertCounting.Paper.CountingTriangleLatticeSquare
 
 /-! # Telescoping the exchange tensors of the flag triangle -/
+
+@[expose] public section
 
 namespace Counting
 

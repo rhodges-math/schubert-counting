@@ -1,9 +1,15 @@
-import SchubertCounting.Paper.CountingGenericCount
-import Mathlib.Algebra.MvPolynomial.Cardinal
-import Mathlib.RingTheory.Localization.Cardinality
-import Mathlib.RingTheory.Algebraic.Cardinality
+module
+
+public import SchubertCounting.Paper.CountingGenericCount
+public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import Mathlib.RingTheory.Localization.Cardinality
+public import Mathlib.RingTheory.Algebraic.Cardinality
+public import Mathlib.GroupTheory.MonoidLocalization.Cardinality
+import all Mathlib.Data.Finsupp.Defs
 
 /-! # The geometric generic fiber over the rational field of target entries -/
+
+@[expose] public section
 
 namespace Counting
 

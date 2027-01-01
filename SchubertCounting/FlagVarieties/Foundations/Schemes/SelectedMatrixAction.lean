@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixActionNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalLocallyFreeQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedMatrixActionNaturality
 
 /-!
 The constant matrix morphism of the quotient Grassmannian. Its
@@ -10,6 +12,8 @@ pullbacks are retained. The varying universal matrix is
 `Schemes/GeneralLinearGrassmannianLawsAffine.lean` and
 `Schemes/GeneralLinearGrassmannianLawsGroup.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

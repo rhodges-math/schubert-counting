@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFoldedOrder
-import SchubertCounting.Paper.CountingFoldedLastStep
-import SchubertCounting.Paper.CountingFoldedSizes
-import SchubertCounting.Paper.CountingFoldedSquareData
+module
+
+public import SchubertCounting.Paper.CountingFoldedOrder
+public import SchubertCounting.Paper.CountingFoldedLastStep
+public import SchubertCounting.Paper.CountingFoldedSizes
+public import SchubertCounting.Paper.CountingFoldedSquareData
 
 /-! # Central fields and generators for the fixed tuple -/
+
+@[expose] public section
 
 namespace Counting
 

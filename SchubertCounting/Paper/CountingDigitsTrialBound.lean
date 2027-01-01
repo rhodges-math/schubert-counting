@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingDigitsTrialPair
+module
+
+public import SchubertCounting.Paper.CountingDigitsTrialPair
 
 /-!
 # Order bounds for the range in trial coordinates
@@ -11,6 +13,8 @@ For a division ring `D` (`IsOrdGe M e`: all entries of `M` have order at least `
   (`isOrdGe_inv_of_scale`, with the count `h(sB + d' - md) ≤ h(s+1)B ≤ B₁`, `trial_inv_count`);
 * `isIntL_piPow_sum`: orders add in sums of products.
 -/
+
+@[expose] public section
 
 namespace Counting
 

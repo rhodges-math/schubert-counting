@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingUniSquareTest
-import SchubertCounting.Paper.CountingUniSquareFracBasis
+module
+
+public import SchubertCounting.Paper.CountingUniSquareTest
+public import SchubertCounting.Paper.CountingUniSquareFracBasis
 
 /-! # The universal square test over `𝔅(π)` (Proposition 7.40, last clause)
 
@@ -10,6 +12,8 @@ same tuple `T`. By Lemma 5.28 `𝔅(π)` and `𝔅_F(π)` are finite-dimensional
 Frobenius extend coefficientwise (`mapCoeffs`). The central scalars act on `Frac _ Unit` through
 the constants (`foldedFractionAlgebra`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

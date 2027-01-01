@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFullDifferentialLogGlobal
+module
+
+public import SchubertCounting.Paper.CountingFullDifferentialLogGlobal
 
 /-! # Triangular covariance of the logarithmic pivots -/
+
+@[expose] public section
 
 namespace Counting
 

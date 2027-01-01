@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertGeometry.Cells.RootPoints
-import SchubertCounting.GroupActions.Varieties.ReductiveConjugation
-import SchubertCounting.GroupActions.Varieties.PointImageIso
-import SchubertCounting.SchubertGeometry.FlagVariety.ChartMorphisms
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RootPoints
+public import SchubertCounting.GroupActions.Varieties.ReductiveConjugation
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
+public import SchubertCounting.SchubertGeometry.FlagVariety.ChartMorphisms
 
 /-! # Inversion-root subgroups in opposite charts
 
 Weyl conjugation embeds an inversion-root subgroup as a closed subvariety of the opposite
 unipotent subgroup. The corresponding flag chart realizes its Schubert-cell morphism.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry
 
@@ -63,7 +67,8 @@ private instance schubertRootReduced (w : G.weylGroup) :
   change IsReduced (schubertUnipotent G w).scheme
   exact (schubertUnipotent G w).reduced
 
-private theorem schubertConjugate_range (w : G.weylGroup) :
+/-- The conjugated inversion-root morphism has image in the opposite unipotent subgroup. -/
+theorem schubertConjugate_range (w : G.weylGroup) :
     Set.range ((schubertConjugateMorphism G w).left :
       (schubertUnipotent G w).scheme → (GroupActions.reductiveVariety G).scheme) ⊆
       Set.range ((GroupActions.oppositeUnipotentInclusion G).left :

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingCyclicFlagRotation
-import SchubertCounting.Paper.CountingCyclicValuedSolutions
-import SchubertCounting.Paper.CountingCyclicChartPairs
+module
+
+public import SchubertCounting.Paper.CountingCyclicFlagRotation
+public import SchubertCounting.Paper.CountingCyclicValuedSolutions
+public import SchubertCounting.Paper.CountingCyclicChartPairs
 
 /-! # Rotation on chart solutions -/
+
+@[expose] public section
 
 namespace Counting
 

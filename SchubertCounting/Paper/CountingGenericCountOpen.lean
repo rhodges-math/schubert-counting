@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGenericCountIncidenceAlgebra
-import SchubertCounting.Paper.CountingGenericCountOpenGeometry
-import SchubertCounting.Paper.CountingGenericCountSpread
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import SchubertCounting.Paper.CountingGenericCountIncidenceAlgebra
+public import SchubertCounting.Paper.CountingGenericCountOpenGeometry
+public import SchubertCounting.Paper.CountingGenericCountSpread
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-! # The Richardson pair count on a nonempty principal open -/
+
+@[expose] public section
 
 namespace Counting
 

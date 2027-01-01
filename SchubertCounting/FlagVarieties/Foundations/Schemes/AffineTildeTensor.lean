@@ -1,6 +1,35 @@
-import Mathlib.AlgebraicGeometry.Modules.Tilde
-import Mathlib.RingTheory.Localization.BaseChange
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoordinates
+module
+
+public import Mathlib.AlgebraicGeometry.Modules.Tilde
+public import Mathlib.RingTheory.Localization.BaseChange
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientPairCoordinates
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.EpiMono
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.Algebra.Module.LocalizedModule.Away
+public import Mathlib.Algebra.Module.LocalizedModule.Exact
+public import Mathlib.CategoryTheory.Abelian.FunctorCategory
+public import Mathlib.CategoryTheory.Abelian.Refinements
+public import Mathlib.CategoryTheory.Abelian.Subobject
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Discrete.StructuredArrow
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Constructions.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Constructions.WeaklyInitial
+public import Mathlib.CategoryTheory.Limits.Final.Connected
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Preserves.SigmaConst
+public import Mathlib.CategoryTheory.Limits.Shapes.Connected
+public import Mathlib.CategoryTheory.Preadditive.LeftExact
+public import Mathlib.CategoryTheory.Products.Associator
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.CategoryTheory.Sites.PreservesLocallyBijective
+public import Mathlib.CategoryTheory.Subobject.Comma
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Topology.UniformSpace.Compact
 
 /-!
 # Tensor comparison for associated sheaves on principal affine opens
@@ -10,6 +39,8 @@ scalar extension with sections of the associated sheaf and intertwines
 sheaf morphisms with tensor extension. No assertion about sections
 of an arbitrary epimorphism on a nonaffine open is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelReducedBaseChange
-import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
-import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelReducedBaseChange
+public import TauCeti.Algebra.AlgebraicGroup.Borel.Basic
+public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.BaseChange
 
 /-!
 # Borel Quotient Reduced
@@ -9,6 +11,8 @@ The quotient by a Borel Hopf ideal of a finite-type Hopf algebra over an
 algebraically closed field is reduced: after base change to the algebraic
 closure it is smooth (`Groups/BorelSmoothExtraction.lean`), and reducedness
 descends along the base-change isomorphism (`Groups/BorelReducedBaseChange.lean`). -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

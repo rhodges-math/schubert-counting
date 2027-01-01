@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.LocallyFreeUniversalQuotient
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineMorphism
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.LocallyFreeUniversalQuotient
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedUniversalAffineMorphism
 
 /-!
 # The affine universal property for locally free quotient sheaves
@@ -10,6 +12,8 @@ morphism over the coefficient base. The source map is part of the
 comparison, so target isomorphism alone is never substituted for a
 quotient-family isomorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

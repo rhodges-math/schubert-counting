@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanRealRecoveredRows
+module
+
+public import SchubertCounting.Paper.CountingSpanRealRecoveredRows
 
 /-! # A real-valued chart point determines a unique consistent label -/
+
+@[expose] public section
 
 namespace Counting
 

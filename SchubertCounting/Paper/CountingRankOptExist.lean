@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # Existence of the maximum in the optimum formula
@@ -14,6 +16,8 @@ the row lattice contain the initial columns without changing the difference.
   exists;
 * `IsMaximizing.scale`, `exists_maximizing_sigma`: a maximizing pair with `Σ𝒪^s ⊆ R`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

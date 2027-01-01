@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanPermAction
-import SchubertCounting.Paper.CountingSpanUpperAction
+module
+
+public import SchubertCounting.Paper.CountingSpanPermAction
+public import SchubertCounting.Paper.CountingSpanUpperAction
 
 /-! # The permutation lift translates the tensor coordinate -/
+
+@[expose] public section
 
 namespace Counting
 

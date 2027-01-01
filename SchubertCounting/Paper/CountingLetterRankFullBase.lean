@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingLetterRankFlatRank
-import SchubertCounting.Paper.CountingLetterRankFamily
-import SchubertCounting.Paper.CountingLetterRankRegular
+module
+
+public import SchubertCounting.Paper.CountingLetterRankFlatRank
+public import SchubertCounting.Paper.CountingLetterRankFamily
+public import SchubertCounting.Paper.CountingLetterRankRegular
 
 /-! # Full tensor substitutions over the original field
 
@@ -8,6 +10,8 @@ Replace every scalar in an extension-field substitution by its multiplication
 matrix over the base field. The repeated substitution is the flattened regular
 representation of the original evaluation, so it is full in the same squares.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -43,7 +47,7 @@ private theorem regularSubMatrix_one (b : Basis (Fin d) k K) :
   simp only [Equiv.apply_eq_iff_eq, Prod.ext_iff]
   by_cases hpq : p = q
   · subst q
-    simp [Finsupp.single_apply, eq_comm]
+    simp [Finsupp.single_apply]
   · simp [hpq]
 
 variable {F : Type*} [Fintype F] {r s : ℕ}

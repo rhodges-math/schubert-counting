@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathReach
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathReach
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
 
 /-!
 # Restricting an affine system to invariant subspaces
@@ -8,6 +10,8 @@ Equal-dimensional source and target subspaces respecting the coefficient matrice
 square restricted pencil. Its inclusions intertwine every coefficient. Invertibility and
 outputs are preserved under this restriction, and path products intertwine the inclusions.
 -/
+
+@[expose] public section
 
 namespace Counting
 

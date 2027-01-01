@@ -1,4 +1,6 @@
-import SchubertCounting.FreeField.QuantumMatrices
+module
+
+public import SchubertCounting.FreeField.QuantumMatrices
 
 /-! # Twists of Hahn series and eigenlines of Weyl conjugation
 
@@ -12,6 +14,8 @@ Two tools for equivariant rational matrices.
   (`Counting.exists_eq_smul_weyl`). Conjugation by `D` and `S` thus singles out the lines of the
   cyclic algebra basis `P^a Q^b`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

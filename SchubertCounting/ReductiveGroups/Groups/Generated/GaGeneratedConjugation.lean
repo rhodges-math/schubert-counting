@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Generated.GaGeneratedTangentCriterion
 
 /-!
 # Ga Generated Conjugation
 
 Invariance of a Ga-generated Hopf ideal under a coordinate Hopf
 endomorphism follows from stability of the generating tangents. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

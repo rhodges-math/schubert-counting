@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankTabAffine
-import SchubertCounting.Paper.CountingFPLeadingDomainCodeRank
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTabAffine
+public import SchubertCounting.Paper.CountingFPLeadingDomainCodeRank
 
 /-! # Rank input for an unweighted two-group pencil
 
@@ -7,6 +9,8 @@ The constant coefficient for the last group contains the earlier affine part.
 Each other coefficient has only a scalar constant part. The same triangular
 system encodes all these matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

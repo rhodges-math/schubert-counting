@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOpTransferGeneric
-import SchubertCounting.Paper.CountingOpTransferOrd
-import SchubertCounting.Paper.CountingSpecAnchorDet
+module
+
+public import SchubertCounting.Paper.CountingOpTransferGeneric
+public import SchubertCounting.Paper.CountingOpTransferOrd
+public import SchubertCounting.Paper.CountingSpecAnchorDet
 
 /-! # `𝓜` over `𝕀[q]` with `𝕀 = K[H]` (proof of Proposition 5.36)
 
@@ -15,6 +17,8 @@ the specialization `𝐗_i, 𝐘_j ↦ Id_h` is evaluation at `H = 0` (`MvPolyno
 * `det_opP_anchor_ne_zero`: if `det Inc_𝒜(q) ≠ 0` over `K`, then `det P_𝒜 ≠ 0`, since its
   specialization is `det(Inc_𝒜(q))^{h²}` ((5.12) and (5.14)).
 -/
+
+@[expose] public section
 
 namespace Counting.OpTransfer
 

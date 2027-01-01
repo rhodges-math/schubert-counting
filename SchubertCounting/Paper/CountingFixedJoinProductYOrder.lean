@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarProfile
-import SchubertCounting.Paper.CountingFixedJoinSplitFullness
-import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
-import SchubertCounting.Paper.CountingFixedJoinTuple
-import SchubertCounting.Paper.CountingFixedJoinProductExactReadback
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarProfile
+public import SchubertCounting.Paper.CountingFixedJoinSplitFullness
+public import SchubertCounting.Paper.CountingFixedJoinIntrinsicBound
+public import SchubertCounting.Paper.CountingFixedJoinTuple
+public import SchubertCounting.Paper.CountingFixedJoinProductExactReadback
 
 /-! # One-digit order estimates for the typed product sections -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

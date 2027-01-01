@@ -1,7 +1,11 @@
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
-import SchubertCounting.FPLinearAlgebra.ExtCodeOverEnc
+module
+
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+public import SchubertCounting.FPLinearAlgebra.ExtCodeOverEnc
 
 /-! # Coded solution and readback for a coefficient congruence -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

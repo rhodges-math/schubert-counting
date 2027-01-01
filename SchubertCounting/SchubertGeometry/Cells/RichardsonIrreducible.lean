@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonChartPoints
-import SchubertCounting.GroupActions.Varieties.BigCellCover
-import SchubertCounting.GroupActions.Actions.RightTranslations
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonChartPoints
+public import SchubertCounting.GroupActions.Varieties.BigCellCover
+public import SchubertCounting.GroupActions.Actions.RightTranslations
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Preirreducibility of open Richardson strata
 
@@ -9,6 +11,8 @@ The big-cell inverse produces a regular Richardson chart from an open subset of 
 Its rational image is the open Richardson stratum, so constructibility and reduced induced
 structures give the same scheme image.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace ReductiveGroups GroupActions
 namespace SchubertGeometry

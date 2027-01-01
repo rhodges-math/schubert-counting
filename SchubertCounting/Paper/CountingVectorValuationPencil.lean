@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarPublic
-import SchubertCounting.Paper.CountingOrderPriceCentralLaur
-import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarPublic
+public import SchubertCounting.Paper.CountingOrderPriceCentralLaur
+public import SchubertCounting.Paper.CountingOrderPriceLaurCoeff
 
 /-!
 # The pencils `L(qZ)` and `L(π^a Z)` (Corollary 6.13)
@@ -19,6 +21,8 @@ the entries of `u L(π^a Z)⁻¹ v` are the integer Gauss values of the entries 
 * `isUnit_scalarOrdinarySquare_iff`: `L(π^a Z)` is full exactly when `L(qZ)` is full.
 * `ordL_scalarTensorOutput`: entry orders of `u L(π^a Z)⁻¹ v` are integer Gauss values.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

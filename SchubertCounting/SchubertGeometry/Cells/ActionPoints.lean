@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.RichardsonActions
 
 /-! # Point formulas for actions on flag strata
 
 The inherited algebraic actions agree with the ambient action after inclusion in the flag variety.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry
 noncomputable section

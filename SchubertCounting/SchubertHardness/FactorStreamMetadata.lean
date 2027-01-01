@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PermutationInputEvaluation
+module
+
+public import SchubertCounting.SchubertHardness.PermutationInputEvaluation
 
 /-!
 # Factor stream metadata derived from the three input lists
@@ -7,6 +9,8 @@ Left accumulation reads the adjointed second or third word forwards, the indepen
 and the first word backwards. Source positions follow the canonical radii/angles/phases
 block order. All metadata functions are total polynomial-time unary computations.
 -/
+
+@[expose] public section
 
 noncomputable section
 

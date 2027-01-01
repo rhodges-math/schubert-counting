@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.OrientationWireSizeRead
+module
+
+public import SchubertCounting.Permanents.OrientationWireSizeRead
 
 /-! # Vertex fields in the consecutive orientation graph code
 
 Constraint, pair, interior and unused vertices retain their finite targets under numbering.
 The path-address reader also agrees with the finite path at every level, including its endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 

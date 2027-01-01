@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathObservable
-import SchubertCounting.Paper.CountingRankEvalDomainFactor
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathObservable
+public import SchubertCounting.Paper.CountingRankEvalDomainFactor
 
 /-!
 # Quotient pencils in coordinates
@@ -8,6 +10,8 @@ For equal-dimensional invariant source and target subspaces, choose coordinates 
 quotients. The projected coefficient maps form a square pencil and commute with the two
 quotient projections.
 -/
+
+@[expose] public section
 
 namespace Counting
 

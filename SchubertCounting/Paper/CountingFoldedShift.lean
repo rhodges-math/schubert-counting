@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankRoundCyclic
+module
+
+public import SchubertCounting.Paper.CountingRankRoundCyclic
 
 /-! # The cyclic shift with a variable wrap -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
-import SchubertCounting.Paper.CountingGaussTransferReal
-import SchubertCounting.Paper.CountingAdmissible
-import Mathlib.LinearAlgebra.Matrix.Kronecker
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
+public import SchubertCounting.Paper.CountingGaussTransferReal
+public import SchubertCounting.Paper.CountingAdmissible
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # Objects for the specialization of the anchor equations
 
@@ -21,6 +23,8 @@ The objects of §5.2 used by Corollary 5.8, Lemma 5.9, Lemma 5.13 and Lemma 5.15
 * `blockAnchorMin ν B c p`: `min_a {min_{i,j} ν([B_{p,a}]_{ij}) + c_a}`, the minimum (5.16);
   `anchorSpecMin`: the minimum `d_p(τ)` of (5.16) for `B = P P_𝒜⁻¹`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

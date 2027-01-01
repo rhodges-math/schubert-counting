@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenericDeodhar
-import SchubertCounting.Paper.CountingThirdFlag
+module
+
+public import SchubertCounting.Paper.CountingGenericDeodhar
+public import SchubertCounting.Paper.CountingThirdFlag
 
 /-!
 # The Deodhar cover of `𝓡_{z,a}` (matrix form)
@@ -18,6 +20,8 @@ conjugated shears of a Deodhar product along the insertion word of `a` (`richard
 The parameters number `ℓ(a) - ℓ(z) - #down` (`deodharCount_add_length`): every flag outside the
 chart has a representative with fewer than `ℓ(a) - ℓ(z)` parameters.
 -/
+
+@[expose] public section
 
 namespace Counting
 

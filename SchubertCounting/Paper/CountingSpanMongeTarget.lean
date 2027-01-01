@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingSpanInsertionFull
-import SchubertCounting.Paper.CountingSpanNormalize
-import SchubertCounting.Paper.CountingSpanInsertionWeight
-import SchubertCounting.Paper.CountingSpanChartForms
-import SchubertCounting.Paper.CountingSpanChartAppendDiag
+module
+
+public import SchubertCounting.Paper.CountingSpanInsertionFull
+public import SchubertCounting.Paper.CountingSpanNormalize
+public import SchubertCounting.Paper.CountingSpanInsertionWeight
+public import SchubertCounting.Paper.CountingSpanChartForms
+public import SchubertCounting.Paper.CountingSpanChartAppendDiag
 
 /-! # The full-rank tensor of a lower Monge target -/
+
+@[expose] public section
 
 namespace Counting
 

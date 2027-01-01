@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTriangleLatticeGlobal
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeGlobal
 
 /-! # Compatibility of the pivot pairs in an exchange square -/
+
+@[expose] public section
 
 namespace Counting
 

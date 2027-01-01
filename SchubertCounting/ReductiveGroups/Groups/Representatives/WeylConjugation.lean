@@ -1,6 +1,10 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepReflections
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepReflections
 
 /-! # Weyl representatives and conjugation of root subgroups -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

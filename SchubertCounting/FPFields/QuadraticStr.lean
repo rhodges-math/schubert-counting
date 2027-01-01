@@ -1,6 +1,8 @@
-import SchubertCounting.FPFields.AdjoinStr
-import SchubertCounting.FPFields.KummerIrred
-import SchubertCounting.FPFields.KummerRootStr
+module
+
+public import SchubertCounting.FPFields.AdjoinStr
+public import SchubertCounting.FPFields.KummerIrred
+public import SchubertCounting.FPFields.KummerRootStr
 
 /-!
 # Quadratic extensions of coded fields
@@ -9,6 +11,8 @@ In characteristic two use an Artin–Schreier polynomial. Otherwise the primitiv
 of unity is already present, so the Kummer root search immediately gives a quadratic
 polynomial. The quadratic field is the whole fixed field of the square of Frobenius.
 -/
+
+@[expose] public section
 
 namespace FPFields
 
@@ -73,7 +77,7 @@ theorem quadPolyS_spec :
   have hstart : F.sub z (F.zero z) (F.one z) = F.enc z (-1) := by
     rw [F.zero_eq, F.one_eq, F.sub_enc, zero_sub]
   refine ⟨X ^ 2 - C a, monic_X_pow_sub_C a (by decide), irreducible_binom_of_frobenius
-      Nat.prime_two hζ hno, natDegree_X_pow_sub_C, ?_⟩
+      Nat.prime_two hζ hno, natDegree_X_pow_sub_C _, ?_⟩
   rw [quadPolyS, ite_eq_right hp2, hstart, hrun, binomS_enc]
 
 include h1 henc ht in

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingDigitsFiniteRange
-import SchubertCounting.Paper.CountingRankOptFormula
+module
+
+public import SchubertCounting.Paper.CountingDigitsFiniteRange
+public import SchubertCounting.Paper.CountingRankOptFormula
 
 /-!
 # The interior criterion: unrestricted optimality from the reduced pencil
@@ -16,6 +18,8 @@ For incidences `F_f` over `𝔻((π))` (any coordinates) and a full substitution
   volume bound: `orddet H(Y) = h (vol R - vol V)`;
 * `opt_of_defect_nonpos`: then `(V, R)` attains the unrestricted maximum.
 -/
+
+@[expose] public section
 
 namespace Counting
 

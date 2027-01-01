@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.PullbackQuotientTransport
 
 /-!
 # Original-source compatibility on the principal presentation cover
@@ -7,6 +9,8 @@ The universal quotient comparison carries the pulled-back labelled
 ambient quotient to the localized ambient quotient, for every presentation
 cover of every finite-projective coordinate quotient.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,19 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartTransitionFormula
-import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartParameters
-import Mathlib.AlgebraicGeometry.AffineScheme
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartTransitionFormula
+public import SchubertCounting.FlagVarieties.Foundations.Flags.MatrixChartParameters
+public import Mathlib.AlgebraicGeometry.AffineScheme
+public import Mathlib.Algebra.Module.LinearMap.DivisionRing
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Topology.UniformSpace.Compact
 
 /-!
 # Regular inverse-block maps on a determinant open
@@ -12,6 +25,8 @@ inverse-block formula. Taking the base algebra to be a polynomial ring
 gives the regular maps needed for chart overlaps; they are used for the
 chart gluing in `Schemes/SelectedChartGlueData.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

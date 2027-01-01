@@ -1,13 +1,18 @@
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleCommonBasis
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusCommonEigenbasis
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerMatrix
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusQuotientTangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusSemisimpleCommonBasis
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.MaximalTorusCommonEigenbasis
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerMatrix
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusQuotientTangent
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Maximal Torus Lie Cartan
 
 The tangent image of the original maximal torus in a reductive
 affine group is Cartan.  -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -35,10 +40,10 @@ theorem MaximalTorus.semisimpleCentralizer_mem_tangent
     d ∈ diagonalizableTangentImage π := by
   have hc : ∀ g : WithConv (MonoidAlgebra K (Multiplicative (ι →₀ ℤ)) →ₐ[K] K),
       Commute (TauCeti.GeneralLinear.pointsMulEquiv n
-        (TauCeti.AlgHom.mapDomain (π.comp ρ) g) : Matrix (Fin n) (Fin n) K)
+        (BialgHom.mapDomain (π.comp ρ) g) : Matrix (Fin n) (Fin n) K)
         (affineGroupMatrixDifferential n ρ d) := by
     intro g
-    simpa only [TauCeti.AlgHom.mapDomain_comp, MonoidHom.comp_apply] using
+    simpa only [BialgHom.mapDomain_comp, MonoidHom.comp_apply] using
       (torusCentralizer_mem_iff_matrix_commute π n ρ hρ d).mp hd g
   obtain ⟨b, hb, hbd⟩ := exists_torusSemisimple_commonBasis n (π.comp ρ)
     (affineGroupMatrixDifferential n ρ d) hs hc
@@ -95,7 +100,7 @@ theorem reductive_maximalTorus_tangent_isCartan
     (hB : TauCeti.reductiveCommHopfAlgProperty K
       (TauCeti.FiniteTypeCommHopfAlgCat.of K B)) :
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient
+      (CommHopfAlgCat.mkQuotient
         (CommHopfAlgCat.of K B) I).hom).range.IsCartanSubalgebra := by
   obtain ⟨r, π, hπ, hker, heq⟩ := TorusQuotientTangent.exists_tangentImage
     (TauCeti.FiniteTypeCommHopfAlgCat.of K B) I hI

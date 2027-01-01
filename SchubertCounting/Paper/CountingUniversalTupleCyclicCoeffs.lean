@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingRationalCyclicMap
-import SchubertCounting.Paper.CountingUniversalTupleFullness
-import SchubertCounting.Paper.CountingFixedJoinSplitOrder
+module
+
+public import SchubertCounting.Paper.CountingRationalCyclicMap
+public import SchubertCounting.Paper.CountingUniversalTupleFullness
+public import SchubertCounting.Paper.CountingFixedJoinSplitOrder
 
 /-! # Fullness of the folded evaluation with split cyclic coefficients -/
+
+@[expose] public section
 
 namespace Counting
 

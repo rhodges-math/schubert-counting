@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPCanonKernel
-import SchubertCounting.SkewFields.CanonicalCompute
-import SchubertCounting.SkewFields.CanonicalRounds
+module
+
+public import SchubertCounting.Paper.CountingFPCanonKernel
+public import SchubertCounting.SkewFields.CanonicalCompute
+public import SchubertCounting.SkewFields.CanonicalRounds
 
 /-!
 # Rounds of the canonical form by span tests
@@ -13,6 +15,8 @@ so it has at most `hankelRank f` members (`Counting.CanonFP.ncard_le_of_linearIn
 Derivatives of a representation are tested on the vectors `X α M_w` of the suffix computation
 (`Counting.CanonFP.vecW_mem_span_iff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -103,7 +107,7 @@ theorem ncard_le_of_linearIndependent {S : Set (List A)}
   let v : S → derivSpan f := fun p => ⟨wordDeriv f p.1, wordDeriv_mem_derivSpan f p.1⟩
   have hv : LinearIndependent K v := LinearIndependent.of_comp (derivSpan f).subtype hS
   have h1 : Cardinal.mk S ≤ D := hv.cardinal_le_rank.trans hD
-  have hfin : S.Finite := Cardinal.lt_aleph0_iff_set_finite.1
+  have hfin : S.Finite := Cardinal.mk_set_lt_aleph0_iff.1
     (h1.trans_lt (Cardinal.natCast_lt_aleph0))
   refine ⟨hfin, ?_⟩
   have := hfin.fintype

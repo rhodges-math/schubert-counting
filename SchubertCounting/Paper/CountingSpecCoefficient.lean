@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecGauss
-import SchubertCounting.Paper.CountingSpecPiecewise
+module
+
+public import SchubertCounting.Paper.CountingSpecGauss
+public import SchubertCounting.Paper.CountingSpecPiecewise
 
 /-! # Coefficient specialization
 
@@ -11,6 +13,8 @@ Lemma 5.13 and (5.12). `𝕀` is a domain with fraction field `K = K_gen`, `φ :
 * `matrix_specialization`: **(5.12)**.
 * `coefficient_specialization`: **Lemma 5.13** (i) and (ii).
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

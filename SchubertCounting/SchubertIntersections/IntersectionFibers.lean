@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.GoodProjection
+module
+
+public import SchubertCounting.SchubertIntersections.GoodProjection
 
 /-!
 # Finite Schubert intersections over good parameters
@@ -7,6 +9,8 @@ Projection fibers identify with the flag intersections themselves. Thus
 nonexceptional Schubert intersections are finite, and their cardinality is
 locally constant, including the value zero on empty fibers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

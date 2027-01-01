@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingBlockPerm
-import SchubertCounting.Paper.CountingFormulaSpace
+module
+
+public import SchubertCounting.Paper.CountingBlockPerm
+public import SchubertCounting.Paper.CountingFormulaSpace
 
 /-! # The allowed entries for an opposite block sum -/
+
+@[expose] public section
 
 namespace Counting
 

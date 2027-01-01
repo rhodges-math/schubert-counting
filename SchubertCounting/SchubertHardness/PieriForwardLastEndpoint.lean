@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertHardness.PieriForwardLastValues
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardLastValues
 
 /-! # Endpoint of the descending G,B word
 
@@ -6,6 +8,8 @@ Each G receives the preceding head value and each B receives its own G value.
 The head finishes at zero; openings and dummy positions retain their values.
 These values identify the endpoint with the prescribed cycle target.
 -/
+
+@[expose] public section
 
 noncomputable section
 

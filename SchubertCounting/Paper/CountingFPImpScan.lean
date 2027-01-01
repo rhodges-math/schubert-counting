@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpState
+module
+
+public import SchubertCounting.Paper.CountingFPImpState
 
 /-!
 # Row-major scans of chain extensions
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpState
 Scanning the pairs of retained chains and directions is a bounded search over a product
 of two finite ranges.
 -/
+
+@[expose] public section
 
 namespace Counting
 

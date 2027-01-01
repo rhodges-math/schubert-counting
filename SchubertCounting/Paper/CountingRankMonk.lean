@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
-import SchubertCounting.Permutations.Statistics.ExchangeLength
+module
+
+public import SchubertCounting.SchubertPolynomials.Coinvariants.Divisors
+public import SchubertCounting.Permutations.Statistics.ExchangeLength
 
 /-!
 # Finite Monk transfer in the rank example
@@ -8,6 +10,8 @@ Multiplication by a proper initial variable sum can be moved between the factors
 an integral Schubert structure constant. Transposition covers are enumerated by
 their endpoints, with a gap test in place of a second inversion count.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 
@@ -78,12 +82,12 @@ theorem cut_transfer (cut : Fin (n - 1)) (p q w : Permutation n) :
   let B := coinvariantSchubertBasis ℤ n
   let D := coinvariantDivisor ℤ cut
   have h : (D * B p) * B q = B p * (D * B q) := by ring
-  let L : Coinvariant ℤ n →ₗ[ℤ] ℤ := (Finsupp.lapply w).comp B.repr.toLinearMap
+  let L : Coinvariant ℤ n →ₗ[ℤ] ℤ := (FunLike.evalLinearMap ℤ _ w).comp B.repr.toLinearMap
   have hh := congrArg L h
   dsimp only [B, D] at hh
   simp only [coinvariantDivisor_mul_basis, Finset.sum_mul, Finset.mul_sum,
     ite_mul, zero_mul, mul_zero, map_sum, apply_ite, map_zero] at hh
-  simpa only [L, B, LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lapply_apply,
+  simpa only [L, B, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply,
     coinvariantSchubertBasis_repr_mul, coefficient, structureConst] using hh
 
 end Counting.RankExample

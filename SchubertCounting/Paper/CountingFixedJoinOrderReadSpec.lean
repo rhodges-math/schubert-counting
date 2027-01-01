@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingFixedJoinOrderStep
-import SchubertCounting.Paper.CountingOrderDigitBound
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinOrderStep
+public import SchubertCounting.Paper.CountingOrderDigitBound
 
 /-! # Order readback from the normalized base of a group update -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

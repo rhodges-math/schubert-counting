@@ -1,5 +1,7 @@
-import SchubertCounting.SkewFields.InverseStack
-import SchubertCounting.SkewFields.FullPathsWalk
+module
+
+public import SchubertCounting.SkewFields.InverseStack
+public import SchubertCounting.SkewFields.FullPathsWalk
 
 /-! # The collected representation and the series of a representation
 
@@ -12,6 +14,8 @@ import SchubertCounting.SkewFields.FullPathsWalk
   argument (`SkewFields.goodOn_walks`), and its coefficient function is the
   reduction filter of `R` (`SkewFields.LinRep.wordCoeff_seriesOf`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

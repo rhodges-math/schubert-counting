@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Divided.Unreduced
+module
+
+public import SchubertCounting.SchubertPolynomials.Divided.Unreduced
 
 /-! # Multiplication of permutation divided differences
 
@@ -13,6 +15,8 @@ commute with every permutation operator.
 The displayed reduced-word order agrees with multiplication of linear endomorphisms.
 All coefficient rings are arbitrary commutative rings.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

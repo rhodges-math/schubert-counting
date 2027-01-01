@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGaussTransferTensor
-import SchubertCounting.Paper.CountingGaussTransferChart
-import SchubertCounting.Paper.CountingIncidenceOperator
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferTensor
+public import SchubertCounting.Paper.CountingGaussTransferChart
+public import SchubertCounting.Paper.CountingIncidenceOperator
 
 /-!
 # Cyclic incidence after a splitting representation
@@ -9,6 +11,8 @@ Applying the splitting representation to a supported source turns a
 left-right update into the tensor update. The opposite-ring convention for
 column coefficients is exactly the transpose of the right multiplier.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

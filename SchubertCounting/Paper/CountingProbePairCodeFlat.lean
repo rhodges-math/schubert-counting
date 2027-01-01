@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairUpdateTrunc
-import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateTrunc
+public import SchubertCounting.Paper.CountingJoinCongruenceMatrixCode
 
 /-!
 # Flattened coefficient systems (proof of Proposition 8.35)
@@ -15,6 +17,8 @@ systems `IsTruncSol` and the convolutions `truncConv` of the update.
 * `flatSol_solves`: **the Gauss–Jordan solution solves the coefficient system** whenever some
   solution exists.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

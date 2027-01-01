@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.DoubledPathGrouping
+module
+
+public import SchubertCounting.Permanents.DoubledPathGrouping
 
 /-! # Representatives of grouped doubled-path orientations
 
 Counts zero, one and two have representatives (false,false), (false,true), and (true,true).
 Every expanded group has the same indegrees as the representative with its exterior directions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Products
-import SchubertCounting.SchubertGeometry.Deodhar.Representatives
-import SchubertCounting.SchubertGeometry.Deodhar.StepRoots
-import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Products
+public import SchubertCounting.SchubertGeometry.Deodhar.Representatives
+public import SchubertCounting.SchubertGeometry.Deodhar.StepRoots
+public import SchubertCounting.SchubertGeometry.Deodhar.OppositeRootPoints
 
 /-! # Opposite-unipotent products of distinguished subexpressions
 
 The signed simple-root factors have negative transported roots. Their conjugates and ordered
 products therefore lie in the opposite unipotent subgroup.
 -/
+
+@[expose] public section
 
 open BruhatIntervals ReductiveGroups TauCeti
 namespace SchubertGeometry

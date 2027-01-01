@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairUpdateXWitRow
-import SchubertCounting.Paper.CountingProbePairUpdateYOrd
-import SchubertCounting.Paper.CountingProbePairBlocksLemma
+module
+
+public import SchubertCounting.Paper.CountingProbePairUpdateXWitRow
+public import SchubertCounting.Paper.CountingProbePairUpdateYOrd
+public import SchubertCounting.Paper.CountingProbePairBlocksLemma
 
 /-! # Orders in the update of the first list (proof of Proposition 8.35)
 
@@ -13,6 +15,8 @@ with minimum entry order between `-t` and `t`. By (8.3), `π^d M_ε = π^{d+ε_0
 and Lemma 8.29 with `α'` give the invertibility of `A_{α'}(S_X, S_Y)`, the nonvanishing of its
 `(r, c)` block and `|d' - d - ε_0| ≤ t` (`x_orders`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

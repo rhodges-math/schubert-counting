@@ -1,5 +1,12 @@
-import SchubertCounting.Paper.CountingCompletionBound
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingCompletionBound
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Lean.Compiler.IR.CompilerM
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.GroupTheory.Perm.Option
+public import Mathlib.GroupTheory.Perm.Support.Finset.Card
+public import Mathlib.RingTheory.Finiteness.Lattice
 
 /-!
 # Coordinates on the old space
@@ -16,6 +23,8 @@ Linear-algebra steps for multiplication by a series in the old space.
   then the span of the `yᵢ` has rank at most that of the `xᵢ`.
 * `Counting.rank_finset_sup_le`: the rank of a finite join is at most the sum of the ranks.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -135,7 +144,7 @@ theorem rank_span_le_of_rel {I : Type*} (x : I → M) (y : I → N)
   have hφ : ∀ c, φ (lx.rangeRestrict c) = ly c := fun c => by
     have : lx.quotKerEquivRange.symm (lx.rangeRestrict c) = Submodule.Quotient.mk c :=
       lx.quotKerEquivRange.symm_apply_eq.2 (Subtype.ext (by simp))
-    simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.liftQ_apply]
+    simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.liftQ_apply]
   have hle : Submodule.span R (Set.range y) ≤ LinearMap.range φ := by
     rw [← Finsupp.range_linearCombination]
     rintro _ ⟨c, rfl⟩

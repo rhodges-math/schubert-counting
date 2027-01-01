@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingFixedJoinDetPrefixCode
-import SchubertCounting.Paper.CountingFixedJoinDetAlgorithm
-import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
-import SchubertCounting.Paper.CountingFPImpScan
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetPrefixCode
+public import SchubertCounting.Paper.CountingFixedJoinDetAlgorithm
+public import SchubertCounting.Paper.CountingFixedJoinZeroPencilSpec
+public import SchubertCounting.Paper.CountingFPImpScan
 
 /-! # Reading the packed row and column prefixes -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPOptWindowFinishSpec
+module
+
+public import SchubertCounting.Paper.CountingFPOptWindowFinishSpec
 
 /-!
 # A uniform width for the digit exponents
@@ -7,6 +9,8 @@ A digit step doubles the old exponent and adds the common shift and the window p
 order. A uniform bound for the two additions yields a signed word width for the
 entire cost iteration.
 -/
+
+@[expose] public section
 
 namespace Counting.OptFP
 

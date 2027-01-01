@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingLetterRankTwoGroup
-import SchubertCounting.Paper.CountingRecoverRankOrd
+module
+
+public import SchubertCounting.Paper.CountingLetterRankTwoGroup
+public import SchubertCounting.Paper.CountingRecoverRankOrd
 
 /-! # Comparing the two-group order with ordinary determinants -/
+
+@[expose] public section
 
 namespace Counting
 

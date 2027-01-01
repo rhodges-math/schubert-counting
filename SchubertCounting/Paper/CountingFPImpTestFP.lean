@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpTestS
+module
+
+public import SchubertCounting.Paper.CountingFPImpTestS
 
 /-!
 # The improving-product tests in polynomial time
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPImpTestS
 Each test uses four chain-rank queries. The chains and the reading rows are written in
 polynomial time from the word codes.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCompletionStrictSubst
+module
+
+public import SchubertCounting.Paper.CountingCompletionStrictSubst
 
 /-!
 # `σ_λ` fixes the least pair
@@ -10,6 +12,8 @@ lattices `R_l`, `V_l` of the iteration `R_{l+1} = R_0 + ∑_f A_f V_l` for `H(Y)
 `H(Y')⁻¹` (`substL_pairR`, `substL_pairV`). Both iterations end at the extension of the least pair,
 so `σ_λ` fixes the extensions of `V_*` and `R_*` (`substL_extendSet`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,18 @@
-import SchubertCounting.Permanents.CountingCookLevinInput
-import Complexitylib.Classes.P
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInput
+public import Complexitylib.Classes.P
+public import Complexitylib.Classes.P.DataEncode.Internal.Write
+public import Complexitylib.Classes.P.Iterate.Internal
+public import Complexitylib.Classes.P.NatCodes.Internal
+public import Complexitylib.Classes.P.Range.Internal
+public import Complexitylib.Classes.P.StringAccess.Internal
+public import Complexitylib.Classes.P.Unary.Internal.Basic
+public import Complexitylib.Classes.P.Unary.Internal.Bounded
+public import Complexitylib.Classes.P.Unary.Internal.Log
+public import Complexitylib.Models.TuringMachine.Registers.Horner
+public import Complexitylib.Models.TuringMachine.Registers.InputLen
+public import Complexitylib.Models.TuringMachine.Subroutines.CopyOutput
 
 /-!
 # Literal and flat-index computations for the witness splice
@@ -7,6 +20,8 @@ import Complexitylib.Classes.P
 Unary flat tableau indices give polynomial-time one- and two-literal clause encodings. The same
 mixed-radix arithmetic computes the initial-state, head and cell indices used in the replacement.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

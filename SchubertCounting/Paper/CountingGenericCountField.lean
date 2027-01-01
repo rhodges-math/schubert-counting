@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingGenericCountPoly
-import Mathlib.SetTheory.Cardinal.Subfield
-import Mathlib.RingTheory.MvPolynomial.Tower
+module
+
+public import SchubertCounting.Paper.CountingGenericCountPoly
+public import Mathlib.SetTheory.Cardinal.Subfield
+public import Mathlib.RingTheory.MvPolynomial.Tower
 
 /-!
 # The countable field of a general target
@@ -11,6 +13,8 @@ entries of `T`. Its coefficients generate a countable subfield `k₀ ⊆ ℂ`, a
 at a lower `T` whose lower entries are algebraically independent over `k₀`
 (`exists_countable_generic`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

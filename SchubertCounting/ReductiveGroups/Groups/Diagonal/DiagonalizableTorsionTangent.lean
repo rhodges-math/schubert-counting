@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SemisimpleTangentLattice
-import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
-import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SemisimpleTangentLattice
+public import SchubertCounting.ReductiveGroups.Groups.Diagonal.DiagonalizableTangentCharacters
+public import TauCeti.Algebra.AlgebraicGroup.Tangent.DerivationMap
 
 /-!
 # Diagonalizable Torsion Tangent
 
 The torsion-free character quotient preserves the tangent space of
 a diagonalizable group in characteristic zero. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

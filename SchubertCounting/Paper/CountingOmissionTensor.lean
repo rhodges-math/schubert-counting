@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOmissionTrace
-import SchubertCounting.Paper.CountingTriangleLatticeChart
+module
+
+public import SchubertCounting.Paper.CountingOmissionTrace
+public import SchubertCounting.Paper.CountingTriangleLatticeChart
 
 /-! # The exchange tensor of a flag from its omitted positions
 
@@ -11,6 +13,8 @@ take `d_{w₀}(X)` to `d_id(X)`, the exchange tensor is
 `d_id(X)` return to `d_{w₀}(X)` with second increments `-η_j`. It also proves the step
 identities (4.43) and (4.44).
 -/
+
+@[expose] public section
 
 namespace Counting
 

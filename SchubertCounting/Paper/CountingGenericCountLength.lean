@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaDimension
-import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
+module
+
+public import SchubertCounting.Paper.CountingFormulaDimension
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.Basic
 
 /-!
 # Coxeter length as the number of inversions
@@ -9,6 +11,8 @@ number of inversions; the paper uses the Coxeter length `ℓ`. They agree
 (`coxeterLength_eq_finLength`), so the balance condition `ℓ(w) = ℓ(u) + ℓ(v)` of §1 is the
 balance condition of the library.
 -/
+
+@[expose] public section
 
 namespace Counting
 

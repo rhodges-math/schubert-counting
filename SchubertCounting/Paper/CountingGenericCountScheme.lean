@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingGenericCountLength
-import SchubertCounting.Paper.CountingSchubertTransverseComplete
-import SchubertCounting.Paper.CountingSchubertTransverseLower
-import SchubertCounting.Paper.CountingFormulaBruhat
-import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
+module
+
+public import SchubertCounting.Paper.CountingGenericCountLength
+public import SchubertCounting.Paper.CountingSchubertTransverseComplete
+public import SchubertCounting.Paper.CountingSchubertTransverseLower
+public import SchubertCounting.Paper.CountingFormulaBruhat
+public import SchubertCounting.FlagVarieties.TypeA.Permutations.BalancedWordLengths
 
 /-! # Finite reduced balanced intersections at lower matrix targets -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.OrientationIntervalFactors
+module
+
+public import SchubertCounting.Permanents.OrientationIntervalFactors
 
 /-! # The signed graph-to-interval polynomial expansion
 
@@ -7,6 +9,8 @@ these differences selects one endpoint of each labelled edge, with the
 left selection negative. Each term then has the deadline jobs prescribed
 by its indegree vector.
 -/
+
+@[expose] public section
 
 noncomputable section
 

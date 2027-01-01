@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionEmbeddings
-import SchubertCounting.Paper.CountingValueLatticeSolutionValuations
-import SchubertCounting.Paper.CountingValueLatticeResidueDegree
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionEmbeddings
+public import SchubertCounting.Paper.CountingValueLatticeSolutionValuations
+public import SchubertCounting.Paper.CountingValueLatticeResidueDegree
 
 /-! # Ramification and residue degree of the fixed solution-field valuation -/
+
+@[expose] public section
 
 namespace Counting
 

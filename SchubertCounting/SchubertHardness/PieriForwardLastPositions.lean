@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriForwardPositions
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardPositions
 
 /-! # Distinct endpoints of the final star word
 
 The G and B positions are all different and lie before the final position.
 Both types of endpoints precede every appended tail cut.
 -/
+
+@[expose] public section
 
 noncomputable section
 

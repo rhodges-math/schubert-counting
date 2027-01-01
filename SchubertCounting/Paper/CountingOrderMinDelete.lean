@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingOrderMinJacobi
-import SchubertCounting.Paper.CountingScalarBlocksDefs
-import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
+module
+
+public import SchubertCounting.Paper.CountingOrderMinJacobi
+public import SchubertCounting.Paper.CountingScalarBlocksDefs
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrdinaryModel
 
 /-!
 # One deletion step for the evaluated pencil
@@ -16,6 +18,8 @@ invertible initial matrix at its minimum entry order `d`, the smaller evaluation
   block column `r` deleted.
 * `detOrder_deletePencil`: the determinant orders differ by `h² d`.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSpecPrimeChart
-import SchubertCounting.Paper.CountingSpecAnchor
-import SchubertCounting.Paper.CountingCharTwoPadic
+module
+
+public import SchubertCounting.Paper.CountingSpecPrimeChart
+public import SchubertCounting.Paper.CountingSpecAnchor
+public import SchubertCounting.Paper.CountingCharTwoPadic
 
 /-! # The two criteria in the proof of Lemma 5.22
 
@@ -14,6 +16,8 @@ valuation on `ℚ(q,t)` with `ν_τ(c) = τ ord_l(c)`, `ν_τ(q) = Val_{ω^δ}(L
 * `prime_valuation_path`: **(5.25)**, `ν_τ(g_p) = d_p(τ)` for `g = Ψ_𝒜(q,t)`.
 * `prime_criteria_rational`: **(5.24)**.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

@@ -1,14 +1,18 @@
-import SchubertCounting.SchubertGeometry.Cells.Richardson
-import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
-import SchubertCounting.SchubertGeometry.Cells.RootPoints
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupLeviFactors
-import SchubertCounting.GroupActions.Varieties.TorusPoints
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.Richardson
+public import SchubertCounting.SchubertGeometry.Cells.SchubertPoints
+public import SchubertCounting.SchubertGeometry.Cells.RootPoints
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupLeviFactors
+public import SchubertCounting.GroupActions.Varieties.TorusPoints
+public import Batteries.Linter
 
 /-! # Stability of flag strata
 
 Borel orbits are Borel stable, and the chosen torus acts through both Borel subgroups.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 open scoped CategoryTheory.MonObj

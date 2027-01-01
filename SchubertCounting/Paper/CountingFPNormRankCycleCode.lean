@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPNormRankSubst
-import SchubertCounting.Paper.CountingRankNormAlgoStep
-import SchubertCounting.Paper.CountingFPImpCode
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankSubst
+public import SchubertCounting.Paper.CountingRankNormAlgoStep
+public import SchubertCounting.Paper.CountingFPImpCode
 
 /-!
 # Coding the improving cycle
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingFPImpCode
 Each entry is the original tensor entry on the diagonal of the cycle, plus the trial scalar
 when the transition follows a recorded direction.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -78,7 +82,9 @@ theorem cycleSubS_eq {e h len N : ℕ} (Y : Fin e → Matrix (Fin h) (Fin h) (F.
     (ds : Fin (len + 1) → Direction e h) (hN : len + 1 ≤ N) (alpha : F.K z) :
     cycleSubS F z (subCode F z e h Y) (wordCode _ N (cycleWord ds)) (F.enc z alpha) e h N =
       subCode F z e (h * (len + 1)) (cycSub Y ds alpha) := by
-  rw [cycleSubS, wlenS_wordCode _ (by simpa [cycleWord] using hN)]
+  rw [cycleSubS]
+  dsimp only
+  rw [wlenS_wordCode _ (by simpa [cycleWord] using hN)]
   simp only [cycleWord, List.length_ofFn]
   unfold subCode
   refine flatMap_range_congr fun v hv => ?_

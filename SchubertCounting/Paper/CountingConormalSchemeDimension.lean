@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingConormalLocus
-import SchubertCounting.Paper.CountingFlagPivotDimension
-import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+module
+
+public import SchubertCounting.Paper.CountingConormalLocus
+public import SchubertCounting.Paper.CountingFlagPivotDimension
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 
 /-! # Dimension of the conormal locus through its open pivot charts -/
+
+@[expose] public section
 
 open AlgebraicGeometry FlagVarieties Order Schubert Topology
 

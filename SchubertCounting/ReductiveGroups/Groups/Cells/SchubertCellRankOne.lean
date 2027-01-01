@@ -1,13 +1,17 @@
-import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellAbstract
-import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellDefs
-import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootClosedSubsetGroup
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
-import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
-import SchubertCounting.ReductiveGroups.Groups.Cells.RootBorelPoints
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellAbstract
+public import SchubertCounting.ReductiveGroups.Groups.Cells.SchubertCellDefs
+public import SchubertCounting.ReductiveGroups.Groups.Borel.BorelTorusUnipotent
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootClosedSubsetGroup
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootSubsetTorus
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootCoordinateBasis
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RankOneSweepClosed
+public import SchubertCounting.ReductiveGroups.Groups.Cells.RootBorelPoints
 
 /-! # Rank-one Bruhat data of a reductive group -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -76,13 +80,6 @@ theorem SchubertCellRankOne.reflectionPoint_conj_ga_mem_borel
   have heq := conj_inv_of_inv_eq hinv' hconj'
   exact (congrArg (· ∈ borelPointsSubgroup J) heq).mpr
     (mul_mem (mul_mem htB hmem) (inv_mem htB))
-
-/-- The tangent space of the unipotent radical of the Borel subgroup. -/
-private abbrev rootTangentSpace (J : HopfIdeal K B)
-    (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
-    (hπ : Function.Surjective π) := (derivationCompLieHom (B := K)
-  (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
-    (borelRootUnipotentHopfIdeal J π hπ)).hom).range
 
 /-- A point of the root subgroup of a closed set of positive characters whose roots avoid
 `i` is a product of points of root subgroups for roots other than `i`. -/

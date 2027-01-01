@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Products.DivisorUniqueness
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.DivisorUniqueness
 
 /-! # Positive rank pieces are spanned by divisor products
 
@@ -7,6 +9,8 @@ preceding-rank projection. Polynomial induction in the divisor generators
 then shows that the rank `L + 1` basis vectors are spanned by products of
 a divisor with a rank `L` basis vector.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.PivotNormalization
-import Mathlib.Topology.Homeomorph.Lemmas
+module
+
+public import SchubertCounting.SchubertIntersections.PivotNormalization
+public import Mathlib.Topology.Homeomorph.Lemmas
 
 /-!
 # Affine Schubert cells in the analytic flag topology
@@ -8,6 +10,8 @@ The inverse cell coordinates are entries of the adapted pivot frame.
 Continuity of that frame therefore makes the normalized affine cell map a
 topological embedding, identifying its image with complex affine space.
 -/
+
+@[expose] public section
 
 noncomputable section
 

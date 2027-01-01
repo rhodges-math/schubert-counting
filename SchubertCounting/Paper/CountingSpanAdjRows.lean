@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingSpanRowPivots
+module
+
+public import SchubertCounting.Paper.CountingSpanRowPivots
 
 /-! # Adjacent row exchanges and preceding spaces
 
 For consecutive positions the two preceding spaces differ by one row. Exchanging the rows
 changes exactly that intermediate space and exchanges the two rows in the calculation.
 -/
+
+@[expose] public section
 
 namespace Counting
 

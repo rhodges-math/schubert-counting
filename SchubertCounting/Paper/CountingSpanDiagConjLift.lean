@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanDiagLiftBasic
+module
+
+public import SchubertCounting.Paper.CountingSpanDiagLiftBasic
 
 /-! # Conjugating triangular lifts by diagonal factors -/
+
+@[expose] public section
 
 namespace Counting
 

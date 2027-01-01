@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDigitLoopCode
 
 /-! # Exact flag reads at the sign and ordinary digits of a packed cost -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,14 +1,18 @@
-import SchubertCounting.SchubertGeometry.Deodhar.Parameters
-import SchubertCounting.BruhatIntervals.Words.Prefix
-import SchubertCounting.GroupActions.Varieties.OpenPointLifts
-import SchubertCounting.GroupActions.Varieties.AffineMorphisms
-import SchubertCounting.GroupActions.Varieties.CoordinateCharts
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.Parameters
+public import SchubertCounting.BruhatIntervals.Words.Prefix
+public import SchubertCounting.GroupActions.Varieties.OpenPointLifts
+public import SchubertCounting.GroupActions.Varieties.AffineMorphisms
+public import SchubertCounting.GroupActions.Varieties.CoordinateCharts
 
 /-! # Projection to prefix parameters
 
 Restricting the selected coordinates to an initial word preserves the nonzero omitted
 coordinates and therefore defines a morphism between the parameter opens.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions GroupActions.Variety BruhatIntervals
 noncomputable section
@@ -28,7 +32,9 @@ def deodharTakeIndex (n : ℕ) (j : deodharIndex G (expression.take n)) :
   · exact Or.inr ((expression.negativeSteps_take
       (ReductiveGroups.weylCoxeterSystem G.rootBase) n j.down.val).mp hn)
 
-private def affineProjection (n : ℕ) :
+/-- The coordinate projection from the parameter affine space of a subexpression to that of
+its prefix of length `n`. -/
+def affineProjection (n : ℕ) :
     (affineSpaceVariety K (deodharIndex G expression)).toOver ⟶
       (affineSpaceVariety K (deodharIndex G (expression.take n))).toOver :=
   affineMorphism (MvPolynomial.rename (deodharTakeIndex G expression n))
@@ -42,7 +48,9 @@ private theorem affineProjection_coord (n : ℕ)
         (deodharTakeIndex G expression n j) := by
   exact GroupActions.affineRename_coord.{u, u, u} K (deodharTakeIndex G expression n) x j
 
-private theorem projection_range (n : ℕ) (x : (deodharParameters G expression).points) :
+/-- Projecting a Deodhar parameter point to the coordinates of a prefix gives a parameter point
+of that prefix. -/
+theorem projection_range (n : ℕ) (x : (deodharParameters G expression).points) :
     mapPoints (deodharParameterInclusion G expression ≫ affineProjection G expression n) x ∈
       Set.range (mapPoints (deodharParameterInclusion G (expression.take n))) := by
   have hx := (deodharParameter_points G expression).subset ⟨x, rfl⟩

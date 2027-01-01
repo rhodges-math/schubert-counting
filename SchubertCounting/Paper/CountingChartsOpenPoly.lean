@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsInverse
+module
+
+public import SchubertCounting.Paper.CountingChartsInverse
 
 /-!
 # Readability is an open condition for `h = 1`
@@ -9,6 +11,8 @@ determinants of the prefix squares and of the numerators (adjugate form) of the 
 observations (`isReadable_iff`). So the readable representatives form the open subset of
 `R_{a,z}` where this polynomial does not vanish.
 -/
+
+@[expose] public section
 
 namespace Counting
 

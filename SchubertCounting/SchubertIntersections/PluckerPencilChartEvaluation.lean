@@ -1,7 +1,11 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilPoint
-import SchubertCounting.SchubertIntersections.PluckerPivotOrder
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilPoint
+public import SchubertCounting.SchubertIntersections.PluckerPivotOrder
 
 /-! # Chart evaluations at a complex point of the pencil -/
+
+@[expose] public section
 
 noncomputable section
 

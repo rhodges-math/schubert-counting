@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonMatrix
+module
+
+public import SchubertCounting.Paper.CountingFPCanonMatrix
 
 /-!
 # The restart transitions on codes
@@ -7,6 +9,8 @@ A transition is followed either by keeping the state or by finishing the factor 
 another one. Multiplication by the identity plus the terminal/start outer product combines
 these two contributions.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

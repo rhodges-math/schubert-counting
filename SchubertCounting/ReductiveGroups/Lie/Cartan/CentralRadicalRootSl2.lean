@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootMultiplicity
-import Mathlib.Algebra.Lie.Weights.Killing
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.CentralRadicalRootMultiplicity
+public import Mathlib.Algebra.Lie.Weights.Killing
 
 /-!
 # Central Radical Root Sl 2
 
 Lift a rank-one triple from the center quotient of a reductive Lie algebra. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

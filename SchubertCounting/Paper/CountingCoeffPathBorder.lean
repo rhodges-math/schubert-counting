@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPImpRank
+module
+
+public import SchubertCounting.Paper.CountingFPImpRank
 
 /-!
 # Rank of a bordered square
@@ -7,6 +9,8 @@ If a square pivot block is invertible, the rank of the bordered matrix is at mos
 of the pivot block exactly when its Schur complement vanishes. This applies over division
 rings, including flattened tensor evaluations of affine systems.
 -/
+
+@[expose] public section
 
 namespace Counting
 

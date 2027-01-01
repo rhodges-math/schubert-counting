@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFoldedBandCounts
-import SchubertCounting.Paper.CountingFoldedBasis
-import SchubertCounting.Paper.CountingFoldedRowData
+module
+
+public import SchubertCounting.Paper.CountingFoldedBandCounts
+public import SchubertCounting.Paper.CountingFoldedBasis
+public import SchubertCounting.Paper.CountingFoldedRowData
 
 /-! # The coefficient-independent rectangular fullness test -/
+
+@[expose] public section
 
 namespace Counting
 

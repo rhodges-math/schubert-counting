@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingGaussTransferSplitSeries
-import SchubertCounting.Paper.CountingLetterRankFlatRank
-import SchubertCounting.Paper.CountingLetterRankRationalOrder
-import SchubertCounting.Paper.CountingRankOptFormula
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferSplitSeries
+public import SchubertCounting.Paper.CountingLetterRankFlatRank
+public import SchubertCounting.Paper.CountingLetterRankRationalOrder
+public import SchubertCounting.Paper.CountingRankOptFormula
 
 /-! # Determinant order under a coefficient matrix representation -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeSolutionSeparable
-import SchubertCounting.Paper.CountingMembershipCode
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeSolutionSeparable
+public import SchubertCounting.Paper.CountingMembershipCode
 
 /-! # Separability of the projection over the whole chart solution field -/
+
+@[expose] public section
 
 namespace Counting
 

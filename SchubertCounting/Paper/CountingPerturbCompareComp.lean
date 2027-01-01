@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbCompareRead
-import SchubertCounting.Paper.CountingChartsInverse
-import SchubertCounting.Paper.CountingPerturbCenterInverse
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareRead
+public import SchubertCounting.Paper.CountingChartsInverse
+public import SchubertCounting.Paper.CountingPerturbCenterInverse
 
 /-! # The two changes of chart are inverse
 
@@ -11,6 +13,8 @@ solves give coordinates on the chart, with the Richardson condition), the substi
 the varied new chart to its parameters `q̂`, and the reverse reading `D' P_{π'} X(q̂) P_{z₂}`
 returns `q̃` by the recovery of the parameters from the flag.
 -/
+
+@[expose] public section
 
 universe u
 
@@ -102,7 +106,8 @@ theorem flagChange_comp [NeZero h] {a₁ z₁ a₂ z₂ π π' : Equiv.Perm (Fin
         (C c : Ser (paramCount a₁ z₁)) • Φ B := by
     intro c B
     refine Matrix.ext fun i l => ?_
-    change substAlgHom (R := K) hs (C c * B i l) = C c * substAlgHom (R := K) hs (B i l)
+    simp only [Φ, RingHom.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul,
+      AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     rw [map_mul, hφC]
   set G'' := rotRep d' π' a₂ z₂ q' (relVar (K := K) (paramCount a₂ z₂) h)
   have hGG : G''.map Φ = chartMatrix a₁ z₁

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathBasisClosure
-import SchubertCounting.Paper.CountingCoeffPathSeeds
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBasisClosure
+public import SchubertCounting.Paper.CountingCoeffPathSeeds
 
 /-!
 # Correctness of the seeded path search
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathSeeds
 The terminal inverse blocks provide the seeds. Closing their span under the
 factor operations returns a basis of the iterated reachable subspace.
 -/
+
+@[expose] public section
 
 namespace Counting
 

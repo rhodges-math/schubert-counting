@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingVectorValuationBounds
+module
+
+public import SchubertCounting.Paper.CountingVectorValuationBounds
 
 /-!
 # Gauss values under the packing (Corollary 6.13)
@@ -12,6 +14,8 @@ packing `λ` therefore preserves all comparisons among these valuations, and the
 * `intDigits_gaussCosts`: the digit bound for a monomial valuation.
 * `gaussValue_pack`: the identity `ν_a(x) = λ(ν_W(x))`.
 -/
+
+@[expose] public section
 
 namespace Counting.VectorValuation
 

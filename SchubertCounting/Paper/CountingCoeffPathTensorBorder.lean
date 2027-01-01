@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingCoeffPathBorder
-import SchubertCounting.Paper.CountingFPNormRankSys
-import SchubertCounting.Paper.CountingLetterRankTensor
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathBorder
+public import SchubertCounting.Paper.CountingFPNormRankSys
+public import SchubertCounting.Paper.CountingLetterRankTensor
 
 /-!
 # Bordered identities under tensor substitution
@@ -9,6 +11,8 @@ An equality between the output of a full affine system and a constant matrix mak
 rank equal to the pivot size. The free-letter rank bound persists under every central tensor
 substitution. When the evaluated pivot remains full, the evaluated bordered relation follows.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerTangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Centralizers.TorusCentralizerTangent
 
 /-!
 # Torus Centralizer Normalizer
 
 The torus centralizer tangent is the zero root subalgebra, hence
 self-normalizing, with an arbitrary choice of that it equals the torus tangent. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -19,7 +23,7 @@ theorem TorusConjugationFixed.tangentImage_eq_zeroRootSubalgebra
     (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
     (hπ : Function.Surjective π) :
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range =
       LieAlgebra.zeroRootSubalgebra K
         (Derivation K B (TauCeti.Bialgebra.CounitAlgebra K B K))
@@ -36,10 +40,10 @@ theorem TorusConjugationFixed.tangentImage_normalizer
     (π : B →ₐc[K] MonoidAlgebra K (Multiplicative (ι →₀ ℤ)))
     (hπ : Function.Surjective π) :
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range.normalizer =
     (TauCeti.derivationCompLieHom (B := K)
-      (TauCeti.CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
+      (CommHopfAlgCat.mkQuotient (CommHopfAlgCat.of K B)
         (torusConjugationFixedHopfIdeal π)).hom).range := by
   rw [TorusConjugationFixed.tangentImage_eq_zeroRootSubalgebra π hπ]
   exact LieAlgebra.zeroRootSubalgebra_normalizer_eq_self K _ _

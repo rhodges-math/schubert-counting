@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPNormRankDown
-import SchubertCounting.Paper.CountingFPNormRankTrial
-import SchubertCounting.Paper.CountingFPImpStateFP
+module
+
+public import SchubertCounting.Paper.CountingFPNormRankDown
+public import SchubertCounting.Paper.CountingFPNormRankTrial
+public import SchubertCounting.Paper.CountingFPImpStateFP
 
 /-!
 # A rank-increasing step on codes
@@ -9,6 +11,8 @@ At an exact whole-block rank, search for an improving product and test its cycle
 substitution at the trial scalars. A fractional block rank or a successful increase
 calls the size reduction routine. A terminated state is a fixed point.
 -/
+
+@[expose] public section
 
 namespace Counting
 

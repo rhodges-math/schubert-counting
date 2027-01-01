@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.TabField
+module
+
+public import SchubertCounting.FPFields.TabField
 
 /-!
 # The code of the fields given by tables
@@ -12,6 +14,8 @@ with the coordinates of the basis of the table; at other inputs it is `𝔽_p`, 
 (`FPFields.primEnc`), which are closed under the operations for any table. The same code thus
 serves all inputs, as the loops over field towers need.
 -/
+
+@[expose] public section
 
 namespace FPFields
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingBlockRepeatedLabels
-import SchubertCounting.Paper.CountingRankBlockCount
-import SchubertCounting.Paper.CountingRankExampleExact
+module
+
+public import SchubertCounting.Paper.CountingBlockRepeatedLabels
+public import SchubertCounting.Paper.CountingRankBlockCount
+public import SchubertCounting.Paper.CountingRankExampleExact
 
 /-! # The weight histogram in the repeated rank-fourteen example -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

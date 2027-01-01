@@ -1,10 +1,14 @@
-import Mathlib.RingTheory.Flat.Localization
-import Mathlib.RingTheory.Localization.BaseChange
-import Mathlib.RingTheory.TensorProduct.Quotient
-import SchubertCounting.Paper.CountingResidueLocalPresentation
-import SchubertCounting.Paper.CountingResidueRegular
+module
+
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.Localization.BaseChange
+public import Mathlib.RingTheory.TensorProduct.Quotient
+public import SchubertCounting.Paper.CountingResidueLocalPresentation
+public import SchubertCounting.Paper.CountingResidueRegular
 
 /-! # Finite free local algebras at regular residual zeros -/
+
+@[expose] public section
 
 namespace Counting
 

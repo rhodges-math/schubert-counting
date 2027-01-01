@@ -1,4 +1,6 @@
-import SchubertCounting.RelativizedClasses.WitnessCounts
+module
+
+public import SchubertCounting.RelativizedClasses.WitnessCounts
 
 /-!
 # Randomized exact counts and advice
@@ -6,6 +8,8 @@ import SchubertCounting.RelativizedClasses.WitnessCounts
 Randomized counting requires exact equality on at least two thirds of equally likely binary
 seeds. Advice is a polynomial-length string fixed by the original input length alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 

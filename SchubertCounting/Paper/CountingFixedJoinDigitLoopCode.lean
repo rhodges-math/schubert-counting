@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingFixedJoinProductUpdateCode
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductUpdateCode
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-! # The serialized signed digit step for two fixed tuples -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTensorRationalDomain
+module
+
+public import SchubertCounting.Paper.CountingTensorRationalDomain
 
 /-! # Common generic points for finite polynomial families
 
@@ -6,6 +8,8 @@ Lift finitely many coefficient supports through the tensor evaluation subring.
 Every nonzero coefficient maps to a unit at all multiples of fixed positive
 factor sizes. Polynomial identities lift through the injective inclusion.
 -/
+
+@[expose] public section
 
 namespace Counting
 

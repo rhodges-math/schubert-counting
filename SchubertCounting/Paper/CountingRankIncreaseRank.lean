@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankIncreaseLaur
-import SchubertCounting.Paper.CountingRankSecondBound
+module
+
+public import SchubertCounting.Paper.CountingRankIncreaseLaur
+public import SchubertCounting.Paper.CountingRankSecondBound
 
 /-!
 # Increase of the rank
@@ -13,6 +15,8 @@ than `thl + 1` values in `K` keeps the rank greater than `thl`.
 * `exists_cycle_affZ`: an improving chain of length `l` gives, along a cycle, a pencil
   `M(Y ⊗ I_l) + z M(edges)` of rank greater than `l · rank M(Y)` over `E((z))`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

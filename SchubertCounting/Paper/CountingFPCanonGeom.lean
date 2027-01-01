@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonStack
-import SchubertCounting.Paper.CountingFPCanonRestart
+module
+
+public import SchubertCounting.Paper.CountingFPCanonStack
+public import SchubertCounting.Paper.CountingFPCanonRestart
 
 /-!
 # Collecting the restart representation
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPCanonRestart
 The start row is multiplied by the empty-stack return matrix. Each restart transition is
 followed by the return matrix of its new top. The terminal column is unchanged.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP
@@ -58,7 +62,9 @@ private theorem collectTransS_code
 /-- The collected restart code represents the corresponding linear representation. -/
 theorem geomRepS_code :
     geomRepS F z (repCode F z g R P) g R = repCode F z g R P.geomRep := by
-  rw [geomRepS, uval_repCode P hP, restartRepS_code P hP, stackRunS_code P.restart hP]
+  rw [geomRepS, uval_repCode P hP, restartRepS_code P hP]
+  dsimp only
+  rw [stackRunS_code P.restart hP]
   apply repFromEntries_eq
   · intro i _
     by_cases hi : i < d

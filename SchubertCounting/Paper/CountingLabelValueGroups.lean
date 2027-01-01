@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingValueLatticeQuotient
-import SchubertCounting.Paper.CountingValueLatticeLabelTorsor
-import SchubertCounting.Paper.CountingWeightFormulaAllFields
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeQuotient
+public import SchubertCounting.Paper.CountingValueLatticeLabelTorsor
+public import SchubertCounting.Paper.CountingWeightFormulaAllFields
 
 /-! # Value groups of a labeled solution
 
@@ -9,6 +11,8 @@ the value group `Γ₀` of `𝕜(g)` with index `|det 𝓔|`, and the residue de
 (Lemma 4.49). The group `Γ_q` depends only on `L`, and `[𝐤] ↦ 𝐤 ν(q) + Γ₀` identifies
 `ℤ^d / ℤ^d 𝓔` with `Γ_q / Γ₀` (Corollary 4.51).
 -/
+
+@[expose] public section
 
 namespace Counting
 

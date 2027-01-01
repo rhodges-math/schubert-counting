@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaCoset
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import SchubertCounting.Paper.CountingFormulaCoset
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # The cosets of the target values (proof of Theorem 1.5)
@@ -12,6 +14,8 @@ cosets; the first position of each coset is its canonical anchor (`canon`).
   every position lies in the coset of one of them;
 * `card_canon`: hence there are exactly `m` cosets.
 -/
+
+@[expose] public section
 
 namespace Counting
 

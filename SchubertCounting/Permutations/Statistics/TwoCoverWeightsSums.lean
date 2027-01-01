@@ -1,12 +1,16 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsArithmetic
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsArithmetic
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsPaths
+public import Mathlib.Data.Fintype.BigOperators
 
 /-! # The weighted sum on three-position intervals
 
 The group factorization and gap-free diamond leave exactly two increasing paths.
 Their cut weights either cancel or add to twice the column crossing indicator.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 

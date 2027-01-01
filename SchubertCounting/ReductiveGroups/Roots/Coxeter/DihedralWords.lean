@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.FiniteWeyl
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationDeletion
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.FiniteWeyl
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.PresentationDeletion
 
 /-!
 # Two-generator words and finite product order
@@ -8,6 +10,8 @@ All words are Mathlib's `CoxeterSystem.alternatingWord`, evaluated by the
 existing `simpleWeylWord`. The formal presentation is used only to
 transport identities already proved there, never to infer injectivity.
 -/
+
+@[expose] public section
 
 noncomputable section
 

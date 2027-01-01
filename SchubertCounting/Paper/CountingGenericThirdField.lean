@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingGenericCharts
-import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
+module
+
+public import SchubertCounting.Paper.CountingGenericCharts
+public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 
 /-!
 # Generators of a field containing independent elements
@@ -11,6 +13,8 @@ exchange statement applies: if `N` algebraically independent elements lie in the
 by at most `N` elements, these generators are algebraically independent
 (`algebraicIndependent_of_mem_adjoin`, via the algebraic matroid).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorBlockLemma
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockLemma
 
 /-!
 # Decoding the orders of Theorem 6.12 (proof of Theorem 6.16)
@@ -11,6 +13,8 @@ column `σ_a` and the rows `ρ_p`. By Corollary 6.13, decoding each returned ord
 * `blkDecode`: the inverse of the packing, with `+∞` for a zero block.
 * `decode_blockOrder`: the decoded order is `min_{b,c} ν([ρ_p A(qZ)⁻¹ σ_a]_{bc})`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

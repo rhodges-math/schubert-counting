@@ -1,10 +1,14 @@
-import SchubertCounting.Permanents.ExactlyOneIncidenceSum
+module
+
+public import SchubertCounting.Permanents.ExactlyOneIncidenceSum
 
 /-! # The indegree at the first end of a variable pair
 
 Only the first doubled segment, the cyclic link and the pair's exterior incidence can point
 into its A endpoint. Their four labelled bits determine its target-two equation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,13 +1,17 @@
-import SchubertCounting.SchubertGeometry.Deodhar.CellLifts
-import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
-import SchubertCounting.SchubertGeometry.Cells.Actions
-import SchubertCounting.GroupActions.Actions.RelativeTwist
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.CellLifts
+public import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
+public import SchubertCounting.SchubertGeometry.Cells.Actions
+public import SchubertCounting.GroupActions.Actions.RelativeTwist
 
 /-! # Changes of additive coordinates between flag lifts
 
 The Borel action on the simple cell changes the additive coordinate when the regular
 group-valued lift of the preceding flag is changed. This gives an automorphism over the base.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj

@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalPullbackCoherence
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.UniversalPullbackCoherence
 
 /-!
 # Source-preserving pullback of quotient frames
@@ -7,6 +9,8 @@ The normalized source is the original coordinate free sheaf. All comparisons
 below are the pullback composition, equality, and open-restriction
 isomorphisms; the target module is arbitrary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

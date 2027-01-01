@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueRecoverLabel
-import SchubertCounting.Paper.CountingConsistDef
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverLabel
+public import SchubertCounting.Paper.CountingConsistDef
 
 /-! # Solutions carrying a label (Proposition 3.4) -/
+
+@[expose] public section
 
 namespace Counting
 

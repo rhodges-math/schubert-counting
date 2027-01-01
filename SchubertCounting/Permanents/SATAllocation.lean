@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.SATAllocationCompile
-import SchubertCounting.Permanents.SATAllocationPositive
+module
+
+public import SchubertCounting.Permanents.SATAllocationCompile
+public import SchubertCounting.Permanents.SATAllocationPositive
 
 /-! # SAT counts as allocation residues
 
@@ -7,6 +9,8 @@ The normalized SAT orientation graph gives the inclusive intervals read from
 its raw wire. The interval count agrees modulo 2^s first with that graph's
 orientation count and then with the original satisfying-assignment count.
 -/
+
+@[expose] public section
 
 noncomputable section
 

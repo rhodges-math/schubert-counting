@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.Cells.ConjugatedRoot
+module
+
+public import SchubertCounting.SchubertGeometry.Cells.ConjugatedRoot
 
 /-! # Affine charts on Schubert cells
 
 The Weyl-translated opposite chart realizes the inversion-root subgroup as its Schubert cell.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

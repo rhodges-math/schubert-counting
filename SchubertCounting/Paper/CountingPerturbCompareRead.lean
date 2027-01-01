@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCompareChange
+module
+
+public import SchubertCounting.Paper.CountingPerturbCompareChange
 
 /-! # Readability of the varied charts
 
@@ -7,6 +9,8 @@ at the scalar center of a flag are readable at its variations (`isReadable_of_co
 `isReadable_rotRep`), and the reading of the parameters commutes with ring homomorphisms of
 blocks, for instance substitutions (`readPar_map`).
 -/
+
+@[expose] public section
 
 universe u
 

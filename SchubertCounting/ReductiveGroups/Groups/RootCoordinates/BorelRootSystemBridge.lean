@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootClosedSubset
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootClosedSubset
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootClosedSets
 
 /-!
 # Borel Root System Bridge
@@ -8,6 +10,8 @@ The bridge between original Borel root characters and the positive roots
 of the center-quotient root system, for the base selected by the
 original Borel. Closed sets of positive roots give closed sets of Borel
 root characters, hence root subgroups `U_S`. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

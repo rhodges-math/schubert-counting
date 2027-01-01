@@ -1,8 +1,12 @@
-import Mathlib.LinearAlgebra.Matrix.Block
-import SchubertCounting.Paper.CountingSpanMongeTarget
-import SchubertCounting.Paper.CountingSpanChartTensorMatrix
+module
+
+public import Mathlib.LinearAlgebra.Matrix.Block
+public import SchubertCounting.Paper.CountingSpanMongeTarget
+public import SchubertCounting.Paper.CountingSpanChartTensorMatrix
 
 /-! # The target tensor is integral and unimodular -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Order.Basic
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import SchubertCounting.BruhatIntervals.Order.Basic
+public import Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # Adjacent permutation generators
@@ -22,6 +24,8 @@ group. They therefore give a surjective homomorphism from the presented type-A C
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Section 1.5.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

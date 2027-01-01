@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartAnc
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartAnc
 
 /-! # The positions and coordinates of the label costs
 
@@ -7,11 +9,14 @@ strictly lower positions by column and decreasing row, followed by the diagonal.
 position has digit one at the coordinates in the corresponding column through that row.
 -/
 
+@[expose] public section
+
 namespace Counting.PrimeChart
 
 open Complexity LinearProgramming Finset VecVer
 
-private noncomputable def nonAnchorCount (y : List Bool) (e : ℕ) : ℕ :=
+/-- The number of nonanchor positions below `e`. -/
+noncomputable def nonAnchorCount (y : List Bool) (e : ℕ) : ℕ :=
   ((range e).filter fun t => ancOf y t ≠ t).card
 
 private theorem nonAnchorCount_ufam : UFam nonAnchorCount :=
@@ -72,7 +77,8 @@ theorem nonAnchorPos_of {n d : ℕ} {L : Label n d} {y : List Bool} (hN : nOf y 
   rw [hIdx, hr]
   exact firstIdx_rank _ hb (posIdx n b.1).isLt
 
-private def coordPos (n k : ℕ) : ℕ :=
+/-- The valid number below `n * n` with exactly `k` valid numbers of smaller key. -/
+def coordPos (n k : ℕ) : ℕ :=
   firstIdx (fun t => PV n t ∧ crk n t = k) (n * n)
 
 private theorem coordPos_unary {N K : List Bool → ℕ} (hN : UnaryFn N) (hK : UnaryFn K) :

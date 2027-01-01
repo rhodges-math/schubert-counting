@@ -1,10 +1,14 @@
-import SchubertCounting.BruhatIntervals.Permutations.RankIdentity
-import SchubertCounting.BruhatIntervals.Permutations.RankLifting
-import SchubertCounting.BruhatIntervals.Permutations.Size
-import SchubertCounting.BruhatIntervals.Permutations.Bruhat
-import SchubertCounting.BruhatIntervals.Order.Basic
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.RankIdentity
+public import SchubertCounting.BruhatIntervals.Permutations.RankLifting
+public import SchubertCounting.BruhatIntervals.Permutations.Size
+public import SchubertCounting.BruhatIntervals.Permutations.Bruhat
+public import SchubertCounting.BruhatIntervals.Order.Basic
 
 /-! # The rank criterion for the canonical permutation Bruhat order -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 
@@ -17,7 +21,7 @@ private theorem bruhat_ranks_succ (n : ℕ) (u w : Equiv.Perm (Fin (n + 1))) :
     this _ w rfl u
   intro m
   induction m using Nat.strong_induction_on with
-  | h m ih =>
+  | ind m ih =>
       intro w hwlen u
       by_cases hw : w = 1
       · subst w

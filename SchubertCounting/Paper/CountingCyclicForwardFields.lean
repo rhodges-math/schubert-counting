@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingCyclicFactors
-import SchubertCounting.Paper.CountingGenericCountScheme
-import SchubertCounting.Paper.CountingValueLatticeBackstepFrame
-import SchubertCounting.Paper.CountingWeightFormulaAllFields
+module
+
+public import SchubertCounting.Paper.CountingCyclicFactors
+public import SchubertCounting.Paper.CountingGenericCountScheme
+public import SchubertCounting.Paper.CountingValueLatticeBackstepFrame
+public import SchubertCounting.Paper.CountingWeightFormulaAllFields
 
 /-! # The fields of a forward rotation -/
+
+@[expose] public section
 
 namespace Counting
 

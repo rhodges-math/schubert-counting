@@ -1,7 +1,55 @@
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import SchubertCounting.Paper.CountingSpanValue
+module
+
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import SchubertCounting.Paper.CountingSpanValue
+public import Batteries.Data.List.Count
+public import Init.Data.Repr
+public import Lean.Compiler.IR.CompilerM
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.LocalizedModule.Submodule
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Order.GroupWithZero.Action.Synonym
+public import Mathlib.Data.List.Indexes
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.RingTheory.TensorProduct.Finite
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Cardinal.Subfield
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
 
 /-! # The value group of a field generated at independent values -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -86,7 +134,7 @@ theorem exists_aeval_monomial_value (ν : AddValuation K (WithTop Γ)) (ψ : Γ 
         (Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (hx i)), hC, zero_add,
       finite_value_prod ν _ _ (fun i _ => pow_ne_zero _ (hx i))]
     exact Finset.sum_congr rfl fun i _ => finite_value_pow ν (hx i) _
-  have hFin : P.support.Nonempty := Finset.nonempty_iff_ne_empty.mpr (by
+  have hFin : P.support.Nonempty := Finset.ne_empty_iff_nonempty.mp (by
     rwa [Ne, support_eq_empty])
   obtain ⟨a, ha, hMin⟩ := Finset.exists_mem_eq_inf' hFin (fun a => ν (f a))
   have hLt (m : ι →₀ ℕ) (hm : m ∈ P.support \ {a}) : ν (f a) < ν (f m) := by

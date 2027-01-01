@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCyclicTextRational
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextRational
 
 /-! # The fields after a finite extension of the constants
 
@@ -11,6 +13,8 @@ Let `k'/k` be a finite extension, `K' = k'(a₁, …, a_h, b, T)`, with `σ` ext
   `mem_cycFixed_iff_repr`: `σ(v) = v` if and only if every coordinate of `v` is fixed, so
   `(K')^σ = k'F`.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -157,7 +161,7 @@ theorem linearIndependent_constVec : LinearIndependent K (constVec m T e) := by
   have hP0 (i : ι) : P i = 0 := by
     ext α
     have h := congrArg (fun p : R' => p.coeff α) hsum
-    rw [coeff_sum, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    rw [coeff_sum, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at h
     simp only [mul_comm _ (C _), coeff_C_mul, coeff_map] at h
     have h' : ∑ j, (P j).coeff α • e j = 0 := by simpa [Algebra.smul_def, mul_comm] using h
     simpa using Fintype.linearIndependent_iff.mp e.linearIndependent _ h' i

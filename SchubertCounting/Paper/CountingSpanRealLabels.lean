@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanGenericValuation
-import SchubertCounting.Paper.CountingGaussTransferPriority
-import SchubertCounting.Paper.CountingAdmissible
+module
+
+public import SchubertCounting.Paper.CountingSpanGenericValuation
+public import SchubertCounting.Paper.CountingGaussTransferPriority
+public import SchubertCounting.Paper.CountingAdmissible
 
 /-! # A real priority preserves the finitely many label tests -/
+
+@[expose] public section
 
 namespace Counting
 

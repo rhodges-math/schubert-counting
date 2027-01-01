@@ -1,6 +1,8 @@
-import SchubertCounting.GroupActions.Varieties.GenericAffineFibres
-import SchubertCounting.GroupActions.Varieties.FibreIsomorphisms
-import Mathlib.AlgebraicGeometry.Properties
+module
+
+public import SchubertCounting.GroupActions.Varieties.GenericAffineFibres
+public import SchubertCounting.GroupActions.Varieties.FibreIsomorphisms
+public import Mathlib.AlgebraicGeometry.Properties
 
 /-! # Generic fibre dimension for affine schemes over a field
 
@@ -8,6 +10,8 @@ The affine ring dimension formula is invariant under the canonical isomorphisms 
 affine schemes and the spectra of their global sections. This gives the generic fibre
 formula for affine schemes with arbitrary presentations over a field.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 

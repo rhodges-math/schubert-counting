@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.LinearProgramming.Vectors.Loop
+module
+
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.LinearProgramming.Vectors.Loop
 
 /-!
 # Additive arithmetic on the codes of a field
@@ -19,6 +21,8 @@ so the loop is polynomial-time on all strings, and on codes it computes the code
 * `FPLinearAlgebra.FieldCode.sumC_enc`: the sum on codes is the code of the sum.
 * `FPLinearAlgebra.FieldCode.sumC_FP`: the sum over a polynomial-time range is polynomial-time.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

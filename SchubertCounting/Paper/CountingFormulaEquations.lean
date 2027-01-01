@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFormulaUnique
+module
+
+public import SchubertCounting.Paper.CountingFormulaUnique
 
 /-!
 # The equations of a label (proof of Theorem 1.5)
@@ -11,6 +13,8 @@ identity.
 * `cramer_of_mulVec`: `g_e = (M(q) s)_e` implies the equations;
 * `chartSolution_iff_equations`: the equivalence.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,31 @@
-import SchubertCounting.Paper.CountingCotangentTransition
-import Mathlib.AlgebraicGeometry.Pullbacks
+module
+
+public import SchubertCounting.Paper.CountingCotangentTransition
+public import Mathlib.AlgebraicGeometry.Pullbacks
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Filtered.Connected
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.LocalProperties.Basic
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.WithTopology
 
 /-! # Pullback of affine cotangent bundles -/
+
+@[expose] public section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 open scoped TensorProduct

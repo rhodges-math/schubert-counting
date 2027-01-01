@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingThirdFlag
-import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
+module
+
+public import SchubertCounting.Paper.CountingThirdFlag
+public import SchubertCounting.FlagVarieties.Foundations.TypeA.MatrixBruhatDecomposition
 
 /-!
 # The factorization (4.3)
@@ -14,6 +16,8 @@ minors, the middle one of `P_w`, which vanishes unless `w` maps `{0, …, j - 1}
 `j` rows (`perm_eq_rev_of_minors`). The factorization is unique over any ring of blocks
 (`thirdFlag_factor_unique`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

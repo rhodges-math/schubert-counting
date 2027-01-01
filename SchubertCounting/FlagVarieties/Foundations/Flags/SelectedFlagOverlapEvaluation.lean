@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlap
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlap
 
 /-!
 # Evaluations of the full-flag determinant overlap
@@ -6,6 +8,8 @@ import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagChartOverlap
 Any joint parameters satisfying incidence and the selected determinant
 unit conditions extend uniquely to the localized incidence ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

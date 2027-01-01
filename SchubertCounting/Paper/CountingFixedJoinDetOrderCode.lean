@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinDetPrefixCode
-import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
-import SchubertCounting.Ellipsoid.WordSem
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinDetPrefixCode
+public import SchubertCounting.Paper.CountingFixedJoinScalarOrderCode
+public import SchubertCounting.Ellipsoid.WordSem
 
 /-! # The packed signed determinant algorithm -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

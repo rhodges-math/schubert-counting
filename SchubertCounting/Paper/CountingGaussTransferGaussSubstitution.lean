@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingGaussTransferWeight
-import SchubertCounting.Paper.CountingTensorGaussCost
-import Mathlib.Algebra.BigOperators.WithTop
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferWeight
+public import SchubertCounting.Paper.CountingTensorGaussCost
+public import Mathlib.Algebra.BigOperators.WithTop
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-!
 # Value-preserving substitutions of central coordinates
@@ -11,6 +13,8 @@ decrease a polynomial's Gauss value. Applying the same calculation to an
 inverse substitution proves preservation. This includes translating the
 cost-zero generic coordinates by the identity matrix.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

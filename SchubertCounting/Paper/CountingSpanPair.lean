@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingSpanRowValue
+module
+
+public import SchubertCounting.Paper.CountingSpanRowValue
 
 /-! # The valuation correction for a row pair
 
 The change in the second pivot's value is zero when the initial columns differ.
 When they agree it is the leading value of the difference of the normalized rows.
 -/
+
+@[expose] public section
 
 namespace Counting
 

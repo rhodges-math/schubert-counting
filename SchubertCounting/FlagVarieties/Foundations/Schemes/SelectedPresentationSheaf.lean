@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationNaturality
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientSheafPresentation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationNaturality
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineQuotientSheafPresentation
 
 /-!
 # Free quotient sheaves on the matrix charts
@@ -9,6 +11,8 @@ sheaf using its original standard basis. Applying the associated-sheaf
 functor to the chart quotient gives a split epimorphism. Changes
 of quotient target give sheaf isomorphisms preserving that map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

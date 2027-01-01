@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTriangleLatticeClearingPivot
-import SchubertCounting.Paper.CountingSpanPermTranslate
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeClearingPivot
+public import SchubertCounting.Paper.CountingSpanPermTranslate
 
 /-! # Exchange tensors agree with the reversing permutation lift -/
+
+@[expose] public section
 
 namespace Counting
 

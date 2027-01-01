@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCorner
+module
+
+public import SchubertCounting.Paper.CountingPerturbCorner
 
 /-! # The relative blocks of `τ`
 
@@ -10,6 +12,8 @@ shows that `τ₀_k τ_k⁻¹` is integral (`tau_inv_pert`). Its constant term i
 (`constCoeff_tau_inv`), so its inverse `τ₀_k⁻¹ τ_k` is integral too (`tau_pert`): the relative
 blocks of `τ⁻¹`, and hence of `τ`, have integral Taylor coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting
 

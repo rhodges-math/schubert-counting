@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOrdSeries
-import SchubertCounting.SkewFields.WordsGroup
+module
+
+public import SchubertCounting.Paper.CountingRankOrdSeries
+public import SchubertCounting.SkewFields.WordsGroup
 
 /-! # Doubling the exponent of a Laurent series
 
@@ -7,13 +9,16 @@ Doubling is the group embedding of integer exponents that sends the central vari
 to its square. Odd coefficients vanish, and even coefficients read the old series.
 -/
 
+@[expose] public section
+
 namespace Counting
 
 open SkewFields
 
 variable {D : Type*} [DivisionRing D]
 
-private def doubleLaurExp : Multiplicative ℤ →* Multiplicative ℤ where
+/-- Doubling of exponents, as a monoid endomorphism of `Multiplicative ℤ`. -/
+def doubleLaurExp : Multiplicative ℤ →* Multiplicative ℤ where
   toFun x := Multiplicative.ofAdd (2 * x.toAdd)
   map_one' := rfl
   map_mul' x y := by
@@ -21,13 +26,15 @@ private def doubleLaurExp : Multiplicative ℤ →* Multiplicative ℤ where
       Multiplicative.ofAdd (2 * x.toAdd + 2 * y.toAdd)
     rw [mul_add]
 
-private theorem doubleLaurExp_injective : Function.Injective doubleLaurExp := by
+/-- Doubling of exponents is injective. -/
+theorem doubleLaurExp_injective : Function.Injective doubleLaurExp := by
   intro x y h
   have h' := congrArg Multiplicative.toAdd h
   change 2 * x.toAdd = 2 * y.toAdd at h'
   exact congrArg Multiplicative.ofAdd (show x.toAdd = y.toAdd by omega)
 
-private theorem doubleLaurExp_mono : Monotone doubleLaurExp := by
+/-- Doubling of exponents is monotone. -/
+theorem doubleLaurExp_mono : Monotone doubleLaurExp := by
   intro x y h
   have h' := Multiplicative.toAdd_le.mpr h
   exact Multiplicative.ofAdd_le.mpr (show 2 * x.toAdd ≤ 2 * y.toAdd by omega)

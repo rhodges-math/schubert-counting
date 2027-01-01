@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapIso
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartOverlapIso
 
 /-!
 # Compatibility of the regular selected-chart overlaps
@@ -11,6 +13,8 @@ The scheme maps on triple intersections are
 `Schemes/SelectedTripleOverlapMaps.lean`, and the gluing data are
 `Schemes/SelectedChartGlueData.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

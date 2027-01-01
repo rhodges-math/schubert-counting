@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidence
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedChartIncidence
+public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # Polynomial equations for flag incidence on quotient charts
@@ -9,6 +11,8 @@ factorization through the first. The variables are the two original chart
 matrices, in disjoint summands. Evaluation of these polynomials
 detects inclusion of the chart kernels over every coefficient algebra.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

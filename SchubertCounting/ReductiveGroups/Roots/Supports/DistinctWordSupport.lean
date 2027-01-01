@@ -1,5 +1,7 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
-import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
 
 /-!
 # Distinct Word Support
@@ -7,6 +9,8 @@ import SchubertCounting.ReductiveGroups.Roots.Inversions.AmbientInversions
 Exact simple-coordinate support control for a word acting on a
 simple root. These lemmas justify that each effective reflection in the
 paper's distinct-letter growth argument acts at an omitted simple root. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

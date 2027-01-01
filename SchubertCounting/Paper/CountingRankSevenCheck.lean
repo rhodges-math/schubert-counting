@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankSevenInverse
+module
+
+public import SchubertCounting.Paper.CountingRankSevenInverse
 
 /-!
 # The finite consistency test for the rank-seven labels
@@ -9,6 +11,8 @@ For a label `sevenLabel k` and a basis `ω`, the certificate consists of the lab
 `R` is the stated residual, and `R_p < R_a` for every anchor `a ≠ a(p)` in the support of
 `Inc(1) Inc_𝒜(1)⁻¹` (the criterion of Lemma 2.42).
 -/
+
+@[expose] public section
 
 namespace Counting.RankSeven
 

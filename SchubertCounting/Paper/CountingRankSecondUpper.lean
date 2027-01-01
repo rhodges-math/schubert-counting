@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankSecondBound
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankSecondBound
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # The rank upper bound of the maximum normalized rank, continued
@@ -11,6 +13,8 @@ Since `M(Y)` takes `L^{⊕h}` into `C(L)^{⊕h}`, its rank divided by `h` is at 
 * `secondMat_eq`: `M(Y) = ∑_i (C_i ⊗ I_h)(I ⊗ Y_i)`;
 * `rank_secondMat_le`: **`rank M(Y) ≤ (n - (dim L - dim C(L))) h`** for every subspace `L`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

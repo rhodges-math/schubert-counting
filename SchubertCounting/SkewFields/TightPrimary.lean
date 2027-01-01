@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightCoeff
+module
+
+public import SchubertCounting.SkewFields.TightCoeff
 
 /-! # The coefficients at a primary value as expressions in `T`
 
@@ -11,6 +13,8 @@ potential `P`, let `Z` be its path sums and `T` those of its tight part (the tig
 * `SkewFields.valPart_uZv_eq_primaryExpr`: the coefficient of `α Z β` at primary value `d` is
   `SkewFields.primaryExpr` evaluated at the letters and `T`.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -34,7 +38,7 @@ theorem mul_letterMat_mul_apply (R' : LinRep k (ι × Bool) σ)
     (T Z : Matrix σ σ (SeriesField k ι a)) (i j : σ) :
     (T * R'.letterMat a * Z) i j = ∑ s, ∑ ℓ, ∑ t,
       T i s * letterVal a ℓ * algebraMap k _ (R'.trans ℓ s t) * Z t j := by
-  simp only [mul_apply, letterMat, Finset.sum_mul, Finset.mul_sum]
+  simp only [Matrix.mul_apply, letterMat, Finset.sum_mul, Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [Finset.sum_comm]
@@ -136,7 +140,7 @@ letters and at the tight path sums `T`. -/
 theorem valPart_uZv_eq_primaryExpr (d : ℤ) :
     valPart a d (uZv R.start R.term (R.stackSeries hc)) = primaryExpr a R P (letterVal a)
       ((tightRep a R P).stackSeries (positiveCycles_tightRep P hc)) d := by
-  simp only [uZv, mul_apply, rowS, colS, Matrix.of_apply, map_sum]
+  simp only [uZv, Matrix.mul_apply, rowS, colS, Matrix.of_apply, map_sum]
   rw [primaryExpr, Finset.sum_comm]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [valPart_mul_right _ _ (isHomog_C _), sub_zero, map_sum, Finset.sum_mul]

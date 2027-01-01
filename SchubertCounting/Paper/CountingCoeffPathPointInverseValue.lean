@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathPointInverseSpec
-import SchubertCounting.Paper.CountingCoeffPathReach
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathPointInverseSpec
+public import SchubertCounting.Paper.CountingCoeffPathReach
 
 /-!
 # The value of an inverse-copy system
@@ -8,6 +10,8 @@ Substituting a last-group tuple leaves a first-group system. An inverse of the
 substituted square is an inverse of its state matrix, and the two ports extract
 the selected copy block.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Permanents.CountingCookLevinTraceSupport
-import SchubertCounting.Permanents.CountingCookLevinChoicePadding
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinTraceSupport
+public import SchubertCounting.Permanents.CountingCookLevinChoicePadding
 
 /-!
 # The canonical finite trace assignment
@@ -7,6 +9,8 @@ import SchubertCounting.Permanents.CountingCookLevinChoicePadding
 Pulling the existing deterministic trace assignment back through the flat renaming supplies one
 fixed-width bit vector. Its true support lies in active slots, including the false default tail.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPrimeChartRead
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartRead
 
 /-!
 # The backwards scans and the products of the selected letters, computed
@@ -10,6 +12,8 @@ read off the scan states (`Counting.PrimeChart.cCh`). All are polynomial-time nu
 the input of a triple they are the scan states (`Counting.PrimeChart.scanSt_primeIn`), the
 choices (`Counting.PrimeChart.cCh_primeIn`) and the products (`Counting.PrimeChart.fwdSt_primeIn`).
 -/
+
+@[expose] public section
 
 namespace Counting.PrimeChart
 

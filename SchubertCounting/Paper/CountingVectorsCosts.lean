@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingVectorsCostData
-import SchubertCounting.Paper.CountingVectorsMinors
+module
+
+public import SchubertCounting.Paper.CountingVectorsCostData
+public import SchubertCounting.Paper.CountingVectorsMinors
 
 /-!
 # Comparisons on the generating points
@@ -13,6 +15,8 @@ readings in the radix `R`:
 * **Comparisons** (`commonVal_le_iff`, `commonVal_eq_iff`): replacing `W, ω` by `W*, Ω` preserves
   all comparisons between the values of `kW - χω` on the generating points.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCentralMultivarGauss
-import SchubertCounting.Paper.CountingGaussTransferCommFraction
+module
+
+public import SchubertCounting.Paper.CountingCentralMultivarGauss
+public import SchubertCounting.Paper.CountingGaussTransferCommFraction
 
 /-!
 # Generic increments and anchors in the refined series model
@@ -9,6 +11,8 @@ A nonzero linear combination of independent anchor coordinates of cost
 zero also has value zero. The same expressions split as the ordinary
 generic coordinate matrices.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -32,8 +36,9 @@ omit [Fintype ι] [WellFoundedLT ι] in
 private theorem linearCoordinates_coeff (idx : j → ι) (b : j → D) (m : ι →₀ ℕ) :
     (linearCoordinates idx b).coeff m =
       ∑ k, if Finsupp.single (idx k) 1 = m then b k else 0 := by
-  simp only [linearCoordinates, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply,
+  simp only [linearCoordinates, AddMonoidAlgebra.coeff_sum, sum_apply,
     AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  exact Finset.sum_congr rfl fun _ _ => if_congr eq_comm rfl rfl
 
 omit [Fintype ι] [WellFoundedLT ι] in
 private theorem linearCoordinates_coeff_zero (idx : j → ι) (b : j → D) :

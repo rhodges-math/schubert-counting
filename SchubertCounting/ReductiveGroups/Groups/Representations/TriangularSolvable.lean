@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
-import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordClosure
-import Mathlib.Tactic.NoncommRing
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.DerivedWordClosure
+public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Triangular Solvable
 
 A group with a faithful upper triangular matrix representation is
 solvable. The proof works over a commutative ring, uniformly in matrix size. -/
+
+@[expose] public section
 
 namespace ReductiveGroups
 open scoped commutatorElement

@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
-import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagIncidenceChart
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.QuotientFlagFamilyPullback
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedPresentationSheaf
 
 /-!
 # Quotient-sheaf flag on the full incidence chart
@@ -11,6 +13,8 @@ free sheaf. The adjacent factor maps are the forced maps from the
 selected-coordinate sections, and their source equations hold over the
 whole (possibly nonreduced) incidence chart.
 -/
+
+@[expose] public section
 
 noncomputable section
 

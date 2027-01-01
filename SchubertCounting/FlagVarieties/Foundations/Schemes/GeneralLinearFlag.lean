@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannian
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMatrixAction
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearGrassmannian
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagMatrixAction
 
 /-! # The general-linear action on complete flags
 
@@ -11,6 +13,8 @@ Its classifying morphism defines the general-linear action over `Spec R`.
 - `generalLinearFlagFamily` is the transported quotient flag.
 - `generalLinearFlagAction` is its classifying morphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankParamDomain
+module
+
+public import SchubertCounting.Paper.CountingRankParamDomain
 
 /-!
 # The domain of a matrix evaluation (for evaluation at generic matrices)
@@ -10,6 +12,8 @@ expression, and evaluation is a ring homomorphism `Counting.domHom k W : domSub 
 (`Counting.domHom_eq`). This is the common domain on which the identity assertion applies to
 each coefficient calculation in the proof of evaluation at generic matrices.
 -/
+
+@[expose] public section
 
 namespace Counting
 

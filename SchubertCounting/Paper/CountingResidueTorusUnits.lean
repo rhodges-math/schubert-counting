@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingTorusBinomialRegular
+module
+
+public import SchubertCounting.Paper.CountingTorusBinomialRegular
 
 /-! # Unit factors in the reduced Laurent equations -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -32,7 +36,7 @@ theorem isWeaklyRegular_ofFn_unit_mul (f : Fin n → R) (u : Fin n → Rˣ)
     IsWeaklyRegular R (List.ofFn fun i => (u i : R) * f i) := by
   let g := fun i => (u i : R) * f i
   change IsWeaklyRegular R (List.ofFn g)
-  apply (isWeaklyRegular_iff_Fin _ _).mpr
+  apply (isWeaklyRegular_iff_fin _ _).mpr
   intro i
   have hi : i.val < n := by simpa using i.isLt
   let l : Fin n := ⟨i.val, hi⟩
@@ -47,7 +51,7 @@ theorem isWeaklyRegular_ofFn_unit_mul (f : Fin n → R) (u : Fin n → Rˣ)
   have hf : IsSMulRegular (R ⧸ (Ideal.ofList ((List.ofFn f).take i.val) •
       (⊤ : Submodule R R))) (f l) := by
     have hElem : (List.ofFn f).get j₀ = f l := by simp [j₀, l]
-    exact hElem ▸ (isWeaklyRegular_iff_Fin _ _).mp h j₀
+    exact hElem ▸ (isWeaklyRegular_iff_fin _ _).mp h j₀
   have hElem : (List.ofFn g).get i = (u l : R) * f l := by simp [g, l]
   change IsSMulRegular (R ⧸ (Ideal.ofList ((List.ofFn g).take i.val) •
     (⊤ : Submodule R R))) ((List.ofFn g).get i)

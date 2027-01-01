@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidencePencil
-import SchubertCounting.Paper.CountingIncidenceShears
+module
+
+public import SchubertCounting.Paper.CountingIncidencePencil
+public import SchubertCounting.Paper.CountingIncidenceShears
 
 /-!
 # The incidence rows observed by the update pencil
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingIncidenceShears
 Starting with a matrix unit in an allowed position, the numbered update
 system computes the corresponding column of the incidence operator.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

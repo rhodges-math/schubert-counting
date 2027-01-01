@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.FreeExtensionBasis
+module
+
+public import SchubertCounting.SkewFields.FreeExtensionBasis
 
 /-! # Ground-field basis arithmetic for successive free groups
 
@@ -6,6 +8,8 @@ The constant basis pairs with the original division ring to form a right
 coefficient span. Its multiplication follows the ground-field multiplication
 table.
 -/
+
+@[expose] public section
 
 namespace SkewFields.TwoGroupField
 

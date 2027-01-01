@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.AffineTildeTensor
 
 /-!
 # Affine sections of quasicoherent quotient sheaves
@@ -8,6 +10,8 @@ is surjective. The localization comparison below is built from the
 restriction map of the given sheaf, using the canonical tilde counit.
 Neither a module presentation nor sectionwise surjectivity is an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 

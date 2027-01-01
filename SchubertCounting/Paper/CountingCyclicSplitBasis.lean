@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingGaussTransferCyclicLinear
-import SchubertCounting.SkewFields.Systems
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.Paper.CountingGaussTransferCyclicLinear
+public import SchubertCounting.SkewFields.Systems
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-! # Splitting a cyclic division algebra over its constant extension -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -17,7 +21,8 @@ local notation "F" => Laur L
 local notation "BIdx" => (Fin (m + 1) × Fin (m + 1))
 
 include hσ in
-private theorem cyclicSplit_pow : σ ^ (m + 1) = 1 := by
+/-- An automorphism of order `m + 1` satisfies `σ ^ (m + 1) = 1`. -/
+theorem cyclicSplit_pow : σ ^ (m + 1) = 1 := by
   rw [← hσ]
   exact pow_orderOf_eq_one _
 

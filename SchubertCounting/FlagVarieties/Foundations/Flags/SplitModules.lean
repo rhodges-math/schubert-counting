@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
 
 /-!
 # Split quotients and their finite projective kernels
@@ -7,6 +9,8 @@ These are the module-theoretic facts used to recover the successive locally
 free quotients of a ring flag. All maps are the split linear maps;
 finite generation and projectivity of the kernel are proved by a retraction.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations
 

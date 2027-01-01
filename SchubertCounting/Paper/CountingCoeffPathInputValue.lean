@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCoeffPathColumnWriter
-import SchubertCounting.Paper.CountingCoeffPathBorderSlots
+module
+
+public import SchubertCounting.Paper.CountingCoeffPathColumnWriter
+public import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 
 /-!
 # Constant endpoints of a coded path product
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingCoeffPathBorderSlots
 Padding uses the identity output. The right endpoint instead inserts the input
 vector of the original presentation into the first output column.
 -/
+
+@[expose] public section
 
 namespace Counting
 

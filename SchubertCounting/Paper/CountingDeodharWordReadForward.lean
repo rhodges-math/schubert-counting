@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingDeodharWordReadRankOne
+module
+
+public import SchubertCounting.Paper.CountingDeodharWordReadRankOne
 
 /-! # Readback of the omitted coordinates along an arbitrary reduced word -/
+
+@[expose] public section
 
 namespace Counting
 

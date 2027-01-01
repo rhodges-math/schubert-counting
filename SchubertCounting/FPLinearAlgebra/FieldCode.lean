@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Vectors.Search
-import Mathlib.Algebra.Field.Basic
+module
+
+public import SchubertCounting.LinearProgramming.Vectors.Search
+public import Mathlib.Algebra.Field.Basic
 
 /-!
 # Fields with polynomial-time arithmetic on fixed-width codes
@@ -22,6 +24,8 @@ A matrix over `K z` on the rectangle `m × n` is written row by row, one code pe
 
 * `FPLinearAlgebra.FieldCode.blockOf_matEnc`: reading an entry of an encoded matrix.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

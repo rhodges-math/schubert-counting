@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPerturbThirdFlagPrefix
-import SchubertCounting.Paper.CountingPerturbFactor
-import SchubertCounting.Paper.CountingPerturbTaylor
+module
+
+public import SchubertCounting.Paper.CountingPerturbThirdFlagPrefix
+public import SchubertCounting.Paper.CountingPerturbFactor
+public import SchubertCounting.Paper.CountingPerturbTaylor
 
 /-! # The presentation of the prefix fractions
 
@@ -17,6 +19,8 @@ gives denominators that are products of corner determinants, which we normalize 
 terms. The normalized corner determinants are integral of constant term `1`
 (`normCorner_mem`), by the block matching rule.
 -/
+
+@[expose] public section
 
 namespace Counting
 

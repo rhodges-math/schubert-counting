@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbCyclicExp
+module
+
+public import SchubertCounting.Paper.CountingPerturbCyclicExp
 
 /-! # The formal inverse of the change of target is integral
 
@@ -13,6 +15,8 @@ Over a valued field in which nonzero integers have value `0` (residue characteri
 * **`rotChange_formal_inverse`**: the change of target has a two-sided formal inverse with
   integral Taylor coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting
 

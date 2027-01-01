@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingTensorGaussQuotient
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussQuotient
 
 /-! # Finite central supports with tie-breaking exponents
 
@@ -7,6 +9,8 @@ a separate position. For any cost refinement the least nonzero matrix term
 has its original coefficient matrix, so fullness of the finitely many
 coefficients certifies the determinant and entry values.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 

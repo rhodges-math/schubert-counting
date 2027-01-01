@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedTripleOverlapCoordinates
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagOverlapEvaluation
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedTripleOverlapCoordinates
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagOverlapEvaluation
 
 /-! # The map from the second-third overlap ring to the triple ring -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

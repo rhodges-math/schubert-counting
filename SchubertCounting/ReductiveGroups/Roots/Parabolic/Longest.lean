@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootClosed
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicSupportStability
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.LeviRootClosed
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.LongestCount
 
 /-! # Longest elements of standard parabolic subgroups
 
@@ -15,6 +17,9 @@ is detected by the prescribed simple left descents.
 * `parabolic_inversions_subset`: inversion containment in the positive Levi roots.
 * `leftRootInv_longestParabolic`: the full Levi inversion set.
 -/
+
+@[expose] public section
+
 noncomputable section
 namespace ReductiveGroups
 variable {ι K M N : Type*} [Field K] [CharZero K]
@@ -97,7 +102,8 @@ theorem parabolic_inversions_subset (b : P.Base) (I : Set b.support)
   exact hi (le_antisymm hneg hpos)
 
 omit [P.IsRootSystem] in
-private theorem exists_max (b : P.Base) (I : Set b.support) :
+/-- Some element of a standard parabolic subgroup has the largest number of root inversions. -/
+theorem exists_max (b : P.Base) (I : Set b.support) :
     ∃ w : standardParabolicSubgroup b I, ∀ v : standardParabolicSubgroup b I,
       rootInversionCount b v ≤ rootInversionCount b w := by
   let := weylGroup_finite b

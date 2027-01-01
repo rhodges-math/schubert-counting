@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingCompletionPropSizes
+module
+
+public import SchubertCounting.Paper.CountingCompletionPropSizes
 
 /-!
 # The auxiliary inverse as an inverse entry
@@ -19,6 +21,8 @@ output `i`) is invertible when `G_{I,I}` is, and the entry of its inverse at (ou
 prescribed output `k`) is `(G_{i,I}(G_{I,I})⁻¹)_k = -W^*_{ik}` by `W^*_{i,I} = -G_{i,I}(G_{I,I})⁻¹`
 (`borderInv_apply`).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -112,7 +116,7 @@ theorem borderInv_apply (Si : Matrix σ σ R) (In : Matrix σ κ R) (Out : Matri
     (out : σ → R) (Hi : Matrix κ κ R) (c : κ) :
     borderInv Si In Out out Hi (Sum.inr ()) (Sum.inl (Sum.inr c)) =
       ∑ x, out x * (Si * In * Hi) x c := by
-  simp [borderInv, borderRow, mul_apply, Fintype.sum_sum_type]
+  simp [borderInv, borderRow, Matrix.mul_apply, Fintype.sum_sum_type]
 
 end Border
 

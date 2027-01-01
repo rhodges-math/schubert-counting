@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
-import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Solvable.SolvableLieTriangularBasis
+public import SchubertCounting.ReductiveGroups.Groups.Representations.UpperMatrixGap
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
 
 /-!
 # Solvable Ga Matrix Unipotence
 
 Nilpotent elements of a common triangular Lie representation have
 uniformly unipotent products of their exponentials. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
-import Mathlib.GroupTheory.Perm.Support
+module
+
+public import SchubertCounting.Permutations.Statistics.TwoCoverWeightsCycles
+public import Mathlib.GroupTheory.Perm.Support.Basic
 
 /-! # Three-position two-swap factorizations
 
@@ -7,6 +9,8 @@ Minimality puts every factor's endpoints inside the unique three-point orbit.
 The sorted first edge is therefore one of its three pairs, and cancellation
 determines the second edge. Inversion gives the opposite cyclic orientation.
 -/
+
+@[expose] public section
 
 namespace Schubert.FinPermutation
 
@@ -63,15 +67,15 @@ theorem twoSwap_triple_first {n : ℕ} (a b c : Fin n) (p q : Fin n × Fin n)
   have hne : (a, b) ≠ (b, c) := fun h => hab.ne (congrArg Prod.fst h)
   have hcycle := twoSwap_factor_sameCycle (a, b) (b, c) (x, y) q
     hab hbc hne hp hq hprod
-  have hsupp : (swap a b * swap b c).support = {a, b, c} := by
-    apply support_swap_mul_swap
+  have hsupp : (swap a b * swap b c).supportFinset = {a, b, c} := by
+    apply supportFinset_swap_mul_swap
     simp [List.nodup_cons, hab.ne, hbc.ne, (lt_trans hab hbc).ne]
   have hx : x ∈ ({a, b, c} : Finset (Fin n)) := by
     rw [← hsupp]
-    exact mem_support.mpr (fun hfix => hp.ne (hcycle.eq_of_left hfix))
+    exact mem_supportFinset_iff.mpr (fun hfix => hp.ne (hcycle.eq_of_left hfix))
   have hy : y ∈ ({a, b, c} : Finset (Fin n)) := by
     rw [← hsupp]
-    exact mem_support.mpr (fun hfix => hp.ne (hcycle.eq_of_right hfix))
+    exact mem_supportFinset_iff.mpr (fun hfix => hp.ne (hcycle.eq_of_right hfix))
   simp only [Finset.mem_insert, Finset.mem_singleton] at hx hy
   rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;> simp_all <;> omega
 

@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.PluckerBoundaryEmbedding
-import SchubertCounting.SchubertIntersections.PluckerCellOverlap
-import Mathlib.Topology.Connected.Clopen
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerBoundaryEmbedding
+public import SchubertCounting.SchubertIntersections.PluckerCellOverlap
+public import Mathlib.Topology.Connected.Clopen
 
 /-! # The punctured transverse family covers the pivot-chart overlap
 
@@ -8,6 +10,8 @@ Its image is open by the inverse function theorem and closed relative to the
 overlap by the polynomial coordinate inverse in the starting chart. The overlap
 is a nonempty connected polynomial open, so that image is the entire overlap.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 
@@ -44,7 +48,7 @@ theorem isClosed_pluckerBoundaryImage_overlap {n : ℕ} (cut : Fin (n - 1))
   let f : Ω → {P : CoordinateFlag ℂ n // InBigCell y P} :=
     fun a => ⟨cellFlag w a.val, a.prop⟩
   have hf : Continuous f :=
-    ((continuous_cellFlag w).comp continuous_subtype_val).subtype_mk _
+    ((continuous_cellFlag w).comp continuous_subtypeVal).subtype_mk _
   have hemb := pluckerBoundaryBigCellPoint.closedEmbedding y p q h.1 h.values_lt
   have hclosed := hemb.isClosed_range.preimage hf
   have heq : f ⁻¹' Set.range (pluckerBoundaryBigCellPoint y p q h.1) =
@@ -85,7 +89,7 @@ theorem existsUnique_pluckerBoundary_overlap {n : ℕ} (cut : Fin (n - 1))
     (isPathConnected_pluckerCoverOverlap cut y p q h).isConnected.isPreconnected
   let : PreconnectedSpace Ω := isPreconnected_iff_preconnectedSpace.mp hconn
   have hopen : IsOpen ((Subtype.val : Ω → _) ⁻¹' S) :=
-    (isOpen_pluckerBoundaryCellImage cut y p q h).preimage continuous_subtype_val
+    (isOpen_pluckerBoundaryCellImage cut y p q h).preimage continuous_subtypeVal
   have hclosed : IsClosed ((Subtype.val : Ω → _) ⁻¹' S) :=
     isClosed_pluckerBoundaryImage_overlap cut y p q h
   have hnonempty : ((Subtype.val : Ω → _) ⁻¹' S).Nonempty := by

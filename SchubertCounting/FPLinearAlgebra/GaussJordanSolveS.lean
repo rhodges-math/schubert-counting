@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanOutFP
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanOutFP
 
 /-!
 # Solving linear systems on codes in polynomial time
@@ -11,6 +13,8 @@ of a vector `y` of length `m`, builds the code of the augmented matrix `[A | y]`
 (`FPLinearAlgebra.solves_of_free`, `FPLinearAlgebra.not_solves_of_piv`). It is polynomial-time
 (`FieldCode.solveS_FP`).
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

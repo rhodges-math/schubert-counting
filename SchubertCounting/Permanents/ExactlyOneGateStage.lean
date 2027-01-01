@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.ExactAssignmentExtension
-import SchubertCounting.Permanents.ExactlyOneDisjunction
-import SchubertCounting.Permanents.ClauseBatches
+module
+
+public import SchubertCounting.Permanents.ExactAssignmentExtension
+public import SchubertCounting.Permanents.ExactlyOneDisjunction
+public import SchubertCounting.Permanents.ClauseBatches
 
 /-! # Replacing disjunctions by exactly-one gates
 
 The conversion traverses the clauses in order, allocating four variables
 per gate and keeping the declared original variables.
 -/
+
+@[expose] public section
 
 namespace Permanents
 

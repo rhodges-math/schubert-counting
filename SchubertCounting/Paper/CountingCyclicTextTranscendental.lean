@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCyclicTextRational
-import SchubertCounting.Paper.CountingCentralMultivarOre
+module
+
+public import SchubertCounting.Paper.CountingCyclicTextRational
+public import SchubertCounting.Paper.CountingCentralMultivarOre
 
 /-! # Lemma 5.28: adjoining central indeterminates
 
@@ -11,6 +13,8 @@ import SchubertCounting.Paper.CountingCentralMultivarOre
 * `evalD`: `𝒟[T] → 𝒟_T`; `exists_evalD_div`: every element of `𝒟_T` is `P/f` with
   `P ∈ 𝒟[T]` and `0 ≠ f ∈ F[T]`; `textFrac`: `𝒟_T` is the division ring of fractions of `𝒟[T]`.
 -/
+
+@[expose] public section
 
 namespace Counting.CyclicText
 
@@ -285,7 +289,7 @@ theorem evalD_apply (P : Polys 𝒟₀ T) (p q : Fin (m + 1)) :
     ext α
     rw [entryPoly, entryPoly, entryPoly, AddMonoidAlgebra.coeff_ofCoeff,
       AddMonoidAlgebra.coeff_ofCoeff, AddMonoidAlgebra.coeff_ofCoeff, AddMonoidAlgebra.coeff_add,
-      Finsupp.add_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
+      add_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply,
       Finsupp.mapRange_apply]
     exact (textEntry_add k m p q _ _).symm
   | single α A =>

@@ -1,5 +1,7 @@
-import SchubertCounting.LinearProgramming.Matrix.Gram
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.Gram
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-! # Gram and bordered-minor formulas for matrix inversion
 
@@ -7,6 +9,8 @@ For an integer matrix `B`, the Gram matrix `BᵀB` has positive leading minors
 when `B` is invertible. Bordering it with coordinate vectors computes inverse
 entries using the same fraction-free elimination as integer LP.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 
@@ -46,7 +50,7 @@ theorem inverseGram_matrix_eq (B : ℕ → ℕ → ℤ) (d : ℕ) :
     (Matrix.of fun i j : Fin d => inverseGram B d i j) =
       (Matrix.of fun i j : Fin d => B i j)ᵀ * (Matrix.of fun i j : Fin d => B i j) := by
   ext i j
-  simp only [of_apply, inverseGram, gram, mul_apply, transpose_apply]
+  simp only [of_apply, inverseGram, gram, Matrix.mul_apply, transpose_apply]
 
 /-- The common denominator is the square of the original integer determinant. -/
 theorem inverseDen_eq_det_sq (B : ℕ → ℕ → ℤ) (d : ℕ) :

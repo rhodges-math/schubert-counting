@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.ProductRep
+module
+
+public import SchubertCounting.SkewFields.ProductRep
 
 /-! # The reduction filter and the cycles of a product representation
 
@@ -11,6 +13,8 @@ import SchubertCounting.SkewFields.ProductRep
   (`SkewFields.LinRep.positiveCycles_cutRep`), and positive cycles survive the filter
   (`SkewFields.LinRep.positiveCycles_filter`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingFixedJoinScalarCentralGeneric
-import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
-import SchubertCounting.Paper.CountingFixedJoinProductXPassive
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinScalarCentralGeneric
+public import SchubertCounting.Paper.CountingFixedJoinWitnessSplit
+public import SchubertCounting.Paper.CountingFixedJoinProductXPassive
 
 /-! # Splitting and reindexing the Laurent pencil at the generic central tuple -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

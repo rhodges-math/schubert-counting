@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncidenceOrder
-import SchubertCounting.SkewFields.FreeExtensionMap
+module
+
+public import SchubertCounting.Paper.CountingIncidenceOrder
+public import SchubertCounting.SkewFields.FreeExtensionMap
 
 /-!
 # Affine pencils evaluated at integer costs
@@ -7,6 +9,8 @@ import SchubertCounting.SkewFields.FreeExtensionMap
 The cost of a letter is inserted as a power of the central Laurent variable.
 An incidence row square uses the same cost at every occurrence of its letter.
 -/
+
+@[expose] public section
 
 namespace Counting
 

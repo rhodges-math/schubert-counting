@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSchubertTransverseNormalize
-import SchubertCounting.Paper.CountingIndependenceMap
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseNormalize
+public import SchubertCounting.Paper.CountingIndependenceMap
 
 /-! # Transverse Richardson pairs at algebraically independent lower matrices -/
+
+@[expose] public section
 
 namespace Counting
 

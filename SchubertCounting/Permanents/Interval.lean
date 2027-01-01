@@ -1,12 +1,16 @@
-import SchubertCounting.Permanents.Permanent
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import SchubertCounting.Permanents.Permanent
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-! # Interval rows and vertex demands
 
 Each graph vertex reserves its prescribed number of places for edge rows.
 The left demands are one, and the right demands are their degrees minus one.
 -/
+
+@[expose] public section
 
 open Matrix
 open scoped BigOperators

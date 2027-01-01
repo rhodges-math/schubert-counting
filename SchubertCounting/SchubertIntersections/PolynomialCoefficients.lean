@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Products.FiniteConvolution
-import SchubertCounting.SchubertIntersections.MonkCutConvolution
-import SchubertCounting.SchubertIntersections.IdentityCoefficient
+module
+
+public import SchubertCounting.SchubertPolynomials.Products.FiniteConvolution
+public import SchubertCounting.SchubertIntersections.MonkCutConvolution
+public import SchubertCounting.SchubertIntersections.IdentityCoefficient
 
 /-! # Generic intersection counts and polynomial coefficients
 
@@ -8,6 +10,8 @@ The identity intersection and the geometric cut convolution characterize the
 generic count in the finite coinvariant basis. Divisor generation therefore
 identifies that count with the integral Schubert polynomial structure constant.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

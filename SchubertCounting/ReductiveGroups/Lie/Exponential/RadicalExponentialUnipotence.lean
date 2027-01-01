@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Lie.Roots.AssociativeRadicalWordBound
-import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Roots.AssociativeRadicalWordBound
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.NilpotentExponentialConjugation
 
 /-!
 # Radical Exponential Unipotence
 
 Uniform unipotence of arbitrary products of radical-bracket exponentials. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -83,10 +87,10 @@ private theorem lowerCentralLowering_pow_eq_zero
     T ^ N = 0 := by
   have hpow (k : ℕ) (m : M) : (T ^ k) m ∈ lowerCentralSeries K H M k := by
     induction k with
-    | zero => simp only [pow_zero, Module.End.one_apply, lowerCentralSeries_zero,
+    | zero => simp only [pow_zero, one_apply_eq_self, lowerCentralSeries_zero,
         LieSubmodule.mem_top]
     | succ k ih =>
-        rw [pow_succ', Module.End.mul_apply]
+        rw [pow_succ', mul_apply_eq_comp]
         exact hT k ((T ^ k) m) ih
   ext m
   have hm := hpow N m

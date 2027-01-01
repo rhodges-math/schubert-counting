@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.EllStr
+module
+
+public import SchubertCounting.Ellipsoid.EllStr
 
 /-!
 # The string round is polynomial-time
@@ -17,6 +19,8 @@ answers is needed.
 
 * `Ellipsoid.EllData.PolyTime.entry`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

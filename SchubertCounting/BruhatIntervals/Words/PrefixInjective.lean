@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Words.Subexpression
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subexpression
 
 /-! # Subexpressions determined by prefix products
 
@@ -6,6 +8,8 @@ Each simple reflection is nonidentity, so equality of consecutive prefix product
 recovers whether the corresponding letter was retained. The entire prefix path
 therefore determines the subexpression, without a reducedness assumption.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 universe u v
@@ -41,7 +45,7 @@ theorem Subexpression.eq_of_prefixProd {word : List S} (a b : Subexpression word
         exact (show (1 : W) = cs.simple word[j] by simpa [ha, hb] using hi).symm
       · exfalso
         apply hne
-        simpa [ha, hb] using hi
+        simp [ha, hb] at hi
       · rfl
   cases a
   cases b

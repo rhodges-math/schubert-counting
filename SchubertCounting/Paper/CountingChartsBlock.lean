@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsPivot
+module
+
+public import SchubertCounting.Paper.CountingChartsPivot
 
 /-!
 # One insertion block of the product of the factors of Construction 2.22
@@ -12,6 +14,8 @@ the corner block `L[m, i]` is the product of the parameters at the omissions, in
 word (`factorProd_descBlock_corner`). This is the last block `q_{j_k} ⋯ q_{j_1} q_j` used in the
 recovery of the chart parameters.
 -/
+
+@[expose] public section
 
 namespace Counting
 

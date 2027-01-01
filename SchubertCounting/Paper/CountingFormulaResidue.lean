@@ -1,5 +1,7 @@
-import SchubertCounting.SeriesFields.Main
-import Mathlib.Tactic.Linarith
+module
+
+public import SchubertCounting.SeriesFields.Main
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Residues in the valuation ring of `𝔽` (proof of Theorem 1.5)
@@ -13,6 +15,8 @@ used to reduce the equations of a label at the residue torus:
   (`puiseuxMonomial_mem`, `residue_puiseuxMonomial_pos`), and they multiply as exponents add
   (`puiseuxMonomial_sum`, `puiseuxMonomial_nsmul`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

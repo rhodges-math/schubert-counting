@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanLexResidueUnique
-import SchubertCounting.Paper.CountingFormulaFiber
+module
+
+public import SchubertCounting.Paper.CountingSpanLexResidueUnique
+public import SchubertCounting.Paper.CountingFormulaFiber
 
 /-! # The lexicographic label fiber has at most as many points as the residue torus -/
+
+@[expose] public section
 
 namespace Counting
 

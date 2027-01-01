@@ -1,4 +1,6 @@
-import SchubertCounting.Ellipsoid.EllOpt
+module
+
+public import SchubertCounting.Ellipsoid.EllOpt
 
 /-!
 # Separation answers for polyhedra with nonempty interior
@@ -11,6 +13,8 @@ strong separation answer: either `y/2^p ∈ P`, or a nonzero integer vector `a` 
 
 * `Ellipsoid.EllData.exists_sepAnswer`.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

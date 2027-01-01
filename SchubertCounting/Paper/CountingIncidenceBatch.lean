@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingIncidenceState
+module
+
+public import SchubertCounting.Paper.CountingIncidenceState
 
 /-!
 # Coordinate changes of an elementary shear
@@ -7,6 +9,8 @@ Every coordinate update of a shear uses an unchanged supplying row or column.
 The scheduled single-coordinate changes therefore give the simultaneous
 action of the shear.
 -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

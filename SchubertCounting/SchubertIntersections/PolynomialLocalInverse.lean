@@ -1,6 +1,9 @@
-import SchubertCounting.SchubertIntersections.PolynomialCriticalValues
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Topology.IsLocalHomeomorph
+module
+
+public import SchubertCounting.SchubertIntersections.PolynomialCriticalValues
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Topology.IsLocalHomeomorph
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
 
 /-!
 # Local inverse functions at regular polynomial points
@@ -8,6 +11,8 @@ import Mathlib.Topology.IsLocalHomeomorph
 The shared strict derivative and the genuine nonsingular formal Jacobian give
 the inverse function theorem without requiring the polynomial value to be zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

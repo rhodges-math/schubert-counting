@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingSpanFlagTensor
-import SchubertCounting.Paper.CountingSpanFlagDimension
-import SchubertCounting.Paper.CountingValuedChartUpper
+module
+
+public import SchubertCounting.Paper.CountingSpanFlagTensor
+public import SchubertCounting.Paper.CountingSpanFlagDimension
+public import SchubertCounting.Paper.CountingValuedChartUpper
 
 /-! # The three-flag span proposition over a valued division ring -/
+
+@[expose] public section
 
 namespace Counting
 

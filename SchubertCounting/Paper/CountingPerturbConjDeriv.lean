@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbConjEquiv
+module
+
+public import SchubertCounting.Paper.CountingPerturbConjEquiv
 
 /-! # The derivative of a change of chart preserves the diagonal subspace
 
@@ -9,6 +11,8 @@ chart sends the vector `(l_c - l_p)` of the old chart to the vector `(l'_c - l'_
 chart, `l' = l ∘ π⁻¹` (**`flagChange_diagVec`**). As `l ↦ l ∘ π⁻¹` is bijective, the diagonal
 subspace is carried onto the diagonal subspace.
 -/
+
+@[expose] public section
 
 universe u
 

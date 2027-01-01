@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Actions.Points
-import SchubertCounting.GroupActions.Varieties.SmoothProducts
-import SchubertCounting.GroupActions.Varieties.PointImageIso
+module
+
+public import SchubertCounting.GroupActions.Actions.Points
+public import SchubertCounting.GroupActions.Varieties.SmoothProducts
+public import SchubertCounting.GroupActions.Varieties.PointImageIso
 
 /-! # Dense inverse images under open action families
 
 The inverse image of a stable dense open remains dense when its associated action family
 is open. The variety mapping to the acted-on variety need not carry an action.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology TopologicalSpace
 open CartesianMonoidalCategory MonoidalCategory

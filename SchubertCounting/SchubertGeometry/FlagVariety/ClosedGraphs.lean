@@ -1,7 +1,9 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.OverlapGraphs
-import SchubertCounting.GroupActions.Varieties.BorelPoints
-import SchubertCounting.GroupActions.Varieties.ClosedPoints
-import SchubertCounting.GroupActions.Varieties.Noetherian
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.OverlapGraphs
+public import SchubertCounting.GroupActions.Varieties.BorelPoints
+public import SchubertCounting.GroupActions.Varieties.ClosedPoints
+public import SchubertCounting.GroupActions.Varieties.Noetherian
 
 /-!
 # Closed overlap graphs in flag charts
@@ -15,6 +17,8 @@ graph of the coordinate transition is the inverse image of the closed Borel imag
 * `SchubertGeometry.flagOverlapGraph_range`: the graph image is the Borel incidence set.
 * `SchubertGeometry.flagOverlapGraph_isClosed`: the overlap graph is a closed immersion.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory Topology TopologicalSpace
 

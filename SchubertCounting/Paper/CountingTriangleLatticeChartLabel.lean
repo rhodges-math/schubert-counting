@@ -1,8 +1,12 @@
 
-import SchubertCounting.Paper.CountingTriangleLatticeThreeGroups
-import SchubertCounting.Paper.CountingResidueAnchorIndependence
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeThreeGroups
+public import SchubertCounting.Paper.CountingResidueAnchorIndependence
 
 /-! # The value lattices attached to a labeled solution -/
+
+@[expose] public section
 
 namespace Counting
 

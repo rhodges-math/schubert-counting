@@ -1,10 +1,14 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentTangent
 
 /-!
 # Borel Root Unipotent Lie Decomposition
 
 The tangent of the Borel's Ga-only subgroup is precisely the sum
 of its nonidentity character spaces. No extra torus tangent occurs in closure. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -59,6 +63,7 @@ theorem BorelRootUnipotentTangent.eq_character_sum
     apply (tangent_mem_hopfQuotient_iff J d).mpr
     intro a ha
     obtain ⟨t, rfl⟩ := hd
+    simp only [LieHom.coe_toLinearMap, derivationCompLieHom_apply, derivationComp_apply]
     change t (π a) = 0
     rw [(hker a).mpr (hJI ha), map_zero]
   have hSle : S.toSubmodule ≤ H.toSubmodule ⊔ N := by

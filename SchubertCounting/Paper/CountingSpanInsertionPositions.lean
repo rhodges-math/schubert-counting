@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingLabelPositions
-import Mathlib.Data.List.FinRange
+module
+
+public import SchubertCounting.Paper.CountingLabelPositions
+public import Mathlib.Data.List.FinRange
 
 /-! # The order of the basis positions in the full insertion tensor -/
+
+@[expose] public section
 
 namespace Counting
 

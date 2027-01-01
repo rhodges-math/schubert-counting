@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightClosure
+module
+
+public import SchubertCounting.SkewFields.TightClosure
 
 /-! # Coefficients at a primary value
 
@@ -11,6 +13,8 @@ A series is *homogeneous* of value `c` if it is supported on elements of value `
 (`SkewFields.IsAbove`). Since `ρ_a` is a homomorphism, multiplying by a homogeneous series of
 value `c` shifts values by `c` (`SkewFields.valPart_mul_left`, `SkewFields.valPart_mul_right`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepUpdate
+module
+
+public import SchubertCounting.Paper.CountingBitStepUpdate
 
 /-! # The pole example of §8.1
 
@@ -8,6 +10,8 @@ The pencil in one variable of size `a = 1` with `A_0 = 0` and `A_1 = π^t`, with
 `t = 2j`, `s = j` (the example before (8.8)) `f(S) = V = S_1⁻¹` is integral while the
 intermediate matrices have entries of order `-j`.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

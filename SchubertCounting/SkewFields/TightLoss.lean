@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.TightValue
+module
+
+public import SchubertCounting.SkewFields.TightValue
 
 /-! # Losses and tight edges
 
@@ -20,6 +22,8 @@ For a representation with positive cycles and `M_ℓ M_{ℓ⁻¹} = 0`, the path
 (`SkewFields.isAbove_stackSeries`), and for the tight representation it is homogeneous of value
 `P j - P i` (`SkewFields.isHomog_tight_stackSeries`).
 -/
+
+@[expose] public section
 
 namespace SkewFields
 
@@ -125,7 +129,7 @@ theorem tightRep_mm {R : LinRep k (ι × Bool) σ} {P : σ → ℤ} (hP : LossNo
     (tightRep a R P).trans ℓ * (tightRep a R P).trans (letterInv ℓ) = 0 := by
   ext i j
   have hsum := congrFun (congrFun (hMM ℓ) i) j
-  simp only [mul_apply, Matrix.zero_apply] at hsum ⊢
+  simp only [Matrix.mul_apply, Matrix.zero_apply] at hsum ⊢
   have hinv := rho_letterInv (a := a) ℓ
   by_cases hij : P i = P j
   · rw [← hsum]

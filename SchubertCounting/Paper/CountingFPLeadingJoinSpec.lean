@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingFPLeadingJoinCode
-import SchubertCounting.Paper.CountingFPNormRankBord
+module
+
+public import SchubertCounting.Paper.CountingFPLeadingJoinCode
+public import SchubertCounting.Paper.CountingFPNormRankBord
 
 /-! # Correctness of the coded join
 
 In the new state order the states of the first system come before the connecting unknowns,
 followed by the states of the second system.
 -/
+
+@[expose] public section
 
 namespace Counting.LeadingCode
 

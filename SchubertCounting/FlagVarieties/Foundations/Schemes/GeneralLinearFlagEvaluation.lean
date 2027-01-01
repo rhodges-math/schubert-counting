@@ -1,7 +1,9 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagAffine
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientAffineComparison
-import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineUniversalRecovery
-import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagAffine
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GlobalQuotientAffineComparison
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.FlagAffineUniversalRecovery
+public import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
 
 /-!
 # Evaluation of the general-linear flag action
@@ -9,6 +11,8 @@ import SchubertCounting.FlagVarieties.Foundations.Flags.RingTransport
 Evaluating the universal matrix at an algebra point transports an affine ring flag by the
 resulting invertible matrix.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

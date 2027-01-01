@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingCompletionProdSeries
-import SchubertCounting.Paper.CountingCompletionProdCoord
+module
+
+public import SchubertCounting.Paper.CountingCompletionProdSeries
+public import SchubertCounting.Paper.CountingCompletionProdCoord
 
 /-!
 # The terms of a product with a series on `F`
@@ -14,6 +16,8 @@ import SchubertCounting.Paper.CountingCompletionProdCoord
 * `Counting.cancel_suffix`: if `p` is not a prefix of the reduced word of `u`, the reduced word
   `v` of `u⁻¹ [p]` satisfies `u⁻¹[p s] = [v s]` with `v s` reduced whenever `p s` is reduced.
 -/
+
+@[expose] public section
 
 namespace Counting
 

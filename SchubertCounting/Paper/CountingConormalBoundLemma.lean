@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingConormalSchemeTrace
+module
+
+public import SchubertCounting.Paper.CountingConormalSchemeTrace
 
 /-! # Lemma 2.4: the conormal locus
 
@@ -6,6 +8,8 @@ The closed subscheme `𝒵` of `T*(Fl(n)^r)` cut out by the trace-conormal, bala
 nilpotence equations detects failures of transversality over every tuple of reference flags,
 and every irreducible component of `𝒵` has dimension at most `r dim Fl(n)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

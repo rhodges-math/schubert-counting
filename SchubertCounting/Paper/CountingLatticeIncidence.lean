@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingLatticeSquareDet
+module
+
+public import SchubertCounting.Paper.CountingLatticeSquareDet
 
 /-!
 # Incidences, the letters `𝒰_f = H⁻¹ A_f` and the incidence square
@@ -16,6 +18,8 @@ square matrix with zeros elsewhere (`incBlock`), and `H = ∑_f A_f` (`sum_incBl
   a matrix of size `s ℓ h` (`H` has `ℓ × ℓ` blocks, `Y_f ∈ Mat_h`); at `Y_f = I_h` it is `H ⊗ I_h`
   (`incSquare_one`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

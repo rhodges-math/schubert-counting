@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointConvolutionUnits
-import SchubertCounting.ReductiveGroups.Lie.Roots.SquareZeroCommutator
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.TangentOperators.PointConvolutionUnits
+public import SchubertCounting.ReductiveGroups.Lie.Roots.SquareZeroCommutator
 
 /-!
 # Point Square Zero Commutator
 
 A point commutator is the ring commutator of its
 square-zero convolution-linear corrections. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

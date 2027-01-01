@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingRankOutputProfiles
-import SchubertCounting.Paper.CountingRankValuations
+module
+
+public import SchubertCounting.Paper.CountingRankOutputProfiles
+public import SchubertCounting.Paper.CountingRankValuations
 
 /-! # The checked valuation equations at the appendix outputs -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

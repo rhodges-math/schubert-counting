@@ -1,4 +1,6 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanStr
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanStr
 
 /-!
 # Gauss–Jordan elimination on codes is polynomial-time
@@ -13,6 +15,8 @@ used, so the run is polynomial-time on every string of the right length.
 
 * `FPLinearAlgebra.FieldCode.gjRunS_FP`: **the elimination run is polynomial-time.**
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

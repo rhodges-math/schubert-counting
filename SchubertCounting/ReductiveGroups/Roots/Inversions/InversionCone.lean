@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
-import SchubertCounting.ReductiveGroups.Roots.Supports.IndependentNaturalSums
-import SchubertCounting.ReductiveGroups.RootClosure.Basic
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.PositiveRootSums
+public import SchubertCounting.ReductiveGroups.Roots.Supports.IndependentNaturalSums
+public import SchubertCounting.ReductiveGroups.RootClosure.Basic
 
 /-!
 # Integral closure and non-sums for inversion sets
@@ -11,6 +13,8 @@ This binary closedness is iterated along the proved ordering of the prescribed
 multiset, exactly as in the partial-sum argument. Independence
 then forces any natural expression for a root to have total multiplicity one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

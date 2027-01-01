@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertIntersections.CellIncidenceTopology
+module
+
+public import SchubertCounting.SchubertIntersections.CellIncidenceTopology
 
 /-!
 # Open affine charts inside the Schubert incidence
@@ -7,6 +9,8 @@ The affine three-cell incidence is the complement of the three analytic
 boundary conditions in the closed Schubert incidence. Its coordinate map is
 therefore an open embedding into the proper incidence space.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -72,7 +76,7 @@ theorem openCellIncidenceInclusion.isOpenEmbedding {n : ℕ} (u v w : Equiv.Perm
     rw [openCellIncidence.eq_sdiff_boundary]
     exact ⟨And.right, fun h => ⟨q.prop, h⟩⟩
   rw [hrange]
-  exact ((isClosed_boundaryFlagRegion u v w).preimage continuous_subtype_val).isOpen_compl
+  exact ((isClosed_boundaryFlagRegion u v w).preimage continuous_subtypeVal).isOpen_compl
 
 /-- The affine cell/Borel coordinates as points of the Schubert incidence. -/
 def cellIncidenceSchubertPoint {n : ℕ} {u v w : Equiv.Perm (Fin n)}

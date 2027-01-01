@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.Ring
 
 /-!
 # Coordinate transport of the existing ring flag
@@ -7,6 +9,8 @@ Each transported step is the image under a linear equivalence.
 Its quotient is identified with the original quotient by Mathlib's
 `Submodule.Quotient.equiv`; this preserves finite projectivity and stalk rank.
 -/
+
+@[expose] public section
 
 namespace FlagVarieties.Foundations.RingFlag
 

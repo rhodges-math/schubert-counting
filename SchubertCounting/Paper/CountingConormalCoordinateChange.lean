@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingConormalIdealOverlap
+module
+
+public import SchubertCounting.Paper.CountingConormalIdealOverlap
 
 /-! # Changing between frame covectors and standard-basis endomorphisms -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -73,7 +77,8 @@ private theorem conormalFrameToStandard_map_coordinates (w : ι → Equiv.Perm (
       ((conormalChartFrame w MvPolynomial.X a)⁻¹ * conormalChartCovector MvPolynomial.X a)ᵀ :=
   Matrix.ext fun i j => conormalFrameToStandard_variable w (.inr (a, i, j))
 
-private theorem conormalStandardToFrame_comp (w : ι → Equiv.Perm (Fin n)) :
+/-- Changing from frame to standard coordinates and back is the identity. -/
+theorem conormalStandardToFrame_comp (w : ι → Equiv.Perm (Fin n)) :
     (conormalStandardToFrame (k := k) w).comp (conormalFrameToStandard w) = AlgHom.id k P := by
   apply MvPolynomial.algHom_ext
   intro p
@@ -98,7 +103,8 @@ private theorem conormalStandardToFrame_comp (w : ι → Equiv.Perm (Fin n)) :
     rw [conormalFrameToStandard_variable, Sum.elim_inr]
     exact congr_fun (congr_fun h i) j
 
-private theorem conormalFrameToStandard_comp (w : ι → Equiv.Perm (Fin n)) :
+/-- Changing from standard to frame coordinates and back is the identity. -/
+theorem conormalFrameToStandard_comp (w : ι → Equiv.Perm (Fin n)) :
     (conormalFrameToStandard (k := k) w).comp (conormalStandardToFrame w) = AlgHom.id k P := by
   apply MvPolynomial.algHom_ext
   intro p

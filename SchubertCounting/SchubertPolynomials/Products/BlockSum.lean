@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertPolynomials.Basis.Global
-import SchubertCounting.SchubertPolynomials.Stability.Divided
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.Global
+public import SchubertCounting.SchubertPolynomials.Stability.Divided
 
 /-! # Block sums of Schubert polynomials
 
@@ -8,6 +10,8 @@ positions of the factors lie on opposite sides of a cut. Adjacent divided
 differences respect the two blocks, and their iterates extract Schubert
 coordinates.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -128,7 +132,7 @@ theorem schubert_mul_of_disjoint_intervals (R : Type*) [CommRing R] (m : ℕ)
       (∀ j : ℕ+, (j : ℕ) ≤ m → b j = j) → a.length + b.length = L →
       schubert R (a * b) = schubert R a * schubert R b := by
     induction L using Nat.strong_induction_on with
-    | h L ih =>
+    | ind L ih =>
       intro a b ha hb hL
       apply eq_of_divided_and_constant _ (block_const ha hb)
       intro i

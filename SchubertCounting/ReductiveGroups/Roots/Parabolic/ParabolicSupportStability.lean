@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicRootSupport
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicRootSupport
 
 /-!
 # Parabolic Support Stability
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Roots.Parabolic.ParabolicRootSupport
 The standard parabolic subgroup preserves roots supported on
 its prescribed simple vertices. This supplies support control for the
 transported auxiliary roots. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -37,7 +41,7 @@ theorem simpleRootCoeffInt_reflection (b : P.Base) (β : ι)
       P.root β - P.pairingIn ℤ β (j : ι) • P.root (j : ι)
     rw [P.root_reflectionPerm, P.reflection_apply_root' ℤ]
   have hc := congrArg (fun x : P.rootSpan ℤ => (b.toWeightBasisInt.repr x) i) hspan
-  simp only [map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply,
+  simp only [map_sub, map_smul, sub_apply, smul_apply,
     smul_eq_mul] at hc
   change simpleRootCoeffInt b (P.reflectionPerm (j : ι) β) i =
     simpleRootCoeffInt b β i - P.pairingIn ℤ β (j : ι) *

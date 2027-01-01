@@ -1,15 +1,19 @@
-import SchubertCounting.SchubertGeometry.Deodhar.RichardsonCover
-import SchubertCounting.BruhatIntervals.Words.Subword
-import SchubertCounting.SchubertGeometry.Parabolics.Order
-import SchubertCounting.SchubertGeometry.Cells.OppositeClosure
-import SchubertCounting.SchubertGeometry.Cells.ActionPoints
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.RichardsonCover
+public import SchubertCounting.BruhatIntervals.Words.Subword
+public import SchubertCounting.SchubertGeometry.Parabolics.Order
+public import SchubertCounting.SchubertGeometry.Cells.OppositeClosure
+public import SchubertCounting.SchubertGeometry.Cells.ActionPoints
+public import Batteries.Linter
 
 /-! # Bruhat comparison from a nonempty Richardson stratum
 
 The Deodhar cover supplies a subexpression ending at the opposite-cell label.
 Its selected subword places that label below the ordinary-cell label.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions ReductiveGroups BruhatIntervals
 namespace SchubertGeometry

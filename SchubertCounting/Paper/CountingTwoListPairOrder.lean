@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTwoListTables
-import SchubertCounting.Paper.CountingPreserveSetup
+module
+
+public import SchubertCounting.Paper.CountingTwoListTables
+public import SchubertCounting.Paper.CountingPreserveSetup
 
 /-!
 # Lemma 8.29 (i) at every pair of table points
@@ -22,6 +24,8 @@ pair `S_X ∈ 𝒯_X`, `S_Y ∈ 𝒯_Y`, following the proof of Lemma 8.29:
 * `minOrd_of_exactProfile`: an exact scalar profile of order `d` has minimum entry order `d`.
 * `productOutput_minOrd`: the table blocks at every pair have the generic minimum entry order.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderMin
 

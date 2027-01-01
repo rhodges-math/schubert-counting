@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertHardness.PieriNaturalRead
-import SchubertCounting.SchubertHardness.PieriCycleTarget
+module
+
+public import SchubertCounting.SchubertHardness.PieriNaturalRead
+public import SchubertCounting.SchubertHardness.PieriCycleTarget
 
 /-! # Correctness of the executable target permutation
 
 The local successor formula agrees with the marked target cycle at every job position.
 All dummy positions lie outside that cycle and keep their initial values.
 -/
+
+@[expose] public section
 
 namespace Sandwich
 

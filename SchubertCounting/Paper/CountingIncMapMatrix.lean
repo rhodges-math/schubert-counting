@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingIncMapDef
-import Mathlib.LinearAlgebra.Matrix.Block
+module
+
+public import SchubertCounting.Paper.CountingIncMapDef
+public import Mathlib.LinearAlgebra.Matrix.Block
 
 /-! # The incidence matrix in a basis (Definition 2.15, Lemma 2.16)
 
@@ -19,6 +21,8 @@ columns by `AllowedPos z × β` is an `N × M` array of `r × r` blocks.
 * `det_incRows_allowed`: **Lemma 2.16 (ii)**, `det Inc_{I_w} = 1`.
 * `mem_range_incMap_iff`: **Lemma 2.16 (iii)**, the criterion (2.18).
 -/
+
+@[expose] public section
 
 namespace Counting.IncMap
 
@@ -52,8 +56,8 @@ theorem coordB_symm_single {ι : Type*} [DecidableEq ι] (i : ι) (l : β) :
     rw [Pi.single_eq_same, Module.Basis.repr_self, Pi.single_apply, Finsupp.single_apply]
     by_cases hk : k = l
     · simp [hk]
-    · simp [hk, Ne.symm hk]
-  · rw [Pi.single_eq_of_ne hi, map_zero, Finsupp.zero_apply, Pi.single_apply]
+    · simp [hk]
+  · rw [Pi.single_eq_of_ne hi, map_zero, zero_apply, Pi.single_apply]
     simp [hi]
 
 variable {z : Equiv.Perm (Fin n)}
@@ -88,7 +92,7 @@ theorem incMatrix_unique (P : Matrix (LowerPos n × β) (AllowedPos z × β) K)
     (hP : ∀ s, P *ᵥ coordB ℬ _ s = coordB ℬ _ (incA K 𝔄 z LF LG s)) :
     P = incMatrix ℬ z LF LG := by
   refine Matrix.toLin'.injective (LinearMap.ext fun c => ?_)
-  rw [Matrix.toLin'_apply, Matrix.toLin'_apply,
+  rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply,
     ← (coordB ℬ (AllowedPos z)).apply_symm_apply c, hP, incMatrix_mulVec]
 
 /-- **The block rows `P_I`** of a matrix `P` with block rows indexed by the lower triangular
@@ -110,7 +114,7 @@ theorem incMatrix_block (e : LowerPos n) (f : AllowedPos z) (k l : β) :
       LinearMap.toMatrix ℬ ℬ (LinearMap.mulLeft K (LF e.row f.1.row) ∘ₗ
         LinearMap.mulRight K (Ring.inverse LG f.1.col e.col)) k l := by
   rw [incMatrix, LinearMap.toMatrix'_apply, LinearMap.toMatrix_apply]
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, coordB_symm_single, coordB_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, coordB_symm_single, coordB_apply,
     incA_apply, LinearMap.mulLeft_apply, LinearMap.mulRight_apply]
   rw [Finset.sum_eq_single f, Pi.single_eq_same, mul_assoc]
   · intro f' _ hf'
@@ -152,7 +156,7 @@ theorem det_incRows_allowed (hF : IsLowerUni LF) (hG : IsLowerUni LG) :
   refine Finset.prod_eq_one fun a _ => ?_
   suffices A.toSquareBlock b a = 1 by rw [this, det_one]
   ext ⟨⟨f', k⟩, hi⟩ ⟨⟨f, l⟩, hj⟩
-  simp only [Matrix.toSquareBlock_def, Matrix.of_apply, Matrix.one_apply]
+  simp only [Matrix.toBlock_apply, Matrix.one_apply]
   by_cases hf : f' = f
   · subst hf
     rw [hdiag]

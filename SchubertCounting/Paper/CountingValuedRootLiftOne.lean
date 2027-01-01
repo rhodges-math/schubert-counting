@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValuedRootPair
-import SchubertCounting.Paper.CountingSpanTriLift
+module
+
+public import SchubertCounting.Paper.CountingValuedRootPair
+public import SchubertCounting.Paper.CountingSpanTriLift
 
 /-! # The lift of the lower simple shear at parameter one -/
+
+@[expose] public section
 
 namespace Counting
 

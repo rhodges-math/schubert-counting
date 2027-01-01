@@ -1,4 +1,6 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelection
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.CoordinateSelection
 
 /-!
 # Coordinate chart neighborhoods at every prime
@@ -9,6 +11,8 @@ Finite presentation spreads the same selected quotient map to a principal
 neighborhood. This proves existence of local coordinate presentations over
 arbitrary commutative rings, independently of a global quotient frame.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -64,7 +68,7 @@ theorem Grassmannian.exists_bijective_selectedMap_atPrime
       (b0.equiv b (Equiv.refl (Fin d))).toLinearMap := by
     apply b0.ext
     intro i
-    simp only [LinearEquiv.coe_coe, Module.Basis.equiv_apply, Equiv.refl_apply]
+    simp only [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply]
     rw [show b0 i = LocalizedModule.mk (Pi.single i 1) 1 by
       simp [b0, Module.Basis.ofIsLocalizedModule_apply]]
     simp only [LocalizedModule.map_mk, LinearMap.comp_apply, coordinateInclusion_basis]

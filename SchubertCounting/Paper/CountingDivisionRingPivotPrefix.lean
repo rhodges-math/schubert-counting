@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingDivisionRingDetOrder
-import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
-import Mathlib.Data.Finset.Sort
+module
+
+public import SchubertCounting.Paper.CountingDivisionRingDetOrder
+public import SchubertCounting.Paper.CountingTriangleLatticeAntiTranspose
+public import Mathlib.Data.Finset.Sort
 
 /-! # Determinant orders of Gaussian pivot-prefix minors -/
+
+@[expose] public section
 
 namespace Counting
 

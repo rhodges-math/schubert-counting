@@ -1,10 +1,14 @@
-import SchubertCounting.SchubertHardness.PieriForwardVertices
+module
+
+public import SchubertCounting.SchubertHardness.PieriForwardVertices
 
 /-! # Saturation of the complete forward word
 
 Every edge is an upward Bruhat cover: the job block uses its disjoint two-value
 gaps, and parity selects the G,H or B,H cover in the final star block.
 -/
+
+@[expose] public section
 
 noncomputable section
 

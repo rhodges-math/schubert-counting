@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingThirdFlagFactor
+module
+
+public import SchubertCounting.Paper.CountingThirdFlagFactor
 
 /-! # Bottom left corners of the opposite factorization
 
@@ -9,6 +11,8 @@ left inverse of the corner of size `k + 1` has bottom left block `τ_k⁻¹`
 (`corner_inv_bottomLeft`): the inverse corner has bottom left block `τ_k⁻¹` by (4.3)
 (zero-based: `τ_k` with `k` counted from `1` is `τ` at index `k - 1`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

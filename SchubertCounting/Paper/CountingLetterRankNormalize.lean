@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingLetterRankLaurent
-import SchubertCounting.Paper.CountingRankOptEnlarge
+module
+
+public import SchubertCounting.Paper.CountingLetterRankLaurent
+public import SchubertCounting.Paper.CountingRankOptEnlarge
 
 /-! # Normalizing a full Laurent pencil
 
@@ -8,6 +10,8 @@ provides coefficient subspaces of positive defect. Scaling their adapted bases
 retains integrality and decreases the determinant order. Iterating this decrease
 gives integral coefficients with full reduction.
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -38,7 +42,7 @@ private theorem letterPencilLaur_normalize_nat (d : ℕ)
       (∀ i, IsIntMat (P * C i * Q)) ∧
       IsUnit (evalDivisionPencil MNSeries.C (fun i => redMat (P * C i * Q)) magnusLetter) := by
   induction d using Nat.strong_induction_on generalizing C with
-  | h d ih =>
+  | ind d ih =>
     by_cases hr : IsUnit (evalDivisionPencil MNSeries.C (fun i => redMat (C i)) magnusLetter)
     · exact ⟨1, 1, isUnit_one, isUnit_one, by simpa, by simpa⟩
     obtain ⟨U, hU⟩ := redLetterPencil_defect C hr

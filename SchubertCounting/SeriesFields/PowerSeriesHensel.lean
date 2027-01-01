@@ -1,6 +1,37 @@
-import SchubertCounting.SeriesFields.Taylor
-import Mathlib.RingTheory.PowerSeries.Basic
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.SeriesFields.Taylor
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Lean.Meta.Tactic.Simp.Rewrite
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.EuclideanDomain.Int
+public import Mathlib.Algebra.Group.Graph
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.Submonoid.Finite
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Submonoid.Primal
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.Module.Submodule.IterateMapComap
+public import Mathlib.Algebra.Ring.GeomSum
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.GroupTheory.DedekindFinite
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.LinearPMap
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Logic.Equiv.Sigma
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Finiteness.Lattice
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
+public import Mathlib.SetTheory.Cardinal.Ordinal
+public import Mathlib.SetTheory.Ordinal.FundamentalSequence
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.InferParam
+public import Mathlib.Tactic.MoveAdd
 
 /-!
 # Lifting solutions of square systems over a power series ring
@@ -11,6 +42,8 @@ at which the Jacobian is invertible lifts uniquely to a zero over `R⟦X⟧` wit
 degree the same Jacobian determines the next coefficients. We realize the degree recursion as the
 simplified Newton iteration `x ↦ x - J₀⁻¹ F(x)`, which gains one degree at each step.
 -/
+
+@[expose] public section
 
 namespace SeriesFields
 

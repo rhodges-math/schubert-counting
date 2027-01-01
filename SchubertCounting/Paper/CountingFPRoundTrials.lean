@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPRoundPivot
+module
+
+public import SchubertCounting.Paper.CountingFPRoundPivot
 
 /-!
 # Testing a square of whole blocks by affine trials
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPRoundPivot
 The cyclic division algebra gives invertible whole-block extensions. The central
 specialization bound detects each extension by tests over the cyclic field.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

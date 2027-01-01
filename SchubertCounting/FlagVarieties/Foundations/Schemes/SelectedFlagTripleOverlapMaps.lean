@@ -1,6 +1,8 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagTripleOverlapLift
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagOverlapDiagonal
-import Mathlib.AlgebraicGeometry.Pullbacks
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagTripleOverlapLift
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedFlagOverlapDiagonal
+public import Mathlib.AlgebraicGeometry.Pullbacks
 
 /-!
 # Triple fiber products of the full-flag incidence charts
@@ -9,6 +11,8 @@ The affine tensor-product presentation realizes the previously constructed
 ring maps as scheme morphisms on the categorical fiber product.
 Both comparisons with the second and third incidence charts commute.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

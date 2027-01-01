@@ -1,12 +1,16 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilPolynomial
-import SchubertCounting.SchubertIntersections.PluckerPencilLocus
-import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilPolynomial
+public import SchubertCounting.SchubertIntersections.PluckerPencilLocus
+public import SchubertCounting.SchubertIntersections.SchubertIncidenceCharts
 
 /-! # The pencil equation in ordinary incidence coordinates
 
 The two upper-unit characters are nonzero, so the polynomial cleared equation
 vanishes exactly when the represented flag belongs to its common-frame pencil.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

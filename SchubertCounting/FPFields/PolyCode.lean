@@ -1,9 +1,11 @@
-import SchubertCounting.FPLinearAlgebra.FieldCode
-import SchubertCounting.FPPolynomials.Gcd
-import SchubertCounting.FPPolynomials.PowMod
-import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
-import Mathlib.Algebra.Polynomial.FieldDivision
+module
+
+public import SchubertCounting.FPLinearAlgebra.FieldCode
+public import SchubertCounting.FPPolynomials.Gcd
+public import SchubertCounting.FPPolynomials.PowMod
+public import SchubertCounting.FPLinearAlgebra.GaussJordanEchelon
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+public import Mathlib.Algebra.Polynomial.FieldDivision
 
 /-!
 # Polynomials over a coded field
@@ -14,6 +16,8 @@ codes (`FPFields.degS`), the subtraction of a constant (`FPFields.subCS`), and t
 operations on polynomial codes used for the field towers, from `FPPolynomials`: the monic greatest
 common divisor (`FPFields.gcdS`) and the remainders of the powers of `X` (`FPFields.powModS`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

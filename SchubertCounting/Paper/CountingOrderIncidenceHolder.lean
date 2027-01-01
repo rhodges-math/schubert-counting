@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingOrderIncidenceSteps
-import SchubertCounting.Paper.CountingPrimeChartPos
+module
+
+public import SchubertCounting.Paper.CountingOrderIncidenceSteps
+public import SchubertCounting.Paper.CountingPrimeChartPos
 
 /-!
 # Encoded holders of the incidence coordinates
@@ -8,6 +10,8 @@ A positive holder number names a preceding update or an initial source
 coordinate. Zero means that the coordinate has no holder. The latest update
 of a coordinate is found by searching the preceding updates in reverse.
 -/
+
+@[expose] public section
 
 namespace Counting.OrderIncidenceCode
 

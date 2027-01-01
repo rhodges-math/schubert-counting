@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Rosenlicht.AffineProducts
-import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.AffineProducts
+public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 
 /-!
 # Integral products with affine schemes
@@ -13,6 +15,8 @@ coordinate algebra, so it applies to an affine algebraic group as given.
 * `geometricallyIntegral_of_isAffine`: geometric integrality of an affine integral scheme.
 * `isIntegral_pullback_of_isAffine`: integrality of products with an affine factor.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

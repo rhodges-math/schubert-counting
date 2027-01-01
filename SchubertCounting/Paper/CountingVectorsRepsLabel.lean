@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingVectorsSimplex
-import SchubertCounting.Paper.CountingVectorsReps
-import SchubertCounting.Paper.CountingFormulaDimension
-import Mathlib.LinearAlgebra.AffineSpace.Independent
+module
+
+public import SchubertCounting.Paper.CountingVectorsSimplex
+public import SchubertCounting.Paper.CountingVectorsReps
+public import SchubertCounting.Paper.CountingFormulaDimension
+public import Mathlib.LinearAlgebra.AffineSpace.Independent
 
 /-!
 # The representatives of a consistent label
@@ -17,6 +19,8 @@ For a consistent label `L` with exponent matrix `𝓔` and least exponent `k_0` 
   barycentric coordinates; every entry of `z` lies between `0` and `(ℓ(w) + 1)(N − ℓ(w))`
   (for a balanced triple, with `m = N − ℓ(w)` by (2.10)).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -36,7 +40,7 @@ variable (a a' z ω) in
 /-- **The set `𝒵_L` of representatives** for a label: `z = (ℓ(w) + 1) k_0 + θ 𝓔`,
 `θ ∈ (0, 1]^{ℓ(w)}`.
 -/
-def labelReps (ω : LowerPos n → Fin b → ℚ) (L : Label n (numParams a a' z)) :
+noncomputable def labelReps (ω : LowerPos n → Fin b → ℚ) (L : Label n (numParams a a' z)) :
     Set (Fin (numParams a a' z) → ℤ) :=
   repSet L.exponentMatrix (baseExp a a' z ω L)
 

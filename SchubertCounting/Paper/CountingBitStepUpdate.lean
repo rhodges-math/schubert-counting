@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingBitStepFactors
+module
+
+public import SchubertCounting.Paper.CountingBitStepFactors
 
 /-! # Proposition 8.23: one bit update from the table
 
@@ -8,6 +10,8 @@ integral solution gives (8.25) `π^b (Id_p ⊗ η_r R) x̃ ≡ π^{2b} f'(S) (mo
 matrix is formed from the table by the product readback (`bit_products`) and the identity
 `(Id ⊗ C) A'(S) (Id ⊗ R) = ∑_i S_i ⊗ (C A'_i R)`; the proof uses the witnesses of Lemma 8.21.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

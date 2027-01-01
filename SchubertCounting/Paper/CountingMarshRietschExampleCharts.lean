@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMarshRietschRegular
-import SchubertCounting.Paper.CountingMarshRietschExamples
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschRegular
+public import SchubertCounting.Paper.CountingMarshRietschExamples
 
 /-! # The two Deodhar components of Example 2.23 as `(Dˣ)^3` and `Dˣ × D`
 
@@ -10,6 +12,8 @@ of `R°_{1,w_0}` in `S_3`, given by polynomial formulas, whose inverses read the
 any representative `A P_{w_0}` with `A ∈ B⁺` by the rational expressions `recoverParam`. Letters
 and positions are counted from `0`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

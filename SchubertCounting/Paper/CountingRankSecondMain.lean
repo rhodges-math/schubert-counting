@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingRankSecondLift
-import SchubertCounting.Paper.CountingRankSecondLeast
-import SchubertCounting.Paper.CountingRankSecondUpper
-import SchubertCounting.Paper.CountingRankStatements
+module
+
+public import SchubertCounting.Paper.CountingRankSecondLift
+public import SchubertCounting.Paper.CountingRankSecondLeast
+public import SchubertCounting.Paper.CountingRankSecondUpper
+public import SchubertCounting.Paper.CountingRankStatements
 
 /-!
 # The maximum normalized rank over finite fields
@@ -15,6 +17,8 @@ and descends to `𝔻`, and its defect is `n - t`.
 * `secondRankAt_of_finite`: **the maximum normalized rank** for a finite field `k`;
 * `secondRank_holds`: the statement `SecondRank`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

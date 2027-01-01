@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingTriangleLatticeMatrix
-import SchubertCounting.Paper.CountingSpanClearStep
-import SchubertCounting.Paper.CountingChartsInverseRead
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+module
+
+public import SchubertCounting.Paper.CountingTriangleLatticeMatrix
+public import SchubertCounting.Paper.CountingSpanClearStep
+public import SchubertCounting.Paper.CountingChartsInverseRead
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 /-! # Top-to-bottom Gaussian pivots over a division ring -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -37,7 +41,9 @@ private theorem gaussianRowSpan_succ (A : Matrix (Fin n) (Fin n) D) (i : Fin n) 
     · exact ⟨j, hj.trans (Nat.lt_succ_self _), rfl⟩
     · exact ⟨i, Nat.lt_succ_self _, rfl⟩
 
-private theorem gaussianClearRow_ne_zero {A : Matrix (Fin n) (Fin n) D}
+/-- For an invertible matrix, each row stays nonzero after clearing it against the span of the
+earlier rows. -/
+theorem gaussianClearRow_ne_zero {A : Matrix (Fin n) (Fin n) D}
     (hA : IsUnit A) (i : Fin n) : gaussianClearRow A i.val i ≠ 0 := by
   intro h
   change clearRow (gaussianRowSpan A i.val) (A.row i) = 0 at h

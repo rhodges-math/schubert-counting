@@ -1,11 +1,18 @@
-import SchubertCounting.Paper.CountingRankValuationDigits
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import SchubertCounting.Paper.CountingRankValuationDigits
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Control.Applicative
 
 /-! # Horner evaluation of a certified bounded valuation row -/
 
+@[expose] public section
+
 namespace Counting.RankExample.ValuationDigits
 
-private def hornerStep (x : ℤ) (state : ℤ × ℤ) : ℤ × ℤ :=
+/-- One step of the base-8192 evaluation: add the digit `x` times the current power to the value
+and multiply the power by 8192. -/
+def hornerStep (x : ℤ) (state : ℤ × ℤ) : ℤ × ℤ :=
   (x * state.2 + state.1, 8192 * state.2)
 
 /-- Evaluate the signed digits by multiplying once per position. -/

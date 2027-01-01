@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectPoint
-import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
-import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterWeightDifferential
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootReflectPoint
+public import SchubertCounting.ReductiveGroups.Groups.Characters.CharacterRootIntegration
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.CharacterWeightDifferential
 
 /-!
 # Root Rank One Sl 2 Pair
@@ -18,6 +20,8 @@ For the original reductive group with a maximal torus, every nonidentity
 occurring character `α` and every `Ga` morphism `x` with nonzero tangent in the
 `α` space admit a partner `y`. It is obtained from the existing root `sl₂`
 triple by one-dimensionality of the `α` space and inverse scaling. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -41,7 +45,7 @@ theorem RootRankOneSl2Pair.eq_smul_of_mem_characterWeight
   obtain ⟨h, hh⟩ := (diagonalizableTangentEquivImage π hπ).surjective t
   have ht : (t : 𝔤) = TauCeti.derivationComp (B := K) π h := by
     rw [← hh]
-    rfl
+    exact diagonalizableTangentEquivImage_coe π hπ h
   rw [ht, bracket_eq_character_derivative π α h d hd, ← hh]
   congr 1
   exact (characterDifferentialOnImage_apply_equiv π hπ α h).symm
@@ -177,7 +181,7 @@ theorem exists_sl2Partner
   have he0 : (⟨e, he'⟩ : affineGroupCharacterWeightSpace π α) ≠ 0 := by
     intro hz
     exact hs.e_ne_zero (congrArg Subtype.val hz)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ he0).mp hfin ⟨gaAffineGroupTangent x, hx⟩
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ he0).mp hfin ⟨gaAffineGroupTangent x, hx⟩
   have hce : c • e = gaAffineGroupTangent x := congrArg Subtype.val hc
   have hc0 : c ≠ 0 := by
     rintro rfl

@@ -1,4 +1,6 @@
-import SchubertCounting.Permanents.CountingCookLevinInitialFP
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinInitialFP
 
 /-!
 # The polynomial-time free initial-family emitter
@@ -6,6 +8,8 @@ import SchubertCounting.Permanents.CountingCookLevinInitialFP
 One state unit, three head units and the bounded cell loop emit the replacement start family. Only
 the declared witness cells emit binary clauses; all other cells preserve their template symbols.
 -/
+
+@[expose] public section
 
 noncomputable section
 

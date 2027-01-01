@@ -1,10 +1,14 @@
-import SchubertCounting.GroupActions.Varieties.FibreIsomorphisms
+module
+
+public import SchubertCounting.GroupActions.Varieties.FibreIsomorphisms
 
 /-! # Fibres over an open part of the base
 
 Restricting a morphism to the inverse image of an open subset of its base preserves
 the topological space and dimension of each fibre over that open subset.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 
@@ -14,7 +18,9 @@ noncomputable section
 
 universe u
 
-private def preimageFibreHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (y : U) :
+/-- The fibre over `y` of the restriction of `f` to the preimage of an open `U` is homeomorphic to
+the fibre of `f` over `y`. -/
+def preimageFibreHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (y : U) :
     ((f ∣_ U) ⁻¹' {y}) ≃ₜ (f ⁻¹' {(y : Y)}) where
   toEquiv :=
     { toFun := fun x ↦ ⟨(f ⁻¹ᵁ U).ι x.1, by
@@ -32,10 +38,10 @@ private def preimageFibreHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Open
           (Subtype.ext ((morphismRestrict_base_coe f U _).trans hx)))⟩
       left_inv := fun _ ↦ rfl
       right_inv := fun _ ↦ rfl }
-  continuous_toFun := ((f ⁻¹ᵁ U).ι.continuous.comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((f ⁻¹ᵁ U).ι.continuous.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := by
     apply Continuous.subtype_mk
-    exact (f ⁻¹ᵁ U).ι.isOpenEmbedding.isEmbedding.continuous_iff.mpr continuous_subtype_val
+    exact (f ⁻¹ᵁ U).ι.isOpenEmbedding.isEmbedding.continuous_iff.mpr continuous_subtypeVal
 
 /-- Restricting the base to an open subset preserves each fibre above that open subset. -/
 def fiberRestrictHomeomorph {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (y : U) :

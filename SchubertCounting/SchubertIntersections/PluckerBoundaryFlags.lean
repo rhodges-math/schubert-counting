@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
-import SchubertCounting.SchubertIntersections.PluckerBoundarySmooth
+module
+
+public import SchubertCounting.SchubertIntersections.MatrixFlagContinuity
+public import SchubertCounting.SchubertIntersections.PluckerBoundarySmooth
 
 /-! # The transverse affine family in a flag chart
 
@@ -7,6 +9,8 @@ Its frame is a permutation times a lower unitriangular matrix. Consequently the
 ambient pivot chart recovers that exact matrix, and uniqueness holds for the flags
 themselves over every commutative coefficient ring.
 -/
+
+@[expose] public section
 
 namespace SchubertIntersections
 

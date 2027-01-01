@@ -1,8 +1,12 @@
-import SchubertCounting.SchubertIntersections.PluckerPencilLineEvaluation
-import SchubertCounting.SchubertIntersections.PluckerPencilEvaluation
-import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
+module
+
+public import SchubertCounting.SchubertIntersections.PluckerPencilLineEvaluation
+public import SchubertCounting.SchubertIntersections.PluckerPencilEvaluation
+public import SchubertCounting.SchubertIntersections.ForMathlib.ClosedPointImage
 
 /-! # Complex points in the fibers over the fixed pencil line -/
+
+@[expose] public section
 
 noncomputable section
 

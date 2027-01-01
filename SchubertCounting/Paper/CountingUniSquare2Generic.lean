@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingSquareTestGeneric
+module
+
+public import SchubertCounting.Paper.CountingSquareTestGeneric
 
 /-! # Generic matrices and the rank loss of a shrunk subspace (Lemma 7.38)
 
@@ -14,6 +16,8 @@ coefficient index first).
 * `not_isUnit_generic_of_loss`: a shrunk subspace over a division ring containing `E` makes
   `A(𝖦)` singular for every `h ≥ 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

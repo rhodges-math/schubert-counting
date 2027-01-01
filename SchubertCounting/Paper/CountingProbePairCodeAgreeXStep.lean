@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingProbePairCodeAgreeX
-import SchubertCounting.Paper.CountingProbePairCodeAgreeYStep
+module
+
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeX
+public import SchubertCounting.Paper.CountingProbePairCodeAgreeYStep
 
 /-!
 # The coded update of the first list is `xStepWith`
@@ -10,6 +12,8 @@ import SchubertCounting.Paper.CountingProbePairCodeAgreeYStep
 * `tblStepX_eq`: **the window of `tblStepX` holds the coefficients `xAnswer`** of `xSol`.
 * `tblNorm_stepX`: **the updated and normalized window is the window of `xStepWith`**.
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

@@ -1,8 +1,12 @@
-import SchubertCounting.Paper.CountingResidueFiberLength
-import SchubertCounting.Paper.CountingResiduePoints
-import SchubertCounting.Paper.CountingResidueSpecialFiber
+module
+
+public import SchubertCounting.Paper.CountingResidueFiberLength
+public import SchubertCounting.Paper.CountingResiduePoints
+public import SchubertCounting.Paper.CountingResidueSpecialFiber
 
 /-! # Multiplicity-preserving lifting for regular residual equations -/
+
+@[expose] public section
 
 namespace Counting
 

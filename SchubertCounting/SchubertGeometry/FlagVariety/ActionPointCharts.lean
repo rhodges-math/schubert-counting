@@ -1,9 +1,13 @@
-import SchubertCounting.SchubertGeometry.FlagVariety.ActionCharts
+module
+
+public import SchubertCounting.SchubertGeometry.FlagVariety.ActionCharts
 
 /-! # Rational points of local action morphisms
 
 Local multiplication gives the standard left action on rational Borel cosets.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry CartesianMonoidalCategory
 open scoped CategoryTheory.MonObj

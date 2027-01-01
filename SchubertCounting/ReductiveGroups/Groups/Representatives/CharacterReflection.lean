@@ -1,8 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RankOneReflectTransport
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneConjugation
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RankOneReflectTransport
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneConjugation
 
 /-! # Chosen character reflections and their conjugation on root subgroups -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -26,7 +30,7 @@ theorem AffineGroupAdjointLieEquiv.mul_toLinearMap (g h : WithConv (B →ₐ[K] 
   intro v
   change affineGroupAdjointRepresentation (g * h) v =
     affineGroupAdjointRepresentation g (affineGroupAdjointRepresentation h v)
-  rw [map_mul, Module.End.mul_apply]
+  rw [map_mul, mul_apply_eq_comp]
 
 /-- The identity point acts trivially on the tangent algebra. -/
 theorem AffineGroupAdjointLieEquiv.one_toLinearMap :
@@ -35,7 +39,7 @@ theorem AffineGroupAdjointLieEquiv.one_toLinearMap :
   apply LinearMap.ext
   intro v
   change affineGroupAdjointRepresentation (1 : WithConv (B →ₐ[K] K)) v = v
-  rw [map_one, Module.End.one_apply]
+  rw [map_one, one_apply_eq_self]
 
 /-- Transport of an indexed family of subspaces by the identity point. -/
 theorem affineGroupAdjoint_transport_one {ρ : Type*} (V : ρ → Submodule K 𝔤) (r : ρ) :
@@ -164,7 +168,7 @@ theorem WeylRepresentativeReflections.conjugation_scaled_of_characterSpace_map
   have h0 : (⟨gaAffineGroupTangent z', hz'⟩ : affineGroupCharacterWeightSpace π β) ≠ 0 := by
     intro h
     exact hz'0 (congrArg Subtype.val h)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ h0).mp hfin ⟨_, hd⟩
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ h0).mp hfin ⟨_, hd⟩
   have hcx : affineGroupAdjointRepresentation g (gaAffineGroupTangent z) =
       c • gaAffineGroupTangent z' := (congrArg Subtype.val hc).symm
   have hc0 : c ≠ 0 := by

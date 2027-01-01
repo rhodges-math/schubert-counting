@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Inversions.InversionLength
 
 /-!
 # Inversions of a length-additive Weyl product
@@ -13,6 +15,8 @@ This supplies the root-space assertion `I_L(w) = I_L(a) ⊔ a(I_L(d))` used in
 the proof of  (2).
 
 -/
+
+@[expose] public section
 
 noncomputable section
 

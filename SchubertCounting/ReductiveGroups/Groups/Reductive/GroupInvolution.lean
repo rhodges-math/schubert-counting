@@ -1,8 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Basis.Involution
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
-import Mathlib.Algebra.Lie.Basis.Base
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Basis.Involution
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootData
+public import Mathlib.Algebra.Lie.Basis.Base
+public import Mathlib.LinearAlgebra.Matrix.ZMatrix
+public import Mathlib.Tactic.NormDet
+public import Mathlib.Tactic.Simproc.IsIndecomposable
 
 /-! # Cartan-inverting involutions for reductive tangent quotients -/
+
+@[expose] public section
 
 noncomputable section
 

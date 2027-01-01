@@ -1,14 +1,18 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ProductChart
-import SchubertCounting.SchubertGeometry.Deodhar.CellParameterPoints
-import SchubertCounting.SchubertGeometry.Deodhar.CellLifts
-import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
-import SchubertCounting.GroupActions.Rosenlicht.ProductSections
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ProductChart
+public import SchubertCounting.SchubertGeometry.Deodhar.CellParameterPoints
+public import SchubertCounting.SchubertGeometry.Deodhar.CellLifts
+public import SchubertCounting.SchubertGeometry.Deodhar.SimpleCell
+public import SchubertCounting.GroupActions.Rosenlicht.ProductSections
 
 /-! # Multiplication in increasing cell charts
 
 The additive product chart agrees with the action of the canonical group-valued cell lift
 on the simple cell. Rational root coordinates determine the equality of scheme morphisms.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry ReductiveGroups CartesianMonoidalCategory MonoidalCategory
 open scoped CategoryTheory.MonObj

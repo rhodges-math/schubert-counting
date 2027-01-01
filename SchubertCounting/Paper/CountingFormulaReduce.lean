@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFormulaEquations
-import SchubertCounting.Paper.CountingFormulaNormal
-import SchubertCounting.Paper.CountingFormulaTorus
+module
+
+public import SchubertCounting.Paper.CountingFormulaEquations
+public import SchubertCounting.Paper.CountingFormulaNormal
+public import SchubertCounting.Paper.CountingFormulaTorus
 
 /-!
 # The normalized equations of a label (proof of Theorem 1.5)
@@ -15,6 +17,8 @@ where `Δ̃, D̃` are the normalized polynomials. For a consistent label `κ ≥
 exactly at the anchor of `e`; the reduction is then `g⁰_e c_Δ r^β - g⁰_{j(e)} c_D r^γ`
 (`map_residue_labelPoly`), the reduced equation `g⁰_e = c_e g⁰_{j(e)} r^{α_e}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

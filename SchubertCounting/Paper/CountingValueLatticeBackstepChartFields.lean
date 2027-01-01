@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingValueLatticeBackstepFrame
-import SchubertCounting.Paper.CountingSpanChartValues
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeBackstepFrame
+public import SchubertCounting.Paper.CountingSpanChartValues
 
 /-! # Recovery of the chart parameter fields in both directions of the backstep -/
+
+@[expose] public section
 
 namespace Counting
 

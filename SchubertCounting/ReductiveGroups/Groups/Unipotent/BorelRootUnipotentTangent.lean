@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Tangents.SolvableGaGeneratedTangent
-import SchubertCounting.ReductiveGroups.Groups.Tori.TorusTangentNilpotence
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Unipotent.BorelRootUnipotentSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Tangents.SolvableGaGeneratedTangent
+public import SchubertCounting.ReductiveGroups.Groups.Tori.TorusTangentNilpotence
 
 /-!
 # Borel Root Unipotent Tangent
 
 Exact tangent control for the Ga-only subgroup of the Borel. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

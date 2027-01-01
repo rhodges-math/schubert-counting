@@ -1,12 +1,16 @@
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupAdjoint
-import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
-import SchubertCounting.ReductiveGroups.Lie.Roots.Sl2AdjointReflection
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupAdjoint
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AdjointRepresentation
+public import SchubertCounting.ReductiveGroups.Lie.Roots.Sl2AdjointReflection
 
 /-!
 # Ga Sl 2 Reflection
 
 The rank-one reflection calculation is realized by a product of three
 additive-subgroup points in the original affine group. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -54,7 +58,7 @@ theorem gaSl2PointProduct_adjoint_reflection
   have he := gaAffineGroupTangent_ad_nilpotent x
   have hf : IsNilpotent (ad K 𝔤 (-gaAffineGroupTangent y)) := by
     simpa using (gaAffineGroupTangent_ad_nilpotent y).neg
-  simp only [map_mul, Module.End.mul_apply, affineGroupAdjointRepresentation_apply,
+  simp only [map_mul, mul_apply_eq_comp, affineGroupAdjointRepresentation_apply,
     gaAffineGroup_adjoint_eq_exponential]
   simp only [nilpotentLieAdjointExponential_one]
   simp only [nilpotentLieAdjointExponential_eq_scaled, neg_one_smul]

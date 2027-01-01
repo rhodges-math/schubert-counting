@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPMagnusOrder
-import SchubertCounting.Paper.CountingFPCanonFormFP
+module
+
+public import SchubertCounting.Paper.CountingFPMagnusOrder
+public import SchubertCounting.Paper.CountingFPCanonFormFP
 
 /-!
 # Word comparison at integer costs
@@ -8,6 +10,8 @@ A word's primary value is the signed sum of the costs of its letters. The primar
 precedes the Magnus comparison and the length and dictionary tie breakers. The costs are stored
 as fixed-width integer words.
 -/
+
+@[expose] public section
 
 namespace Counting
 namespace CanonFP

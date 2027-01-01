@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingAnchorPencilCode
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilCode
 
 /-!
 # Writing the pencil of Lemma 6.10 in polynomial time
@@ -14,6 +16,8 @@ letters `𝐗_1, …, 𝐗_g`, the letters `𝖱_1, …, 𝖱_M` of the anchor e
 * `colPencilCode`, `colRowsCode`, `colColumnCode`: the pencil, the rows `ρ_p` for the lower
   positions in order, and the column `σ`.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

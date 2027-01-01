@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingTensorGaussCost
-import Mathlib.Algebra.MvPolynomial.Eval
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussCost
+public import Mathlib.Algebra.MvPolynomial.Eval
 
 /-! # Splitting a tensor polynomial into its scalar polynomial entries -/
+
+@[expose] public section
 
 namespace Counting.OrderPrice
 

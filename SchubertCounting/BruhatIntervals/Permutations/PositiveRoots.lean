@@ -1,5 +1,7 @@
-import SchubertCounting.BruhatIntervals.Permutations.Realization
-import SchubertCounting.BruhatIntervals.Realizations.Conjugation
+module
+
+public import SchubertCounting.BruhatIntervals.Permutations.Realization
+public import SchubertCounting.BruhatIntervals.Realizations.Conjugation
 
 /-!
 # Positive coordinate roots
@@ -18,6 +20,8 @@ the image indices. Positivity follows by summing consecutive simple roots.
 * A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
   Sections 1.5 and 4.4.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals.TypeA
 

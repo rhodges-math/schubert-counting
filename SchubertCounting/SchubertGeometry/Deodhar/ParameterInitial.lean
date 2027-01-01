@@ -1,11 +1,15 @@
-import SchubertCounting.SchubertGeometry.Deodhar.ParameterProduct
-import SchubertCounting.BruhatIntervals.Words.Prefix
-import Mathlib.Algebra.MvPolynomial.Equiv
+module
+
+public import SchubertCounting.SchubertGeometry.Deodhar.ParameterProduct
+public import SchubertCounting.BruhatIntervals.Words.Prefix
+public import Mathlib.Algebra.MvPolynomial.Equiv
 
 /-! # Parameters of the empty word prefix
 
 The empty prefix has no selected coordinates, so its parameter variety is the base spectrum.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry GroupActions BruhatIntervals
 noncomputable section
@@ -15,12 +19,14 @@ variable {K : Type u} [Field K] [IsAlgClosed K] [CharZero K]
   (G : ReductiveGroups.ReductiveGroupData K) {word : List G.rootBase.support}
   (expression : Subexpression word)
 
-private instance initialIndex_empty : IsEmpty (deodharIndex G (expression.take 0)) where
+/-- The empty prefix of a subexpression has no parameter coordinates. -/
+instance initialIndex_empty : IsEmpty (deodharIndex G (expression.take 0)) where
   false j := by
     have hj := j.down.val.isLt
     simp only [List.length_take, Nat.zero_min, Nat.not_lt_zero] at hj
 
-private theorem initial_open : deodharParameterOpen G (expression.take 0) = ⊤ := by
+/-- The parameter open of the empty prefix is the whole affine space. -/
+theorem initial_open : deodharParameterOpen G (expression.take 0) = ⊤ := by
   change PrimeSpectrum.basicOpen (∏ j ∈ deodharEqualPositions G (expression.take 0),
     (MvPolynomial.X j : MvPolynomial (deodharIndex G (expression.take 0)) K)) = ⊤
   rw [Finset.eq_empty_of_isEmpty (deodharEqualPositions G (expression.take 0))]

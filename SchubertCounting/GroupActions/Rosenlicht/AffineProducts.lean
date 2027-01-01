@@ -1,6 +1,44 @@
-import SchubertCounting.GroupActions.Rosenlicht.TensorDomains
-import Mathlib.AlgebraicGeometry.Geometrically.Integral
-import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+module
+
+public import SchubertCounting.GroupActions.Rosenlicht.TensorDomains
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
+public import Mathlib.Algebra.Category.Ring.LinearAlgebra
+public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.Algebra.Group.Ext
+public import Mathlib.Algebra.Module.LocalizedModule.Int
+public import Mathlib.Algebra.Module.SnakeLemma
+public import Mathlib.Algebra.Order.Ring.Pow
+public import Mathlib.CategoryTheory.Comma.Presheaf.Basic
+public import Mathlib.CategoryTheory.Discrete.StructuredArrow
+public import Mathlib.CategoryTheory.Functor.KanExtension.Preserves
+public import Mathlib.CategoryTheory.Limits.Bicones
+public import Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered
+public import Mathlib.CategoryTheory.Limits.Final.Connected
+public import Mathlib.CategoryTheory.Limits.Preorder
+public import Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks
+public import Mathlib.CategoryTheory.Limits.Types.Images
+public import Mathlib.CategoryTheory.Products.Associator
+public import Mathlib.CategoryTheory.Products.Bifunctor
+public import Mathlib.Data.DFinsupp.WellFounded
+public import Mathlib.Data.Fintype.Shrink
+public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.Order.Filter.AtTopBot.BigOperators
+public import Mathlib.Order.Int.LeastGreatest
+public import Mathlib.Order.UpperLower.Fibration
+public import Mathlib.RingTheory.Finiteness.FinitePresentationLocal
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.RingTheory.FreeCommRing
+public import Mathlib.RingTheory.Localization.Away.Lemmas
+public import Mathlib.RingTheory.Localization.InvSubmonoid
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Mathlib.RingTheory.RingHom.EssFiniteType
+public import Mathlib.RingTheory.RingHom.FinitePresentation
+public import Mathlib.Tactic.IrreducibleDef
+public import Mathlib.Topology.UniformSpace.Compact
+public import Mathlib.Topology.WithTopology
 
 /-!
 # Integral affine products
@@ -13,6 +51,8 @@ over the same field is therefore integral.
 
 * `geometricallyIntegral_affine`: an integral affine algebra gives a geometrically integral scheme.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 

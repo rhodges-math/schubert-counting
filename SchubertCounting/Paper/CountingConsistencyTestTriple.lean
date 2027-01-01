@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingMembershipGood
-import SchubertCounting.Encodings.PermutationCodeCorrectness
+module
+
+public import SchubertCounting.Paper.CountingMembershipGood
+public import SchubertCounting.Encodings.PermutationCodeCorrectness
 
 /-!
 # Reading the triple of an input of Theorem 6.16
@@ -7,6 +9,8 @@ import SchubertCounting.Encodings.PermutationCodeCorrectness
 The code `tripleCode u v w` of §6.4 of a triple of permutations of `{1, …, n}`, `n ≥ 1`, is a
 valid input of the verifier of §6.4: its rank is `n` and its permutations are `u`, `v`, `w`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

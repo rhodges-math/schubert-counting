@@ -1,7 +1,26 @@
-import SchubertCounting.Paper.CountingFoldedPositions
-import SchubertCounting.SkewFields.RightRank
-import Mathlib.LinearAlgebra.Lagrange
-import Mathlib.LinearAlgebra.Vandermonde
+module
+
+public import SchubertCounting.Paper.CountingFoldedPositions
+public import SchubertCounting.SkewFields.RightRank
+public import Mathlib.LinearAlgebra.Lagrange
+public import Mathlib.LinearAlgebra.Vandermonde
+public import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+public import Mathlib.Algebra.Group.Subgroup.Finsupp
+public import Mathlib.Algebra.Group.TypeTags.Pointwise
+public import Mathlib.Algebra.Group.Units.Opposite
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Data.Multiset.Fintype
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.GroupTheory.Perm.Closure
+public import Mathlib.GroupTheory.Perm.Support.NoncommProd
+public import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+public import Mathlib.Logic.Equiv.Functor
+public import Mathlib.Order.CompactlyGenerated.Intervals
+public import Mathlib.Order.Filter.Ultrafilter.Defs
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 
 /-! # The rectangular substitution
 
@@ -19,6 +38,8 @@ For a row `z ∈ E^{1×bc}` put `fᵢ = ∑ⱼ zⱼ L_{i,j}` (`rectDivInterp`); 
 positive powers of `γ`, in increasing order of exponent, form the input stretch, the output
 stretch and the private stretches `𝒮₀, …, 𝒮_{m-1}`, each of length `br`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

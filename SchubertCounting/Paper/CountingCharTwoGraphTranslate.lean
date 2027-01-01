@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingCharTwoShiftSlice
-import SchubertCounting.Paper.CountingGaussTransferAffineCoords
+module
+
+public import SchubertCounting.Paper.CountingCharTwoShiftSlice
+public import SchubertCounting.Paper.CountingGaussTransferAffineCoords
 
 /-! # Varying the cost of a coordinate translated about a root -/
+
+@[expose] public section
 
 namespace Counting
 

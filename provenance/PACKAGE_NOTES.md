@@ -1,6 +1,6 @@
 # Source scope and verification
 
-This repository contains the 4192-module Lean library `SchubertCounting`, in 26 parts:
+This repository contains the 4194-module Lean library `SchubertCounting`, in 26 parts:
 
 - 19 modules of `SchubertCounting/LinearProgramming/` (polynomial-time arithmetic on fixed-width
   integer words);
@@ -10,7 +10,7 @@ This repository contains the 4192-module Lean library `SchubertCounting`, in 26 
 - 156 of `SchubertCounting/Permanents/` (the parsimonious Cook–Levin theorem and counting problems
   around the permanent);
 - 3 of `SchubertCounting/RationalRotations/` (unitary rotations with disk parameters);
-- 318 of `SchubertCounting/FlagVarieties/` (flag schemes, Schubert cells and Schubert varieties);
+- 319 of `SchubertCounting/FlagVarieties/` (flag schemes, Schubert cells and Schubert varieties);
 - 49 of `SchubertCounting/Permutations/` (finitary permutations, words and inversion length);
 - 65 of `SchubertCounting/SchubertPolynomials/` (divided differences and Schubert polynomials);
 - 2 of `SchubertCounting/AnalyticNullSets/` (images of lower-dimensional sets under differentiable
@@ -37,7 +37,7 @@ This repository contains the 4192-module Lean library `SchubertCounting`, in 26 
 - 92 of `SchubertCounting/SkewFields/` (linear algebra over the free skew field and Malcev–Neumann
   series);
 - 3 of `SchubertCounting/FreeField/` (division rings of twisted Hahn series);
-- 2233 of `SchubertCounting/Paper/` (the paper).
+- 2234 of `SchubertCounting/Paper/` (the paper).
 
 The general libraries import only Mathlib, Tau Ceti, the vendored complexitylib and each other, as
 recorded in `LIBRARY_MANIFEST.json`, and none imports `SchubertCounting/Paper/`. All local imports

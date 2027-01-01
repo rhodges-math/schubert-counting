@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductXSection
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductXSection
 
 /-! # Laurent coefficient transformations for a signed product digit -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

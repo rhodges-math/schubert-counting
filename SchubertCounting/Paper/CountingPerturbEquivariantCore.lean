@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingPerturbEquivariantKummer
+module
+
+public import SchubertCounting.Paper.CountingPerturbEquivariantKummer
 
 /-! # Equivariant rational matrices are invertible
 
@@ -14,6 +16,8 @@ that is, lies on the line `L · D^x S^y` of its exponent (`Counting.exists_eq_sm
 is therefore the image of an element of the twisted Hahn division ring, which is nonzero by
 genericity, hence a unit.
 -/
+
+@[expose] public section
 
 namespace Counting
 

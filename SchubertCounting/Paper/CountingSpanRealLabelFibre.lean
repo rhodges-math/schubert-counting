@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingSpanRealLabelLift
+module
+
+public import SchubertCounting.Paper.CountingSpanRealLabelLift
 
 /-! # The real-valued fiber of a consistent label -/
+
+@[expose] public section
 
 namespace Counting
 

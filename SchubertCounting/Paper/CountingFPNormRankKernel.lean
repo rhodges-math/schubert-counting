@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPNormRank
+module
+
+public import SchubertCounting.Paper.CountingFPNormRank
 
 /-!
 # A projector onto the right kernel from a pivot minor
@@ -6,6 +8,8 @@ import SchubertCounting.Paper.CountingFPNormRank
 The independent rows determine the kernel. Correct each standard input by a vector
 supported in the pivot columns, with the correction computed by one pivot inverse.
 -/
+
+@[expose] public section
 
 namespace Counting
 

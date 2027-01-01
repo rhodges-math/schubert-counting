@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeChartAnc
-import SchubertCounting.Paper.CountingMembershipFPCheck
-import SchubertCounting.Ellipsoid.WordSqrt
+module
+
+public import SchubertCounting.Paper.CountingPrimeChartAnc
+public import SchubertCounting.Paper.CountingMembershipFPCheck
+public import SchubertCounting.Ellipsoid.WordSqrt
 
 /-! # Integer linear algebra for the label costs
 
@@ -8,13 +10,17 @@ The magnitude of the determinant is the square root of the Gram determinant. The
 gives a numerator and denominator for each entry of the inverse scaled by that magnitude.
 -/
 
+@[expose] public section
+
 namespace Counting.PrimeChart
 
 open Complexity LinearProgramming
 
-private def labelCodeOf (y : List Bool) : List Bool := pairSnd (pairFst y)
+/-- The label code: the second component of the first component of the input pair. -/
+def labelCodeOf (y : List Bool) : List Bool := pairSnd (pairFst y)
 
-private noncomputable def labelWitness (y : List Bool) : List Bool :=
+/-- The label code checked against the triple read from the input. -/
+noncomputable def labelWitness (y : List Bool) : List Bool :=
   checkWord (tripOf y) (labelCodeOf y)
 
 private theorem labelWitness_FP : labelWitness ∈ FP :=
@@ -36,13 +42,15 @@ noncomputable def expSize (y : List Bool) : ℕ := dimW (tripOf y)
 theorem expSize_unary {Y : List Bool → List Bool} (hY : Y ∈ FP) :
     UnaryFn fun q => expSize (Y q) := dimW_unary (mem_FP_comp (g := tripOf) hY tripOf_mem_FP)
 
-private noncomputable def entryBudget (y : List Bool) : ℕ := numCls (tripOf y) + 1
+/-- A bit bound for the entries of the exponent matrix: the number of clauses plus one. -/
+noncomputable def entryBudget (y : List Bool) : ℕ := numCls (tripOf y) + 1
 
 private theorem entryBudget_unary {Y : List Bool → List Bool} (hY : Y ∈ FP) :
     UnaryFn fun q => entryBudget (Y q) :=
   (numCls_unary (mem_FP_comp (g := tripOf) hY tripOf_mem_FP)).add (UnaryFn.const 1)
 
-private noncomputable def rootBits (y : List Bool) : ℕ :=
+/-- A bit bound for the square root of the Gram determinant. -/
+noncomputable def rootBits (y : List Bool) : ℕ :=
   inverseMinorExp (expSize y) (entryBudget y) + 1
 
 private theorem rootBits_unary {Y : List Bool → List Bool} (hY : Y ∈ FP) :
@@ -78,7 +86,8 @@ private theorem expMatRead_abs_le (y : List Bool) (i j : ℕ) :
     |expMatRead y i j| ≤ (2 : ℤ) ^ entryBudget y :=
   abs_entMat_le _ _ _ _
 
-private noncomputable def gramDet (y : List Bool) : ℤ :=
+/-- The Gram determinant of the exponent matrix read from the input. -/
+noncomputable def gramDet (y : List Bool) : ℤ :=
   safeInverseDen (expMatRead y) (expSize y)
 
 private theorem gramDet_wordFn : WordFn scaledInvWidth gramDet :=
@@ -94,7 +103,8 @@ noncomputable def weightRead (y : List Bool) : ℤ :=
 theorem weightRead_wordFn : WordFn scaledInvWidth weightRead :=
   Ellipsoid.WordFn.sqrtW gramDet_wordFn (rootBits_unary id_mem_FP)
 
-private noncomputable def scaledNum (y : List Bool) (i j : ℕ) : ℤ :=
+/-- The integer numerator of an entry of the inverse scaled by the determinant magnitude. -/
+noncomputable def scaledNum (y : List Bool) (i j : ℕ) : ℤ :=
   safeInverseNum (expMatRead y) (expSize y) (weightRead y) i j
 
 /-- The scaled entry of the inverse read from the integer numerator and denominator. -/

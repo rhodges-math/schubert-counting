@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.GaussJordanOut
-import SchubertCounting.FPLinearAlgebra.GaussJordanFP
+module
+
+public import SchubertCounting.FPLinearAlgebra.GaussJordanOut
+public import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 
 /-!
 # Rank and kernel basis on codes are polynomial-time
@@ -9,6 +11,8 @@ import SchubertCounting.FPLinearAlgebra.GaussJordanFP
 `FieldCode.rankS_matEnc` and `FieldCode.kerS_matEnc` this computes the rank and a kernel basis
 of a matrix over a field with a polynomial-time code in polynomial time.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

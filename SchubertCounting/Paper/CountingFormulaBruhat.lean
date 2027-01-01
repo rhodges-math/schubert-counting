@@ -1,4 +1,7 @@
-import SchubertCounting.Paper.CountingFormulaDimension
+module
+
+public import SchubertCounting.Paper.CountingFormulaDimension
+import all TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 
 /-!
 # Left multiplication by `w₀` reverses the Bruhat order (Theorem 1.5)
@@ -8,6 +11,8 @@ the comparisons `z ≤ a` and `z ≤ a'` used by the charts.
 * `bruhatLE_rev_mul_iff`: `w₀ w ≤ w₀ u ↔ u ≤ w`, since `ℓ(w₀ x) = ℓ(w₀) - ℓ(x)` and `w₀` conjugates
   reflections to reflections.
 -/
+
+@[expose] public section
 
 namespace Counting
 

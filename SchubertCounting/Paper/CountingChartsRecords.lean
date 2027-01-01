@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingChartsBlockRow
+module
+
+public import SchubertCounting.Paper.CountingChartsBlockRow
 
 /-!
 # Records of the backwards scan on an insertion block (recovery of the chart parameters)
@@ -9,6 +11,8 @@ On the insertion block `s_{m-1} ⋯ s_i` the backwards scan inspects the positio
 letter in position `j + 1` is a new record (`scan_descBlock`). Only the direction that an omission
 is a record is used below.
 -/
+
+@[expose] public section
 
 namespace Counting
 

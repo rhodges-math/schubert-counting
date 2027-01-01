@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingAnchorBlockAnswer
-import SchubertCounting.Paper.CountingAnchorBlockVerifierFP
-import SchubertCounting.Paper.CountingOpCoeffTransfer
-import SchubertCounting.Paper.CountingSpecPrime
-import SchubertCounting.Paper.CountingSpecRatConsistency
+module
+
+public import SchubertCounting.Paper.CountingAnchorBlockAnswer
+public import SchubertCounting.Paper.CountingAnchorBlockVerifierFP
+public import SchubertCounting.Paper.CountingOpCoeffTransfer
+public import SchubertCounting.Paper.CountingSpecPrime
+public import SchubertCounting.Paper.CountingSpecRatConsistency
 
 /-!
 # Proof of Theorem 6.16
@@ -22,6 +24,8 @@ consistent over `𝔽₂`, hence over `ℚ`, hence consistent.
 * `blockTest_iff`: the test accepts iff the two conditions of Proposition 5.36 hold.
 * `blockTestAccepts_iff`: the test accepts iff the label is consistent.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorBlock
 

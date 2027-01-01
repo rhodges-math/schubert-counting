@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPImpTest
-import SchubertCounting.Paper.CountingFPNormRankSys
+module
+
+public import SchubertCounting.Paper.CountingFPImpTest
+public import SchubertCounting.Paper.CountingFPNormRankSys
 
 /-!
 # Chain rank queries as substitutions
@@ -7,6 +9,8 @@ import SchubertCounting.Paper.CountingFPNormRankSys
 The chain blocks are the current substitution, signed matrix units, or zero. Reindexing
 their rows and columns presents the entire chain matrix as a single tensor substitution.
 -/
+
+@[expose] public section
 
 namespace Counting
 

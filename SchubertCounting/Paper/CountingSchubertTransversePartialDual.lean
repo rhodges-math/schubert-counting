@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingSchubertTransverseDual
-import SchubertCounting.Paper.CountingSchubertTransversePair
-import SchubertCounting.Paper.CountingSchubertTransverseNormal
-import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
+module
+
+public import SchubertCounting.Paper.CountingSchubertTransverseDual
+public import SchubertCounting.Paper.CountingSchubertTransversePair
+public import SchubertCounting.Paper.CountingSchubertTransverseNormal
+public import SchubertCounting.FlagVarieties.Charts.BigCellBaseChange
 
 /-! # First-order motions of retained steps of a flag -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -24,14 +28,16 @@ private theorem stdSpan_map_le_cut_iff (G : Mat R) (m : ℕ) :
     have hmem := h (Submodule.mem_map_of_mem
       (Submodule.subset_span ⟨j, hj, rfl⟩ : (Pi.basisFun R (Fin n)) j ∈ stdSpan R n m))
     have hz := (mem_stdSpan_iff.mp hmem) i hi
-    simpa only [Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one,
+    simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply,
+      Matrix.mulVec_single_one,
       Matrix.col_apply] using hz
   · intro h
     rw [stdSpan, Submodule.map_span, Submodule.span_le]
     rintro _ ⟨_, ⟨j, hj, rfl⟩, rfl⟩
     apply mem_stdSpan_iff.mpr
     intro i hi
-    simpa only [Matrix.toLin'_apply, Pi.basisFun_apply, Matrix.mulVec_single_one,
+    simpa only [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Pi.basisFun_apply,
+      Matrix.mulVec_single_one,
       Matrix.col_apply] using h i j hj hi
 
 private theorem matrixFlag_step_mul_eq_iff (G B : Mat R) (hG : IsUnit G.det)
@@ -40,7 +46,8 @@ private theorem matrixFlag_step_mul_eq_iff (G B : Mat R) (hG : IsUnit G.det)
       (stdSpan R n j.val).map (Matrix.toLin' B) = stdSpan R n j.val := by
   let e := G.toLinearEquiv' ((Matrix.isUnit_iff_isUnit_det G).mpr hG).invertible
   have hi : Function.Injective (Matrix.toLin' G) := e.injective
-  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_mul, Submodule.map_comp]
+  rw [matrixFlag_step, matrixFlag_step, Matrix.toLin'_apply', Matrix.mulVecLin_mul,
+    Submodule.map_comp]
   exact (Submodule.map_injective_of_injective hi).eq_iff
 
 private theorem dual_identity_map_stdSpan_iff (A : Mat K) (j : ℕ) :
@@ -66,7 +73,9 @@ private theorem dual_identity_map_stdSpan_iff (A : Mat K) (j : ℕ) :
         dualFrame_const, Matrix.map_one _ (map_zero (algebraMap K D)) (map_one (algebraMap K D))]
     apply le_antisymm (hl A hA)
     have hm := Submodule.map_mono (f := Matrix.toLin' (dualFrame 1 A)) hback
-    rwa [← Submodule.map_comp, ← Matrix.toLin'_mul, he, Matrix.toLin'_one, Submodule.map_id] at hm
+    rwa [← Submodule.map_comp, Matrix.toLin'_apply', Matrix.toLin'_apply', ← Matrix.mulVecLin_mul,
+      he,
+      Matrix.mulVecLin_one, Submodule.map_id] at hm
 
 private theorem matrixFlag_cut_motion_iff (G A : Mat K) (hG : IsUnit G.det) (j : Fin (n + 1)) :
     (((matrixFlag G hG).step j).toSubmodule).map (Matrix.toLin' A) ≤
@@ -76,8 +85,8 @@ private theorem matrixFlag_cut_motion_iff (G A : Mat K) (hG : IsUnit G.det) (j :
   have hi : Function.Injective (Matrix.toLin' G) := e.injective
   have he : A * G = G * (G⁻¹ * A * G) := by
     rw [← Matrix.mul_assoc G (G⁻¹ * A) G, Matrix.mul_nonsing_inv_cancel_left G A hG]
-  rw [matrixFlag_step, ← Submodule.map_comp, ← Matrix.toLin'_mul, he, Matrix.toLin'_mul,
-    Submodule.map_comp]
+  rw [matrixFlag_step, ← Submodule.map_comp, Matrix.toLin'_apply', Matrix.toLin'_apply',
+    ← Matrix.mulVecLin_mul, he, Matrix.mulVecLin_mul, Submodule.map_comp]
   exact Submodule.map_le_map_iff_of_injective hi _ _
 
 /-- A retained step agrees under two first-order motions exactly when their
@@ -162,8 +171,8 @@ theorem dual_frames_retained_steps_of_same_base {s : ℕ} (G H A : Mat K)
   have eH : matrixFlag (dualFrame H (A * H)) hHε =
       matrixFlag (E * dualFrame H 0) ((he H).symm ▸ hHε) := matrixFlag_congr' (he H).symm
   have e := congrArg (fun U => U.map (Matrix.toLin' E)) hc
-  rw [matrixFlag_step, matrixFlag_step, ← Submodule.map_comp, ← Submodule.map_comp,
-    ← Matrix.toLin'_mul, ← Matrix.toLin'_mul] at e
+  rw [matrixFlag_step, matrixFlag_step, ← Submodule.map_comp, ← Submodule.map_comp] at e
+  simp only [Matrix.toLin'_apply', ← Matrix.mulVecLin_mul] at e
   rw [eG, eH, matrixFlag_step, matrixFlag_step]
   exact e
 

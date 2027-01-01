@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingSpecAnchorGauss
-import SchubertCounting.Paper.CountingGaussTransferChart
+module
+
+public import SchubertCounting.Paper.CountingSpecAnchorGauss
+public import SchubertCounting.Paper.CountingGaussTransferChart
 
 /-! # The incidence morphism in anchor coordinates as a chart solution
 
@@ -9,6 +11,8 @@ In the proof of Lemma 5.22, `g = Ψ_𝒜(q,t)` is the unique solution of the inc
 * `exists_chart_psiAnchor`: `g = L_F S L_G⁻¹` with `S` the free entries `Inc_𝒜(q)⁻¹ t`,
   `g_p = Ψ_𝒜(q,t)_p` at every lower triangular position and `g_a = t_a` at the anchors.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

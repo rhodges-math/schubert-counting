@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingPrimeScalar
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Data.ZMod.Basic
+module
+
+public import SchubertCounting.Paper.CountingPrimeScalar
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Data.ZMod.Basic
 
 /-!
 # Selecting primes: deciding consistency from the tests at single primes
@@ -18,6 +20,8 @@ the test either discards it or returns an order `δ_p` and a matrix `C^{(p)}` ov
 * `selAccept_iff`: **acceptance is equivalent to `AbsConsistent`**, given the soundness of the
   test at every retained prime and its completeness.
 -/
+
+@[expose] public section
 
 namespace Counting
 

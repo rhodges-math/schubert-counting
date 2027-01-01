@@ -1,9 +1,11 @@
-import SchubertCounting.Paper.CountingPrimeBounds
-import SchubertCounting.Paper.CountingPrimeAnchor
-import SchubertCounting.Paper.CountingPrimeMin
-import SchubertCounting.Paper.CountingDigitsTrialRange
-import SchubertCounting.Paper.CountingLabelDegree
-import SchubertCounting.Paper.CountingVectorsCostsInt
+module
+
+public import SchubertCounting.Paper.CountingPrimeBounds
+public import SchubertCounting.Paper.CountingPrimeAnchor
+public import SchubertCounting.Paper.CountingPrimeMin
+public import SchubertCounting.Paper.CountingDigitsTrialRange
+public import SchubertCounting.Paper.CountingLabelDegree
+public import SchubertCounting.Paper.CountingVectorsCostsInt
 
 /-!
 # `E_0` is integral on `V_*`
@@ -20,6 +22,8 @@ For `primeData` over `𝔽_p` (the product bounds at the costs, `p ∤ γ`):
   `∑ |κ_i|` (the entries are multiaffine), and `M` bounds the costs of the anchor inputs;
 * `Counting.intAt_inv_of_ordDet`: `H⁻¹` has entry orders at least `-(δ + (s-1)M)`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

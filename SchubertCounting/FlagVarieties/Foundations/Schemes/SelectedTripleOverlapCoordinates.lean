@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartTransitionNaturality
-import Mathlib.RingTheory.TensorProduct.Basic
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.SelectedChartTransitionNaturality
+public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Coordinate maps on the affine triple intersection
@@ -10,6 +12,8 @@ points represent the same quotient. Hence the transition to the second
 chart lies in its overlap with the third, and the two routes to the third
 chart agree as algebra homomorphisms, including nilpotent base rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingSpecCoefficientLimit
-import SchubertCounting.Paper.CountingSpecAnchorGauss
-import SchubertCounting.Paper.CountingIncidenceOperator
+module
+
+public import SchubertCounting.Paper.CountingSpecCoefficientLimit
+public import SchubertCounting.Paper.CountingSpecAnchorGauss
+public import SchubertCounting.Paper.CountingIncidenceOperator
 
 /-! # The anchor determinant under specialization
 
@@ -15,6 +17,8 @@ anchors and `I` the support of the stabilizer Lie algebra (the allowed positions
 * `anchor_invertible_of_eventual`: condition (i) of Lemma 5.15 forces `Inc_𝒜(q)` to be invertible
   over `K_sp(q)`.
 -/
+
+@[expose] public section
 
 namespace Counting.Spec
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingFPCanonWord
-import SchubertCounting.FPLinearAlgebra.ExtCodeArith
+module
+
+public import SchubertCounting.Paper.CountingFPCanonWord
+public import SchubertCounting.FPLinearAlgebra.ExtCodeArith
 
 /-!
 # Reached rows on codes of representations
@@ -11,6 +13,8 @@ compares the reached rows `α M_w` of candidate words `w`; on codes the row of a
 word code is computed letter by letter (`Counting.CanonFP.rowS`, `Counting.CanonFP.rowS_wordCode`),
 in polynomial time (`Counting.CanonFP.rowS_FP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

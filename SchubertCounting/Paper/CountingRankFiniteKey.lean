@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankFiniteBridge
-import SchubertCounting.Paper.CountingRankParamKey
-import SchubertCounting.Paper.CountingLatticeFinite
+module
+
+public import SchubertCounting.Paper.CountingRankFiniteBridge
+public import SchubertCounting.Paper.CountingRankParamKey
+public import SchubertCounting.Paper.CountingLatticeFinite
 
 /-!
 # Computations of `𝔻((π))` at matrices (for evaluation at generic matrices)
@@ -13,6 +15,8 @@ the value `x` of `e` has all coefficients in that domain and `e` is defined at t
 (`Counting.exists_dom_eval`). This is the proof of evaluation at generic matrices: the identity
 assertion applies to each coefficient calculation.
 -/
+
+@[expose] public section
 
 namespace Counting
 

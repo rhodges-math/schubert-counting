@@ -1,13 +1,19 @@
-import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableRootSubset
-import SchubertCounting.ReductiveGroups.Lie.Roots.RootSpaceSubalgebraClosure
-import Mathlib.Algebra.Lie.Weights.Cartan
-import Mathlib.LinearAlgebra.RootSystem.Base
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Solvable.SolvableRootSubset
+public import SchubertCounting.ReductiveGroups.Lie.Roots.RootSpaceSubalgebraClosure
+public import Mathlib.Algebra.Lie.Weights.Cartan
+public import Mathlib.LinearAlgebra.RootSystem.Base
+public import Mathlib.Order.SuccPred.Int
+public import Mathlib.RepresentationTheory.Submodule
 
 /-!
 # Solvable Cartan Root Decomposition
 
 A solvable subalgebra containing a Cartan subalgebra is stable under that
 Cartan and decomposes into its root-space intersections. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

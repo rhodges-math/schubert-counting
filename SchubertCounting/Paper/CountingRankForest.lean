@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankUpdates
-import SchubertCounting.Paper.CountingRankWalkData
+module
+
+public import SchubertCounting.Paper.CountingRankUpdates
+public import SchubertCounting.Paper.CountingRankWalkData
 
 /-!
 # Propagation along the two rank-fourteen graphs
@@ -9,9 +11,13 @@ and when it follows a retained pair it propagates the existing root and adds the
 difference of the two letter exponents.
 -/
 
+@[expose] public section
+
 namespace Counting.RankExample
 
-private def adjust (plus minus : Option ℕ) (row : List (ℕ × ℤ)) : List (ℕ × ℤ) :=
+/-- Prepend the increment `+1` at the letter `plus` and `-1` at the letter `minus`, when present,
+to an exponent increment list. -/
+def adjust (plus minus : Option ℕ) (row : List (ℕ × ℤ)) : List (ℕ × ℤ) :=
   (plus.toList.map (fun i => (i, 1))) ++ (minus.toList.map (fun i => (i, -1))) ++ row
 
 /-- An assignment of a root and an exponent row to a variable of the update system. -/
@@ -30,13 +36,17 @@ def ExampleProfile.exponent (profile : ExampleProfile) (column : ℕ) : ℤ :=
 def ExampleProfile.extend (p : ExampleProfile) (plus minus : Option ℕ) : ExampleProfile :=
   ⟨p.root, adjust plus minus p.increments⟩
 
-private def propagateWalk {α : Type} (step : Option ℕ → Option ℕ → α → α)
+/-- Propagate the entry at the vertex of `a` to the vertex of `b` through `step` with the two
+letters; this fails unless the first vertex is filled and the second is empty. -/
+def propagateWalk {α : Type} (step : Option ℕ → Option ℕ → α → α)
     (table : Array (Option α)) (a b : ExampleTerm) : Option (Array (Option α)) := do
   let parent ← table[a.vertex]?.join
   if (table[b.vertex]?.join).isSome then none else
     some (table.set! b.vertex (some (step a.letter b.letter parent)))
 
-private def recordWalkWith {α : Type} (root : ℕ → α)
+/-- One traversal step: a code below `105` places the root of that output at its vertex, and a
+larger code propagates along a retained pair in the direction given by its parity. -/
+def recordWalkWith {α : Type} (root : ℕ → α)
     (step : Option ℕ → Option ℕ → α → α) (outputs : Array ℕ) (path : Array ExampleChoice)
     (table : Array (Option α)) (code : ℕ) : Option (Array (Option α)) :=
   if code < 105 then
@@ -49,7 +59,9 @@ private def recordWalkWith {α : Type} (root : ℕ → α)
         else (pair.second, pair.first)
       propagateWalk step table a b
 
-private def recordWalk (outputs : Array ℕ) (path : Array ExampleChoice)
+/-- The traversal step on profiles: a root starts with no increments and each retained edge adds
+its two letter increments. -/
+def recordWalk (outputs : Array ℕ) (path : Array ExampleChoice)
     (table : Array (Option ExampleProfile)) (code : ℕ) : Option (Array (Option ExampleProfile)) :=
   recordWalkWith (fun i => ⟨i, []⟩) (fun plus minus p => p.extend plus minus)
     outputs path table code
@@ -188,7 +200,9 @@ theorem pathProfilesWith_eq_map {β : Type} (second : Bool) (root : ℕ → β)
 /-- The root index and the test that the propagated increment list is empty. -/
 def ExampleProfile.metadata (p : ExampleProfile) : ℕ × Bool := (p.root, p.increments.isEmpty)
 
-private def extendMetadata (plus minus : Option ℕ) (p : ℕ × Bool) : ℕ × Bool :=
+/-- The edge step on metadata: keep the root, and keep the empty flag only when neither letter is
+present. -/
+def extendMetadata (plus minus : Option ℕ) (p : ℕ × Bool) : ℕ × Bool :=
   (p.1, plus.isNone && minus.isNone && p.2)
 
 /-- Replay just the root and the initially empty increment list flag for each vertex. -/
@@ -203,7 +217,9 @@ theorem pathProfileMetadata_eq (second : Bool) :
   intro plus minus p
   cases plus <;> cases minus <;> rfl
 
-private def recordWalkRoots (outputs : Array ℕ) (pairs : Array (ℕ × ℕ))
+/-- The traversal step that records only root numbers, with the retained pairs given as pairs of
+vertices. -/
+def recordWalkRoots (outputs : Array ℕ) (pairs : Array (ℕ × ℕ))
     (table : Array (Option ℕ)) (code : ℕ) : Option (Array (Option ℕ)) :=
   if code < 105 then
     (outputs[code]?).bind fun v =>

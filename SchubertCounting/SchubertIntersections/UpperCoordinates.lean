@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertIntersections.CellFrames
-import Mathlib.Analysis.Analytic.Linear
-import Mathlib.Analysis.Matrix.Normed
+module
+
+public import SchubertCounting.SchubertIntersections.CellFrames
+public import Mathlib.Analysis.Analytic.Linear
+public import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # Affine coordinates for invertible upper triangular matrices
@@ -9,6 +11,8 @@ The entries on and above the diagonal form a complex vector space. Requiring
 its matrix determinant to be nonzero is an open condition, and this open set
 is exactly the upper triangular subgroup used by incidence coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -106,12 +110,12 @@ def upperCoordinatesHomeomorph (n : ℕ) : upperCoordinateDomain n ≃ₜ UpperU
   continuous_toFun := by
     apply Continuous.subtype_mk
     exact continuous_matrixUnits_of_continuous _
-      ((upperMatrixLinear ℂ n).continuous_of_finiteDimensional.comp continuous_subtype_val)
+      ((upperMatrixLinear ℂ n).continuous_of_finiteDimensional.comp continuous_subtypeVal)
       (fun a => isUnit_iff_ne_zero.mpr a.prop)
   continuous_invFun := by
     apply Continuous.subtype_mk
     apply continuous_pi
     intro p
-    exact (Units.continuous_val.comp continuous_subtype_val).matrix_elem p.val.1 p.val.2
+    exact (Units.continuous_val.comp continuous_subtypeVal).matrix_elem p.val.1 p.val.2
 
 end SchubertIntersections

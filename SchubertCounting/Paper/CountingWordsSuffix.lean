@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingWordsScan
-import SchubertCounting.BruhatIntervals.Words.Prefix
+module
+
+public import SchubertCounting.Paper.CountingWordsScan
+public import SchubertCounting.BruhatIntervals.Words.Prefix
 
 /-!
 # Suffixes of the positive subexpression
@@ -19,6 +21,8 @@ distinguished subexpression of a reduced word for `z`.
   and continuing with the positive subexpression for `s_i z₁` in the suffix would give a second
   positive subexpression for `s_i z₁` on the word starting at `s_i`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankTransition
+module
+
+public import SchubertCounting.Paper.CountingRankTransition
 
 /-!
 # The last-descent choice in the Monk recurrence
@@ -7,6 +9,8 @@ After exchanging the last descent with its rightmost smaller value, the increasi
 suffix forces a unique positive term. The compensation terms have a lexicographically
 larger second factor of the same inversion length.
 -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

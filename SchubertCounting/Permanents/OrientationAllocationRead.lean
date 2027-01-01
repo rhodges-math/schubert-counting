@@ -1,7 +1,11 @@
-import SchubertCounting.Permanents.OrientationAllocationWire
-import SchubertCounting.Permanents.OrientationBalanceRead
+module
+
+public import SchubertCounting.Permanents.OrientationAllocationWire
+public import SchubertCounting.Permanents.OrientationBalanceRead
 
 /-! # Polynomial-time reads for the allocation job intervals -/
+
+@[expose] public section
 
 namespace Permanents.AllocationWireFields
 

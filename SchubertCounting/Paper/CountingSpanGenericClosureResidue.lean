@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanAlgebraicResidue
-import SchubertCounting.Paper.CountingSpanGenericResidue
+module
+
+public import SchubertCounting.Paper.CountingSpanAlgebraicResidue
+public import SchubertCounting.Paper.CountingSpanGenericResidue
 
 /-! # The complex residue field of the geometric generic target -/
+
+@[expose] public section
 
 namespace Counting
 

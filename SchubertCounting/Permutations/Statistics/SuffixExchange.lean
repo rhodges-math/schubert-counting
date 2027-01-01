@@ -1,4 +1,6 @@
-import SchubertCounting.Permutations.Statistics.SuffixPivot
+module
+
+public import SchubertCounting.Permutations.Statistics.SuffixPivot
 
 /-! # Suffix counts before an increasing-tail exchange
 
@@ -13,6 +15,8 @@ when all values before the start are below the pivot value.
 The count comparison removes the two exchanged positions from both finite sets and
 then restores their membership contributions separately.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

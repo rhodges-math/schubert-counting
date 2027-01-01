@@ -1,8 +1,10 @@
-import SchubertCounting.Paper.CountingFormula
-import SchubertCounting.Paper.CountingGenericCount
-import SchubertCounting.Paper.CountingLocalTangent
-import SchubertCounting.Paper.CountingIndependence
-import SchubertCounting.Paper.CountingSpanFormulaReal
+module
+
+public import SchubertCounting.Paper.CountingFormula
+public import SchubertCounting.Paper.CountingGenericCount
+public import SchubertCounting.Paper.CountingLocalTangent
+public import SchubertCounting.Paper.CountingIndependence
+public import SchubertCounting.Paper.CountingSpanFormulaReal
 
 /-!
 # Theorem 1.5
@@ -13,6 +15,8 @@ strictly Monge choice of values `ω`, the Schubert coefficient is
 * `schubertCoefficient_eq_formulaSum`: the real-valued generic-fiber proof of Theorem 1.5.
 * `schubertCoefficient_eq_formulaSum_std`: Theorem 1.5 for the values (6.18).
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPairIndep
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPairIndep
 
 /-!
 # Borel Root Family Independence
@@ -6,6 +8,8 @@ import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.BorelRootPairInde
 Occurring characters of the maximal torus whose roots are
 linearly independent over `K` are linearly independent over `ℤ` in the
 character lattice. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

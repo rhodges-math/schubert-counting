@@ -1,4 +1,6 @@
-import SchubertCounting.SchubertPolynomials.Basis.Global
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.Global
 
 /-! # Schubert structure constants
 
@@ -17,6 +19,8 @@ single corresponding basis vector, and exchanging the factors preserves coordina
 Coordinates are defined over any commutative ring; the integral scalar constants
 are the specialization used for integer Schubert products.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 
@@ -83,6 +87,7 @@ theorem structureConst_comm (u v w : FinitaryPerm ℕ+) :
 @[simp] theorem structureConst_one_left (v w : FinitaryPerm ℕ+) :
     structureConst 1 v w = if v = w then 1 else 0 := by
   simp only [structureConst, structureCoefficients_one_left, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 /-- The identity right factor has the Kronecker-delta structure constant. -/
 @[simp] theorem structureConst_one_right (u w : FinitaryPerm ℕ+) :

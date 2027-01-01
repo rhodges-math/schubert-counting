@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingRankOptBound
+module
+
+public import SchubertCounting.Paper.CountingRankOptBound
 
 /-!
 # Twisting coefficients by a central character
@@ -14,6 +16,8 @@ Two instances are used for the homogeneity of the least pair:
 * the substitution `σ_λ` of `𝔻_K((π))` (`substL`): `π ↦ λ^{-1} π` together with
   `U_i ↦ λ^{a_i} U_i` on the coefficients. It fixes the constants and the letters `π^{a_i} U_i`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,7 @@
-import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SchubertCounting.FlagVarieties.Charts.AdaptedBasis
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Big cell minors
@@ -10,6 +12,8 @@ initial column span `g · ⟨e₀, …, e_{j-1}⟩` is complementary to `tailSpa
 invertible (`isCompl_map_stdSpan_iff`). Its determinant is `±` the minor of `g` on the rows
 `v(0), …, v(j-1)` and the first `j` columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -81,7 +85,7 @@ theorem map_bigCellBlock_stdSpan (v : Equiv.Perm (Fin n)) (j : ℕ)
   congr 1
   apply Set.image_congr
   rintro _ ⟨c, hc, rfl⟩
-  simp only [Pi.basisFun_apply, Matrix.toLin'_apply]
+  simp only [Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   exact bigCellBlock_mulVec_single_of_lt v g hc
 
 /-- The selected big-cell block maps the terminal coordinate span onto the corresponding
@@ -93,7 +97,7 @@ theorem map_bigCellBlock_stdTail (v : Equiv.Perm (Fin n)) (j : ℕ)
   congr 1
   apply Set.image_congr
   intro c hc
-  simp only [Function.comp_apply, Pi.basisFun_apply, Matrix.toLin'_apply]
+  simp only [Function.comp_apply, Pi.basisFun_apply, Matrix.toLin'_apply', Matrix.mulVecLin_apply]
   exact bigCellBlock_mulVec_single_of_le v g hc
 
 /-- The initial column span of `g` is complementary to `tailSpan v j` iff `bigCellBlock v j g`
@@ -120,7 +124,7 @@ theorem isCompl_map_stdSpan_iff (v : Equiv.Perm (Fin n)) (j : ℕ)
   · intro hM
     have hinj : Function.Injective (Matrix.toLin' M) := by
       intro a b hab
-      rw [Matrix.toLin'_apply, Matrix.toLin'_apply] at hab
+      rw [Matrix.toLin'_apply', Matrix.mulVecLin_apply, Matrix.mulVecLin_apply] at hab
       exact Matrix.mulVec_injective_of_isUnit hM hab
     constructor
     · rw [Submodule.disjoint_def]

@@ -1,7 +1,23 @@
-import SchubertCounting.GroupActions.Varieties.PointDerivations
-import TauCeti.RingTheory.Derivation.DualNumber
-import Mathlib.Algebra.TrivSqZeroExt.Ideal
-import Mathlib.RingTheory.RingHom.Smooth
+module
+
+public import SchubertCounting.GroupActions.Varieties.PointDerivations
+public import TauCeti.RingTheory.Derivation.DualNumber
+public import TauCeti.RingTheory.Derivation.TrivSqZeroExt
+public import Mathlib.Algebra.TrivSqZeroExt.Ideal
+public import Mathlib.RingTheory.RingHom.Smooth
+public import Mathlib.Algebra.Divisibility.Prod
+public import Mathlib.LinearAlgebra.SModEq.Pow
+public import Mathlib.RingTheory.Artinian.Instances
+public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
+public import TauCeti.Algebra.Lie.AdjointAction.Basic
+public import TauCeti.Data.Fin.SuccAbove
+public import TauCeti.Data.Fin.Tuple.Basic
+public import TauCeti.LinearAlgebra.Submodule.Quotient
+public import TauCeti.RingTheory.Ideal.Extended
+public import TauCeti.RingTheory.Ideal.Maps
+public import TauCeti.RingTheory.Ideal.Operations
+public import TauCeti.RingTheory.Ideal.Span.Pair
+public import TauCeti.RingTheory.Regular.Pair
 
 /-! # Differential criteria in point coordinates
 
@@ -15,6 +31,8 @@ or etaleness through the residue-field criteria.
 * `GroupActions.etale_of_bijective_pointDerivations`: point derivations detect etaleness.
 * `GroupActions.pointPrecomp_surjective_of_smooth`: formal smoothness lifts point derivations.
 -/
+
+@[expose] public section
 
 namespace GroupActions
 
@@ -34,7 +52,7 @@ theorem pointPrecomp_surjective_of_smooth (f : A →ₐ[R] B) (g : B →ₐ[R] C
     Function.Surjective (pointDerivationPrecomp f g) := by
   intro d
   let ψ : A →ₐ[R] DualNumber C :=
-    (TauCeti.derivationToDualNumberEquivLift R A (PointAlgebra (g.comp f)) d).val
+    (TauCeti.derivationToTrivSqZeroExtEquivLift R A (PointAlgebra (g.comp f)) d).val
   let : Algebra A B := f.toRingHom.toAlgebra
   let : IsScalarTower R A B := IsScalarTower.of_algHom f
   let : Algebra.FormallySmooth A B := hf
@@ -46,8 +64,9 @@ theorem pointPrecomp_surjective_of_smooth (f : A →ₐ[R] B) (g : B →ₐ[R] C
   let : IsScalarTower R B C := IsScalarTower.of_algHom g
   let c : B →ₐ[A] C := { g.toRingHom with commutes' _ := rfl }
   let q : DualNumber C →ₐ[A] C :=
-    { TrivSqZeroExt.fstHom R C C with
-      commutes' a := TauCeti.derivationToDualNumberEquivLift_apply_fst d a }
+    { (TrivSqZeroExt.fstHom R C C).toRingHom with
+      commutes' a := TauCeti.derivationToTrivSqZeroExtEquivLift_apply_fst
+        (B := PointAlgebra (g.comp f)) (M := PointAlgebra (g.comp f)) d a }
   have hq : Function.Surjective q := fun c => ⟨TrivSqZeroExt.inl c, rfl⟩
   have hnil : IsNilpotent (RingHom.ker q.toRingHom) :=
     ⟨2, TrivSqZeroExt.kerIdeal_sq C C⟩
@@ -57,18 +76,21 @@ theorem pointPrecomp_surjective_of_smooth (f : A →ₐ[R] B) (g : B →ₐ[R] C
     ext b
     exact Algebra.FormallySmooth.liftOfSurjective_apply c q hq hnil b
   let e : Derivation R B (PointAlgebra g) :=
-    (TauCeti.derivationToDualNumberEquivLift R B (PointAlgebra g)).symm ⟨lR, hl⟩
+    (TauCeti.derivationToTrivSqZeroExtEquivLift R B (PointAlgebra g)
+      (M := PointAlgebra g)).symm ⟨lR, hl⟩
   refine ⟨e, ?_⟩
   ext a
   rw [pointDerivationPrecomp_apply]
-  change (TauCeti.derivationToDualNumberEquivLift R B (PointAlgebra g)).symm
+  change (TauCeti.derivationToTrivSqZeroExtEquivLift R B (PointAlgebra g)
+      (M := PointAlgebra g)).symm
     ⟨lR, hl⟩ (f a) = d a
-  rw [TauCeti.derivationToDualNumberEquivLift_symm_apply]
+  rw [TauCeti.derivationToTrivSqZeroExtEquivLift_symm_apply]
   have hla : lR (f a) = ψ a := by
     simpa only [lR, AlgHom.restrictScalars_apply, RingHom.algebraMap_toAlgebra,
       AlgHom.toRingHom_eq_coe, RingHom.coe_coe] using l.commutes a
   exact (congrArg TrivSqZeroExt.snd hla).trans
-    (TauCeti.derivationToDualNumberEquivLift_apply_snd d a)
+    (TauCeti.derivationToTrivSqZeroExtEquivLift_apply_snd
+      (B := PointAlgebra (g.comp f)) (M := PointAlgebra (g.comp f)) d a)
 
 end Points
 

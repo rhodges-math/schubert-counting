@@ -1,4 +1,6 @@
-import SchubertCounting.SeriesFields.Main
+module
+
+public import SchubertCounting.SeriesFields.Main
 
 /-!
 # Iterated Puiseux series: algebraic closure and Hensel lifting
@@ -8,6 +10,8 @@ algebraically closed, and for a square polynomial system over its valuation ring
 solution with invertible Jacobian lifts uniquely to the valuation ring (`puiseux`). The same holds
 for rational equations with unit denominators at the residue solution.
 -/
+
+@[expose] public section
 
 namespace Counting
 

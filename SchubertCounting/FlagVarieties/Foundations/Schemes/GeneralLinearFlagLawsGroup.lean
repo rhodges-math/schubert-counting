@@ -1,7 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsMulExt
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsMulExt
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearRawLaws
 
 /-! The raw determinant-localization product used in the Flag law
 is exactly multiplication in the original Tau Ceti GL group scheme. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts
@@ -16,7 +21,7 @@ def generalLinearFlagGroupPair :
       (((TauCeti.GeneralLinear.groupScheme R n).X ⊗
         (TauCeti.GeneralLinear.groupScheme R n).X).left) :=
   generalLinearFlagTensorCoordinates R n ≫
-    (TauCeti.GeneralLinear.groupSchemeMulSourceIso R n).inv
+    (FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso R n).inv
 
 /-- Multiplication of the group pair is represented by the multiplied coordinate map. -/
 @[reassoc] theorem generalLinearFlagGroupPair_mul :
@@ -24,7 +29,7 @@ def generalLinearFlagGroupPair :
       μ[(TauCeti.GeneralLinear.groupScheme R n).X].left =
     generalLinearFlagMultipliedCoordinate R n ≫
       (TauCeti.GeneralLinear.groupSchemeSpecIso R n).inv := by
-  rw [TauCeti.GeneralLinear.groupScheme_mul_left]
+  rw [FlagVarieties.Foundations.GeneralLinearRaw.groupScheme_mul_left]
   unfold generalLinearFlagGroupPair
     generalLinearFlagMultipliedCoordinate
   simp only [Category.assoc, Iso.inv_hom_id_assoc]
@@ -40,7 +45,7 @@ variable (B : Type u) [CommRing B] [Algebra R B]
       generalLinearFlagGroupPair R n =
     Spec.map (CommRingCat.ofHom
       (Algebra.TensorProduct.lift k l (fun _ _ => Commute.all _ _)).toRingHom) ≫
-      (TauCeti.GeneralLinear.groupSchemeMulSourceIso R n).inv := by
+      (FlagVarieties.Foundations.GeneralLinearRaw.groupSchemeMulSourceIso R n).inv := by
   unfold generalLinearFlagGroupPair
   rw [← Category.assoc, GeneralLinearFlag.tensorCoordinates_affine]
 

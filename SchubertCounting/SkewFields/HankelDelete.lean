@@ -1,4 +1,6 @@
-import SchubertCounting.SkewFields.WordsCoeff
+module
+
+public import SchubertCounting.SkewFields.WordsCoeff
 
 /-! # Deletion of a final letter: linearity and supports
 
@@ -11,6 +13,8 @@ Facts about the deletion operator `J_ℓ` used for the Hankel rank of the entrie
 * If `t` is supported over the empty word and the single letters, then `J_ℓ t` is supported over
   the empty word (`SkewFields.freeSupp_deleteLast`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

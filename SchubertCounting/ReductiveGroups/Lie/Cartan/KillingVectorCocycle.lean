@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingCocycle
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Cartan.KillingCocycle
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Killing Vector Cocycle
 
 Finite-dimensional central cocycles reduce coordinatewise to scalar
 cocycles. The resulting functional is a single vector-valued linear map. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

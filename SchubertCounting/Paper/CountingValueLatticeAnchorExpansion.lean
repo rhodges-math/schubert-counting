@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingResidueChartEquations
+module
+
+public import SchubertCounting.Paper.CountingResidueChartEquations
 
 /-! # Expansion in the selected anchor columns -/
+
+@[expose] public section
 
 namespace Counting
 

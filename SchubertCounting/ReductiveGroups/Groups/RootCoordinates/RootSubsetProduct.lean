@@ -1,6 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetCoordinates
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductPartition
-import Mathlib.Logic.Equiv.Set
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.RootCoordinates.RootSubsetCoordinates
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaProductPartition
+public import Mathlib.Logic.Equiv.Set
 
 /-!
 # Multiplication of closed root-support groups
@@ -10,6 +12,7 @@ decomposition with an isomorphism of coordinate algebras. Its value on coordinat
 classes is the tensor quotient of the group comultiplication.
 -/
 
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.BorelRootSubset
@@ -20,11 +23,13 @@ section Partition
 variable {α : Type u} (S S₁ S₂ : Set α) (hunion : S = S₁ ∪ S₂)
   (hdisj : Disjoint S₁ S₂)
 
-private def partitionMap : S₁ ⊕ S₂ → S
+/-- The map from the disjoint union of `S₁` and `S₂` to their union `S`. -/
+def partitionMap : S₁ ⊕ S₂ → S
   | .inl i => ⟨i.val, hunion.symm ▸ Or.inl i.property⟩
   | .inr i => ⟨i.val, hunion.symm ▸ Or.inr i.property⟩
 
-private def partitionEquiv : S₁ ⊕ S₂ ≃ S := Equiv.ofBijective
+/-- For disjoint `S₁` and `S₂`, their union `S` is their disjoint union. -/
+def partitionEquiv : S₁ ⊕ S₂ ≃ S := Equiv.ofBijective
   (partitionMap S S₁ S₂ hunion) (by
     constructor
     · intro a b hab
@@ -53,10 +58,12 @@ private def partitionEquiv : S₁ ⊕ S₂ ≃ S := Equiv.ofBijective
       · exact ⟨.inl ⟨r.val, hr⟩, Subtype.ext rfl⟩
       · exact ⟨.inr ⟨r.val, hr⟩, Subtype.ext rfl⟩)
 
-private def partitionOrder (l : List S₁) (m : List S₂) : List S :=
+/-- The list of elements of `S` given by the order `l` on `S₁` followed by the order `m` on `S₂`. -/
+def partitionOrder (l : List S₁) (m : List S₂) : List S :=
   (l.map Sum.inl ++ m.map Sum.inr).map (partitionEquiv S S₁ S₂ hunion hdisj)
 
-private theorem partitionOrder_nodup (l : List S₁) (m : List S₂)
+/-- Concatenating repetition-free orders of the two parts gives a repetition-free order. -/
+theorem partitionOrder_nodup (l : List S₁) (m : List S₂)
     (hl : l.Nodup) (hm : m.Nodup) :
     (partitionOrder S S₁ S₂ hunion hdisj l m).Nodup := by
   apply List.Nodup.map (partitionEquiv S S₁ S₂ hunion hdisj).injective
@@ -66,7 +73,8 @@ private theorem partitionOrder_nodup (l : List S₁) (m : List S₂)
   obtain ⟨j, _, hj⟩ := List.mem_map.mp hb
   cases hi.trans (heq.trans hj.symm)
 
-private theorem partitionOrder_complete (l : List S₁) (m : List S₂)
+/-- Concatenating complete orders of the two parts gives a complete order of `S`. -/
+theorem partitionOrder_complete (l : List S₁) (m : List S₂)
     (hl : ∀ i, i ∈ l) (hm : ∀ i, i ∈ m) :
     ∀ i, i ∈ partitionOrder S S₁ S₂ hunion hdisj l m := by
   intro i

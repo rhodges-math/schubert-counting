@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuationProjection
+module
+
+public import SchubertCounting.Paper.CountingRankValuationProjection
 
 /-! # Shared scalar profile cache notation -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

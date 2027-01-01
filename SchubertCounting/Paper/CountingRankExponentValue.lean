@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankValuations
+module
+
+public import SchubertCounting.Paper.CountingRankValuations
 
 /-! # Exponent rows for the checked rank-fourteen valuation equations -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

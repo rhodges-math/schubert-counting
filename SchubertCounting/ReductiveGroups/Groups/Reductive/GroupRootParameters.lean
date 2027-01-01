@@ -1,8 +1,12 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
-import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
-import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Tangent
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRankOneData
+public import SchubertCounting.ReductiveGroups.Groups.GaCoordinates.GaTangentDetectsMorphism
+public import TauCeti.Algebra.AlgebraicGroup.AdditiveGroup.Tangent
 
 /-! # Additive root parameters with prescribed tangent -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -77,7 +81,7 @@ theorem existsUnique_rootParameter (r : G.rootIndex) (d : G.tangent)
   have hn : (⟨gaAffineGroupTangent x, hm⟩ : G.rootWeightSpace r) ≠ 0 := by
     intro h
     exact hx.tangent_ne_zero (congrArg Subtype.val h)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' _ hn).mp
+  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_ne_zero' _ hn).mp
     (G.rootWeightSpace_finrank r) (⟨d, hd⟩ : G.rootWeightSpace r)
   have he : gaAffineGroupTangent ((gaScalarMap c).comp x) = d := by
     rw [gaScalar_tangent]

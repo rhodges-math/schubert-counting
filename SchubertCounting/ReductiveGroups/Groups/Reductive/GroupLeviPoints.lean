@@ -1,7 +1,9 @@
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCentralizer
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTorus
-import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelCenter
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootCentralizer
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupSubgroups
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupRootTorus
+public import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelCenter
 
 /-!
 # Standard Levi point groups
@@ -9,6 +11,8 @@ import SchubertCounting.ReductiveGroups.Groups.Borel.LeviBorelCenter
 The common kernel of the selected simple characters defines the central
 diagonalizable subgroup. Its centralizer contains the supported root groups.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups.ReductiveGroupData

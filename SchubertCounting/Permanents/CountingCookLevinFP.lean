@@ -1,8 +1,16 @@
-import SchubertCounting.Permanents.CountingCookLevinSplice
-import SchubertCounting.Permanents.CountingCookLevinCounts
-import SchubertCounting.Permanents.CountingCookLevinStartFP
-import SchubertCounting.Permanents.CountingCookLevinPaddingFP
-import Complexitylib.SAT.CookLevin.Assembly
+module
+
+public import SchubertCounting.Permanents.CountingCookLevinSplice
+public import SchubertCounting.Permanents.CountingCookLevinCounts
+public import SchubertCounting.Permanents.CountingCookLevinStartFP
+public import SchubertCounting.Permanents.CountingCookLevinPaddingFP
+public import Complexitylib.SAT.CookLevin.Assembly
+public import Complexitylib.Classes.NP.Internal.Verifier.Linear
+public import Complexitylib.Models.TuringMachine.Hoare.Safety.Internal
+public import Complexitylib.Models.TuringMachine.Witness.BoundSetup.Internal
+public import Complexitylib.Models.TuringMachine.Witness.Internal
+public import Complexitylib.Models.TuringMachine.Witness.Store.Internal
+public import Complexitylib.Models.TuringMachine.Witness.Verifier.Internal
 
 /-!
 # The uniform parsimonious tableau emitter
@@ -10,6 +18,8 @@ import Complexitylib.SAT.CookLevin.Assembly
 The original polynomial-time Cook-Levin emitter supplies every computation clause. Replacing its
 initial family and appending canonical padding gives the exact free-witness formula in FP.
 -/
+
+@[expose] public section
 
 noncomputable section
 

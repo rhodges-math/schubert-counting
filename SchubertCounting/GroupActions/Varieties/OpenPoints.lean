@@ -1,5 +1,7 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 
 /-!
 # Open immersions on rational points
@@ -12,6 +14,8 @@ therefore induce embeddings on rational points, and open immersions induce open 
 * `GroupActions.Variety.range_mapPoints`: the rational image as a scheme-image inverse image.
 * `GroupActions.Variety.isOpenEmbedding_mapPoints`: open embeddings on rational points.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

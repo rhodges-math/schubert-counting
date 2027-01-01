@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingSpanChartDescent
-import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+module
+
+public import SchubertCounting.Paper.CountingSpanChartDescent
+public import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 
 /-! # The polynomial projection from the incidence source -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,7 +1,9 @@
-import SchubertCounting.Paper.CountingTensorGaussTerms
-import SchubertCounting.Paper.CountingGaussTransferSplitSeries
-import Mathlib.Algebra.Order.Group.PiLex
-import Mathlib.Algebra.MonoidAlgebra.Lift
+module
+
+public import SchubertCounting.Paper.CountingTensorGaussTerms
+public import SchubertCounting.Paper.CountingGaussTransferSplitSeries
+public import Mathlib.Algebra.Order.Group.PiLex
+public import Mathlib.Algebra.MonoidAlgebra.Lift
 
 /-! # Refining the weights of central polynomial terms
 
@@ -9,6 +11,8 @@ The lexicographic exponent vector separates all monomials, even when their
 primary weights tie. Polynomial evaluation at these refined central monomials
 respects sums and products, including for matrix coefficients.
 -/
+
+@[expose] public section
 
 namespace Counting.GaussSeries
 
@@ -54,11 +58,13 @@ private theorem monomial_commute_const {D : Type*} [Ring D] (x : D) (p : Γ) :
 
 variable {T D : Type*} [AddMonoid T] [Ring D]
 
-private def centralSeriesPowers (w : T →+ Γ) :
+/-- The monoid map sending an exponent to the central series monomial at its weight under `w`. -/
+def centralSeriesPowers (w : T →+ Γ) :
     Multiplicative T →* MNSeries (Multiplicative Γ) D :=
   MNSeries.of.comp w.toMultiplicative
 
-private theorem centralSeriesPowers_commute (w : T →+ Γ) (x : D) (p : Multiplicative T) :
+/-- Constant series commute with the central monomials. -/
+theorem centralSeriesPowers_commute (w : T →+ Γ) (x : D) (p : Multiplicative T) :
     Commute (MNSeries.C x) (centralSeriesPowers w p) :=
   monomial_commute_const x (w p.toAdd)
 

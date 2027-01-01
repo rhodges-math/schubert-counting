@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingFixedJoinProductReadbackAssembly
+module
+
+public import SchubertCounting.Paper.CountingFixedJoinProductReadbackAssembly
 
 /-! # The first-list product solve from its specialized Laurent congruences -/
+
+@[expose] public section
 
 namespace Counting.FixedJoin
 

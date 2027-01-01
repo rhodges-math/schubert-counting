@@ -1,5 +1,9 @@
-import SchubertCounting.GroupActions.Varieties.ScalarFibres
-import Mathlib.AlgebraicGeometry.Fiber
+module
+
+public import SchubertCounting.GroupActions.Varieties.ScalarFibres
+public import Mathlib.AlgebraicGeometry.Fiber
+public import Mathlib.RingTheory.Finiteness.FiniteTypeLocal
+public import Mathlib.RingTheory.RingHom.EssFiniteType
 
 /-! # Generic dimensions of affine scheme fibres
 
@@ -7,6 +11,8 @@ Scheme fibres of an affine morphism have the Krull dimensions of their residue-f
 tensor algebras. Relative polynomial normalization makes this dimension constant on one
 basic open of the base.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry Topology
 

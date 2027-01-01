@@ -1,10 +1,14 @@
-import SchubertCounting.Paper.CountingResidueRecoverLabel
-import SchubertCounting.Paper.CountingResidueLabelCardinality
-import SchubertCounting.Paper.CountingSpanChartValueSpan
-import SchubertCounting.Paper.CountingGenericThirdChart
-import SchubertCounting.SchubertIntersections.Coefficient
+module
+
+public import SchubertCounting.Paper.CountingResidueRecoverLabel
+public import SchubertCounting.Paper.CountingResidueLabelCardinality
+public import SchubertCounting.Paper.CountingSpanChartValueSpan
+public import SchubertCounting.Paper.CountingGenericThirdChart
+public import SchubertCounting.SchubertIntersections.Coefficient
 
 /-! # The label sum counts the independent solutions -/
+
+@[expose] public section
 
 namespace Counting
 

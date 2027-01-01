@@ -1,5 +1,7 @@
-import SchubertCounting.Permutations.Finitary.Relative
-import SchubertCounting.Permutations.Classes.ReducedWords
+module
+
+public import SchubertCounting.Permutations.Finitary.Relative
+public import SchubertCounting.Permutations.Classes.ReducedWords
 
 /-! # Zero and maximum inversion lengths
 
@@ -13,6 +15,8 @@ Within a supported symmetric group, the reversal uniquely has maximum length.
 Reduced-word existence supplies the zero-length statement. Complementary relative
 lengths supply both the upper bound and its equality characterization.
 -/
+
+@[expose] public section
 
 namespace FinitaryPerm
 

@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingAnchorPencilColSquare
-import SchubertCounting.Paper.CountingVectorValuationCorollary
-import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
+module
+
+public import SchubertCounting.Paper.CountingAnchorPencilColSquare
+public import SchubertCounting.Paper.CountingVectorValuationCorollary
+public import SchubertCounting.Paper.CountingGaussTransferCyclicGeometry
 
 /-!
 # The pencil of Lemma 6.10 at the operators `(q, t)Z`
@@ -19,6 +21,8 @@ Lemma 6.10, written with the indices `0, …, s - 1`, gives `A((q, t)Z)`.
 * `isUnit_qSquare_colCoeffs_iff`: the pencil is full exactly when its square is invertible.
 * `qSquare_inv_apply`: the inverse of `A((q, t)Z)` is the flattened inverse of the square.
 -/
+
+@[expose] public section
 
 namespace Counting.AnchorColumn
 

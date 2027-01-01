@@ -1,5 +1,7 @@
-import SchubertCounting.FPLinearAlgebra.ZModCode
-import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
+module
+
+public import SchubertCounting.FPLinearAlgebra.ZModCode
+public import SchubertCounting.FPLinearAlgebra.GaussJordanSolveS
 
 /-!
 # String arithmetic for the fields `𝔽_p[X]/(q)`
@@ -14,6 +16,8 @@ polynomial-time; `FPLinearAlgebra.ExtCode` proves what they compute.
 * `FPLinearAlgebra.maS`: the matrix of multiplication by an element, whose system with right
   side the coordinates of `1` gives the inverse.
 -/
+
+@[expose] public section
 
 namespace FPLinearAlgebra
 

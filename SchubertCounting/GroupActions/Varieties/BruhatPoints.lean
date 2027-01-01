@@ -1,13 +1,17 @@
-import SchubertCounting.GroupActions.Varieties.GroupGeneration
-import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatSubgroup
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
-import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatDisjoint
-import Batteries.Tactic.Lint
+module
+
+public import SchubertCounting.GroupActions.Varieties.GroupGeneration
+public import SchubertCounting.ReductiveGroups.Groups.Cells.BruhatSubgroup
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatSystem
+public import SchubertCounting.ReductiveGroups.Groups.Reductive.GroupBruhatDisjoint
+public import Batteries.Linter
 
 /-! # Bruhat decomposition of reductive group points
 
 The Bruhat union contains the open big cell and hence the whole group.
 -/
+
+@[expose] public section
 
 namespace SchubertGeometry
 noncomputable section

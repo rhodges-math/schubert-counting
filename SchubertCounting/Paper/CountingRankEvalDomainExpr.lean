@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingRankEvalDomainNodes
-import Mathlib.Data.Matrix.Composition
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import SchubertCounting.Paper.CountingRankEvalDomainNodes
+public import Mathlib.Data.Matrix.Composition
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Expressions, flattening and rank (for the common domain)
@@ -12,6 +14,8 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 * `rank_mul_eq_of_inverses`: if `P X = I` and `Y Q = I` then `X Y` has rank the inner size;
 * `evalPencil_reindex`, `evalPencilR_reindex`, `isUnit_of_isUnit_reindex`: reindexing.
 -/
+
+@[expose] public section
 
 namespace Counting
 

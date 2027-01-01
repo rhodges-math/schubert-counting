@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingWeightFormulaGeneric
-import SchubertCounting.Paper.CountingWeightFormulaOmegaExtension
-import SchubertCounting.Paper.CountingWeightFormulaOmegaLabels
+module
+
+public import SchubertCounting.Paper.CountingWeightFormulaGeneric
+public import SchubertCounting.Paper.CountingWeightFormulaOmegaExtension
+public import SchubertCounting.Paper.CountingWeightFormulaOmegaLabels
 
 /-! # Theorem 1.5 for the valuation `ν_ω`
 
@@ -14,6 +16,8 @@ algebraic closure `GenericChartField` of `𝕜(g)` as after Lemma 2.33: the valu
 * `schubert_weight_formula_omega`: **Theorem 1.5** with (1.6) for this extension: the label
   sum, the solutions carrying each consistent label, `e_L = |det 𝓔|` and `f_L = 1`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

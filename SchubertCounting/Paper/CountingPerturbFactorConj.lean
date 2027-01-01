@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingPerturbFactorMap
-import SchubertCounting.Paper.CountingPerturbEquivariantConj
+module
+
+public import SchubertCounting.Paper.CountingPerturbFactorMap
+public import SchubertCounting.Paper.CountingPerturbEquivariantConj
 
 /-! # Observations of the third flag are equivariant
 
@@ -13,6 +15,8 @@ uniqueness of (4.3) (`obsH_eq_of_map`); this is the equivariance needed for equi
 matrices (`isConjEquivariant_obsH`). They agree on scalar blocks (`map_scalarBlkF`) and on targets
 whose relative blocks `B` are conjugated by `u` when their arguments are (`map_ratTarget`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

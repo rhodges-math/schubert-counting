@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingProbePairBlocksSplit
-import SchubertCounting.Paper.CountingProbePairBlocksSecond
-import SchubertCounting.Paper.CountingBitStep2Split
+module
+
+public import SchubertCounting.Paper.CountingProbePairBlocksSplit
+public import SchubertCounting.Paper.CountingProbePairBlocksSecond
+public import SchubertCounting.Paper.CountingBitStep2Split
 
 /-! # Lemma 8.29, first comparison: `A_α(𝖷, 𝖸)` against `A_α(S_X, 𝖸)`
 
@@ -13,6 +15,8 @@ case, Proposition 7.48 with `η_r = e_r^T`, `η_c = e_c` and (8.1) give equal mi
 for `M(𝖷)⁻¹_{r,c}` and `M(S_X)⁻¹_{r,c}`, and by Proposition 5.29(i) (`ordL_split_inf`) these are
 the minimum entry orders of the split blocks (`blockMinOrder_flat`, `blockMinOrder_flat_swap`).
 -/
+
+@[expose] public section
 
 namespace Counting.ProbePair
 

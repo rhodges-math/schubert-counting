@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingIncidenceFiberIso
-import SchubertCounting.Paper.CountingIncidenceDeodharOpen
-import SchubertCounting.Paper.CountingGenericCountOpen
-import SchubertCounting.Paper.CountingSpanChartDescent
+module
+
+public import SchubertCounting.Paper.CountingIncidenceFiberIso
+public import SchubertCounting.Paper.CountingIncidenceDeodharOpen
+public import SchubertCounting.Paper.CountingGenericCountOpen
+public import SchubertCounting.Paper.CountingSpanChartDescent
 
 /-! # The incidence-count proposition on a nonempty principal open -/
+
+@[expose] public section
 
 namespace Counting.Incidence
 

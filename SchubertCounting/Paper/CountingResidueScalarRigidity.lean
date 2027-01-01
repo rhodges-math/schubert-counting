@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueChartPoint
-import SchubertCounting.Paper.CountingSchubertTransverseIncidence
+module
+
+public import SchubertCounting.Paper.CountingResidueChartPoint
+public import SchubertCounting.Paper.CountingSchubertTransverseIncidence
 
 /-! # First-order rigidity of a scalar chart solution -/
+
+@[expose] public section
 
 namespace Counting
 

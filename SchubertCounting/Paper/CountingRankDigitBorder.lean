@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingRankOptExist
-import SchubertCounting.Paper.CountingRankOrdProd
+module
+
+public import SchubertCounting.Paper.CountingRankOptExist
+public import SchubertCounting.Paper.CountingRankOrdProd
 
 /-!
 # Determinant orders of bordered squares (for the weight-change bounds)
@@ -13,6 +15,8 @@ unitriangular block matrices have determinant order zero (`isOrdDet_upper`, `isO
 elementary triangular additions have order zero for this rule, since diagonal conjugation can
 make such a matrix and its inverse integral).
 -/
+
+@[expose] public section
 
 namespace Counting
 
@@ -112,7 +116,7 @@ theorem isOrdDet_upper (N : Matrix m n (Laur D)) : IsOrdDet (fromBlocks 1 N 0 1)
   refine isOrdDet_conj_diag (Sum.elim (fun _ => c) fun _ => 0)
     ⟨?_, fromBlocks 1 (Matrix.of fun i l => -(piPow c * N i l)) 0 1, ?_, ?_, ?_⟩
   · rintro (i | i) (j | j)
-    · simp only [diagonal_mul, mul_diagonal, fromBlocks_apply₁₁, Sum.elim_inl, one_apply]
+    · simp only [diagonal_mul, mul_diagonal, fromBlocks_apply₁₁, Sum.elim_inl, Matrix.one_apply]
       split_ifs
       · rw [mul_one, piPow_mul, add_neg_cancel]; exact isIntL_one
       · rw [mul_zero, zero_mul]; exact isIntL_zero
@@ -132,12 +136,12 @@ theorem isOrdDet_upper (N : Matrix m n (Laur D)) : IsOrdDet (fromBlocks 1 N 0 1)
     · exact isIntMat_one i j
   · refine Matrix.ext fun p p' => ?_
     rcases p with i | i <;> rcases p' with j | j <;>
-      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, one_apply, piPow_mul,
+      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, Matrix.one_apply, piPow_mul,
         piPow_zero, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
         fromBlocks_apply₂₂, Matrix.of_apply]
   · refine Matrix.ext fun p p' => ?_
     rcases p with i | i <;> rcases p' with j | j <;>
-      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, one_apply, piPow_mul,
+      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, Matrix.one_apply, piPow_mul,
         piPow_zero, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
         fromBlocks_apply₂₂, Matrix.of_apply]
 
@@ -157,7 +161,7 @@ theorem isOrdDet_lower (N : Matrix n m (Laur D)) : IsOrdDet (fromBlocks 1 0 N 1)
     · simp only [diagonal_mul, mul_diagonal, fromBlocks_apply₂₁, Sum.elim_inl, Sum.elim_inr,
         neg_zero, piPow_zero, mul_one]
       exact hc i j
-    · simp only [diagonal_mul, mul_diagonal, fromBlocks_apply₂₂, Sum.elim_inr, one_apply]
+    · simp only [diagonal_mul, mul_diagonal, fromBlocks_apply₂₂, Sum.elim_inr, Matrix.one_apply]
       split_ifs
       · rw [mul_one, piPow_mul, add_neg_cancel]; exact isIntL_one
       · rw [mul_zero, zero_mul]; exact isIntL_zero
@@ -168,12 +172,12 @@ theorem isOrdDet_lower (N : Matrix n m (Laur D)) : IsOrdDet (fromBlocks 1 0 N 1)
     · exact isIntMat_one i j
   · refine Matrix.ext fun p p' => ?_
     rcases p with i | i <;> rcases p' with j | j <;>
-      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, one_apply, piPow_mul,
+      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, Matrix.one_apply, piPow_mul,
         piPow_zero, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
         fromBlocks_apply₂₂, Matrix.of_apply]
   · refine Matrix.ext fun p p' => ?_
     rcases p with i | i <;> rcases p' with j | j <;>
-      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, one_apply, piPow_mul,
+      simp [Matrix.mul_apply, Fintype.sum_sum_type, diagonal, Matrix.one_apply, piPow_mul,
         piPow_zero, fromBlocks_apply₁₁, fromBlocks_apply₁₂, fromBlocks_apply₂₁,
         fromBlocks_apply₂₂, Matrix.of_apply]
 

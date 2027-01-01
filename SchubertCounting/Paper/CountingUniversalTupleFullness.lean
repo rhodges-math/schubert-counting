@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingUniversalTupleRegular
-import SchubertCounting.Paper.CountingFoldedFields
-import SchubertCounting.Paper.CountingFixedJoinSchurOrder
-import SchubertCounting.SkewFields.FreeExtensionMap
+module
+
+public import SchubertCounting.Paper.CountingUniversalTupleRegular
+public import SchubertCounting.Paper.CountingFoldedFields
+public import SchubertCounting.Paper.CountingFixedJoinSchurOrder
+public import SchubertCounting.SkewFields.FreeExtensionMap
 
 /-! # The fixed tuple and a uniform fullness certificate -/
+
+@[expose] public section
 
 namespace Counting
 

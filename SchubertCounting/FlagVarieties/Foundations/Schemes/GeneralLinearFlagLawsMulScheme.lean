@@ -1,8 +1,12 @@
-import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsAffine
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Schemes.GeneralLinearFlagLawsAffine
 
 /-! Two general-linear factors over the original coefficient base.
 The raw Hopf coordinate multiplication below will be compared with the
 successive varying action as scheme morphisms. -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts
@@ -15,13 +19,13 @@ private abbrev GLCoord := TauCeti.GeneralLinear.CoordinateRing R n
 
 /-- The product `GLₙ ×_R (GLₙ ×_R Flₙ)`, with the outer factor written as `Spec 𝒪(GLₙ)`. -/
 def generalLinearFlagDoubleProduct : Scheme.{u} :=
-  pullback (Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))))
+  pullback (Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))))
     (generalLinearFlagToSpec R n)
 
 /-- The projection of `GLₙ ×_R (GLₙ ×_R Flₙ)` to the outer factor `Spec 𝒪(GLₙ)`. -/
 def generalLinearFlagOuterCoordinate :
     generalLinearFlagDoubleProduct R n ⟶
-      Spec (CommRingCat.of (GLCoord R n)) :=
+      Spec (CommRingCat.of (TauCeti.GeneralLinear.CoordinateRing R n)) :=
   pullback.fst _ _
 
 /-- The projection of `GLₙ ×_R (GLₙ ×_R Flₙ)` to the inner factor `GLₙ ×_R Flₙ`. -/
@@ -33,7 +37,7 @@ def generalLinearFlagInnerProduct :
 /-- The outer group coordinate and inner flag product have the same base map. -/
 @[reassoc] theorem generalLinearFlagDouble_condition :
     generalLinearFlagOuterCoordinate R n ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) =
+      Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))) =
     generalLinearFlagInnerProduct R n ≫
       generalLinearFlagToSpec R n :=
   pullback.condition
@@ -41,7 +45,7 @@ def generalLinearFlagInnerProduct :
 /-- The group coordinate map of the flag product respects its structure map. -/
 @[reassoc] theorem generalLinearFlagCoordinate_toSpec :
     generalLinearFlagCoordinateMap R n ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) =
+      Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))) =
     generalLinearFlagToSpec R n := by
   unfold generalLinearFlagCoordinateMap
     generalLinearFlagToSpec
@@ -52,8 +56,9 @@ def generalLinearFlagInnerProduct :
 `Spec 𝒪(GLₙ) ×_R Spec 𝒪(GLₙ)`. -/
 def generalLinearFlagCoordinatePair :
     generalLinearFlagDoubleProduct R n ⟶
-      pullback (Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))))
-        (Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n)))) :=
+      pullback
+        (Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))))
+        (Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n)))) :=
   pullback.lift (generalLinearFlagOuterCoordinate R n)
     (generalLinearFlagInnerProduct R n ≫
       generalLinearFlagCoordinateMap R n) (by
@@ -76,23 +81,25 @@ def generalLinearFlagCoordinatePair :
 /-- The two `GLₙ`-coordinates, as a point of `Spec (𝒪(GLₙ) ⊗_R 𝒪(GLₙ))`. -/
 def generalLinearFlagTensorCoordinates :
     generalLinearFlagDoubleProduct R n ⟶
-      Spec (CommRingCat.of ((GLCoord R n) ⊗[R] (GLCoord R n))) :=
+      Spec (CommRingCat.of ((TauCeti.GeneralLinear.CoordinateRing R n) ⊗[R]
+        (TauCeti.GeneralLinear.CoordinateRing R n))) :=
   generalLinearFlagCoordinatePair R n ≫
-    (pullbackSpecIso R (GLCoord R n) (GLCoord R n)).hom
+    (pullbackSpecIso R (TauCeti.GeneralLinear.CoordinateRing R n)
+      (TauCeti.GeneralLinear.CoordinateRing R n)).hom
 
 /-- The product `g h` of the two `GLₙ`-coordinates, through the comultiplication of `𝒪(GLₙ)`. -/
 def generalLinearFlagMultipliedCoordinate :
     generalLinearFlagDoubleProduct R n ⟶
-      Spec (CommRingCat.of (GLCoord R n)) :=
+      Spec (CommRingCat.of (TauCeti.GeneralLinear.CoordinateRing R n)) :=
   generalLinearFlagTensorCoordinates R n ≫
     Spec.map (CommRingCat.ofHom (TauCeti.GeneralLinear.comul R n).toRingHom)
 
 /-- The multiplied group coordinate has the same base map as the outer coordinate. -/
 @[reassoc] theorem GeneralLinearFlag.multipliedCoordinate_base :
     generalLinearFlagMultipliedCoordinate R n ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) =
+      Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))) =
     generalLinearFlagOuterCoordinate R n ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) := by
+      Spec.map (CommRingCat.ofHom (algebraMap R (TauCeti.GeneralLinear.CoordinateRing R n))) := by
   have hc : Spec.map (CommRingCat.ofHom (TauCeti.GeneralLinear.comul R n).toRingHom) ≫
       Spec.map (CommRingCat.ofHom (algebraMap R (GLCoord R n))) =
       Spec.map (CommRingCat.ofHom
@@ -191,7 +198,7 @@ variable (B : Type u) [CommRing B] [Algebra R B]
 /-- The `B`-point `(g, h, P)` of `GLₙ ×_R (GLₙ ×_R Flₙ)` given by two `R`-algebra maps
 `k, l : 𝒪(GLₙ) → B` and a flag `P` of `Bⁿ`. -/
 def generalLinearFlagDoubleOfAffine
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     Spec (CommRingCat.of B) ⟶ generalLinearFlagDoubleProduct R n :=
   pullback.lift (Spec.map (CommRingCat.ofHom k.toRingHom))
@@ -208,7 +215,7 @@ def generalLinearFlagDoubleOfAffine
 
 /-- The affine double-action point recovers its outer algebra point. -/
 @[reassoc] theorem generalLinearFlagDoubleOfAffine_outer
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     generalLinearFlagDoubleOfAffine R n B k l P ≫
       generalLinearFlagOuterCoordinate R n =
@@ -217,7 +224,7 @@ def generalLinearFlagDoubleOfAffine
 
 /-- The affine double-action point recovers its inner flag-product point. -/
 @[reassoc] theorem generalLinearFlagDoubleOfAffine_inner
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     generalLinearFlagDoubleOfAffine R n B k l P ≫
       generalLinearFlagInnerProduct R n =
@@ -253,7 +260,7 @@ private theorem generalLinearFlagCoordinatePair_affine
 
 /-- The affine double-action point has the prescribed tensor-product coordinates. -/
 @[reassoc] theorem GeneralLinearFlag.tensorCoordinates_affine
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     generalLinearFlagDoubleOfAffine R n B k l P ≫
       generalLinearFlagTensorCoordinates R n =
@@ -265,7 +272,7 @@ private theorem generalLinearFlagCoordinatePair_affine
 
 /-- The multiplied coordinates of the affine double-action point are its algebraic product. -/
 @[reassoc] theorem GeneralLinearFlag.multipliedCoordinate_affine
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     generalLinearFlagDoubleOfAffine R n B k l P ≫
       generalLinearFlagMultipliedCoordinate R n =
@@ -331,7 +338,7 @@ private theorem generalLinearFlagSuccessivePoint_affine
 /-- The two composite scheme morphisms agree after every affine
 algebra evaluation, with matrix order fixed by the Hopf comultiplication. -/
 theorem generalLinearFlagAction_mul_affine_test
-    (k l : GLCoord R n →ₐ[R] B)
+    (k l : TauCeti.GeneralLinear.CoordinateRing R n →ₐ[R] B)
     (P : RingFlag B (Fin n → B) n) :
     generalLinearFlagDoubleOfAffine R n B k l P ≫
       generalLinearFlagMultipliedAction R n =

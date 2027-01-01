@@ -1,5 +1,33 @@
-import SchubertCounting.GroupActions.Varieties.Noetherian
-import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
+module
+
+public import SchubertCounting.GroupActions.Varieties.Noetherian
+public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
+public import Mathlib.Algebra.Category.Ring.Under.Limits
+public import Mathlib.Algebra.FiveLemma
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+public import Mathlib.Algebra.Order.Interval.Set.Group
+public import Mathlib.Algebra.Order.Ring.Finset
+public import Mathlib.Algebra.Ring.Associator
+public import Mathlib.AlgebraicGeometry.FunctionField
+public import Mathlib.GroupTheory.Perm.ViaEmbedding
+public import Mathlib.GroupTheory.QuotientGroup.ModEq
+public import Mathlib.LinearAlgebra.LeftExact
+public import Mathlib.LinearAlgebra.SModEq.Pointwise
+public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+public import Mathlib.RingTheory.Extension.Cotangent.Free
+public import Mathlib.RingTheory.Extension.Presentation.Core
+public import Mathlib.RingTheory.Ideal.IdempotentFG
+public import Mathlib.RingTheory.Localization.Free
+public import Mathlib.RingTheory.Noetherian.Nilpotent
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.Smooth.AdicCompletion
+public import Mathlib.RingTheory.Smooth.Local
+public import Mathlib.RingTheory.Smooth.Pi
+public import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
+public import Mathlib.RingTheory.Unramified.Pi
+public import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 
 /-! # Products with a smooth variety
 
@@ -10,6 +38,8 @@ geometrically reduced fibres, and the second factor is locally Noetherian.
 
 * `GroupActions.Variety.smoothProductVariety`: the product variety with a smooth first factor.
 -/
+
+@[expose] public section
 
 open CategoryTheory AlgebraicGeometry MonoidalCategory
 

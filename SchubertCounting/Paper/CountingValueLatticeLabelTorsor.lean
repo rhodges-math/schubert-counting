@@ -1,9 +1,13 @@
-import SchubertCounting.Paper.CountingValueLatticeNormalizedTorsor
-import SchubertCounting.Paper.CountingValueLatticeTorsor
-import SchubertCounting.Paper.CountingValueLatticeRamify
-import SchubertCounting.Paper.CountingResidueLabelNecessary
+module
+
+public import SchubertCounting.Paper.CountingValueLatticeNormalizedTorsor
+public import SchubertCounting.Paper.CountingValueLatticeTorsor
+public import SchubertCounting.Paper.CountingValueLatticeRamify
+public import SchubertCounting.Paper.CountingResidueLabelNecessary
 
 /-! # The residue-ratio action of the ramification characters -/
+
+@[expose] public section
 
 namespace Counting
 

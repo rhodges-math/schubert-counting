@@ -1,9 +1,13 @@
-import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RankOneReflectTransport
-import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneConjugation
-import SchubertCounting.ReductiveGroups.Groups.Representatives.CharacterReflection
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.WeylRepAbstract
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RankOneReflectTransport
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.RootRankOneConjugation
+public import SchubertCounting.ReductiveGroups.Groups.Representatives.CharacterReflection
 
 /-! # Character reflections form a Weyl representative system -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups

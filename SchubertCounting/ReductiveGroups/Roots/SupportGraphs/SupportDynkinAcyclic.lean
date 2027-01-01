@@ -1,5 +1,9 @@
-import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportLeaf
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.SupportGraphs.ConnectedSupportLeaf
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Order.SuccPred.Fin
+public import Mathlib.Order.SuccPred.Relation
 
 /-!
 # Support Dynkin Acyclic
@@ -7,6 +11,8 @@ import Mathlib.Combinatorics.SimpleGraph.Acyclic
 The underlying Dynkin graph is acyclic. A copy of a cycle
 would give a finite connected induced simple-root support in which every
 vertex has at least two neighbors, contradicting the proved leaf theorem. -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -46,7 +52,7 @@ private theorem isAcyclic_of_connected_induce_has_leaf
   have hconn : (G.induce (↑K : Set V)).Connected := by
     have hcyc : (SimpleGraph.cycleGraph (t + 3)).Connected := by
       simpa only [Nat.add_assoc] using
-        (SimpleGraph.cycleGraph_connected (n := t + 2))
+        (SimpleGraph.connected_cycleGraph_add_one (n := t + 2))
     exact hcyc.map g hgSurj
   obtain ⟨i, hiK, hi⟩ := hleaf K hK hconn
   obtain ⟨j, hj⟩ := hgSurj (⟨i, hiK⟩ : (↑K : Set V))

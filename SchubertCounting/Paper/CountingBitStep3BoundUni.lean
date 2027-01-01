@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingBitStep3BoundLemma
-import SchubertCounting.Paper.CountingPreserve2Uni
+module
+
+public import SchubertCounting.Paper.CountingBitStep3BoundLemma
+public import SchubertCounting.Paper.CountingPreserve2Uni
 
 /-! # Lemma 8.3 at the tuple of Construction 7.36
 
@@ -8,6 +10,8 @@ Construction 7.36 for `K`, `s`, `m_* + 1` (`U.tuple` for `U : UniSquareData K F 
 `l = m_*`). Proposition 7.40 is `SquareTest e₀ U.tuple s h` for every positive multiple `h` of
 `h_*` (`Preserve.squareTest_uni_at`), so the general form `bit_bound_at` applies.
 -/
+
+@[expose] public section
 
 namespace Counting.BitStep
 

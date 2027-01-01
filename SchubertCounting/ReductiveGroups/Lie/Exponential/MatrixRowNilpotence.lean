@@ -1,11 +1,15 @@
-import SchubertCounting.ReductiveGroups.Lie.Exponential.DerivationLocalNilpotence
-import Mathlib.LinearAlgebra.Matrix.ToLin
+module
+
+public import SchubertCounting.ReductiveGroups.Lie.Exponential.DerivationLocalNilpotence
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 /-!
 # Matrix Row Nilpotence
 
 Iteration of the row action on a family of vectors follows ordinary
 matrix powers, regardless of linear relations among the vectors. -/
+
+@[expose] public section
 
 noncomputable section
 namespace ReductiveGroups
@@ -25,7 +29,7 @@ theorem end_pow_row_action (f : Module.End K V) (X : Matrix ι ι K) (v : ι →
   induction m generalizing i with
   | zero => simp [Matrix.one_apply]
   | succ m ih =>
-    rw [pow_succ, Module.End.mul_apply, h]
+    rw [pow_succ, mul_apply_eq_comp, h]
     simp only [map_sum, map_smul, ih, Finset.smul_sum, smul_smul]
     rw [pow_succ']
     simp only [Matrix.mul_apply, Finset.sum_smul]

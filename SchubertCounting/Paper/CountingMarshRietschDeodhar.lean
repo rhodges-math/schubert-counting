@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingMarshRietschChartSteps
+module
+
+public import SchubertCounting.Paper.CountingMarshRietschChartSteps
 
 /-! # Intermediate flags and Deodhar components (Construction 2.22)
 
@@ -11,6 +13,8 @@ of a subexpression consists of the flags of `R°_{γ,τ}` with `F•^(j) ∈ B�
 division ring and in particular over every field. The factors use the ordinary permutation
 matrices `P_{s_i}`.
 -/
+
+@[expose] public section
 
 namespace Counting
 

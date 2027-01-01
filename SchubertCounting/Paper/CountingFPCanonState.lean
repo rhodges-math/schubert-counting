@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingFPCanonStep
+module
+
+public import SchubertCounting.Paper.CountingFPCanonStep
 
 /-!
 # One round of the canonical form on codes
@@ -9,6 +11,8 @@ kept with exactly `i` kept candidates before it (`Counting.CanonFP.pickB`). On a
 round gives the list code of the kept candidates (`Counting.CanonFP.roundS_listCode`), in
 polynomial time (`Counting.CanonFP.roundS_FP`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

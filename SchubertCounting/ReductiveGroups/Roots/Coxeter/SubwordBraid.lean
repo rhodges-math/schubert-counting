@@ -1,4 +1,6 @@
-import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
+module
+
+public import SchubertCounting.ReductiveGroups.Roots.Coxeter.WordProperty
 
 /-!
 # Subword transport across braid moves
@@ -10,6 +12,8 @@ braid identity. This proves transport of arbitrary subword products in an
 unchanged prefix and suffix; reduced-sublist deletion supplies a reduced
 transported witness when needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 

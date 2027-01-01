@@ -1,11 +1,15 @@
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSound
-import SchubertCounting.Paper.CountingRankSecondRows
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRange00
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRange24
-import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRemaining
+module
+
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecond
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSound
+public import SchubertCounting.Paper.CountingRankSecondRows
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRange00
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRange24
+public import SchubertCounting.Paper.CountingRankValuationScalarCacheSecondRemaining
 
 /-! # Scalar profile cache verification for the second rank-fourteen path -/
+
+@[expose] public section
 
 namespace Counting.RankExample.PathValuation
 

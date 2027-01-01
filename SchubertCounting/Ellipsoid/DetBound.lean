@@ -1,5 +1,32 @@
-import SchubertCounting.Ellipsoid.Rounding
-import Mathlib.Analysis.Matrix.PosDef
+module
+
+public import SchubertCounting.Ellipsoid.Rounding
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder
+public import Mathlib.Algebra.Group.Pointwise.Set.Card
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
+public import Mathlib.Analysis.Calculus.FDeriv.OfCompLeft
+public import Mathlib.Analysis.Calculus.FDeriv.WithLp
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.Convex.Gauge
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Nat.Choose.Vandermonde
+public import Mathlib.FieldTheory.Minpoly.Finite
+public import Mathlib.LinearAlgebra.Charpoly.BaseChange
+public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
+public import Mathlib.LinearAlgebra.LinearIndependent.Algebra
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.RingTheory.Adjoin.Dimension
+public import Mathlib.RingTheory.Adjoin.Singleton
+public import Mathlib.RingTheory.Artinian.Algebra
+public import Mathlib.RingTheory.Localization.Ideal
+public import Mathlib.RingTheory.Localization.Integral
+public import Mathlib.RingTheory.MvPolynomial.Tower
+public import Mathlib.Topology.Semicontinuity.Hemicontinuity
 
 /-!
 # Ellipsoids containing a simplex have large determinant
@@ -17,6 +44,8 @@ of `S = Mᵀ A⁻¹ M` are `(wⱼ − w₀)ᵀ A (wⱼ − w₀) ≤ 4`. The mat
 
 * `Ellipsoid.sq_det_le`: the determinant bound.
 -/
+
+@[expose] public section
 
 namespace Ellipsoid
 

@@ -1,6 +1,8 @@
-import SchubertCounting.LinearProgramming.Matrix.Bareiss
-import Mathlib.LinearAlgebra.Matrix.PosDef
-import Mathlib.Data.Rat.Star
+module
+
+public import SchubertCounting.LinearProgramming.Matrix.Bareiss
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.Algebra.Order.Star.Rat
 
 /-!
 # Gram matrices of independent rows
@@ -22,6 +24,8 @@ particular fraction-free elimination of a Gram matrix needs no pivoting.
 * `LinearProgramming.gram_posDef`: the Gram matrix of independent rows is positive definite.
 * `LinearProgramming.gram_leadMinor_pos`: its leading principal minors are positive.
 -/
+
+@[expose] public section
 
 namespace LinearProgramming
 
@@ -63,7 +67,7 @@ theorem gram_leadMinor_pos {R : ℕ → ℕ → ℤ} {m N : ℕ} (h : RowsIndep 
     unfold leadMinor
     congr 1
     ext a b
-    simp [gram, rowsQ, mul_apply]
+    simp [gram, rowsQ, Matrix.mul_apply, Function.swap]
   rw [← heq] at hdet
   exact_mod_cast hdet
 

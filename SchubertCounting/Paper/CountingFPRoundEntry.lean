@@ -1,6 +1,8 @@
-import SchubertCounting.Paper.CountingFPRoundAffine
-import SchubertCounting.Paper.CountingFPRoundTrials
-import SchubertCounting.Paper.CountingRankRoundFinal
+module
+
+public import SchubertCounting.Paper.CountingFPRoundAffine
+public import SchubertCounting.Paper.CountingFPRoundTrials
+public import SchubertCounting.Paper.CountingRankRoundFinal
 
 /-!
 # Moving ordinary substitution entries
@@ -8,6 +10,8 @@ import SchubertCounting.Paper.CountingRankRoundFinal
 After finding a full-rank specialization, replace each ordinary entry by a base-field scalar
 while preserving the chosen whole-block square.
 -/
+
+@[expose] public section
 
 namespace Counting.FPNormRank
 

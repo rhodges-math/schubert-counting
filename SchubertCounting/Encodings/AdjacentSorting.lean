@@ -1,5 +1,7 @@
-import SchubertCounting.Encodings.Parse
-import SchubertCounting.LinearProgramming.Vectors.Search
+module
+
+public import SchubertCounting.Encodings.Parse
+public import SchubertCounting.LinearProgramming.Vectors.Search
 
 /-!
 # Least adjacent-descent sorting steps
@@ -7,6 +9,8 @@ import SchubertCounting.LinearProgramming.Vectors.Search
 The least decreasing adjacent pair is swapped. A vector with no descent is unchanged. Raw
 fixed-width programs compare unsigned blocks and reassemble one fixed-length vector state.
 -/
+
+@[expose] public section
 
 namespace Encodings
 

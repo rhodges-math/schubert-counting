@@ -1,4 +1,6 @@
-import SchubertCounting.BruhatIntervals.Words.Subword
+module
+
+public import SchubertCounting.BruhatIntervals.Words.Subword
 
 /-! # Prefixes of subexpressions
 
@@ -16,6 +18,8 @@ subexpression. Distinguished and positive subexpressions retain those properties
 * `IsDistinguished.take`: every prefix of a distinguished subexpression is distinguished.
 * `IsPositive.take`: every prefix of a positive subexpression is positive.
 -/
+
+@[expose] public section
 
 namespace BruhatIntervals
 

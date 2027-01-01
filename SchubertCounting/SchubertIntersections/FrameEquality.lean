@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.FrameFlags
-import SchubertCounting.SchubertIntersections.DiagonalUnitary
+module
+
+public import SchubertCounting.SchubertIntersections.FrameFlags
+public import SchubertCounting.SchubertIntersections.DiagonalUnitary
 
 /-!
 # Equality of flags represented by unitary frames
@@ -11,6 +13,8 @@ is diagonal. The intervening diagonal unitary is unique.
 
 * `unitaryFlag_eq_iff` characterizes equality by a diagonal frame ratio.
 -/
+
+@[expose] public section
 
 noncomputable section
 

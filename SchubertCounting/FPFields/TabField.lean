@@ -1,4 +1,6 @@
-import SchubertCounting.FPFields.TabCode
+module
+
+public import SchubertCounting.FPFields.TabCode
 
 /-!
 # Forced tables and inverses
@@ -7,6 +9,8 @@ The forced table `FPFields.ftab` at the input `z` is polynomial-time (`FPFields.
 and the inverse on codes (`FPFields.tinv`) through a forced table that codes the structure
 constants of a basis computes the inverse (`FPFields.tinv_eltEnc`).
 -/
+
+@[expose] public section
 
 namespace FPFields
 

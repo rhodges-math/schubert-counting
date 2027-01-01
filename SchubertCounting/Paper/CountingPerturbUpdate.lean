@@ -1,4 +1,6 @@
-import SchubertCounting.Paper.CountingShears
+module
+
+public import SchubertCounting.Paper.CountingShears
 
 /-!
 # Update squares of a product of shears
@@ -27,6 +29,8 @@ This defines the update square over any ring of blocks `Q`.
 * `square_mul_sol`: the square applied to the solution `sol q` (versions as functions of the
   inputs) gives the pivot equations `pivMinor q` and zero elsewhere.
 -/
+
+@[expose] public section
 
 namespace Counting
 

@@ -1,5 +1,8 @@
-import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
-import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+module
+
+public import SchubertCounting.ReductiveGroups.Groups.Representations.AffineConjugMorphism
+public import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
+import all TauCeti.Algebra.AlgebraicGroup.Hopf.Map
 
 /-!
 # Conjugation of additive one-parameter subgroups
@@ -7,6 +10,8 @@ import SchubertCounting.ReductiveGroups.Groups.Additive.GaAffineGroupPoints
 Precomposition with the coordinate conjugation map conjugates every rational
 point of an additive one-parameter subgroup.
 -/
+
+@[expose] public section
 
 noncomputable section
 

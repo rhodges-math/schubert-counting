@@ -1,9 +1,13 @@
-import Mathlib.Tactic.Group
-import SchubertCounting.Paper.CountingSpanLiftTransitionOps
-import SchubertCounting.Paper.CountingSpanChartConj
-import SchubertCounting.Paper.CountingChartsInverseStep
+module
+
+public import Mathlib.Tactic.Group
+public import SchubertCounting.Paper.CountingSpanLiftTransitionOps
+public import SchubertCounting.Paper.CountingSpanChartConj
+public import SchubertCounting.Paper.CountingChartsInverseStep
 
 /-! # The upper factors in an adjacent column exchange -/
+
+@[expose] public section
 
 namespace Counting
 

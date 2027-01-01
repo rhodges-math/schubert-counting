@@ -1,5 +1,7 @@
-import SchubertCounting.SchubertIntersections.Coefficient
-import SchubertCounting.SchubertIntersections.FramedParameters
+module
+
+public import SchubertCounting.SchubertIntersections.Coefficient
+public import SchubertCounting.SchubertIntersections.FramedParameters
 
 /-!
 # Simultaneous translation of Schubert intersections
@@ -9,6 +11,8 @@ that fixed first translate with an ordinary fixed-Schubert intersection. The
 bijection preserves the finite count. The exceptional polynomial pulls
 back by the same invertible matrix transformation.
 -/
+
+@[expose] public section
 
 noncomputable section
 

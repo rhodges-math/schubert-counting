@@ -1,6 +1,8 @@
-import SchubertCounting.SkewFields.MagnusMap
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.Algebra.Order.Group.Int
+module
+
+public import SchubertCounting.SkewFields.MagnusMap
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.Algebra.Order.Group.Int
 
 /-! # The order on the free group at given costs
 
@@ -15,6 +17,8 @@ degree and then dictionary order.
 either side by a series with constant term one preserves the comparison of Magnus expansions
 (`SkewFields.NCSeries.toLexSeries_mul_left_lt`). With all costs zero it is the Magnus order.
 -/
+
+@[expose] public section
 
 namespace SkewFields
 

@@ -1,6 +1,10 @@
-import SchubertCounting.Paper.CountingRankLabelProfileOrder
+module
+
+public import SchubertCounting.Paper.CountingRankLabelProfileOrder
 
 /-! # The row of a concrete label at each final registered output -/
+
+@[expose] public section
 
 namespace Counting.RankExample
 

@@ -1,5 +1,7 @@
-import SchubertCounting.Paper.CountingTangentChart
-import Mathlib.Algebra.DualNumber
+module
+
+public import SchubertCounting.Paper.CountingTangentChart
+public import Mathlib.Algebra.DualNumber
 
 /-!
 # First-order variations over the dual numbers
@@ -13,6 +15,8 @@ For a chart with parameters moved in right logarithmic directions,
 `chartDiff w ch q ξ` (`epsMat_factorProd`), and the covector `chartPull κ` of the tensor of the
 chart is its adjoint: `tr (κ dΦ(ξ)) = ∑_j tr ((dΦ* κ)_j ξ_j)` (`btr_mul_chartDiff`).
 -/
+
+@[expose] public section
 
 namespace Counting
 

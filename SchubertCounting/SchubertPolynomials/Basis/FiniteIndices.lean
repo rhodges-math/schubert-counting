@@ -1,6 +1,8 @@
-import SchubertCounting.SchubertPolynomials.Basis.ArtinCoordinates
-import SchubertCounting.SchubertPolynomials.Basis.ArtinMonomials
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinCoordinates
+public import SchubertCounting.SchubertPolynomials.Basis.ArtinMonomials
+public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Equal finite index cardinalities
@@ -15,6 +17,8 @@ import Mathlib.Data.Fintype.EquivFin
 The equivalence comes from the equality of the two factorial cardinalities; it is not
 the Lehmer-code map.
 -/
+
+@[expose] public section
 
 namespace SchubertPolynomial
 

@@ -1,7 +1,11 @@
-import SchubertCounting.Paper.CountingResidueAnchorMinimum
-import SchubertCounting.Paper.CountingResidueLabelCount
+module
+
+public import SchubertCounting.Paper.CountingResidueAnchorMinimum
+public import SchubertCounting.Paper.CountingResidueLabelCount
 
 /-! # Necessity of the Cramer value tests for a realized label -/
+
+@[expose] public section
 
 namespace Counting
 

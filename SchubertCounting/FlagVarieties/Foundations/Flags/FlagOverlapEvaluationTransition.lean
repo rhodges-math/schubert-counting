@@ -1,7 +1,11 @@
-import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagOverlapEvaluation
-import SchubertCounting.FlagVarieties.Foundations.Flags.FlagChartTransitionNaturality
+module
+
+public import SchubertCounting.FlagVarieties.Foundations.Flags.SelectedFlagOverlapEvaluation
+public import SchubertCounting.FlagVarieties.Foundations.Flags.FlagChartTransitionNaturality
 
 /-! # Evaluation of the regular transition on the flag overlap -/
+
+@[expose] public section
 
 noncomputable section
 namespace FlagVarieties.Foundations.QuotientCharts

@@ -1,12 +1,16 @@
-import SchubertCounting.GroupActions.Varieties.Morphisms
-import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
-import Mathlib.AlgebraicGeometry.LimitsOver
+module
+
+public import SchubertCounting.GroupActions.Varieties.Morphisms
+public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
+public import Mathlib.AlgebraicGeometry.LimitsOver
 
 /-! # Rational images of pullback projections
 
 The universal property of a pullback lifts matching rational points. An isomorphic variety
 model has the same projection image and inherits preimmersion properties by base change.
 -/
+
+@[expose] public section
 
 noncomputable section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
